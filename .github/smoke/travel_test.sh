@@ -75,13 +75,16 @@ clic_hormiga() {
     xdotool click 3
     for i in $(seq 1 12); do
       if tail -n +$((linea+1)) "$LOG" | grep -q "viajó a $destino con $ant"; then
-        sleep 5
-        local desde=$(wc -l < "$LOG")
-        comando "/execute if dimension $destino if entity @s"
-        if esperar_chat "$desde" 'Test passed'; then
-          import -window root "shots/${tag}_despues.png"
-          return 0
-        fi
+        # El servidor confirma primero el viaje. El cliente puede seguir en la pantalla de carga.
+        for lectura in 1 2 3 4 5; do
+          sleep 3
+          local desde=$(wc -l < "$LOG")
+          comando "/execute if dimension $destino if entity @s"
+          if esperar_chat "$desde" 'Test passed'; then
+            import -window root "shots/${tag}_despues.png"
+            return 0
+          fi
+        done
         return 1
       fi
       sleep 2
@@ -192,8 +195,16 @@ if [ $joined = 1 ]; then
   import -window root "shots/danger_paisaje.png"
   # Mundo nuevo en esta zona. La bestia debe aparecer por sí sola, sin huevo ni /summon.
   comando "/difficulty normal"
-  comando "/gamerule minecraft:spawn_mobs true"
   comando "/execute in orespawn:crystal run tp @s 512.5 25 512.5"
+  # Comprobar que Cristal terminó de cargar antes de configurar y muestrear esta dimensión.
+  listo=0
+  for intento in 1 2 3 4; do
+    linea=$(wc -l < "$LOG")
+    comando "/execute if dimension orespawn:crystal if entity @s"
+    if esperar_chat "$linea" 'Test passed'; then listo=1; break; fi
+  done
+  check "jugador en Cristal para la aparición natural" "$listo"
+  comando "/gamerule minecraft:spawn_mobs true"
   comando "/effect give @s minecraft:resistance 300 4 true"
   comando "/effect give @s minecraft:night_vision 300 0 true"
   comando "/gamemode survival"
@@ -201,6 +212,8 @@ if [ $joined = 1 ]; then
   for intento in $(seq 1 12); do
     bestias=$(cuenta '@e[type=orespawn:dungeon_beast,distance=..128]')
     [ "$bestias" -gt 0 ] && break
+    # Avanzar ticks completos de aparición natural mientras el jugador permanece en el laberinto.
+    comando "/tick sprint 400t"
     sleep 4
   done
   check "Dungeon Beast nace en el laberinto de Cristal" "$([ "$bestias" -gt 0 ] && echo 1 || echo 0)" "bestias=$bestias"
