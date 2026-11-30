@@ -65,6 +65,8 @@ public final class ClientModels {
         bind(event,"the_prince_teen",PrinceTeenMesh::create,root -> new PrinceGrowthPose(root,false),1f);
         bind(event,"the_prince_adult",PrinceAdultMesh::create,root -> new PrinceGrowthPose(root,true),1f);
         bind(event,"the_princess",PrincessMesh::create,RoyalChildPose::new,1f);
+        bind(event,"the_princess_teen",PrincessMesh::create,RoyalChildPose::new,1.65f);
+        bind(event,"the_princess_adult",PrincessMesh::create,RoyalChildPose::new,2.7f);
     }
     private static void bind(EntityRenderersEvent.RegisterRenderers event,String id,Supplier<ModelPart> mesh,java.util.function.Function<ModelPart,EntityModel<LivingEntityRenderState>> model,float scale){
         String[] names=switch(id){
@@ -117,6 +119,7 @@ public final class ClientModels {
             case "the_prince_teen" -> new String[]{"the_prince_teen.png"};
             case "the_prince_adult" -> new String[]{"the_king.png"};
             case "the_princess" -> new String[]{"the_princess.png"};
+            case "the_princess_teen", "the_princess_adult" -> new String[]{"the_princess.png"};
             default -> throw new IllegalArgumentException(id);
         };
         Identifier[] skins=java.util.Arrays.stream(names).map(n -> Identifier.fromNamespaceAndPath("orespawn","textures/entity/"+n)).toArray(Identifier[]::new);
@@ -135,7 +138,10 @@ public final class ClientModels {
             state.individual=mob.getUUID().getLeastSignificantBits();
             state.attacking=mob.isAggressive() || mob.swinging;
             state.healthFraction=mob.getHealth()/mob.getMaxHealth();
-            state.royalPhase=mob instanceof TheKing king ? king.royalPhase() : 0;
+            state.royalPhase=mob instanceof TheKing king ? king.royalPhase()
+                : mob instanceof TheQueen queen && queen.isAscended() ? 7
+                : mob.species().equals("the_princess_teen") ? 5
+                : mob.species().equals("the_princess_adult") ? 6 : 0;
             state.sitting=mob.isResting();
             if(mob instanceof DoomWorm worm){
                 if(state.trail==null)state.trail=new float[100][3];
@@ -156,6 +162,9 @@ public final class ClientModels {
                 case 2 -> 0xffb9c8d4; // metallic plates
                 case 3 -> 0xff70dfff; // crystalline shell
                 case 4 -> 0xff9054b2; // obsidian core
+                case 5 -> 0xffeac5ef; // young royal plumage
+                case 6 -> 0xffffa9d5; // mature royal plumage
+                case 7 -> 0xffff78bd; // ultimate queen
                 default -> -1;
             };
         }

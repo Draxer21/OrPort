@@ -45,6 +45,10 @@ Minecraft 26.2 limita el atributo de salud máxima a 1024. Para criaturas cuya v
 
 **Clásico:** es una criatura propia, con 400 de salud, y puede vincularse con un bloque de diamante. En el port aparece al vencer a The Queen, sigue al jugador que la vincula y defiende a ese jugador. No se la considera una versión del Príncipe: conserva identidad, huevo y textura propios.
 
+**Nueva ruta de este port:** la Princesa juvenil llega a **Joven Princesa** (1200 de resistencia efectiva y 35 de daño) tras 16 victorias, 9 comidas y 9 días. Esta crece a **Princesa Adulta** (2400 de resistencia efectiva y 75 de daño) tras otras 21 victorias y 9 días. También se puede adelantar una etapa por bloque de diamante entregado por su dueño. Otro bloque en la etapa adulta la convierte en **Ultimate Queen**; alternativamente, ocurre tras 288.000 ticks en paz, sin jinete y vinculada. Cada cambio conserva nombre, dueño, orden de esperar y proporción de salud. La Reina resultante recuerda quién la crio, pero combate como un jefe libre y no recibe órdenes de mascota. En el OreSpawn original la Princesa no tenía etapas Teen ni Adult; todo este recorrido y sus cifras son una adición jugable.
+
+La Ultimate Queen empieza con 15.000 de resistencia efectiva y 400 de daño; carga durante 300 ticks antes de atacar. Bajo el 50 % de salud golpea con 500 y bajo el 25 % con 600. Recupera 60 de resistencia efectiva cada 100 ticks y lanza ráfagas de bolas de fuego más rápidas y potentes. Su brillo rosa permite reconocerla sin alterar a las Reinas normales. Su derrota vuelve a dejar una Princesa: el ciclo del linaje materno continúa.
+
 *Texto para explorar:* «La última en llegar al campo puede ser la primera en recordar su historia».
 
 ## El mundo que rodea al linaje
@@ -60,14 +64,14 @@ El Kraken domina el mar, Mobzilla arrasa la superficie y las hormigas abren ruta
 - **Mariposas y cristal:** algunas crónicas relacionan sus colores con los paisajes de cristal. Esta es una pista de la historia propuesta, no una afirmación de que todas las mariposas abran un portal.
 - **Hormigas rojas y otros hormigueros:** sus rutas atraviesan mundos ajenos al territorio real. Un nido pequeño puede ser una puerta demasiado grande para quien desconozca lo que hay al otro lado.
 
-La **Crónica del Linaje Real** convierte cinco relatos en páginas consultables: cada clic derecho lee el siguiente pasaje. Puede fabricarse con un libro y una reliquia Royal. Los avances de la corona registran la reliquia, las derrotas del Rey y la Reina, el encuentro con el Príncipe y la ascensión. Otros relatos siguen siendo semillas para estructuras futuras; sus efectos jugables solo existen cuando se indican expresamente aquí o en el código del port.
+La **Crónica del Linaje Real** convierte seis relatos en páginas consultables: cada clic derecho lee el siguiente pasaje. Puede fabricarse con un libro y una reliquia Royal. Los avances de la corona registran la reliquia, las derrotas del Rey y la Reina, el encuentro con el Príncipe y la ascensión. Otros relatos siguen siendo semillas para estructuras futuras; sus efectos jugables solo existen cuando se indican expresamente aquí o en el código del port.
 
 ## Secuencia jugable
 
 1. Encontrar los fragmentos del huevo seco de The Queen en la generación de minerales; reconstruir el huevo seco y usar agua para obtener su huevo invocador.
 2. Invocar a The Queen mediante su huevo o el bloque invocador y luchar contra ella.
 3. Recoger su botín y el huevo de The Prince; fabricar armadura de Reina con las escamas y conocer a The Princess que aparece cuando muere la Reina.
-4. Vincular a cualquiera de los dos herederos con un bloque de diamante. En el Príncipe, cada bloque acelera una etapa; después de Adult, el siguiente bloque lo convierte en un Rey hostil. Los combates y amaneceres también lo hacen crecer. La carne les devuelve salud, una mano vacía alterna entre seguir y esperar, y el pedernal y acero enciende o apaga sus bolas de fuego.
+4. Vincular a cualquiera de los dos herederos con un bloque de diamante. Cada bloque acelera una etapa; después de Adult, el siguiente convierte al Príncipe en un Rey hostil o a la Princesa en una Ultimate Queen. Los combates y amaneceres también les permiten crecer. La carne les devuelve salud, una mano vacía alterna entre seguir y esperar, y el pedernal y acero enciende o apaga sus bolas de fuego.
 5. Fabricar la Crónica con un libro y Royal, y pasar sus páginas con clic derecho.
 
 La derrota de The King también da paso a un Príncipe. Los fragmentos de lore visibles en las descripciones de Royal, las escamas y los huevos sirven como pistas dentro del juego.

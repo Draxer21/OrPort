@@ -317,7 +317,8 @@ def main():
     # the entity swap so world scripts can keep tracking their named pet.
     for mob, hp, attack in (("the_queen", 6000, 225), ("the_prince", 500, 10),
                             ("the_prince_teen", 1500, 50), ("the_prince_adult", 3000, 100),
-                            ("the_princess", 400, 10)):
+                            ("the_princess", 400, 10), ("the_princess_teen", 1200, 35),
+                            ("the_princess_adult", 2400, 75)):
         reply = rc.cmd(f'summon orespawn:{mob} 0 {Y} 24 {{NoAI:1b,Tags:["royal_probe"]}}')
         check(f"invocación real: {mob}", "Summoned" in reply, reply)
         sel = f"@e[type=orespawn:{mob},tag=royal_probe,limit=1]"
@@ -362,6 +363,48 @@ def main():
     parent = rc.cmd(f"data get entity {king} KingPrinceOwner")
     check("Rey renacido recuerda su antiguo dueño", "00000000-0000-0000-0000-000000000001" in parent, parent)
     rc.cmd("kill @e[tag=royal_ascend]")
+    rc.cmd(f'summon orespawn:the_princess 0 {Y} 28 {{RoyalKills:16,RoyalFeedings:9,RoyalDays:9,Tags:["princess_growth"],RoyalOwner:"00000000-0000-0000-0000-000000000001",RoyalWaiting:1b}}')
+    time.sleep(2)
+    young = "@e[type=orespawn:the_princess_teen,tag=princess_growth,limit=1]"
+    check("la Princesa crece a Joven Princesa", count(rc, young) == 1)
+    owner = rc.cmd(f"data get entity {young} RoyalOwner")
+    check("Joven Princesa conserva a su dueña", "00000000-0000-0000-0000-000000000001" in owner, owner)
+    rc.cmd("kill @e[tag=princess_growth]")
+    rc.cmd(f'summon orespawn:the_princess_teen 0 {Y} 28 {{RoyalKills:21,RoyalDays:9,Tags:["princess_growth"]}}')
+    time.sleep(2)
+    check("Joven Princesa crece a Adulta", count(rc, "@e[type=orespawn:the_princess_adult,tag=princess_growth]") == 1)
+    rc.cmd("kill @e[tag=princess_growth]")
+    rc.cmd(f'summon orespawn:the_princess_adult 0 {Y} 28 {{RoyalAscensionReady:1b,Tags:["princess_ascend"],RoyalOwner:"00000000-0000-0000-0000-000000000001"}}')
+    time.sleep(2)
+    queen = "@e[type=orespawn:the_queen,tag=princess_ascend,limit=1]"
+    check("Princesa Adulta asciende a Ultimate Queen", count(rc, queen) == 1)
+    flag = rc.cmd(f"data get entity {queen} QueenAscended")
+    check("Reina definitiva conserva el linaje", "1b" in flag, flag)
+    owner = rc.cmd(f"data get entity {queen} QueenPrincessOwner")
+    check("Reina definitiva recuerda a su cuidador", "00000000-0000-0000-0000-000000000001" in owner, owner)
+    rc.cmd("kill @e[tag=princess_ascend]")
+    rc.cmd("kill @e[type=orespawn:the_princess]")
+    for hp, expected_attack in ((1024, 400), (450, 500), (200, 600)):
+        rc.cmd(f'summon orespawn:the_queen 0 {Y} 28 '
+               f'{{Health:{hp}.0f,QueenAscended:1b,QueenAscensionCharge:300,Tags:["queen_phase"]}}')
+        time.sleep(2)
+        target = "@e[type=orespawn:the_queen,tag=queen_phase,limit=1]"
+        attack = number(rc.cmd(f"attribute {target} minecraft:attack_damage get"))
+        check(f"Reina definitiva con {hp} de salud: {expected_attack} de daño",
+              attack == expected_attack, f"daño={attack}")
+        rc.cmd("kill @e[tag=queen_phase]")
+        rc.cmd("kill @e[type=orespawn:the_princess]")
+    rc.cmd(f'summon orespawn:the_queen 0 {Y} 28 '
+           '{Health:800.0f,QueenAscended:1b,QueenAscensionCharge:300,Tags:["queen_regen"]}')
+    target = "@e[type=orespawn:the_queen,tag=queen_regen,limit=1]"
+    initial = number(rc.cmd(f"data get entity {target} Health"))
+    time.sleep(6)
+    healed = number(rc.cmd(f"data get entity {target} Health"))
+    check("Reina definitiva regenera salud", initial is not None and healed is not None and healed > initial,
+          f"antes={initial}, después={healed}")
+    rc.cmd("kill @e[tag=queen_regen]")
+    rc.cmd("kill @e[type=orespawn:the_princess]")
+    rc.cmd("kill @e[type=item]")
     rc.cmd(f'summon orespawn:the_king 0 {Y} 28 {{KingAscended:1b,KingAscensionCharge:499,Tags:["royal_phase"]}}')
     time.sleep(2)
     attack = number(rc.cmd("attribute @e[type=orespawn:the_king,tag=royal_phase,limit=1] minecraft:attack_damage get"))

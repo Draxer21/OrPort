@@ -39,7 +39,8 @@ final class RoyalChild extends Creatures.Creature {
     RoyalChild(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
         setPersistenceRequired();
-        xpReward = stage() == 2 ? 3000 : stage() == 1 ? 300 : 50;
+        xpReward = stage() == 2 || princessStage() == 2 ? 3000
+            : stage() == 1 || princessStage() == 1 ? 300 : 50;
     }
 
     private int stage() {
@@ -47,7 +48,16 @@ final class RoyalChild extends Creatures.Creature {
             case "the_prince" -> 0;
             case "the_prince_teen" -> 1;
             case "the_prince_adult" -> 2;
-            default -> -1; // Princess: separate royal descendant, without Prince stages.
+            default -> -1;
+        };
+    }
+
+    private int princessStage() {
+        return switch (species()) {
+            case "the_princess" -> 0;
+            case "the_princess_teen" -> 1;
+            case "the_princess_adult" -> 2;
+            default -> -1;
         };
     }
 
@@ -71,12 +81,12 @@ final class RoyalChild extends Creatures.Creature {
                 if (owner == null) owner = player.getUUID();
                 stack.consume(1, player);
                 heal(getMaxHealth());
-                if (stage() == 0 || stage() == 1) {
+                if (stage() == 0 || stage() == 1 || princessStage() == 0 || princessStage() == 1) {
                     // Each diamond block advances exactly one Prince stage.
                     kills = 1000;
                     feedings = 1000;
                     days = 1000;
-                } else if (stage() == 2) {
+                } else if (stage() == 2 || princessStage() == 2) {
                     ascensionReady = true;
                 }
                 server.sendParticles(ParticleTypes.HEART, getX(), getEyeY(), getZ(), 9, .2, .2, .2, .02);
@@ -155,14 +165,23 @@ final class RoyalChild extends Creatures.Creature {
             grow(server, "the_prince_adult");
             return;
         }
-        if (stage() == 2) {
+        if (princessStage() == 0 && kills > 15 && feedings > 8 && days > 8) {
+            grow(server, "the_princess_teen");
+            return;
+        }
+        if (princessStage() == 1 && kills > 20 && days > 8) {
+            grow(server, "the_princess_adult");
+            return;
+        }
+        if (stage() == 2 || princessStage() == 2) {
             // Original FullPowerKingEnable stage: twelve days when tamed and idle,
             // or immediately after feeding a diamond block to the adult.
             if (owner != null && getTarget() == null && getVehicle() == null
                     && server.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL)
                 ascensionTicks++;
             if (ascensionReady || ascensionTicks > 288000) {
-                becomeKing(server);
+                if (stage() == 2) becomeKing(server);
+                else becomeQueen(server);
                 return;
             }
         }
@@ -178,7 +197,8 @@ final class RoyalChild extends Creatures.Creature {
         var shot = new SmallFireball(server, this, direction);
         shot.setPos(getEyePosition().add(direction.scale(.8)));
         server.addFreshEntity(shot);
-        fireCooldown = stage() == 2 ? 35 : stage() == 1 ? 50 : 65;
+        fireCooldown = stage() == 2 || princessStage() == 2 ? 35
+            : stage() == 1 || princessStage() == 1 ? 50 : 65;
     }
 
     private void grow(ServerLevel server, String nextType) {
@@ -208,6 +228,18 @@ final class RoyalChild extends Creatures.Creature {
         for (String tag : entityTags()) king.addTag(tag);
         if (!server.addFreshEntity(king)) return;
         server.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getEyeY(), getZ(), 80, 3, 3, 3, .1);
+        discard();
+    }
+
+    private void becomeQueen(ServerLevel server) {
+        var queen = (TheQueen)Creatures.SPECIES.get("the_queen").type().get().create(server, EntitySpawnReason.TRIGGERED);
+        if (queen == null) return;
+        queen.snapTo(position());
+        queen.setYRot(getYRot());
+        queen.ascend(owner);
+        for (String tag : entityTags()) queen.addTag(tag);
+        if (!server.addFreshEntity(queen)) return;
+        server.sendParticles(ParticleTypes.HEART, getX(), getEyeY(), getZ(), 80, 3, 3, 3, .1);
         discard();
     }
 

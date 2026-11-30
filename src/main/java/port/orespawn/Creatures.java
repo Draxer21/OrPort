@@ -77,6 +77,8 @@ public final class Creatures {
         add("the_prince_teen", 3.25f, 4.25f, 1500, 0.32, 50, false, null);
         add("the_prince_adult", 6.25f, 10.25f, 3000, 0.32, 100, false, null);
         add("the_princess", 0.75f, 1.25f, 400, 0.32, 10, false, "the_princess_egg");
+        add("the_princess_teen", 1.4f, 2.2f, 1200, 0.34, 35, false, null);
+        add("the_princess_adult", 2.6f, 4.0f, 2400, 0.36, 75, false, null);
         TYPES.register(bus);
         CreatureSounds.register(bus);
         bus.addListener(Creatures::placements);
@@ -100,7 +102,7 @@ public final class Creatures {
             case "mobzilla" -> Mobzilla::new;
             case "the_king" -> TheKing::new;
             case "the_queen" -> TheQueen::new;
-            case "the_prince", "the_prince_teen", "the_prince_adult", "the_princess" -> RoyalChild::new;
+            case "the_prince", "the_prince_teen", "the_prince_adult", "the_princess", "the_princess_teen", "the_princess_adult" -> RoyalChild::new;
             case "attack_squid" -> AttackSquid::new;
             case "dungeon_beast" -> DungeonBeast::new;
             case "crystal_cow" -> CrystalCow::new;
@@ -306,7 +308,7 @@ public final class Creatures {
         private boolean flies() {
             String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
             return switch (id) {
-                case "mantis", "bird", "butterfly", "firefly", "mosquito", "dragonfly", "moth", "mothra", "brutalfly", "spyro", "gammametroid", "the_prince", "the_prince_teen", "the_prince_adult", "the_princess" -> true;
+                case "mantis", "bird", "butterfly", "firefly", "mosquito", "dragonfly", "moth", "mothra", "brutalfly", "spyro", "gammametroid", "the_prince", "the_prince_teen", "the_prince_adult", "the_princess", "the_princess_teen", "the_princess_adult" -> true;
                 default -> false;
             };
         }

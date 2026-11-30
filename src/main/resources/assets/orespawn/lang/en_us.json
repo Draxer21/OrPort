@@ -398,5 +398,13 @@
   "message.orespawn.ultimate_king.immune.3": "The crystal shell rejects projectiles!",
   "entity.orespawn.the_ultimate_king.phase.4": "The Ultimate King: Obsidian Heart",
   "message.orespawn.ultimate_king.phase.4": "Obsidian covers his heart. Fire and explosions fail; blades and arrows work again.",
-  "message.orespawn.ultimate_king.immune.4": "The obsidian heart ignores fire and explosions!"
+  "message.orespawn.ultimate_king.immune.4": "The obsidian heart ignores fire and explosions!",
+  "entity.orespawn.the_princess_teen": "The Young Princess",
+  "entity.orespawn.the_princess_adult": "The Adult Princess",
+  "entity.orespawn.the_ultimate_queen": "The Ultimate Queen",
+  "lore.orespawn.chronicle.5": "VI. The Princess inherits her own crown. Diamond blocks guide her from child to adult; her ascension awakens the Ultimate Queen, who remembers her guardian but bows to no one.",
+  "advancement.orespawn.royal.princess.title": "The Other Heir",
+  "advancement.orespawn.royal.princess.description": "Bond with the Princess using a diamond block.",
+  "advancement.orespawn.royal.ultimate_queen.title": "The Crown Reborn",
+  "advancement.orespawn.royal.ultimate_queen.description": "Offer a diamond block to the Adult Princess and witness her ascension."
 }

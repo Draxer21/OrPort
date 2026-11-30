@@ -27,13 +27,23 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 
 final class TheQueen extends FlyingBoss {
+   private static final EntityDataAccessor<Boolean> ULTIMATE_QUEEN =
+      SynchedEntityData.defineId(TheQueen.class, EntityDataSerializers.BOOLEAN);
+   private static final float ULTIMATE_HEALTH = 15000f;
    private int volleyCooldown = 45;
    private int meleeCooldown;
    private int hurtCooldown;
    private int combatPhase;
    private BlockPos guardHome;
+   private boolean ascended;
+   private int ascensionCharge;
+   private java.util.UUID princessOwner;
 
    TheQueen(EntityType<? extends PathfinderMob> var1, Level var2) {
       super(var1, var2, BossBarColor.PINK);
@@ -50,6 +60,30 @@ final class TheQueen extends FlyingBoss {
 
    void guard(BlockPos var1) {
       this.guardHome = var1.immutable();
+   }
+
+   @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
+      super.defineSynchedData(builder);
+      builder.define(ULTIMATE_QUEEN, false);
+   }
+
+   boolean isAscended() { return entityData.get(ULTIMATE_QUEEN); }
+
+   void ascend(java.util.UUID owner) {
+      ascended = true;
+      princessOwner = owner;
+      guardHome = null;
+      entityData.set(ULTIMATE_QUEEN, true);
+      Component name = Component.translatable("entity.orespawn.the_ultimate_queen");
+      setCustomName(name);
+      setBossBarPhase(name, BossBarColor.PINK);
+      setHealth(getMaxHealth());
+      setPersistenceRequired();
+      xpReward = 45000;
+   }
+
+   @Override protected float healthScale() {
+      return ascended ? Math.min(super.healthScale(), getMaxHealth() / ULTIMATE_HEALTH) : super.healthScale();
    }
 
    @Override
@@ -73,12 +107,30 @@ final class TheQueen extends FlyingBoss {
    @Override
    protected void customServerAiStep(ServerLevel var1) {
       super.customServerAiStep(var1);
+      if (ascended) {
+         if (ascensionCharge < 300) {
+            ascensionCharge++;
+            setTarget(null);
+            getNavigation().stop();
+            if (ascensionCharge % 10 == 0)
+               var1.sendParticles(net.minecraft.core.particles.ParticleTypes.HEART,
+                  getX(), getY() + getBbHeight() / 2, getZ(), 8, 4, 5, 4, .02);
+            return;
+         }
+         if (tickCount % 100 == 0) {
+            heal(60);
+            var1.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER,
+               getX(), getY() + getBbHeight() / 2, getZ(), 16, 4, 5, 4, .03);
+         }
+      }
       int nextPhase = getHealth() < getMaxHealth() * 0.25f ? 2 : getHealth() < getMaxHealth() * 0.5f ? 1 : 0;
       if (nextPhase != combatPhase) {
          combatPhase = nextPhase;
-         getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)
-            .setBaseValue(nextPhase == 2 ? 400 : nextPhase == 1 ? 300 : 225);
       }
+      double strength = ascended ? (nextPhase == 2 ? 600 : nextPhase == 1 ? 500 : 400)
+          : (nextPhase == 2 ? 400 : nextPhase == 1 ? 300 : 225);
+      var attack = getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+      if (attack != null && attack.getBaseValue() != strength) attack.setBaseValue(strength);
       if (this.volleyCooldown > 0) {
          this.volleyCooldown--;
       }
@@ -111,12 +163,13 @@ final class TheQueen extends FlyingBoss {
          }
 
          if (var3 < 625.0 && this.meleeCooldown == 0 && this.doHurtTarget(var1, var2)) {
-            this.meleeCooldown = 25;
+            this.meleeCooldown = ascended ? 18 : 25;
          }
 
          if (var3 < 10000.0 && this.volleyCooldown == 0 && this.hasLineOfSight(var2)) {
             this.fireVolley(var1, var2);
-            this.volleyCooldown = combatPhase == 2 ? 30 : combatPhase == 1 ? 50 : 75;
+            this.volleyCooldown = ascended ? (combatPhase == 2 ? 25 : combatPhase == 1 ? 35 : 50)
+               : combatPhase == 2 ? 30 : combatPhase == 1 ? 50 : 75;
          }
       } else {
          this.setAggressive(false);
@@ -134,7 +187,8 @@ final class TheQueen extends FlyingBoss {
 
          for (int var6 = -1; var6 <= 1; var6++) {
             Vec3 var7 = var2.getEyePosition().subtract(var5).normalize().yRot(var6 * 0.09F);
-            LargeFireball var8 = new LargeFireball(var1, this, var7, var4 == 0 && var6 == 0 ? 3 : 1);
+            LargeFireball var8 = new LargeFireball(var1, this, var7,
+               ascended ? (var4 == 0 && var6 == 0 ? 4 : 2) : (var4 == 0 && var6 == 0 ? 3 : 1));
             var8.setPos(var5.add(var7.scale(2.0)));
             var1.addFreshEntity(var8);
          }
@@ -189,6 +243,9 @@ final class TheQueen extends FlyingBoss {
 
    protected void addAdditionalSaveData(ValueOutput var1) {
       super.addAdditionalSaveData(var1);
+      var1.putBoolean("QueenAscended", ascended);
+      var1.putInt("QueenAscensionCharge", ascensionCharge);
+      if (princessOwner != null) var1.putString("QueenPrincessOwner", princessOwner.toString());
       if (this.guardHome != null) {
          var1.putInt("QueenHomeX", this.guardHome.getX());
          var1.putInt("QueenHomeY", this.guardHome.getY());
@@ -199,6 +256,17 @@ final class TheQueen extends FlyingBoss {
 
    protected void readAdditionalSaveData(ValueInput var1) {
       super.readAdditionalSaveData(var1);
+      ascended = var1.getBooleanOr("QueenAscended", false);
+      ascensionCharge = Math.max(0, var1.getIntOr("QueenAscensionCharge", 0));
+      try { princessOwner = java.util.UUID.fromString(var1.getStringOr("QueenPrincessOwner", "")); }
+      catch (IllegalArgumentException ignored) { princessOwner = null; }
+      entityData.set(ULTIMATE_QUEEN, ascended);
+      if (ascended) {
+         Component name = Component.translatable("entity.orespawn.the_ultimate_queen");
+         setCustomName(name);
+         setBossBarPhase(name, BossBarColor.PINK);
+         xpReward = 45000;
+      }
       if (var1.getBooleanOr("QueenGuard", false)) {
          this.guardHome = new BlockPos(var1.getIntOr("QueenHomeX", 0), var1.getIntOr("QueenHomeY", 64), var1.getIntOr("QueenHomeZ", 0));
       }
