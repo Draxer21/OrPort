@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PPP",
+    "PPP"
+  ],
+  "key": {
+    "P": "orespawn:the_king_part_ore"
+  },
+  "result": {
+    "id": "orespawn:the_king_ore"
+  }
+}

@@ -22,6 +22,9 @@ public final class Creatures {
     static final DeferredHolder<EntityType<?>,EntityType<CageProjectile>> PROJECTILE = TYPES.register("thrown_critter_cage", key ->
         EntityType.Builder.<CageProjectile>of(CageProjectile::new, MobCategory.MISC).sized(0.25f,0.25f)
             .clientTrackingRange(5).build(ResourceKey.create(Registries.ENTITY_TYPE,key)));
+    static final DeferredHolder<EntityType<?>,EntityType<SquidShot>> SQUID_SHOT = TYPES.register("squid_shot", key ->
+        EntityType.Builder.<SquidShot>of(SquidShot::new, MobCategory.MISC).sized(0.25f,0.25f)
+            .clientTrackingRange(5).build(ResourceKey.create(Registries.ENTITY_TYPE,key)));
 
     static void register(IEventBus bus) {
         add("alosaurus", 1.9f, 3.6f, 50, 0.35, 18.0, true, "alosaurus_egg");
@@ -67,6 +70,11 @@ public final class Creatures {
         add("redcow", 0.8f, 0.8f, 10, 0.25, 2, false, "redcow_egg");
         add("stinkbug", 0.55f, 0.55f, 5, 0.15, 0.0, false, "stinkbug_egg");
         add("doom_worm", 0.8f, 0.8f, 3000, 0.1, 2, true, "doomworm_egg");
+        add("mobzilla", 9.9f, 25f, 4000, 0.75, 175, true, "mobzilla_egg");
+        add("the_king", 22f, 24f, 7000, 0.62, 350, true, "the_king_egg");
+        add("the_queen", 22f, 24f, 6000, 0.62, 225, true, "the_queen_egg");
+        add("the_prince", 0.75f, 1.25f, 500, 0.32, 10, false, "the_prince_egg");
+        add("the_princess", 0.75f, 1.25f, 400, 0.32, 10, false, "the_princess_egg");
         TYPES.register(bus);
         CreatureSounds.register(bus);
         bus.addListener(Creatures::placements);
@@ -87,6 +95,10 @@ public final class Creatures {
             case "rainbow_ant", "unstable_ant" -> TravelAnt::new;
             case "doom_worm" -> DoomWorm::new;
             case "kraken" -> Kraken::new;
+            case "mobzilla" -> Mobzilla::new;
+            case "the_king" -> TheKing::new;
+            case "the_queen" -> TheQueen::new;
+            case "the_prince", "the_princess" -> RoyalChild::new;
             case "attack_squid" -> AttackSquid::new;
             case "dungeon_beast" -> DungeonBeast::new;
             case "crystal_cow" -> CrystalCow::new;
@@ -96,13 +108,14 @@ public final class Creatures {
         var type = TYPES.register(id, key -> EntityType.Builder.<Creature>of(factory, category)
             .sized(width, height).clientTrackingRange(10).build(ResourceKey.create(Registries.ENTITY_TYPE, key)));
         SPECIES.put(id, new Species(type, health, speed, damage));
-        if (egg != null) OreSpawn.ITEMS.registerItem(egg, SpawnEggItem::new, p -> p.spawnEgg(type.get()));
+        if (egg != null) OreSpawn.ITEMS.registerItem(egg,
+            id.startsWith("the_") ? RoyalLore.EggWithLore::new : SpawnEggItem::new, p -> p.spawnEgg(type.get()));
     }
     private static void placements(net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent event) {
         SPECIES.forEach((id, data) -> event.register(data.type.get(),
             switch (id) {
                 case "attack_squid" -> SpawnPlacementTypes.IN_WATER;
-                case "dungeon_beast" -> SpawnPlacementTypes.NO_RESTRICTIONS;
+                case "dungeon_beast", "kraken", "the_king", "the_queen" -> SpawnPlacementTypes.NO_RESTRICTIONS;
                 default -> SpawnPlacementTypes.ON_GROUND;
             },
             net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
@@ -112,6 +125,13 @@ public final class Creatures {
                 case "attack_squid" -> AttackSquid::canSpawn;
                 case "dungeon_beast" -> DungeonBeast::canSpawn;
                 case "mantis" -> Creatures::canSpawnMantis;
+                case "kraken" -> (type, world, reason, pos, random) -> world.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
+                    && (reason == EntitySpawnReason.COMMAND || reason == EntitySpawnReason.SPAWNER || pos.getY() >= 50
+                    && world.getLevel().isRaining() && !world.getLevel().dimension().equals(Termite.CRYSTAL)
+                    && Mob.checkMobSpawnRules(type, world, reason, pos, random));
+                case "mobzilla" -> Mobzilla::canSpawn;
+                case "the_king" -> TheKing::canSpawn;
+                case "the_queen" -> TheQueen::canSpawn;
                 default -> Mob::checkMobSpawnRules;
             },
             net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent.Operation.REPLACE));
@@ -126,8 +146,8 @@ public final class Creatures {
     private static void attributes(EntityAttributeCreationEvent event) {
         SPECIES.forEach((id,data)->event.put(data.type.get(), Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, data.health).add(Attributes.MOVEMENT_SPEED, data.speed)
-            .add(Attributes.ARMOR, switch(id){case "trex" -> 14; case "hercules_beetle" -> 19; case "scorpion", "kraken" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra" -> 8; case "brutalfly", "dungeon_beast" -> 6; default -> 0;})
-            .add(Attributes.FOLLOW_RANGE, switch(id){case "scorpion" -> 8; case "emperor_scorpion" -> 24; case "kraken" -> 46; default -> 16;})
+            .add(Attributes.ARMOR, switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "trex" -> 14; case "hercules_beetle" -> 19; case "scorpion", "kraken" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra" -> 8; case "brutalfly", "dungeon_beast" -> 6; default -> 0;})
+            .add(Attributes.FOLLOW_RANGE, switch(id){case "mobzilla" -> 96; case "the_king", "the_queen" -> 128; case "scorpion" -> 8; case "emperor_scorpion" -> 24; case "kraken" -> 46; default -> 16;})
             .add(Attributes.TEMPT_RANGE, 10).add(Attributes.FLYING_SPEED, data.speed).add(Attributes.ATTACK_DAMAGE, data.damage).build()));
     }
     public static class Creature extends PathfinderMob {
@@ -139,6 +159,8 @@ public final class Creatures {
         }
         @Override protected net.minecraft.sounds.SoundEvent getAmbientSound() {
             String sound = switch (net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath()) {
+                case "mobzilla" -> "entity.mobzilla.living";
+                case "the_king", "the_queen" -> "entity.the_king.living";
                 case "kraken" -> getRandom().nextInt(5) == 0 ? "entity.kraken.ambient" : null;
                 case "basilisk" -> getRandom().nextBoolean() ? "entity.basilisk.ambient" : null;
                 case "alosaurus" -> "entity.alosaurus.living";
@@ -155,6 +177,7 @@ public final class Creatures {
         }
         @Override protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource cause) {
             String sound = switch (net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath()) {
+                case "the_king", "the_queen" -> "entity.the_king.hurt";
                 case "basilisk" -> "entity.basilisk.hurt";
                 case "attack_squid" -> "entity.attack_squid.hurt";
                 case "dungeon_beast" -> "entity.dungeon_beast.hurt";
@@ -182,6 +205,8 @@ public final class Creatures {
         }
         @Override protected net.minecraft.sounds.SoundEvent getDeathSound() {
             String sound = switch (net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath()) {
+                case "mobzilla" -> "entity.mobzilla.death";
+                case "the_king", "the_queen" -> "entity.trex.death";
                 case "basilisk" -> "entity.basilisk.death";
                 case "dungeon_beast" -> "entity.dungeon_beast.death";
                 case "scorpion" -> "entity.cryo.death";
@@ -265,7 +290,7 @@ public final class Creatures {
         private boolean flies() {
             String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
             return switch (id) {
-                case "mantis", "bird", "butterfly", "firefly", "mosquito", "dragonfly", "moth", "mothra", "brutalfly", "spyro", "gammametroid" -> true;
+                case "mantis", "bird", "butterfly", "firefly", "mosquito", "dragonfly", "moth", "mothra", "brutalfly", "spyro", "gammametroid", "the_prince", "the_princess" -> true;
                 default -> false;
             };
         }

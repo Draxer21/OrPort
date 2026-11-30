@@ -24,7 +24,7 @@ public final class OreSpawn {
             ITEMS.registerSimpleBlockItem(BLOCKS.registerSimpleBlock(id,
                 p -> p.strength(5, 5).requiresCorrectToolForDrops().lightLevel(s -> 3)));
         }
-        for (String id : new String[]{"alosaurus_ore", "baryonyx_ore", "camarasaurus_ore", "cryolophosaurus_ore", "pointysaurus_ore", "trex_ore", "cow_ore", "creeper_ore", "ghast_ore", "horse_ore", "pig_ore", "zombie_ore", "bird_ore", "alien_ore", "cavefisher_ore", "nastysaurus_ore", "velocityraptor_ore", "gammametroid_ore", "spyro_ore", "dragonfly_ore", "smallworm_ore", "mediumworm_ore", "largeworm_ore", "doomworm_ore", "scorpion_ore", "emperor_scorpion_ore", "basilisk_ore", "mantis_ore", "beaver_ore", "brutalfly_ore", "kyuubi_ore", "mothra_ore", "cassowary_ore", "redcow_ore", "crystal_cow_ore", "dungeon_beast_ore", "kraken_ore", "attack_squid_ore", "stinkbug_ore"}) {
+        for (String id : new String[]{"alosaurus_ore", "baryonyx_ore", "camarasaurus_ore", "cryolophosaurus_ore", "pointysaurus_ore", "trex_ore", "cow_ore", "creeper_ore", "ghast_ore", "horse_ore", "pig_ore", "zombie_ore", "bird_ore", "alien_ore", "cavefisher_ore", "nastysaurus_ore", "velocityraptor_ore", "gammametroid_ore", "spyro_ore", "dragonfly_ore", "smallworm_ore", "mediumworm_ore", "largeworm_ore", "doomworm_ore", "scorpion_ore", "emperor_scorpion_ore", "basilisk_ore", "mantis_ore", "beaver_ore", "brutalfly_ore", "kyuubi_ore", "mothra_ore", "cassowary_ore", "redcow_ore", "crystal_cow_ore", "dungeon_beast_ore", "kraken_ore", "attack_squid_ore", "stinkbug_ore", "mobzilla_ore", "the_king_ore", "the_king_part_ore", "the_queen_ore", "the_queen_part_ore"}) {
             ITEMS.registerSimpleBlockItem(BLOCKS.registerSimpleBlock(id, p -> p.strength(0.5f, 1)));
         }
         for (String part : new String[]{"big_bertha_blade","big_bertha_guard","big_bertha_handle"}) ITEMS.registerSimpleItem(part);
@@ -38,6 +38,15 @@ public final class OreSpawn {
         KrakenRepellent.register();
         ITEMS.registerSimpleItem("pink_tourmaline");
         ITEMS.registerSimpleItem("basilisk_scale");
+        ITEMS.registerSimpleItem("mobzilla_scale");
+        ITEMS.registerSimpleBlockItem(BLOCKS.registerSimpleBlock("mobzilla_scale_block", p -> p.strength(25, 1200).requiresCorrectToolForDrops()));
+        armor("mobzilla", 1000, 150, 7, 11, 13, 7);
+        ITEMS.registerItem("royal",RoyalLore.ItemWithLore::new);
+        armor("royal", 2000, 200, 8, 12, 14, 8);
+        ITEMS.registerItem("queen_scale",RoyalLore.ItemWithLore::new);
+        armor("queen", 2000, 200, 8, 12, 14, 8);
+        ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("king_spawner", KingSpawner::new, p -> p.strength(0.5f).noOcclusion().noCollision()));
+        ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("queen_spawner", QueenSpawner::new, p -> p.strength(0.5f).noOcclusion().noCollision()));
         ITEMS.registerSimpleItem("green_goo");
         ITEMS.registerItem("big_hammer",BigHammer::new);
         ITEMS.registerItem("mantis_claw", MantisClaw::new);
@@ -87,7 +96,9 @@ public final class OreSpawn {
             ArmorType.CHESTPLATE, chest, ArmorType.HELMET, head), enchant, SoundEvents.ARMOR_EQUIP_IRON, 3, 0,
             repairTag(name), ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath("orespawn", name)));
         for (ArmorType slot : new ArmorType[]{ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS}) {
-            ITEMS.registerSimpleItem(name + "_" + slot.getName(), p -> p.humanoidArmor(material, slot));
+            if (name.equals("royal") || name.equals("queen"))
+                ITEMS.registerItem(name + "_" + slot.getName(), RoyalLore.ItemWithLore::new, p -> p.humanoidArmor(material, slot));
+            else ITEMS.registerSimpleItem(name + "_" + slot.getName(), p -> p.humanoidArmor(material, slot));
         }
     }
 }

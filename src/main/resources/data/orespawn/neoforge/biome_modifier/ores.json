@@ -25,7 +25,10 @@
     "orespawn:gammametroid_ore",
     "orespawn:spyro_ore",
     "orespawn:dragonfly_ore",
-    "orespawn:mantis_ore", "orespawn:kraken_ore", "orespawn:attack_squid_ore", "orespawn:scorpion_ore", "orespawn:emperor_scorpion_ore", "orespawn:basilisk_ore",
+    "orespawn:mantis_ore",
+    "orespawn:scorpion_ore",
+    "orespawn:emperor_scorpion_ore",
+    "orespawn:basilisk_ore",
     "orespawn:beaver_ore",
     "orespawn:brutalfly_ore",
     "orespawn:kyuubi_ore",
@@ -34,7 +37,14 @@
     "orespawn:redcow_ore",
     "orespawn:stinkbug_ore",
     "orespawn:ruby_ore",
-    "orespawn:tigerseye_ore"
+    "orespawn:tigerseye_ore",
+    "orespawn:attack_squid_ore",
+    "orespawn:kraken_ore",
+    "orespawn:mobzilla_ore",
+    "orespawn:the_king_ore",
+    "orespawn:the_king_part_ore",
+    "orespawn:the_queen_ore",
+    "orespawn:the_queen_part_ore"
   ],
   "step": "underground_ores"
 }

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RRR",
+    "R R"
+  ],
+  "key": {
+    "R": "orespawn:royal"
+  },
+  "result": {
+    "id": "orespawn:royal_helmet"
+  }
+}

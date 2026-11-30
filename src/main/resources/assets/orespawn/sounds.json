@@ -466,26 +466,49 @@
       "orespawn:dbdead"
     ]
   },
-  "entity.kraken.ambient": {
-    "subtitle": "subtitles.orespawn.entity.kraken.ambient",
+  "entity.kraken.living": {
+    "subtitle": "subtitles.orespawn.entity.kraken.living",
     "sounds": [
-      "orespawn:kraken_living"
+      {
+        "name": "orespawn:entity/kraken/living",
+        "stream": true
+      }
     ]
   },
-  "entity.attack_squid.hurt": {
-    "subtitle": "subtitles.orespawn.entity.attack_squid.hurt",
+  "entity.mobzilla.living": {
+    "subtitle": "subtitles.orespawn.entity.mobzilla.living",
     "sounds": [
-      "orespawn:squid_hurt1",
-      "orespawn:squid_hurt2",
-      "orespawn:squid_hurt3",
-      "orespawn:squid_hurt4"
+      {
+        "name": "orespawn:entity/mobzilla/living",
+        "stream": true
+      }
     ]
   },
-  "entity.attack_squid.death": {
-    "subtitle": "subtitles.orespawn.entity.attack_squid.death",
+  "entity.mobzilla.death": {
+    "subtitle": "subtitles.orespawn.entity.mobzilla.death",
     "sounds": [
-      "orespawn:squid_death1",
-      "orespawn:squid_death2"
+      {
+        "name": "orespawn:entity/mobzilla/death",
+        "stream": true
+      }
+    ]
+  },
+  "entity.the_king.living": {
+    "subtitle": "subtitles.orespawn.entity.the_king.living",
+    "sounds": [
+      {
+        "name": "orespawn:entity/the_king/living",
+        "stream": true
+      }
+    ]
+  },
+  "entity.the_king.hurt": {
+    "subtitle": "subtitles.orespawn.entity.the_king.hurt",
+    "sounds": [
+      {
+        "name": "orespawn:entity/the_king/hit",
+        "stream": true
+      }
     ]
   }
 }

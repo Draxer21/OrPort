@@ -1,0 +1,131 @@
+package port.orespawn;
+
+import java.util.EnumSet;
+import java.util.UUID;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomFlyingGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.hurtingprojectile.SmallFireball;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+
+/** The prince and princess have their own textures, health, and entity IDs. */
+final class RoyalChild extends Creatures.Creature {
+    private UUID owner;
+    private boolean waiting;
+    private int fireCooldown;
+
+    RoyalChild(EntityType<? extends PathfinderMob> type, Level level) {
+        super(type, level);
+        setPersistenceRequired();
+        xpReward = 50;
+    }
+
+    @Override protected PathNavigation createNavigation(Level level) {
+        return new FlyingPathNavigation(this, level);
+    }
+
+    @Override public boolean isResting() { return waiting; }
+
+    @Override protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        var stack = player.getItemInHand(hand);
+        if (owner == null && stack.is(Items.DIAMOND_BLOCK)) {
+            if (level() instanceof ServerLevel server) {
+                owner = player.getUUID();
+                stack.consume(1, player);
+                heal(getMaxHealth());
+                server.sendParticles(ParticleTypes.HEART, getX(), getEyeY(), getZ(), 9, .2, .2, .2, .02);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        if (player.getUUID().equals(owner) && stack.is(Items.BEEF) && getHealth() < getMaxHealth()) {
+            if (level() instanceof ServerLevel) { heal(80); stack.consume(1, player); }
+            return InteractionResult.SUCCESS;
+        }
+        if (player.getUUID().equals(owner) && stack.isEmpty()) {
+            if (level() instanceof ServerLevel) {
+                waiting = !waiting;
+                setTarget(null);
+                getNavigation().stop();
+            }
+            return InteractionResult.SUCCESS;
+        }
+        return super.mobInteract(player, hand);
+    }
+
+    @Override public boolean canAttack(LivingEntity other) {
+        if (owner != null && (other instanceof Player || other instanceof RoyalChild child && owner.equals(child.owner))) return false;
+        return super.canAttack(other);
+    }
+
+    @Override protected void registerGoals() {
+        goalSelector.addGoal(1, new Goal() {
+            { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP)); }
+            public boolean canUse() { return waiting; }
+            public void start() { getNavigation().stop(); }
+        });
+        goalSelector.addGoal(2, new Goal() {
+            Player leader;
+            { setFlags(EnumSet.of(Flag.MOVE)); }
+            public boolean canUse() {
+                leader = owner == null ? null : level().getPlayerByUUID(owner);
+                return leader != null && !waiting && distanceToSqr(leader) > 100;
+            }
+            public boolean canContinueToUse() {
+                return leader != null && leader.isAlive() && leader.level() == level() && !waiting && distanceToSqr(leader) > 6;
+            }
+            public void tick() { if (tickCount % 5 == 0) getNavigation().moveTo(leader, 1.25); }
+            public void stop() { leader = null; getNavigation().stop(); }
+        });
+        goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.0, true));
+        goalSelector.addGoal(5, new WaterAvoidingRandomFlyingGoal(this, .8));
+        goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8));
+        targetSelector.addGoal(1, new HurtByTargetGoal(this));
+    }
+
+    @Override protected void customServerAiStep(ServerLevel server) {
+        super.customServerAiStep(server);
+        if (waiting || owner == null) return;
+        Player player = server.getPlayerByUUID(owner);
+        if (player == null || player.level() != server) return;
+        LivingEntity attacker = player.getLastHurtByMob();
+        if (attacker == null || !attacker.isAlive() || !canAttack(attacker) || distanceToSqr(attacker) > 1024) return;
+        setTarget(attacker);
+        if (--fireCooldown > 0 || !hasLineOfSight(attacker) || distanceToSqr(attacker) < 16) return;
+        var direction = attacker.getEyePosition().subtract(getEyePosition()).normalize();
+        var shot = new SmallFireball(server, this, direction);
+        shot.setPos(getEyePosition().add(direction.scale(.8)));
+        server.addFreshEntity(shot);
+        fireCooldown = 65;
+    }
+
+    @Override protected void addAdditionalSaveData(ValueOutput out) {
+        super.addAdditionalSaveData(out);
+        if (owner != null) out.putString("RoyalOwner", owner.toString());
+        out.putBoolean("RoyalWaiting", waiting);
+        out.putInt("RoyalFireCooldown", fireCooldown);
+    }
+
+    @Override protected void readAdditionalSaveData(ValueInput in) {
+        super.readAdditionalSaveData(in);
+        try { owner = UUID.fromString(in.getStringOr("RoyalOwner", "")); }
+        catch (IllegalArgumentException ignored) { owner = null; }
+        waiting = in.getBooleanOr("RoyalWaiting", false);
+        fireCooldown = in.getIntOr("RoyalFireCooldown", 0);
+    }
+}

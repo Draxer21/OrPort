@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "S S"
+  ],
+  "key": {
+    "S": "orespawn:mobzilla_scale"
+  },
+  "result": {
+    "id": "orespawn:mobzilla_boots"
+  }
+}

@@ -14,6 +14,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class ClientModels {
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(Creatures.PROJECTILE.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(Creatures.SQUID_SHOT.get(), ThrownItemRenderer::new);
         bind(event,"alosaurus",Shapes::ModelAlosaurus, root -> new AlosaurusPose(root,1.5F,1f),1f);
         bind(event,"trex",Shapes::ModelTRex, root -> new TRexPose(root,1.5F,1f),1f);
         bind(event,"baryonyx",Shapes::ModelBaryonyx, root -> new BaryonyxPose(root,1.5F,1f),1f);
@@ -57,6 +58,11 @@ public final class ClientModels {
         bind(event,"redcow",Shapes::ModelCow, root -> new CowPose(root),1f);
         bind(event,"stinkbug",Shapes::ModelStinkBug, root -> new StinkBugPose(root,0.1F,1f),1f);
         bind(event,"doom_worm",Shapes::ModelWormDoom, root -> new DoomPose(root),2f);
+        bind(event,"mobzilla",MobzillaMesh::create,MobzillaPose::new,2f);
+        bind(event,"the_king",KingMesh::create,KingPose::new,2.1f);
+        bind(event,"the_queen",QueenMesh::create,QueenPose::new,2.1f);
+        bind(event,"the_prince",PrinceMesh::create,RoyalChildPose::new,1f);
+        bind(event,"the_princess",PrincessMesh::create,RoyalChildPose::new,1f);
     }
     private static void bind(EntityRenderersEvent.RegisterRenderers event,String id,Supplier<ModelPart> mesh,java.util.function.Function<ModelPart,EntityModel<LivingEntityRenderState>> model,float scale){
         String[] names=switch(id){
@@ -102,6 +108,11 @@ public final class ClientModels {
             case "redcow" -> new String[]{"red_cow.png"};
             case "stinkbug" -> new String[]{"stinkbug.png"};
             case "doom_worm" -> new String[]{"wormdoomtexture.png"};
+            case "mobzilla" -> new String[]{"mobzilla.png"};
+            case "the_king" -> new String[]{"the_king.png"};
+            case "the_queen" -> new String[]{"the_queen.png"};
+            case "the_prince" -> new String[]{"the_prince.png"};
+            case "the_princess" -> new String[]{"the_princess.png"};
             default -> throw new IllegalArgumentException(id);
         };
         Identifier[] skins=java.util.Arrays.stream(names).map(n -> Identifier.fromNamespaceAndPath("orespawn","textures/entity/"+n)).toArray(Identifier[]::new);

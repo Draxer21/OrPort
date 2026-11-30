@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "R R",
+    "RRR",
+    "RRR"
+  ],
+  "key": {
+    "R": "orespawn:royal"
+  },
+  "result": {
+    "id": "orespawn:royal_chestplate"
+  }
+}
