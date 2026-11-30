@@ -389,5 +389,14 @@
   "entity.orespawn.the_ultimate_king": "The Ultimate King",
   "lore.orespawn.chronicle.4": "V. A diamond block offered to the Young Adult Prince recalls the King. The crown remembers its heir, but the reborn ruler recognizes no master.",
   "advancement.orespawn.royal.ascension.title": "The Crown Returns",
-  "advancement.orespawn.royal.ascension.description": "Offer a diamond block to the Young Adult Prince."
+  "advancement.orespawn.royal.ascension.description": "Offer a diamond block to the Young Adult Prince.",
+  "entity.orespawn.the_ultimate_king.phase.2": "The Ultimate King: Ironhide",
+  "message.orespawn.ultimate_king.phase.2": "The King turns to iron. Blades cannot hurt him; use arrows or other attacks.",
+  "message.orespawn.ultimate_king.immune.2": "The iron skin deflects melee attacks!",
+  "entity.orespawn.the_ultimate_king.phase.3": "The Ultimate King: Crystal Shell",
+  "message.orespawn.ultimate_king.phase.3": "His shell turns to crystal. Projectiles no longer work; close in or use magic.",
+  "message.orespawn.ultimate_king.immune.3": "The crystal shell rejects projectiles!",
+  "entity.orespawn.the_ultimate_king.phase.4": "The Ultimate King: Obsidian Heart",
+  "message.orespawn.ultimate_king.phase.4": "Obsidian covers his heart. Fire and explosions fail; blades and arrows work again.",
+  "message.orespawn.ultimate_king.immune.4": "The obsidian heart ignores fire and explosions!"
 }

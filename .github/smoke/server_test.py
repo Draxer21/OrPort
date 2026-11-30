@@ -382,6 +382,31 @@ def main():
           f"pérdida normal={normal_loss}, definitivo={ultimate_loss}")
     rc.cmd("kill @e[tag=royal_normal]")
     rc.cmd("kill @e[tag=royal_phase]")
+    rc.cmd(f'summon minecraft:zombie 0 {Y} 38 {{NoAI:1b,Tags:["phase_source"]}}')
+    source = "@e[type=minecraft:zombie,tag=phase_source,limit=1]"
+    for phase, hp, blocked, allowed in (
+        (1, 950, None, f"minecraft:mob_attack by {source}"),
+        (2, 700, f"minecraft:mob_attack by {source}", f"minecraft:arrow by {source}"),
+        (3, 450, f"minecraft:arrow by {source}", f"minecraft:mob_attack by {source}"),
+        (4, 200, "minecraft:explosion", f"minecraft:arrow by {source}"),
+    ):
+        rc.cmd(f'summon orespawn:the_king 0 {Y} 28 '
+               f'{{NoAI:1b,Health:{hp}.0f,KingAscended:1b,KingAscensionCharge:500,Tags:["phase_probe"]}}')
+        target = "@e[type=orespawn:the_king,tag=phase_probe,limit=1]"
+        state = number(rc.cmd(f"data get entity {target} KingPhase"))
+        check(f"fase real según vida: {phase}", state == phase, f"fase={state}")
+        initial = number(rc.cmd(f"data get entity {target} Health"))
+        if blocked:
+            rc.cmd(f"damage {target} 100 {blocked}")
+            resisted = number(rc.cmd(f"data get entity {target} Health"))
+            check(f"fase {phase} rechaza su ataque", resisted == initial,
+                  f"antes={initial}, después={resisted}")
+        rc.cmd(f"damage {target} 100 {allowed}")
+        damaged = number(rc.cmd(f"data get entity {target} Health"))
+        check(f"fase {phase} acepta otro ataque", damaged is not None and initial is not None and damaged < initial,
+              f"antes={initial}, después={damaged}")
+        rc.cmd("kill @e[tag=phase_probe]")
+    rc.cmd("kill @e[tag=phase_source]")
     rc.cmd("save-all flush")
     time.sleep(3)
     rc.cmd("stop")

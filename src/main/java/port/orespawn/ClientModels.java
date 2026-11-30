@@ -135,6 +135,7 @@ public final class ClientModels {
             state.individual=mob.getUUID().getLeastSignificantBits();
             state.attacking=mob.isAggressive() || mob.swinging;
             state.healthFraction=mob.getHealth()/mob.getMaxHealth();
+            state.royalPhase=mob instanceof TheKing king ? king.royalPhase() : 0;
             state.sitting=mob.isResting();
             if(mob instanceof DoomWorm worm){
                 if(state.trail==null)state.trail=new float[100][3];
@@ -150,6 +151,14 @@ public final class ClientModels {
             if (mob instanceof CrystalCow && mob.isBaby()) state.scale *= state.ageScale;
         }
         @Override public LivingEntityRenderState createRenderState(){return new CreatureFrame();}
+        @Override protected int getModelTint(LivingEntityRenderState raw){
+            return switch (((CreatureFrame)raw).royalPhase) {
+                case 2 -> 0xffb9c8d4; // metallic plates
+                case 3 -> 0xff70dfff; // crystalline shell
+                case 4 -> 0xff9054b2; // obsidian core
+                default -> -1;
+            };
+        }
         @Override protected int getBlockLightLevel(Creatures.Creature mob,net.minecraft.core.BlockPos pos){
             return mob.species().equals("firefly") ? 15 : super.getBlockLightLevel(mob,pos);
         }

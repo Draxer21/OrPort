@@ -7,6 +7,11 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.BossEvent.BossBarColor;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -22,6 +27,7 @@ import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.storage.ValueInput;
@@ -29,6 +35,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 final class TheKing extends FlyingBoss {
+   private static final EntityDataAccessor<Integer> ULTIMATE_PHASE =
+      SynchedEntityData.defineId(TheKing.class, EntityDataSerializers.INT);
    private static final float ULTIMATE_HEALTH = 21000f;
    private static final double ULTIMATE_DAMAGE = 700;
    private static final int ULTIMATE_VOLLEY_COOLDOWN = 30;
@@ -39,6 +47,7 @@ final class TheKing extends FlyingBoss {
    private boolean ascended;
    private int ascensionCharge;
    private java.util.UUID princeOwner;
+   private int lastImmuneNoticeTick = -100;
 
    TheKing(EntityType<? extends PathfinderMob> var1, Level var2) {
       super(var1, var2, BossBarColor.PURPLE);
@@ -57,11 +66,48 @@ final class TheKing extends FlyingBoss {
       this.guardHome = var1.immutable();
    }
 
+   @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
+      super.defineSynchedData(builder);
+      builder.define(ULTIMATE_PHASE, 0);
+   }
+
+   int royalPhase() { return entityData.get(ULTIMATE_PHASE); }
+
+   private int phaseFromHealth() {
+      if (!ascended) return 0;
+      float remaining = getHealth() / getMaxHealth();
+      return remaining > .75f ? 1 : remaining > .5f ? 2 : remaining > .25f ? 3 : 4;
+   }
+
+   private Component phaseName(int phase) {
+      return Component.translatable(phase == 1 ? "entity.orespawn.the_ultimate_king"
+         : "entity.orespawn.the_ultimate_king.phase." + phase);
+   }
+
+   private void updatePhase(ServerLevel level) {
+      int phase = phaseFromHealth();
+      if (royalPhase() == phase) return;
+      entityData.set(ULTIMATE_PHASE, phase);
+      Component name = phaseName(phase);
+      setCustomName(name);
+      setBossBarPhase(name, switch (phase) {
+         case 2 -> BossBarColor.WHITE;
+         case 3 -> BossBarColor.BLUE;
+         case 4 -> BossBarColor.RED;
+         default -> BossBarColor.PURPLE;
+      });
+      if (phase > 1) {
+         for (var player : level.getPlayers(p -> p.distanceToSqr(this) < 128 * 128))
+            player.sendSystemMessage(Component.translatable("message.orespawn.ultimate_king.phase." + phase));
+      }
+   }
+
    void ascend(java.util.UUID owner) {
       ascended = true;
       princeOwner = owner;
       guardHome = null;
       setCustomName(net.minecraft.network.chat.Component.translatable("entity.orespawn.the_ultimate_king"));
+      entityData.set(ULTIMATE_PHASE, 1);
       setHealth(getMaxHealth());
       setPersistenceRequired();
       xpReward = 50000;
@@ -93,6 +139,7 @@ final class TheKing extends FlyingBoss {
    protected void customServerAiStep(ServerLevel var1) {
       super.customServerAiStep(var1);
       if (ascended) {
+         updatePhase(var1);
          if (ascensionCharge < 500) {
             ascensionCharge++;
             setTarget(null);
@@ -101,6 +148,15 @@ final class TheKing extends FlyingBoss {
                var1.sendParticles(net.minecraft.core.particles.ParticleTypes.PORTAL,
                   getX(), getY() + getBbHeight() / 2, getZ(), 8, 4, 5, 4, .02);
             return;
+         }
+         if (tickCount % 12 == 0 && royalPhase() > 1) {
+            var particle = switch (royalPhase()) {
+               case 2 -> net.minecraft.core.particles.ParticleTypes.END_ROD;
+               case 3 -> net.minecraft.core.particles.ParticleTypes.ENCHANT;
+               default -> net.minecraft.core.particles.ParticleTypes.PORTAL;
+            };
+            var1.sendParticles(particle, getX(), getY() + getBbHeight() / 2,
+               getZ(), 12, getBbWidth() / 3, getBbHeight() / 3, getBbWidth() / 3, .01);
          }
          var attack = getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
          if (attack != null && attack.getBaseValue() != ULTIMATE_DAMAGE) attack.setBaseValue(ULTIMATE_DAMAGE);
@@ -184,6 +240,21 @@ final class TheKing extends FlyingBoss {
          return super.hurtServer(var1, var2, var3);
       }
 
+      int phase = phaseFromHealth();
+      boolean projectile = var2.is(DamageTypeTags.IS_PROJECTILE) || var2.getDirectEntity() instanceof Projectile;
+      boolean fireOrExplosion = var2.is(DamageTypeTags.IS_FIRE) || var2.is(DamageTypeTags.IS_EXPLOSION);
+      boolean melee = var2.getDirectEntity() instanceof LivingEntity && !projectile && !fireOrExplosion;
+      if (phase == 2 && melee || phase == 3 && projectile || phase == 4 && fireOrExplosion) {
+         if (tickCount - lastImmuneNoticeTick >= 20) {
+            lastImmuneNoticeTick = tickCount;
+            if (var2.getEntity() instanceof net.minecraft.server.level.ServerPlayer attacker)
+               attacker.sendOverlayMessage(Component.translatable("message.orespawn.ultimate_king.immune." + phase));
+            var1.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE,
+               getX(), getY() + getBbHeight() / 2, getZ(), 16, 3, 4, 3, .03);
+         }
+         return false;
+      }
+
       if (!(var2.getEntity() instanceof TheKing) && !var2.is(DamageTypes.IN_WALL) && this.hurtCooldown <= 0) {
          boolean var4 = super.hurtServer(var1, var2, Math.min(750.0F, var3));
          if (var4) {
@@ -218,6 +289,7 @@ final class TheKing extends FlyingBoss {
       super.addAdditionalSaveData(var1);
       var1.putBoolean("KingAscended", ascended);
       var1.putInt("KingAscensionCharge", ascensionCharge);
+      var1.putInt("KingPhase", phaseFromHealth());
       if (princeOwner != null) var1.putString("KingPrinceOwner", princeOwner.toString());
       if (this.guardHome != null) {
          var1.putInt("KingHomeX", this.guardHome.getX());
@@ -233,7 +305,18 @@ final class TheKing extends FlyingBoss {
       ascensionCharge = Math.max(0, var1.getIntOr("KingAscensionCharge", 0));
       try { princeOwner = java.util.UUID.fromString(var1.getStringOr("KingPrinceOwner", "")); }
       catch (IllegalArgumentException ignored) { princeOwner = null; }
-      if (ascended) setCustomName(net.minecraft.network.chat.Component.translatable("entity.orespawn.the_ultimate_king"));
+      if (ascended) {
+         int phase = phaseFromHealth();
+         entityData.set(ULTIMATE_PHASE, phase);
+         Component name = phaseName(phase);
+         setCustomName(name);
+         setBossBarPhase(name, switch (phase) {
+            case 2 -> BossBarColor.WHITE;
+            case 3 -> BossBarColor.BLUE;
+            case 4 -> BossBarColor.RED;
+            default -> BossBarColor.PURPLE;
+         });
+      }
       if (ascended) xpReward = 50000;
       if (var1.getBooleanOr("KingGuard", false)) {
          this.guardHome = new BlockPos(var1.getIntOr("KingHomeX", 0), var1.getIntOr("KingHomeY", 64), var1.getIntOr("KingHomeZ", 0));

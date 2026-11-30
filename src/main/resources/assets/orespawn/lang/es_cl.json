@@ -368,5 +368,14 @@
   "entity.orespawn.the_ultimate_king": "El Rey Definitivo",
   "lore.orespawn.chronicle.4": "V. Un bloque de diamante entregado al Príncipe Adulto Joven devuelve al Rey. La corona recuerda al heredero, pero el soberano renacido no reconoce dueño.",
   "advancement.orespawn.royal.ascension.title": "Regresa la corona",
-  "advancement.orespawn.royal.ascension.description": "Entrega un bloque de diamante al Príncipe Adulto Joven."
+  "advancement.orespawn.royal.ascension.description": "Entrega un bloque de diamante al Príncipe Adulto Joven.",
+  "entity.orespawn.the_ultimate_king.phase.2": "El Rey Definitivo: piel férrea",
+  "message.orespawn.ultimate_king.phase.2": "La piel del Rey se vuelve hierro. Las armas cuerpo a cuerpo no lo dañan; usa flechas u otros ataques.",
+  "message.orespawn.ultimate_king.immune.2": "¡La piel de hierro repele los golpes cuerpo a cuerpo!",
+  "entity.orespawn.the_ultimate_king.phase.3": "El Rey Definitivo: coraza de cristal",
+  "message.orespawn.ultimate_king.phase.3": "Su coraza se vuelve cristal. Los proyectiles ya no sirven; acércate o usa magia.",
+  "message.orespawn.ultimate_king.immune.3": "¡La coraza de cristal rechaza los proyectiles!",
+  "entity.orespawn.the_ultimate_king.phase.4": "El Rey Definitivo: corazón de obsidiana",
+  "message.orespawn.ultimate_king.phase.4": "La obsidiana cubre su corazón. El fuego y las explosiones fallan; las armas y flechas vuelven a servir.",
+  "message.orespawn.ultimate_king.immune.4": "¡El corazón de obsidiana ignora fuego y explosiones!"
 }

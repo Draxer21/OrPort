@@ -24,6 +24,19 @@ Ahora crece a **Joven Príncipe** (Teen, 1500 de salud y 50 de daño) tras más 
 
 Cada bloque de diamante entregado por su dueño acelera **una** etapa: juvenil → Teen → Adult. En Adult, otro bloque devuelve a **The King**. También puede regresar por sí solo tras 288.000 ticks (12 días de juego) siendo un Adult vinculado, en paz y sin jinete. En OreSpawn 1.7.10 este final dependía de `FullPowerKingEnable` y venía desactivado; aquí está activo para que la línea completa sea jugable. El Rey renacido no permanece domesticado. Primero carga durante 500 ticks y después combate con una ventaja marcada sobre el Rey normal: 21.000 puntos de resistencia efectiva frente a 7.000, 700 de daño frente a 350, ráfagas cada 30 ticks frente a 80 y explosiones más grandes. Estas cifras y el ritmo de los ataques son ajustes de este port, no valores verificados del original.
 
+### Armaduras cambiantes del Rey Definitivo
+
+Esta es una mecánica nueva del port; solo se aplica al Rey que renace de The Prince Adult. La textura cambia de tinte, el nombre y el color de la barra de jefe indican la fase; un mensaje anuncia cada cambio y los golpes rechazados muestran partículas y un aviso al atacante.
+
+| Vida restante | Aspecto | Ataque que deja de dañarlo | Ataques que siguen sirviendo |
+| --- | --- | --- | --- |
+| Más del 75 % | Escamas reales | Ninguno | Cuerpo a cuerpo, proyectiles, fuego, explosiones y otros tipos |
+| 75 % a más del 50 % | Piel de hierro | Cuerpo a cuerpo | Flechas y otros proyectiles, magia, fuego y explosiones |
+| 50 % a más del 25 % | Coraza de cristal | Proyectiles | Cuerpo a cuerpo, magia, fuego y explosiones |
+| 25 % o menos | Corazón de obsidiana | Fuego y explosiones | Cuerpo a cuerpo, proyectiles y magia |
+
+Las inmunidades se sustituyen al entrar en la fase siguiente; no se acumulan. Los comandos de eliminación y el daño del vacío siguen funcionando en todas las fases para permitir la administración del mundo. Al recargar el mundo, la fase se reconstruye desde la salud actual.
+
 Minecraft 26.2 limita el atributo de salud máxima a 1024. Para criaturas cuya vida clásica supera ese valor, el port reduce el daño recibido y la curación en la misma proporción: mantienen una resistencia efectiva aproximada a la original, aunque `/attribute ... minecraft:max_health get` muestre 1024.
 
 *Texto para explorar:* «Un heredero no nace sabiendo mandar; primero aprende a defender».
