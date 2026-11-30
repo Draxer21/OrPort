@@ -394,5 +394,11 @@
   "entity.orespawn.caterkiller": "Caterkiller",
   "item.orespawn.caterkiller_egg": "Huevo invocador de Caterkiller",
   "item.orespawn.caterkiller_jaw": "Mandíbula de Caterkiller",
-  "lore.orespawn.caterkiller_jaw": "La mandíbula del devorador del bosque. La futura hoja de Big Bertha la necesita."
+  "lore.orespawn.caterkiller_jaw": "La mandíbula del devorador del bosque. La futura hoja de Big Bertha la necesita.",
+  "entity.orespawn.jumpy_bug": "Bicho saltarín",
+  "entity.orespawn.spit_bug": "Bicho escupidor",
+  "item.orespawn.jumpy_bug_egg": "Huevo invocador de bicho saltarín",
+  "item.orespawn.spit_bug_egg": "Huevo invocador de bicho escupidor",
+  "item.orespawn.jumpy_bug_scale": "Escama de bicho saltarín",
+  "lore.orespawn.jumpy_bug_scale": "Una escama endurecida del saltador del pantano; pieza de Big Bertha."
 }

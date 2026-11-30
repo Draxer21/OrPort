@@ -415,5 +415,11 @@
   "entity.orespawn.caterkiller": "Caterkiller",
   "item.orespawn.caterkiller_egg": "Caterkiller Spawn Egg",
   "item.orespawn.caterkiller_jaw": "Caterkiller Jaw",
-  "lore.orespawn.caterkiller_jaw": "A jaw from the forest devourer. A future blade of Big Bertha needs it."
+  "lore.orespawn.caterkiller_jaw": "A jaw from the forest devourer. A future blade of Big Bertha needs it.",
+  "entity.orespawn.jumpy_bug": "Jumpy Bug",
+  "entity.orespawn.spit_bug": "Spit Bug",
+  "item.orespawn.jumpy_bug_egg": "Jumpy Bug Spawn Egg",
+  "item.orespawn.spit_bug_egg": "Spit Bug Spawn Egg",
+  "item.orespawn.jumpy_bug_scale": "Jumpy Bug Scale",
+  "lore.orespawn.jumpy_bug_scale": "A hardened scale from the swamp leaper; a piece for Big Bertha."
 }

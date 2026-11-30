@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#orespawn:swamps",
+  "spawners": [
+    {
+      "type": "orespawn:jumpy_bug",
+      "weight": 2,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

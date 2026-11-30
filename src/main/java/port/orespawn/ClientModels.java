@@ -16,6 +16,7 @@ public final class ClientModels {
         event.registerEntityRenderer(Creatures.PROJECTILE.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(Creatures.SQUID_SHOT.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(Creatures.CATER_WEB.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(Creatures.ACID_SHOT.get(), ThrownItemRenderer::new);
         bind(event,"alosaurus",Shapes::ModelAlosaurus, root -> new AlosaurusPose(root,1.5F,1f),1f);
         bind(event,"trex",Shapes::ModelTRex, root -> new TRexPose(root,1.5F,1f),1f);
         bind(event,"baryonyx",Shapes::ModelBaryonyx, root -> new BaryonyxPose(root,1.5F,1f),1f);
@@ -50,6 +51,8 @@ public final class ClientModels {
         bind(event,"mothra",Shapes::ModelButterfly, root -> new ButterflyPose(root,0.1F,8f),8f);
         bind(event,"brutalfly",Shapes::ModelBrutalfly, root -> new BrutalflyPose(root,0.1F,12f),12f);
         bind(event,"caterkiller",CaterKillerMesh::create,CaterKillerPose::new,0.8f);
+        bind(event,"jumpy_bug",JumpyBugMesh::create,JumpyBugPose::new,1f);
+        bind(event,"spit_bug",SpitBugMesh::create,SpitBugPose::new,1f);
         bind(event,"vortex",VortexMesh::create,VortexPose::new,1f);
         bind(event,"beaver",Shapes::ModelBeaver, root -> new BeaverPose(root,1.0F,1f),1f);
         bind(event,"cassowary",Shapes::ModelCassowary, root -> new CassowaryPose(root,1.0F,1f),1f);
@@ -107,6 +110,8 @@ public final class ClientModels {
             case "mothra" -> new String[]{"eyemoth.png"};
             case "brutalfly" -> new String[]{"brutalfly.png"};
             case "caterkiller" -> new String[]{"caterkiller.png"};
+            case "jumpy_bug" -> new String[]{"jumpy_bug.png"};
+            case "spit_bug" -> new String[]{"spit_bug.png"};
             case "vortex" -> new String[]{"vortex.png"};
             case "beaver" -> new String[]{"beaver.png"};
             case "cassowary" -> new String[]{"cassowary.png"};
