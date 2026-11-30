@@ -73,16 +73,18 @@ def main():
     time.sleep(1)
 
     # 1. Invocación y estadísticas
-    for mob, name in (("scorpion", "Scorpion"), ("emperor_scorpion", "Emperor"), ("dungeon_beast", "Dungeon Beast")):
+    for mob, name in (("scorpion", "Scorpion"), ("emperor_scorpion", "Emperor"), ("dungeon_beast", "Dungeon Beast"), ("kraken", "Kraken"), ("attack_squid", "Attack Squid")):
         reply = rc.cmd(f"summon orespawn:{mob} 0 {Y} {0 if mob == 'scorpion' else 20} {{NoAI:1b,Tags:[\"stat\"]}}")
         check(f"/summon orespawn:{mob}", "Summoned" in reply, reply)
-    expected = {"scorpion": (15, 4, 10), "emperor_scorpion": (350, 35, 20), "dungeon_beast": (65, 12, 6)}
+    expected = {"scorpion": (15, 4, 10), "emperor_scorpion": (350, 35, 20), "dungeon_beast": (65, 12, 6), "kraken": (1000, 40, 10), "attack_squid": (10, 8, 0)}
     for mob, (hp, atk, arm) in expected.items():
         sel = f"@e[type=orespawn:{mob},tag=stat,limit=1]"
         got = [number(rc.cmd(f"attribute {sel} minecraft:{a} get")) for a in ("max_health", "attack_damage", "armor")]
         check(f"estadísticas de {mob} (vida, ataque, armadura)", got == [hp, atk, arm], f"{got} esperado {[hp, atk, arm]}")
     rc.cmd("kill @e[tag=stat]")
     time.sleep(2)
+    for drop in ("orespawn:kraken_tooth", "minecraft:item_frame", "minecraft:ink_sac"):
+        check(f"botín de Kraken: {drop}", count(rc, f'@e[type=item,nbt={{Item:{{id:"{drop}"}}}}]') > 0)
     rc.cmd("kill @e[type=item]")
 
     for i in range(64):

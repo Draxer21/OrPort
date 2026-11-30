@@ -1,0 +1,114 @@
+[
+  {
+    "function": "minecraft:set_enchantments",
+    "conditions": [
+      {
+        "condition": "minecraft:random_chance",
+        "chance": 0.16666667
+      }
+    ],
+    "enchantments": {
+      "minecraft:protection": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 5
+      }
+    }
+  },
+  {
+    "function": "minecraft:set_enchantments",
+    "conditions": [
+      {
+        "condition": "minecraft:random_chance",
+        "chance": 0.16666667
+      }
+    ],
+    "enchantments": {
+      "minecraft:blast_protection": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 5
+      }
+    }
+  },
+  {
+    "function": "minecraft:set_enchantments",
+    "conditions": [
+      {
+        "condition": "minecraft:random_chance",
+        "chance": 0.16666667
+      }
+    ],
+    "enchantments": {
+      "minecraft:fire_protection": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 5
+      }
+    }
+  },
+  {
+    "function": "minecraft:set_enchantments",
+    "conditions": [
+      {
+        "condition": "minecraft:random_chance",
+        "chance": 0.16666667
+      }
+    ],
+    "enchantments": {
+      "minecraft:projectile_protection": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 5
+      }
+    }
+  },
+  {
+    "function": "minecraft:set_enchantments",
+    "conditions": [
+      {
+        "condition": "minecraft:random_chance",
+        "chance": 0.5
+      }
+    ],
+    "enchantments": {
+      "minecraft:unbreaking": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 5
+      }
+    }
+  },
+  {
+    "function": "minecraft:set_enchantments",
+    "conditions": [
+      {
+        "condition": "minecraft:random_chance",
+        "chance": 0.16666667
+      }
+    ],
+    "enchantments": {
+      "minecraft:respiration": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      }
+    }
+  },
+  {
+    "function": "minecraft:set_enchantments",
+    "conditions": [
+      {
+        "condition": "minecraft:random_chance",
+        "chance": 0.16666667
+      }
+    ],
+    "enchantments": {
+      "minecraft:aqua_affinity": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 5
+      }
+    }
+  }
+]

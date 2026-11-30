@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:water_bucket",
+    "orespawn:kraken_ore"
+  ],
+  "result": {
+    "id": "orespawn:kraken_egg"
+  }
+}

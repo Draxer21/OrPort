@@ -60,6 +60,8 @@ public final class Creatures {
         add("beaver", 0.6f, 0.8f, 15, 0.15, 1.0, false, "beaver_egg");
         add("cassowary", 0.5f, 1.2f, 10, 0.25, 8.0, false, "cassowary_egg");
         add("termite", 0.2f, 0.2f, 5, 0.2, 2.0, false, "termite_egg");
+        add("kraken", 4f, 15f, 1000, 0.37, 40, true, "kraken_egg");
+        add("attack_squid", 1f, 1.25f, 10, 0.25, 8, true, "attack_squid_egg");
         add("dungeon_beast", 1.15f, 1.1f, 65, 0.29, 12, true, "dungeon_beast_egg");
         add("crystal_cow", 0.9f, 1.4f, 10, 0.2, 0, false, "crystal_cow_egg");
         add("redcow", 0.8f, 0.8f, 10, 0.25, 2, false, "redcow_egg");
@@ -71,7 +73,7 @@ public final class Creatures {
         bus.addListener(Creatures::attributes);
     }
     private static void add(String id, float width, float height, double health, double speed, double damage, boolean hostile, String egg) {
-        var category = hostile ? MobCategory.MONSTER : MobCategory.CREATURE;
+        var category = id.equals("attack_squid") ? MobCategory.WATER_CREATURE : hostile ? MobCategory.MONSTER : MobCategory.CREATURE;
         EntityType.EntityFactory<Creature> factory=switch(id){
             case "scorpion" -> Scorpion::new;
             case "emperor_scorpion" -> EmperorScorpion::new;
@@ -84,6 +86,8 @@ public final class Creatures {
             case "red_ant" -> RedAnt::new;
             case "rainbow_ant", "unstable_ant" -> TravelAnt::new;
             case "doom_worm" -> DoomWorm::new;
+            case "kraken" -> Kraken::new;
+            case "attack_squid" -> AttackSquid::new;
             case "dungeon_beast" -> DungeonBeast::new;
             case "crystal_cow" -> CrystalCow::new;
             case "redcow","baryonyx" -> BreedingCreature::new;
@@ -96,11 +100,16 @@ public final class Creatures {
     }
     private static void placements(net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent event) {
         SPECIES.forEach((id, data) -> event.register(data.type.get(),
-            id.equals("dungeon_beast") ? SpawnPlacementTypes.NO_RESTRICTIONS : SpawnPlacementTypes.ON_GROUND,
+            switch (id) {
+                case "attack_squid" -> SpawnPlacementTypes.IN_WATER;
+                case "dungeon_beast" -> SpawnPlacementTypes.NO_RESTRICTIONS;
+                default -> SpawnPlacementTypes.ON_GROUND;
+            },
             net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
             switch (id) {
                 case "scorpion" -> Scorpion::canSpawn;
                 case "emperor_scorpion" -> Scorpion::canSpawnEmperor;
+                case "attack_squid" -> AttackSquid::canSpawn;
                 case "dungeon_beast" -> DungeonBeast::canSpawn;
                 case "mantis" -> Creatures::canSpawnMantis;
                 default -> Mob::checkMobSpawnRules;
@@ -117,8 +126,8 @@ public final class Creatures {
     private static void attributes(EntityAttributeCreationEvent event) {
         SPECIES.forEach((id,data)->event.put(data.type.get(), Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, data.health).add(Attributes.MOVEMENT_SPEED, data.speed)
-            .add(Attributes.ARMOR, switch(id){case "trex" -> 14; case "hercules_beetle" -> 19; case "scorpion" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra" -> 8; case "brutalfly", "dungeon_beast" -> 6; default -> 0;})
-            .add(Attributes.FOLLOW_RANGE, switch(id){case "scorpion" -> 8; case "emperor_scorpion" -> 24; default -> 16;})
+            .add(Attributes.ARMOR, switch(id){case "trex" -> 14; case "hercules_beetle" -> 19; case "scorpion", "kraken" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra" -> 8; case "brutalfly", "dungeon_beast" -> 6; default -> 0;})
+            .add(Attributes.FOLLOW_RANGE, switch(id){case "scorpion" -> 8; case "emperor_scorpion" -> 24; case "kraken" -> 46; default -> 16;})
             .add(Attributes.TEMPT_RANGE, 10).add(Attributes.FLYING_SPEED, data.speed).add(Attributes.ATTACK_DAMAGE, data.damage).build()));
     }
     public static class Creature extends PathfinderMob {
@@ -130,6 +139,7 @@ public final class Creatures {
         }
         @Override protected net.minecraft.sounds.SoundEvent getAmbientSound() {
             String sound = switch (net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath()) {
+                case "kraken" -> getRandom().nextInt(5) == 0 ? "entity.kraken.ambient" : null;
                 case "basilisk" -> getRandom().nextBoolean() ? "entity.basilisk.ambient" : null;
                 case "alosaurus" -> "entity.alosaurus.living";
                 case "trex" -> "entity.trex.ambient";
@@ -146,6 +156,7 @@ public final class Creatures {
         @Override protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource cause) {
             String sound = switch (net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath()) {
                 case "basilisk" -> "entity.basilisk.hurt";
+                case "attack_squid" -> "entity.attack_squid.hurt";
                 case "dungeon_beast" -> "entity.dungeon_beast.hurt";
                 case "scorpion" -> "entity.scorpion.hit";
                 case "emperor_scorpion" -> "entity.basilisk.hurt";
@@ -175,7 +186,8 @@ public final class Creatures {
                 case "dungeon_beast" -> "entity.dungeon_beast.death";
                 case "scorpion" -> "entity.cryo.death";
                 case "emperor_scorpion" -> "entity.basilisk.death";
-                case "alosaurus" -> "entity.alosaurus.death";
+                case "attack_squid" -> "entity.attack_squid.death";
+                case "alosaurus", "kraken" -> "entity.alosaurus.death";
                 case "trex" -> "entity.trex.death";
                 case "baryonyx" -> "entity.duck.hurt";
                 case "camarasaurus" -> "entity.cryo.death";

@@ -312,5 +312,19 @@
   "item.orespawn.dungeon_beast_cage": "Bestia del laberinto enjaulada",
   "item.orespawn.pink_tourmaline": "Lingote de turmalina rosa",
   "subtitles.orespawn.entity.dungeon_beast.hurt": "Bestia del laberinto herida",
-  "subtitles.orespawn.entity.dungeon_beast.death": "Muere la bestia del laberinto"
+  "subtitles.orespawn.entity.dungeon_beast.death": "Muere la bestia del laberinto",
+  "entity.orespawn.kraken": "Kraken",
+  "item.orespawn.kraken_egg": "Huevo de kraken",
+  "item.orespawn.kraken_cage": "Kraken enjaulado",
+  "block.orespawn.kraken_ore": "Huevo fósil de kraken",
+  "entity.orespawn.attack_squid": "Calamar de ataque",
+  "item.orespawn.attack_squid_egg": "Huevo de calamar de ataque",
+  "item.orespawn.attack_squid_cage": "Calamar de ataque enjaulado",
+  "block.orespawn.attack_squid_ore": "Huevo fósil de calamar de ataque",
+  "item.orespawn.kraken_tooth": "Diente de Kraken",
+  "item.orespawn.dead_stinkbug": "Chinche muerta",
+  "block.orespawn.kraken_repellent": "Repelente de Kraken",
+  "subtitles.orespawn.entity.kraken.ambient": "Ruge el Kraken",
+  "subtitles.orespawn.entity.attack_squid.hurt": "Calamar de ataque herido",
+  "subtitles.orespawn.entity.attack_squid.death": "Muere el calamar de ataque"
 }

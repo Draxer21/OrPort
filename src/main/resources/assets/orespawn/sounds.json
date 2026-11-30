@@ -465,5 +465,27 @@
     "sounds": [
       "orespawn:dbdead"
     ]
+  },
+  "entity.kraken.ambient": {
+    "subtitle": "subtitles.orespawn.entity.kraken.ambient",
+    "sounds": [
+      "orespawn:kraken_living"
+    ]
+  },
+  "entity.attack_squid.hurt": {
+    "subtitle": "subtitles.orespawn.entity.attack_squid.hurt",
+    "sounds": [
+      "orespawn:squid_hurt1",
+      "orespawn:squid_hurt2",
+      "orespawn:squid_hurt3",
+      "orespawn:squid_hurt4"
+    ]
+  },
+  "entity.attack_squid.death": {
+    "subtitle": "subtitles.orespawn.entity.attack_squid.death",
+    "sounds": [
+      "orespawn:squid_death1",
+      "orespawn:squid_death2"
+    ]
   }
 }

@@ -312,5 +312,19 @@
   "item.orespawn.dungeon_beast_cage": "Caged Dungeon Beast",
   "item.orespawn.pink_tourmaline": "Pink Tourmaline Ingot",
   "subtitles.orespawn.entity.dungeon_beast.hurt": "Dungeon Beast hurts",
-  "subtitles.orespawn.entity.dungeon_beast.death": "Dungeon Beast dies"
+  "subtitles.orespawn.entity.dungeon_beast.death": "Dungeon Beast dies",
+  "entity.orespawn.kraken": "Kraken",
+  "item.orespawn.kraken_egg": "Kraken Spawn Egg",
+  "item.orespawn.kraken_cage": "Caged Kraken",
+  "block.orespawn.kraken_ore": "Ancient Dried Kraken Spawn Egg",
+  "entity.orespawn.attack_squid": "Attack Squid",
+  "item.orespawn.attack_squid_egg": "Attack Squid Spawn Egg",
+  "item.orespawn.attack_squid_cage": "Caged Attack Squid",
+  "block.orespawn.attack_squid_ore": "Ancient Dried Attack Squid Spawn Egg",
+  "item.orespawn.kraken_tooth": "Kraken Tooth",
+  "item.orespawn.dead_stinkbug": "Dead Stink Bug",
+  "block.orespawn.kraken_repellent": "Kraken Repellent",
+  "subtitles.orespawn.entity.kraken.ambient": "Kraken roars",
+  "subtitles.orespawn.entity.attack_squid.hurt": "Attack Squid hurts",
+  "subtitles.orespawn.entity.attack_squid.death": "Attack Squid dies"
 }

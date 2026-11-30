@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "orespawn:block/attack_squid_ore"
+  }
+}
