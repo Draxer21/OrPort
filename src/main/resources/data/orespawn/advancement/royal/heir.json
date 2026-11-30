@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "orespawn:the_prince_egg"
+    },
+    "title": {
+      "translate": "advancement.orespawn.royal.heir.title"
+    },
+    "description": {
+      "translate": "advancement.orespawn.royal.heir.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "goal": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "item": {
+          "items": "minecraft:diamond_block"
+        },
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "orespawn:the_prince"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "orespawn:royal/queen"
+}

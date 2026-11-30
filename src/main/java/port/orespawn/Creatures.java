@@ -74,6 +74,8 @@ public final class Creatures {
         add("the_king", 22f, 24f, 7000, 0.62, 350, true, "the_king_egg");
         add("the_queen", 22f, 24f, 6000, 0.62, 225, true, "the_queen_egg");
         add("the_prince", 0.75f, 1.25f, 500, 0.32, 10, false, "the_prince_egg");
+        add("the_prince_teen", 3.25f, 4.25f, 1500, 0.32, 50, false, null);
+        add("the_prince_adult", 6.25f, 10.25f, 3000, 0.32, 100, false, null);
         add("the_princess", 0.75f, 1.25f, 400, 0.32, 10, false, "the_princess_egg");
         TYPES.register(bus);
         CreatureSounds.register(bus);
@@ -98,7 +100,7 @@ public final class Creatures {
             case "mobzilla" -> Mobzilla::new;
             case "the_king" -> TheKing::new;
             case "the_queen" -> TheQueen::new;
-            case "the_prince", "the_princess" -> RoyalChild::new;
+            case "the_prince", "the_prince_teen", "the_prince_adult", "the_princess" -> RoyalChild::new;
             case "attack_squid" -> AttackSquid::new;
             case "dungeon_beast" -> DungeonBeast::new;
             case "crystal_cow" -> CrystalCow::new;
@@ -156,6 +158,20 @@ public final class Creatures {
                 moveControl = new net.minecraft.world.entity.ai.control.FlyingMoveControl<>(this, 18, true);
                 setNoGravity(true);
             }
+        }
+        /** Vanilla clamps max_health to 1024; preserve classical effective health for larger creatures. */
+        private float healthScale() {
+            Species data = SPECIES.get(species());
+            return data != null && data.health() > getMaxHealth() ? (float)(getMaxHealth() / data.health()) : 1f;
+        }
+        @Override public boolean hurtServer(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, float damage) {
+            if (!source.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL)
+                    && !source.is(net.minecraft.world.damagesource.DamageTypes.FELL_OUT_OF_WORLD))
+                damage *= healthScale();
+            return super.hurtServer(level, source, damage);
+        }
+        @Override public void heal(float amount) {
+            super.heal(amount * healthScale());
         }
         @Override protected net.minecraft.sounds.SoundEvent getAmbientSound() {
             String sound = switch (net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath()) {
@@ -290,7 +306,7 @@ public final class Creatures {
         private boolean flies() {
             String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
             return switch (id) {
-                case "mantis", "bird", "butterfly", "firefly", "mosquito", "dragonfly", "moth", "mothra", "brutalfly", "spyro", "gammametroid", "the_prince", "the_princess" -> true;
+                case "mantis", "bird", "butterfly", "firefly", "mosquito", "dragonfly", "moth", "mothra", "brutalfly", "spyro", "gammametroid", "the_prince", "the_prince_teen", "the_prince_adult", "the_princess" -> true;
                 default -> false;
             };
         }

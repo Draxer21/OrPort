@@ -368,5 +368,22 @@
   "lore.orespawn.the_princess_egg": "Puedes vincular a la Princesa con un bloque de diamante.",
   "block.orespawn.the_queen_ore": "Huevo seco ancestral de la Reina",
   "block.orespawn.the_queen_part_ore": "Fragmento del huevo seco de la Reina",
-  "lore.orespawn.the_king_egg": "El Rey deja al Príncipe tras su caída."
+  "lore.orespawn.the_king_egg": "El Rey deja al Príncipe tras su caída.",
+  "entity.orespawn.the_prince_teen": "El Joven Príncipe",
+  "entity.orespawn.the_prince_adult": "El Príncipe Adulto Joven",
+  "item.orespawn.royal_chronicle": "Crónicas del Linaje Real",
+  "message.orespawn.royal_fire_on": "Bolas de fuego reales encendidas",
+  "message.orespawn.royal_fire_off": "Bolas de fuego reales apagadas",
+  "lore.orespawn.chronicle.0": "I. El Rey domina el cielo; la Reina protege la sucesión. Su reliquia Royal permanece tras la caída de ambos.",
+  "lore.orespawn.chronicle.1": "II. La Reina deja un huevo del Príncipe e invoca a la Princesa. Cada heredero tiene una vida más allá de la corona.",
+  "lore.orespawn.chronicle.2": "III. Un Príncipe crece con combates, alimento y once amaneceres. El Joven Príncipe necesita combates y once amaneceres más.",
+  "lore.orespawn.chronicle.3": "IV. El Kraken gobierna las olas y Mobzilla vaga por la tierra. Los túneles de hormigas llegan a mundos fuera del reino.",
+  "advancement.orespawn.royal.root.title": "Crónicas de la Corona",
+  "advancement.orespawn.royal.root.description": "Encuentra una reliquia Royal y comienza la historia del linaje.",
+  "advancement.orespawn.royal.king.title": "La caída del Rey",
+  "advancement.orespawn.royal.king.description": "Derrota al Rey y presencia la aparición del Príncipe.",
+  "advancement.orespawn.royal.queen.title": "La caída de la Reina",
+  "advancement.orespawn.royal.queen.description": "Derrota a la Reina: aparece la Princesa y queda un huevo del Príncipe.",
+  "advancement.orespawn.royal.heir.title": "La promesa al heredero",
+  "advancement.orespawn.royal.heir.description": "Ofrece un bloque de diamante al Príncipe para iniciar su siguiente etapa."
 }

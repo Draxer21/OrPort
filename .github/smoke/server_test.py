@@ -313,6 +313,46 @@ def main():
             if sample:
                 break
     check("césped natural sobre piedra de cristal", sample is not None, str(sample))
+    # Royal succession and the two growth transitions. The tags must survive
+    # the entity swap so world scripts can keep tracking their named pet.
+    for mob, hp, attack in (("the_queen", 6000, 225), ("the_prince", 500, 10),
+                            ("the_prince_teen", 1500, 50), ("the_prince_adult", 3000, 100),
+                            ("the_princess", 400, 10)):
+        reply = rc.cmd(f'summon orespawn:{mob} 0 {Y} 24 {{NoAI:1b,Tags:["royal_probe"]}}')
+        check(f"invocación real: {mob}", "Summoned" in reply, reply)
+        sel = f"@e[type=orespawn:{mob},tag=royal_probe,limit=1]"
+        got = [number(rc.cmd(f"attribute {sel} minecraft:{name} get")) for name in ("max_health", "attack_damage")]
+        # Minecraft 26.2 caps the attribute at 1024; damage is scaled to retain
+        # the original effective health for larger royal creatures.
+        expected = [min(hp, 1024), attack]
+        check(f"atributos reales: {mob}", got == expected, f"{got} esperado {expected}")
+        if mob in ("the_prince_teen", "the_prince_adult"):
+            before = number(rc.cmd(f"data get entity {sel} Health"))
+            rc.cmd(f"damage {sel} 100 minecraft:generic")
+            after = number(rc.cmd(f"data get entity {sel} Health"))
+            lost = before - after if before is not None and after is not None else None
+            check(f"resistencia clásica: {mob}", lost is not None and abs(lost - 100 * 1024 / hp) < 1,
+                  f"perdió {lost}, esperado {100 * 1024 / hp:.2f}")
+    rc.cmd("kill @e[tag=royal_probe,type=!orespawn:the_queen]")
+    rc.cmd("kill @e[type=item]")
+    rc.cmd("kill @e[tag=royal_probe,type=orespawn:the_queen]")
+    time.sleep(2)
+    check("la Reina deja una Princesa", count(rc, "@e[type=orespawn:the_princess]") >= 1)
+    check("la Reina deja huevo del Príncipe", count(rc, '@e[type=item,nbt={Item:{id:"orespawn:the_prince_egg"}}]') >= 1)
+    check("la Reina deja escamas", count(rc, '@e[type=item,nbt={Item:{id:"orespawn:queen_scale"}}]') >= 1)
+    rc.cmd("kill @e[type=orespawn:the_prince]")
+    rc.cmd("kill @e[type=orespawn:the_princess]")
+    rc.cmd("kill @e[type=item]")
+    rc.cmd(f'summon orespawn:the_prince 0 {Y} 28 {{RoyalKills:26,RoyalFeedings:11,RoyalDays:11,Tags:["royal_growth"],RoyalOwner:"00000000-0000-0000-0000-000000000001",RoyalWaiting:1b}}')
+    time.sleep(2)
+    check("el Príncipe crece a Teen", count(rc, "@e[type=orespawn:the_prince_teen,tag=royal_growth]") == 1)
+    owner = rc.cmd("data get entity @e[type=orespawn:the_prince_teen,tag=royal_growth,limit=1] RoyalOwner")
+    check("Teen conserva a su dueño", "00000000-0000-0000-0000-000000000001" in owner, owner)
+    rc.cmd("kill @e[tag=royal_growth]")
+    rc.cmd(f'summon orespawn:the_prince_teen 0 {Y} 28 {{RoyalKills:26,RoyalDays:11,Tags:["royal_growth"]}}')
+    time.sleep(2)
+    check("Teen crece a Adult", count(rc, "@e[type=orespawn:the_prince_adult,tag=royal_growth]") == 1)
+    rc.cmd("kill @e[tag=royal_growth]")
     rc.cmd("save-all flush")
     time.sleep(3)
     rc.cmd("stop")

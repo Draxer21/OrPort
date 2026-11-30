@@ -18,7 +18,11 @@ Cuando su salud cae por debajo de la mitad y después de una cuarta parte, sus a
 
 ## The Prince
 
-**Clásico:** es una criatura propia, con 500 de salud, 10 de daño y una etapa juvenil; puede vincularse a un jugador mediante un bloque de diamante. En el port sigue a su dueño, responde a sus agresores y acepta carne para curarse. Su crecimiento hacia las etapas Teen y Adult, presentes en el mod clásico, queda pendiente de portar: esta versión mantiene al Príncipe juvenil.
+**Clásico:** es una criatura propia, con 500 de salud y 10 de daño; puede vincularse a un jugador mediante un bloque de diamante. Sigue a su dueño, responde a sus agresores y acepta carne para curarse.
+
+Ahora crece a **Joven Príncipe** (Teen, 1500 de salud y 50 de daño) tras más de 25 victorias, más de 10 comidas y más de 10 días de juego. El Joven Príncipe crece a **Príncipe Adulto Joven** (Adult, 3000 de salud y 100 de daño) tras otras 26 victorias y 11 días. Al vincular con un bloque de diamante a un Príncipe sin dueño, el clásico le concede inmediatamente los hitos necesarios para crecer una etapa. Se conservan dueño, nombre, orden de esperar y proporción de salud al cambiar de etapa. Los golpes directos y las bolas de fuego letales cuentan como victorias. El crecimiento no convierte a la Princesa en otra criatura.
+
+Minecraft 26.2 limita el atributo de salud máxima a 1024. Para criaturas cuya vida clásica supera ese valor, el port reduce el daño recibido y la curación en la misma proporción: mantienen una resistencia efectiva aproximada a la original, aunque `/attribute ... minecraft:max_health get` muestre 1024.
 
 *Texto para explorar:* «Un heredero no nace sabiendo mandar; primero aprende a defender».
 
@@ -41,13 +45,14 @@ El Kraken domina el mar, Mobzilla arrasa la superficie y las hormigas abren ruta
 - **Mariposas y cristal:** algunas crónicas relacionan sus colores con los paisajes de cristal. Esta es una pista de la historia propuesta, no una afirmación de que todas las mariposas abran un portal.
 - **Hormigas rojas y otros hormigueros:** sus rutas atraviesan mundos ajenos al territorio real. Un nido pequeño puede ser una puerta demasiado grande para quien desconozca lo que hay al otro lado.
 
-Estos relatos son semillas para libros, estructuras y avances futuros. Sus efectos jugables solo existen cuando se indiquen expresamente en la sección de secuencia jugable o en el código del port.
+La **Crónica del Linaje Real** convierte cuatro relatos en páginas consultables: cada clic derecho lee el siguiente pasaje. Puede fabricarse con un libro y una reliquia Royal. Los avances de la corona registran la reliquia, las derrotas del Rey y la Reina y el encuentro con el Príncipe. Otros relatos siguen siendo semillas para estructuras futuras; sus efectos jugables solo existen cuando se indican expresamente aquí o en el código del port.
 
 ## Secuencia jugable
 
 1. Encontrar los fragmentos del huevo seco de The Queen en la generación de minerales; reconstruir el huevo seco y usar agua para obtener su huevo invocador.
 2. Invocar a The Queen mediante su huevo o el bloque invocador y luchar contra ella.
 3. Recoger su botín y el huevo de The Prince; fabricar armadura de Reina con las escamas y conocer a The Princess que aparece cuando muere la Reina.
-4. Vincular a cualquiera de los dos herederos con un bloque de diamante. La carne les devuelve salud; una mano vacía alterna entre seguir y esperar.
+4. Vincular a cualquiera de los dos herederos con un bloque de diamante. El vínculo acelera la primera etapa del Príncipe; después, los combates y amaneceres le permiten crecer otra vez. La carne les devuelve salud, una mano vacía alterna entre seguir y esperar, y el pedernal y acero enciende o apaga sus bolas de fuego.
+5. Fabricar la Crónica con un libro y Royal, y pasar sus páginas con clic derecho.
 
 La derrota de The King también da paso a un Príncipe. Los fragmentos de lore visibles en las descripciones de Royal, las escamas y los huevos sirven como pistas dentro del juego.

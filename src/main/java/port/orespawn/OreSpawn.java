@@ -42,6 +42,7 @@ public final class OreSpawn {
         ITEMS.registerSimpleBlockItem(BLOCKS.registerSimpleBlock("mobzilla_scale_block", p -> p.strength(25, 1200).requiresCorrectToolForDrops()));
         armor("mobzilla", 1000, 150, 7, 11, 13, 7);
         ITEMS.registerItem("royal",RoyalLore.ItemWithLore::new);
+        ITEMS.registerItem("royal_chronicle",RoyalChronicle::new,p -> p.stacksTo(1));
         armor("royal", 2000, 200, 8, 12, 14, 8);
         ITEMS.registerItem("queen_scale",RoyalLore.ItemWithLore::new);
         armor("queen", 2000, 200, 8, 12, 14, 8);
@@ -67,6 +68,7 @@ public final class OreSpawn {
         Landscape.register(bus);
         CritterCage.register();
         Creatures.register(bus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(RoyalChild::onVictimDeath);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         bus.addListener(OreSpawn::creative);

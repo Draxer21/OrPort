@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "orespawn:royal"
+    },
+    "title": {
+      "translate": "advancement.orespawn.royal.root.title"
+    },
+    "description": {
+      "translate": "advancement.orespawn.royal.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png"
+  },
+  "criteria": {
+    "goal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "orespawn:royal"
+          }
+        ]
+      }
+    }
+  }
+}

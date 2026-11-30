@@ -23,17 +23,37 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 
 /** The prince and princess have their own textures, health, and entity IDs. */
 final class RoyalChild extends Creatures.Creature {
     private UUID owner;
     private boolean waiting;
+    private boolean fireEnabled = true;
     private int fireCooldown;
+    private int kills, feedings, days;
+    private long lastObservedDay = -1;
 
     RoyalChild(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
         setPersistenceRequired();
-        xpReward = 50;
+        xpReward = stage() == 2 ? 3000 : stage() == 1 ? 300 : 50;
+    }
+
+    private int stage() {
+        return switch (species()) {
+            case "the_prince" -> 0;
+            case "the_prince_teen" -> 1;
+            case "the_prince_adult" -> 2;
+            default -> -1; // Princess: separate royal descendant, without Prince stages.
+        };
+    }
+
+    static void onVictimDeath(LivingDeathEvent event) {
+        if (event.getSource().getEntity() instanceof RoyalChild child
+                && event.getEntity() != child && child.level() instanceof ServerLevel) {
+            child.kills = Math.min(1000, child.kills + 1);
+        }
     }
 
     @Override protected PathNavigation createNavigation(Level level) {
@@ -49,12 +69,30 @@ final class RoyalChild extends Creatures.Creature {
                 owner = player.getUUID();
                 stack.consume(1, player);
                 heal(getMaxHealth());
+                // Classical taming supplies the milestones for immediate growth.
+                if (stage() == 0 || stage() == 1) {
+                    kills = 1000;
+                    feedings = 1000;
+                    days = 1000;
+                }
                 server.sendParticles(ParticleTypes.HEART, getX(), getEyeY(), getZ(), 9, .2, .2, .2, .02);
             }
             return InteractionResult.SUCCESS;
         }
-        if (player.getUUID().equals(owner) && stack.is(Items.BEEF) && getHealth() < getMaxHealth()) {
-            if (level() instanceof ServerLevel) { heal(80); stack.consume(1, player); }
+        if (player.getUUID().equals(owner) && stack.is(Items.BEEF)) {
+            if (level() instanceof ServerLevel) {
+                heal(80);
+                feedings = Math.min(1000, feedings + 1);
+                stack.consume(1, player);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        if (player.getUUID().equals(owner) && stack.is(Items.FLINT_AND_STEEL)) {
+            if (level() instanceof ServerLevel) {
+                fireEnabled = !fireEnabled;
+                player.sendSystemMessage(net.minecraft.network.chat.Component.translatable(
+                    fireEnabled ? "message.orespawn.royal_fire_on" : "message.orespawn.royal_fire_off"));
+            }
             return InteractionResult.SUCCESS;
         }
         if (player.getUUID().equals(owner) && stack.isEmpty()) {
@@ -100,18 +138,50 @@ final class RoyalChild extends Creatures.Creature {
 
     @Override protected void customServerAiStep(ServerLevel server) {
         super.customServerAiStep(server);
+        long today = server.getOverworldClockTime() / 24000L;
+        if (lastObservedDay >= 0 && today > lastObservedDay) {
+            days = (int)Math.min(1000L, days + Math.min(today - lastObservedDay, 1000L));
+        }
+        lastObservedDay = today;
+        if (stage() == 0 && kills > 25 && feedings > 10 && days > 10) {
+            grow(server, "the_prince_teen");
+            return;
+        }
+        if (stage() == 1 && kills > 25 && days > 10) {
+            grow(server, "the_prince_adult");
+            return;
+        }
+        if (fireCooldown > 0) fireCooldown--;
         if (waiting || owner == null) return;
         Player player = server.getPlayerByUUID(owner);
         if (player == null || player.level() != server) return;
         LivingEntity attacker = player.getLastHurtByMob();
         if (attacker == null || !attacker.isAlive() || !canAttack(attacker) || distanceToSqr(attacker) > 1024) return;
         setTarget(attacker);
-        if (--fireCooldown > 0 || !hasLineOfSight(attacker) || distanceToSqr(attacker) < 16) return;
+        if (!fireEnabled || fireCooldown > 0 || !hasLineOfSight(attacker) || distanceToSqr(attacker) < 16) return;
         var direction = attacker.getEyePosition().subtract(getEyePosition()).normalize();
         var shot = new SmallFireball(server, this, direction);
         shot.setPos(getEyePosition().add(direction.scale(.8)));
         server.addFreshEntity(shot);
-        fireCooldown = 65;
+        fireCooldown = stage() == 2 ? 35 : stage() == 1 ? 50 : 65;
+    }
+
+    private void grow(ServerLevel server, String nextType) {
+        var grown = (RoyalChild)Creatures.SPECIES.get(nextType).type().get().create(server, EntitySpawnReason.TRIGGERED);
+        if (grown == null) return;
+        grown.snapTo(position());
+        grown.setYRot(getYRot());
+        grown.owner = owner;
+        grown.waiting = waiting;
+        grown.fireEnabled = fireEnabled;
+        grown.lastObservedDay = server.getOverworldClockTime() / 24000L;
+        grown.setCustomName(getCustomName());
+        grown.setCustomNameVisible(isCustomNameVisible());
+        for (String tag : entityTags()) grown.addTag(tag);
+        grown.setHealth(Math.max(1, grown.getMaxHealth() * getHealth() / getMaxHealth()));
+        if (!server.addFreshEntity(grown)) return;
+        server.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getEyeY(), getZ(), 35, 1, 1, 1, .06);
+        discard();
     }
 
     @Override protected void addAdditionalSaveData(ValueOutput out) {
@@ -119,6 +189,11 @@ final class RoyalChild extends Creatures.Creature {
         if (owner != null) out.putString("RoyalOwner", owner.toString());
         out.putBoolean("RoyalWaiting", waiting);
         out.putInt("RoyalFireCooldown", fireCooldown);
+        out.putBoolean("RoyalFireEnabled", fireEnabled);
+        out.putInt("RoyalKills", kills);
+        out.putInt("RoyalFeedings", feedings);
+        out.putInt("RoyalDays", days);
+        out.putLong("RoyalLastObservedDay", lastObservedDay);
     }
 
     @Override protected void readAdditionalSaveData(ValueInput in) {
@@ -127,5 +202,10 @@ final class RoyalChild extends Creatures.Creature {
         catch (IllegalArgumentException ignored) { owner = null; }
         waiting = in.getBooleanOr("RoyalWaiting", false);
         fireCooldown = in.getIntOr("RoyalFireCooldown", 0);
+        fireEnabled = in.getBooleanOr("RoyalFireEnabled", true);
+        kills = Math.max(0, in.getIntOr("RoyalKills", 0));
+        feedings = Math.max(0, in.getIntOr("RoyalFeedings", 0));
+        days = Math.max(0, in.getIntOr("RoyalDays", 0));
+        lastObservedDay = in.getLongOr("RoyalLastObservedDay", -1);
     }
 }

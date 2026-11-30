@@ -368,5 +368,22 @@
   "lore.orespawn.the_princess_egg": "The Princess may be bonded with a diamond block.",
   "block.orespawn.the_queen_ore": "Queen fossil egg",
   "block.orespawn.the_queen_part_ore": "Queen fossil fragment",
-  "lore.orespawn.the_king_egg": "The King leaves the Prince behind when he falls."
+  "lore.orespawn.the_king_egg": "The King leaves the Prince behind when he falls.",
+  "entity.orespawn.the_prince_teen": "The Young Prince",
+  "entity.orespawn.the_prince_adult": "The Young Adult Prince",
+  "item.orespawn.royal_chronicle": "Chronicles of the Royal Line",
+  "message.orespawn.royal_fire_on": "Royal fireballs lit",
+  "message.orespawn.royal_fire_off": "Royal fireballs extinguished",
+  "lore.orespawn.chronicle.0": "I. The King holds the sky; the Queen guards its succession. Their Royal relic endures after both fall.",
+  "lore.orespawn.chronicle.1": "II. The Queen leaves a Prince egg and summons a Princess. Each heir carries a life beyond the crown.",
+  "lore.orespawn.chronicle.2": "III. A Prince grows through battles, feeding, and eleven dawns. The Young Prince needs battles and eleven more dawns.",
+  "lore.orespawn.chronicle.3": "IV. Kraken rules the waves; Mobzilla roams the land. Ant tunnels reach worlds beyond any royal claim.",
+  "advancement.orespawn.royal.root.title": "Chronicles of the Crown",
+  "advancement.orespawn.royal.root.description": "Find a Royal relic and begin reading the royal line.",
+  "advancement.orespawn.royal.king.title": "The King Has Fallen",
+  "advancement.orespawn.royal.king.description": "Defeat the King and witness the arrival of his Prince.",
+  "advancement.orespawn.royal.queen.title": "The Queen Has Fallen",
+  "advancement.orespawn.royal.queen.description": "Defeat the Queen; the Princess appears and a Prince egg remains.",
+  "advancement.orespawn.royal.heir.title": "A Promise to the Heir",
+  "advancement.orespawn.royal.heir.description": "Offer a diamond block to the Prince and begin his next chapter."
 }

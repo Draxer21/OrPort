@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:book",
+    "orespawn:royal"
+  ],
+  "result": {
+    "id": "orespawn:royal_chronicle"
+  }
+}

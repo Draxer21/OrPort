@@ -62,6 +62,8 @@ public final class ClientModels {
         bind(event,"the_king",KingMesh::create,KingPose::new,2.1f);
         bind(event,"the_queen",QueenMesh::create,QueenPose::new,2.1f);
         bind(event,"the_prince",PrinceMesh::create,RoyalChildPose::new,1f);
+        bind(event,"the_prince_teen",PrinceTeenMesh::create,root -> new PrinceGrowthPose(root,false),1f);
+        bind(event,"the_prince_adult",PrinceAdultMesh::create,root -> new PrinceGrowthPose(root,true),1f);
         bind(event,"the_princess",PrincessMesh::create,RoyalChildPose::new,1f);
     }
     private static void bind(EntityRenderersEvent.RegisterRenderers event,String id,Supplier<ModelPart> mesh,java.util.function.Function<ModelPart,EntityModel<LivingEntityRenderState>> model,float scale){
@@ -112,6 +114,8 @@ public final class ClientModels {
             case "the_king" -> new String[]{"the_king.png"};
             case "the_queen" -> new String[]{"the_queen.png"};
             case "the_prince" -> new String[]{"the_prince.png"};
+            case "the_prince_teen" -> new String[]{"the_prince_teen.png"};
+            case "the_prince_adult" -> new String[]{"the_king.png"};
             case "the_princess" -> new String[]{"the_princess.png"};
             default -> throw new IllegalArgumentException(id);
         };
