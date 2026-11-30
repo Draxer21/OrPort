@@ -160,7 +160,7 @@ public final class Creatures {
             }
         }
         /** Vanilla clamps max_health to 1024; preserve classical effective health for larger creatures. */
-        private float healthScale() {
+        protected float healthScale() {
             Species data = SPECIES.get(species());
             return data != null && data.health() > getMaxHealth() ? (float)(getMaxHealth() / data.health()) : 1f;
         }

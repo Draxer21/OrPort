@@ -33,6 +33,8 @@ final class RoyalChild extends Creatures.Creature {
     private int fireCooldown;
     private int kills, feedings, days;
     private long lastObservedDay = -1;
+    private int ascensionTicks;
+    private boolean ascensionReady;
 
     RoyalChild(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -64,16 +66,18 @@ final class RoyalChild extends Creatures.Creature {
 
     @Override protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         var stack = player.getItemInHand(hand);
-        if (owner == null && stack.is(Items.DIAMOND_BLOCK)) {
+        if (stack.is(Items.DIAMOND_BLOCK) && (owner == null || owner.equals(player.getUUID()))) {
             if (level() instanceof ServerLevel server) {
-                owner = player.getUUID();
+                if (owner == null) owner = player.getUUID();
                 stack.consume(1, player);
                 heal(getMaxHealth());
-                // Classical taming supplies the milestones for immediate growth.
                 if (stage() == 0 || stage() == 1) {
+                    // Each diamond block advances exactly one Prince stage.
                     kills = 1000;
                     feedings = 1000;
                     days = 1000;
+                } else if (stage() == 2) {
+                    ascensionReady = true;
                 }
                 server.sendParticles(ParticleTypes.HEART, getX(), getEyeY(), getZ(), 9, .2, .2, .2, .02);
             }
@@ -151,6 +155,17 @@ final class RoyalChild extends Creatures.Creature {
             grow(server, "the_prince_adult");
             return;
         }
+        if (stage() == 2) {
+            // Original FullPowerKingEnable stage: twelve days when tamed and idle,
+            // or immediately after feeding a diamond block to the adult.
+            if (owner != null && getTarget() == null && getVehicle() == null
+                    && server.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL)
+                ascensionTicks++;
+            if (ascensionReady || ascensionTicks > 288000) {
+                becomeKing(server);
+                return;
+            }
+        }
         if (fireCooldown > 0) fireCooldown--;
         if (waiting || owner == null) return;
         Player player = server.getPlayerByUUID(owner);
@@ -184,6 +199,18 @@ final class RoyalChild extends Creatures.Creature {
         discard();
     }
 
+    private void becomeKing(ServerLevel server) {
+        var king = (TheKing)Creatures.SPECIES.get("the_king").type().get().create(server, EntitySpawnReason.TRIGGERED);
+        if (king == null) return;
+        king.snapTo(position());
+        king.setYRot(getYRot());
+        king.ascend(owner);
+        for (String tag : entityTags()) king.addTag(tag);
+        if (!server.addFreshEntity(king)) return;
+        server.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getEyeY(), getZ(), 80, 3, 3, 3, .1);
+        discard();
+    }
+
     @Override protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);
         if (owner != null) out.putString("RoyalOwner", owner.toString());
@@ -194,6 +221,8 @@ final class RoyalChild extends Creatures.Creature {
         out.putInt("RoyalFeedings", feedings);
         out.putInt("RoyalDays", days);
         out.putLong("RoyalLastObservedDay", lastObservedDay);
+        out.putInt("RoyalAscensionTicks", ascensionTicks);
+        out.putBoolean("RoyalAscensionReady", ascensionReady);
     }
 
     @Override protected void readAdditionalSaveData(ValueInput in) {
@@ -207,5 +236,7 @@ final class RoyalChild extends Creatures.Creature {
         feedings = Math.max(0, in.getIntOr("RoyalFeedings", 0));
         days = Math.max(0, in.getIntOr("RoyalDays", 0));
         lastObservedDay = in.getLongOr("RoyalLastObservedDay", -1);
+        ascensionTicks = Math.max(0, in.getIntOr("RoyalAscensionTicks", 0));
+        ascensionReady = in.getBooleanOr("RoyalAscensionReady", false);
     }
 }

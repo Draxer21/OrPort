@@ -385,5 +385,9 @@
   "advancement.orespawn.royal.queen.title": "The Queen Has Fallen",
   "advancement.orespawn.royal.queen.description": "Defeat the Queen; the Princess appears and a Prince egg remains.",
   "advancement.orespawn.royal.heir.title": "A Promise to the Heir",
-  "advancement.orespawn.royal.heir.description": "Offer a diamond block to the Prince and begin his next chapter."
+  "advancement.orespawn.royal.heir.description": "Offer a diamond block to the Prince and begin his next chapter.",
+  "entity.orespawn.the_ultimate_king": "The Ultimate King",
+  "lore.orespawn.chronicle.4": "V. A diamond block offered to the Young Adult Prince recalls the King. The crown remembers its heir, but the reborn ruler recognizes no master.",
+  "advancement.orespawn.royal.ascension.title": "The Crown Returns",
+  "advancement.orespawn.royal.ascension.description": "Offer a diamond block to the Young Adult Prince."
 }

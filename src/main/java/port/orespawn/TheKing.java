@@ -33,6 +33,9 @@ final class TheKing extends FlyingBoss {
    private int meleeCooldown;
    private int hurtCooldown;
    private BlockPos guardHome;
+   private boolean ascended;
+   private int ascensionCharge;
+   private java.util.UUID princeOwner;
 
    TheKing(EntityType<? extends PathfinderMob> var1, Level var2) {
       super(var1, var2, BossBarColor.PURPLE);
@@ -49,6 +52,19 @@ final class TheKing extends FlyingBoss {
 
    void guard(BlockPos var1) {
       this.guardHome = var1.immutable();
+   }
+
+   void ascend(java.util.UUID owner) {
+      ascended = true;
+      princeOwner = owner;
+      guardHome = null;
+      setCustomName(net.minecraft.network.chat.Component.translatable("entity.orespawn.the_ultimate_king"));
+      setHealth(getMaxHealth());
+      setPersistenceRequired();
+   }
+
+   @Override protected float healthScale() {
+      return ascended ? Math.min(super.healthScale(), getMaxHealth() / 12000f) : super.healthScale();
    }
 
    @Override
@@ -72,6 +88,19 @@ final class TheKing extends FlyingBoss {
    @Override
    protected void customServerAiStep(ServerLevel var1) {
       super.customServerAiStep(var1);
+      if (ascended) {
+         if (ascensionCharge < 500) {
+            ascensionCharge++;
+            setTarget(null);
+            getNavigation().stop();
+            if (ascensionCharge % 10 == 0)
+               var1.sendParticles(net.minecraft.core.particles.ParticleTypes.PORTAL,
+                  getX(), getY() + getBbHeight() / 2, getZ(), 8, 4, 5, 4, .02);
+            return;
+         }
+         var attack = getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+         if (attack != null && attack.getBaseValue() != 500) attack.setBaseValue(500);
+      }
       if (this.volleyCooldown > 0) {
          this.volleyCooldown--;
       }
@@ -104,12 +133,12 @@ final class TheKing extends FlyingBoss {
          }
 
          if (var3 < 625.0 && this.meleeCooldown == 0 && this.doHurtTarget(var1, var2)) {
-            this.meleeCooldown = 30;
+            this.meleeCooldown = ascended ? 20 : 30;
          }
 
          if (var3 < 10000.0 && this.volleyCooldown == 0 && this.hasLineOfSight(var2)) {
             this.fireVolley(var1, var2);
-            this.volleyCooldown = 80;
+            this.volleyCooldown = ascended ? 45 : 80;
          }
       } else {
          this.setAggressive(false);
@@ -127,7 +156,8 @@ final class TheKing extends FlyingBoss {
 
          for (int var6 = -1; var6 <= 1; var6++) {
             Vec3 var7 = var2.getEyePosition().subtract(var5).normalize().yRot(var6 * 0.09F);
-            LargeFireball var8 = new LargeFireball(var1, this, var7, var4 == 0 && var6 == 0 ? 3 : 1);
+            LargeFireball var8 = new LargeFireball(var1, this, var7,
+               ascended ? (var4 == 0 && var6 == 0 ? 4 : 2) : (var4 == 0 && var6 == 0 ? 3 : 1));
             var8.setPos(var5.add(var7.scale(2.0)));
             var1.addFreshEntity(var8);
          }
@@ -182,6 +212,9 @@ final class TheKing extends FlyingBoss {
 
    protected void addAdditionalSaveData(ValueOutput var1) {
       super.addAdditionalSaveData(var1);
+      var1.putBoolean("KingAscended", ascended);
+      var1.putInt("KingAscensionCharge", ascensionCharge);
+      if (princeOwner != null) var1.putString("KingPrinceOwner", princeOwner.toString());
       if (this.guardHome != null) {
          var1.putInt("KingHomeX", this.guardHome.getX());
          var1.putInt("KingHomeY", this.guardHome.getY());
@@ -192,6 +225,11 @@ final class TheKing extends FlyingBoss {
 
    protected void readAdditionalSaveData(ValueInput var1) {
       super.readAdditionalSaveData(var1);
+      ascended = var1.getBooleanOr("KingAscended", false);
+      ascensionCharge = Math.max(0, var1.getIntOr("KingAscensionCharge", 0));
+      try { princeOwner = java.util.UUID.fromString(var1.getStringOr("KingPrinceOwner", "")); }
+      catch (IllegalArgumentException ignored) { princeOwner = null; }
+      if (ascended) setCustomName(net.minecraft.network.chat.Component.translatable("entity.orespawn.the_ultimate_king"));
       if (var1.getBooleanOr("KingGuard", false)) {
          this.guardHome = new BlockPos(var1.getIntOr("KingHomeX", 0), var1.getIntOr("KingHomeY", 64), var1.getIntOr("KingHomeZ", 0));
       }

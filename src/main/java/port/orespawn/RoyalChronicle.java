@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 
-/** Four translated in-game pages: each use turns to the next chapter. */
+/** Five translated in-game pages: each use turns to the next chapter. */
 final class RoyalChronicle extends Item {
     RoyalChronicle(Properties properties) { super(properties); }
 
@@ -19,10 +19,10 @@ final class RoyalChronicle extends Item {
         if (level instanceof ServerLevel) {
             ItemStack book = player.getItemInHand(hand);
             int page = Math.floorMod(book.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
-                .copyTag().getIntOr("RoyalChroniclePage", 0), 4);
+                .copyTag().getIntOr("RoyalChroniclePage", 0), 5);
             player.sendSystemMessage(Component.translatable("lore.orespawn.chronicle." + page));
             CustomData.update(DataComponents.CUSTOM_DATA, book,
-                tag -> tag.putInt("RoyalChroniclePage", (page + 1) % 4));
+                tag -> tag.putInt("RoyalChroniclePage", (page + 1) % 5));
         }
         return InteractionResult.SUCCESS;
     }

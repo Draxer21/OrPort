@@ -364,5 +364,9 @@
   "advancement.orespawn.royal.queen.title": "La caída de la Reina",
   "advancement.orespawn.royal.queen.description": "Derrota a la Reina: aparece la Princesa y queda un huevo del Príncipe.",
   "advancement.orespawn.royal.heir.title": "La promesa al heredero",
-  "advancement.orespawn.royal.heir.description": "Ofrece un bloque de diamante al Príncipe para iniciar su siguiente etapa."
+  "advancement.orespawn.royal.heir.description": "Ofrece un bloque de diamante al Príncipe para iniciar su siguiente etapa.",
+  "entity.orespawn.the_ultimate_king": "El Rey Definitivo",
+  "lore.orespawn.chronicle.4": "V. Un bloque de diamante entregado al Príncipe Adulto Joven devuelve al Rey. La corona recuerda al heredero, pero el soberano renacido no reconoce dueño.",
+  "advancement.orespawn.royal.ascension.title": "Regresa la corona",
+  "advancement.orespawn.royal.ascension.description": "Entrega un bloque de diamante al Príncipe Adulto Joven."
 }
