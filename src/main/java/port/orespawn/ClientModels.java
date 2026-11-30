@@ -15,6 +15,7 @@ public final class ClientModels {
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(Creatures.PROJECTILE.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(Creatures.SQUID_SHOT.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(Creatures.CATER_WEB.get(), ThrownItemRenderer::new);
         bind(event,"alosaurus",Shapes::ModelAlosaurus, root -> new AlosaurusPose(root,1.5F,1f),1f);
         bind(event,"trex",Shapes::ModelTRex, root -> new TRexPose(root,1.5F,1f),1f);
         bind(event,"baryonyx",Shapes::ModelBaryonyx, root -> new BaryonyxPose(root,1.5F,1f),1f);
@@ -48,6 +49,7 @@ public final class ClientModels {
         bind(event,"mantis",Shapes::ModelMantis, root -> new MantisPose(root,1.0F,1f),1f);
         bind(event,"mothra",Shapes::ModelButterfly, root -> new ButterflyPose(root,0.1F,8f),8f);
         bind(event,"brutalfly",Shapes::ModelBrutalfly, root -> new BrutalflyPose(root,0.1F,12f),12f);
+        bind(event,"caterkiller",CaterKillerMesh::create,CaterKillerPose::new,0.8f);
         bind(event,"vortex",VortexMesh::create,VortexPose::new,1f);
         bind(event,"beaver",Shapes::ModelBeaver, root -> new BeaverPose(root,1.0F,1f),1f);
         bind(event,"cassowary",Shapes::ModelCassowary, root -> new CassowaryPose(root,1.0F,1f),1f);
@@ -104,6 +106,7 @@ public final class ClientModels {
             case "mantis" -> new String[]{"mantis.png"};
             case "mothra" -> new String[]{"eyemoth.png"};
             case "brutalfly" -> new String[]{"brutalfly.png"};
+            case "caterkiller" -> new String[]{"caterkiller.png"};
             case "vortex" -> new String[]{"vortex.png"};
             case "beaver" -> new String[]{"beaver.png"};
             case "cassowary" -> new String[]{"cassowary.png"};
@@ -175,6 +178,7 @@ public final class ClientModels {
         }
         @Override protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(Creatures.Creature mob){
             var bounds=super.getBoundingBoxForCulling(mob);
+            if(mob instanceof CaterKiller) bounds=bounds.inflate(4,2,4);
             if(mob instanceof DoomWorm worm)for(int i=0;i<100;i+=2)bounds=bounds.minmax(new net.minecraft.world.phys.AABB(worm.segment(i),worm.segment(i)).inflate(3));
             return bounds;
         }

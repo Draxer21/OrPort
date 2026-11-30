@@ -390,5 +390,9 @@
   "item.orespawn.vortex_egg": "Huevo invocador de Vórtice",
   "item.orespawn.vortex_eye": "Ojo de Vórtice",
   "lore.orespawn.vortex_eye": "La soberana de Cristal lanza a los intrusos por los aires. Su ojo formará parte de Big Bertha.",
-  "lore.orespawn.vortex_egg": "Sus ojos vigilan la Dimensión de Cristal."
+  "lore.orespawn.vortex_egg": "Sus ojos vigilan la Dimensión de Cristal.",
+  "entity.orespawn.caterkiller": "Caterkiller",
+  "item.orespawn.caterkiller_egg": "Huevo invocador de Caterkiller",
+  "item.orespawn.caterkiller_jaw": "Mandíbula de Caterkiller",
+  "lore.orespawn.caterkiller_jaw": "La mandíbula del devorador del bosque. La futura hoja de Big Bertha la necesita."
 }

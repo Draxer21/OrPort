@@ -411,5 +411,9 @@
   "item.orespawn.vortex_egg": "Vortex Spawn Egg",
   "item.orespawn.vortex_eye": "Vortex Eye",
   "lore.orespawn.vortex_eye": "The ruler of Crystal hurls intruders into the sky. Her eye will become part of Big Bertha.",
-  "lore.orespawn.vortex_egg": "Its eyes watch over the Crystal Dimension."
+  "lore.orespawn.vortex_egg": "Its eyes watch over the Crystal Dimension.",
+  "entity.orespawn.caterkiller": "Caterkiller",
+  "item.orespawn.caterkiller_egg": "Caterkiller Spawn Egg",
+  "item.orespawn.caterkiller_jaw": "Caterkiller Jaw",
+  "lore.orespawn.caterkiller_jaw": "A jaw from the forest devourer. A future blade of Big Bertha needs it."
 }

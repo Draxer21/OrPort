@@ -25,6 +25,9 @@ public final class Creatures {
     static final DeferredHolder<EntityType<?>,EntityType<SquidShot>> SQUID_SHOT = TYPES.register("squid_shot", key ->
         EntityType.Builder.<SquidShot>of(SquidShot::new, MobCategory.MISC).sized(0.25f,0.25f)
             .clientTrackingRange(5).build(ResourceKey.create(Registries.ENTITY_TYPE,key)));
+    static final DeferredHolder<EntityType<?>,EntityType<CaterWebShot>> CATER_WEB = TYPES.register("cater_web", key ->
+        EntityType.Builder.<CaterWebShot>of(CaterWebShot::new, MobCategory.MISC).sized(0.25f,0.25f)
+            .clientTrackingRange(5).build(ResourceKey.create(Registries.ENTITY_TYPE,key)));
 
     static void register(IEventBus bus) {
         add("alosaurus", 1.9f, 3.6f, 50, 0.35, 18.0, true, "alosaurus_egg");
@@ -60,6 +63,7 @@ public final class Creatures {
         add("mantis", 2.2f, 3f, 120, 0.32, 16, true, "mantis_egg");
         add("mothra", 5.0f, 2.0f, 150, 0.35, 12.0, true, "mothra_egg");
         add("brutalfly", 5.0f, 2.0f, 110, 0.35, 10.0, true, "brutalfly_egg");
+        add("caterkiller", 2.9f, 4.6f, 450, 0.35, 30.0, true, "caterkiller_egg");
         add("vortex", 8.0f, 4.0f, 150, 0.38, 26.0, true, "vortex_egg");
         add("beaver", 0.6f, 0.8f, 15, 0.15, 1.0, false, "beaver_egg");
         add("cassowary", 0.5f, 1.2f, 10, 0.25, 8.0, false, "cassowary_egg");
@@ -94,6 +98,7 @@ public final class Creatures {
             case "triffid" -> Triffid::new;
             case "mantis" -> Mantis::new;
             case "brutalfly" -> Brutalfly::new;
+            case "caterkiller" -> CaterKiller::new;
             case "vortex" -> Vortex::new;
             case "butterfly" -> Butterfly::new;
             case "termite" -> Termite::new;
@@ -131,6 +136,7 @@ public final class Creatures {
                 case "attack_squid" -> AttackSquid::canSpawn;
                 case "dungeon_beast" -> DungeonBeast::canSpawn;
                 case "mantis" -> Creatures::canSpawnMantis;
+                case "caterkiller" -> CaterKiller::canSpawn;
                 case "vortex" -> Vortex::canSpawn;
                 case "kraken" -> (type, world, reason, pos, random) -> world.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
                     && (reason == EntitySpawnReason.COMMAND || reason == EntitySpawnReason.SPAWNER || pos.getY() >= 50
@@ -153,7 +159,7 @@ public final class Creatures {
     private static void attributes(EntityAttributeCreationEvent event) {
         SPECIES.forEach((id,data)->event.put(data.type.get(), Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, data.health).add(Attributes.MOVEMENT_SPEED, data.speed)
-            .add(Attributes.ARMOR, switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "trex" -> 14; case "hercules_beetle" -> 19; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra" -> 8; case "brutalfly", "dungeon_beast" -> 6; default -> 0;})
+            .add(Attributes.ARMOR, switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra" -> 8; case "brutalfly", "dungeon_beast" -> 6; default -> 0;})
             .add(Attributes.FOLLOW_RANGE, switch(id){case "mobzilla" -> 96; case "the_king", "the_queen" -> 128; case "scorpion" -> 8; case "emperor_scorpion" -> 24; case "kraken" -> 46; default -> 16;})
             .add(Attributes.TEMPT_RANGE, 10).add(Attributes.FLYING_SPEED, data.speed).add(Attributes.ATTACK_DAMAGE, data.damage).build()));
     }

@@ -419,6 +419,11 @@ def main():
         reply = rc.cmd(f'summon item 0 {Y} -20 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["vortex_item"]}}')
         check(f"objeto de Vortex: {item}", "Summoned" in reply, reply)
     rc.cmd("kill @e[tag=vortex_item]")
+    # The King and Queen death callbacks leave new heirs nearby; clear them so
+    # Vortex chooses the intended target instead of a newly spawned Prince.
+    rc.cmd("kill @e[type=!player]")
+    rc.cmd("kill @e[type=!player]")
+    rc.cmd("kill @e[type=item]")
     rc.cmd(f'summon minecraft:iron_golem 0 {Y} 31 {{Tags:["vortex_target"]}}')
     golem = "@e[type=minecraft:iron_golem,tag=vortex_target,limit=1]"
     ground = number(rc.cmd(f"data get entity {golem} Pos[1]"))
@@ -432,6 +437,52 @@ def main():
           f"suelo={ground}, alturas={heights}")
     rc.cmd("kill @e[tag=vortex_ai]")
     rc.cmd("kill @e[tag=vortex_target]")
+    rc.cmd("kill @e[type=item]")
+    rc.cmd(f'summon orespawn:caterkiller 0 {Y} 28 {{NoAI:1b,Tags:["cater_stat"]}}')
+    cater = "@e[type=orespawn:caterkiller,tag=cater_stat,limit=1]"
+    stats = [number(rc.cmd(f"attribute {cater} minecraft:{name} get"))
+             for name in ("max_health", "attack_damage", "armor")]
+    check("Caterkiller: salud, daño y armadura", stats == [450, 30, 18], str(stats))
+    rc.cmd("kill @e[tag=cater_stat]")
+    time.sleep(2)
+    check("Caterkiller deja su mandíbula",
+          count(rc, '@e[type=item,nbt={Item:{id:"orespawn:caterkiller_jaw"}}]') >= 1)
+    rc.cmd("kill @e[type=item]")
+    rc.cmd(f'setblock 12 {Y} 28 minecraft:oak_log')
+    rc.cmd(f'summon orespawn:caterkiller 8 {Y} 28 '
+           '{Health:200.0f,Tags:["cater_heal"],CaterkillerWebCooldown:200}')
+    cater = "@e[type=orespawn:caterkiller,tag=cater_heal,limit=1]"
+    before = number(rc.cmd(f"data get entity {cater} Health"))
+    time.sleep(3)
+    after = number(rc.cmd(f"data get entity {cater} Health"))
+    check("Caterkiller se cura cerca de troncos", before is not None and after is not None and after > before,
+          f"antes={before}, después={after}")
+    rc.cmd("kill @e[tag=cater_heal]")
+    rc.cmd(f'setblock 12 {Y} 28 air')
+    rc.cmd("kill @e[type=item]")
+    rc.cmd(f'summon orespawn:caterkiller 0 {Y} 28 '
+           '{Health:400.0f,CaterkillerWoundedTicks:2399,Tags:["cater_morph"]}')
+    time.sleep(3)
+    check("Caterkiller herido se transforma en Brutalfly",
+          count(rc, "@e[type=orespawn:brutalfly,tag=cater_morph]") == 1)
+    check("Metamorfosis libera mariposas", count(rc, "@e[type=orespawn:butterfly]") >= 10)
+    rc.cmd("kill @e[tag=cater_morph]")
+    rc.cmd("kill @e[type=orespawn:butterfly]")
+    rc.cmd("kill @e[type=item]")
+    rc.cmd("kill @e[type=!player]")
+    rc.cmd("kill @e[type=!player]")
+    rc.cmd(f'summon minecraft:iron_golem 0 {Y} 12 {{NoAI:1b,Tags:["web_target"]}}')
+    rc.cmd(f'summon orespawn:caterkiller 0 {Y} 0 '
+           '{CaterkillerWebCooldown:0,Tags:["web_boss"]}')
+    target = "@e[type=minecraft:iron_golem,tag=web_target,limit=1]"
+    effects = ""
+    for _ in range(4):
+        time.sleep(1)
+        effects = rc.cmd(f"data get entity {target} active_effects")
+        if "minecraft:slowness" in effects: break
+    check("Telaraña de Caterkiller ralentiza", "minecraft:slowness" in effects, effects)
+    rc.cmd("kill @e[tag=web_boss]")
+    rc.cmd("kill @e[tag=web_target]")
     rc.cmd("kill @e[type=item]")
     rc.cmd(f'summon orespawn:the_king 0 {Y} 28 {{KingAscended:1b,KingAscensionCharge:499,Tags:["royal_phase"]}}')
     time.sleep(2)

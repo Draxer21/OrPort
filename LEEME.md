@@ -51,6 +51,8 @@ La mantis es un minijefe volador con barra de jefe, 120 puntos de vida, 10 de ar
 
 Vortex aparece raramente sobre el suelo de la Dimensión de Cristal y tiene huevo invocador. Su textura y modelo plano proceden del JAR 1.7.10; posee 150 puntos de salud, 10 de armadura, 26 de ataque y barra de jefe. Levanta a una criatura próxima en un remolino visible y termina lanzándola. Siempre suelta un Ojo de Vortex, además de un pequeño surtido de minerales. El ojo será un componente de Big Bertha al recuperar los demás ingredientes originales; la receta temporal de la hoja aún no lo exige.
 
+Caterkiller se encuentra raramente en bosques y junglas, con 450 puntos de salud, 18 de armadura y 30 de ataque. Recupera 4 de salud cada segundo mientras permanezca cerca de troncos u hojas; dispara telarañas que ralentizan a sus objetivos y destruye una planta cercana ocasionalmente si `mobGriefing` está activo. Al sobrevivir herido durante 2.400 ticks se transforma en Brutalfly y libera diez mariposas. Al derrotarlo suelta una Mandíbula de Caterkiller y botín de rubí. El modelo de 31 piezas y sus texturas provienen del JAR 1.7.10; el huevo permite invocarlo. Como el Ojo de Vortex, la mandíbula se reservará para reconstruir la receta completa de Big Bertha.
+
 ## Combate clásico en 0.2.2
 El T-Rex tiene 160 de vida, 22 de ataque y 14 de armadura. Mothra tiene 150 de vida, 12 de ataque y 8 de armadura. En Fácil lanza bolas pequeñas, en Normal elige al azar entre pequeñas y explosivas y en Difícil lanza explosivas. Recupera un punto de salud por disparo. El proyectil explosivo usa la implementación de Minecraft 26.2.
 
