@@ -49,6 +49,8 @@ El directorio proyecto contiene src, la configuración y el wrapper de Gradle. C
 ## Mantis en 0.2.1
 La mantis es un minijefe volador con barra de jefe, 120 puntos de vida, 10 de armadura y 16 de ataque base. Al derrotarla suelta una garra. La garra sirve para fabricar Big Bertha o como arma de mano principal. Un golpe normal completamente cargado causa 7 puntos contra un objetivo sin armadura y recupera 1 punto de salud del portador herido. El valor de 7 es un ajuste de esta edición.
 
+Vortex aparece raramente sobre el suelo de la Dimensión de Cristal y tiene huevo invocador. Su textura y modelo plano proceden del JAR 1.7.10; posee 150 puntos de salud, 10 de armadura, 26 de ataque y barra de jefe. Levanta a una criatura próxima en un remolino visible y termina lanzándola. Siempre suelta un Ojo de Vortex, además de un pequeño surtido de minerales. El ojo será un componente de Big Bertha al recuperar los demás ingredientes originales; la receta temporal de la hoja aún no lo exige.
+
 ## Combate clásico en 0.2.2
 El T-Rex tiene 160 de vida, 22 de ataque y 14 de armadura. Mothra tiene 150 de vida, 12 de ataque y 8 de armadura. En Fácil lanza bolas pequeñas, en Normal elige al azar entre pequeñas y explosivas y en Difícil lanza explosivas. Recupera un punto de salud por disparo. El proyectil explosivo usa la implementación de Minecraft 26.2.
 

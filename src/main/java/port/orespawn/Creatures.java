@@ -60,6 +60,7 @@ public final class Creatures {
         add("mantis", 2.2f, 3f, 120, 0.32, 16, true, "mantis_egg");
         add("mothra", 5.0f, 2.0f, 150, 0.35, 12.0, true, "mothra_egg");
         add("brutalfly", 5.0f, 2.0f, 110, 0.35, 10.0, true, "brutalfly_egg");
+        add("vortex", 8.0f, 4.0f, 150, 0.38, 26.0, true, "vortex_egg");
         add("beaver", 0.6f, 0.8f, 15, 0.15, 1.0, false, "beaver_egg");
         add("cassowary", 0.5f, 1.2f, 10, 0.25, 8.0, false, "cassowary_egg");
         add("termite", 0.2f, 0.2f, 5, 0.2, 2.0, false, "termite_egg");
@@ -93,6 +94,7 @@ public final class Creatures {
             case "triffid" -> Triffid::new;
             case "mantis" -> Mantis::new;
             case "brutalfly" -> Brutalfly::new;
+            case "vortex" -> Vortex::new;
             case "butterfly" -> Butterfly::new;
             case "termite" -> Termite::new;
             case "red_ant" -> RedAnt::new;
@@ -113,7 +115,7 @@ public final class Creatures {
             .sized(width, height).clientTrackingRange(10).build(ResourceKey.create(Registries.ENTITY_TYPE, key)));
         SPECIES.put(id, new Species(type, health, speed, damage));
         if (egg != null) OreSpawn.ITEMS.registerItem(egg,
-            id.startsWith("the_") ? RoyalLore.EggWithLore::new : SpawnEggItem::new, p -> p.spawnEgg(type.get()));
+            id.startsWith("the_") || id.equals("vortex") ? RoyalLore.EggWithLore::new : SpawnEggItem::new, p -> p.spawnEgg(type.get()));
     }
     private static void placements(net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent event) {
         SPECIES.forEach((id, data) -> event.register(data.type.get(),
@@ -129,6 +131,7 @@ public final class Creatures {
                 case "attack_squid" -> AttackSquid::canSpawn;
                 case "dungeon_beast" -> DungeonBeast::canSpawn;
                 case "mantis" -> Creatures::canSpawnMantis;
+                case "vortex" -> Vortex::canSpawn;
                 case "kraken" -> (type, world, reason, pos, random) -> world.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
                     && (reason == EntitySpawnReason.COMMAND || reason == EntitySpawnReason.SPAWNER || pos.getY() >= 50
                     && world.getLevel().isRaining() && !world.getLevel().dimension().equals(Termite.CRYSTAL)
@@ -150,7 +153,7 @@ public final class Creatures {
     private static void attributes(EntityAttributeCreationEvent event) {
         SPECIES.forEach((id,data)->event.put(data.type.get(), Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, data.health).add(Attributes.MOVEMENT_SPEED, data.speed)
-            .add(Attributes.ARMOR, switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "trex" -> 14; case "hercules_beetle" -> 19; case "scorpion", "kraken" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra" -> 8; case "brutalfly", "dungeon_beast" -> 6; default -> 0;})
+            .add(Attributes.ARMOR, switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "trex" -> 14; case "hercules_beetle" -> 19; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra" -> 8; case "brutalfly", "dungeon_beast" -> 6; default -> 0;})
             .add(Attributes.FOLLOW_RANGE, switch(id){case "mobzilla" -> 96; case "the_king", "the_queen" -> 128; case "scorpion" -> 8; case "emperor_scorpion" -> 24; case "kraken" -> 46; default -> 16;})
             .add(Attributes.TEMPT_RANGE, 10).add(Attributes.FLYING_SPEED, data.speed).add(Attributes.ATTACK_DAMAGE, data.damage).build()));
     }
@@ -308,7 +311,7 @@ public final class Creatures {
         private boolean flies() {
             String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
             return switch (id) {
-                case "mantis", "bird", "butterfly", "firefly", "mosquito", "dragonfly", "moth", "mothra", "brutalfly", "spyro", "gammametroid", "the_prince", "the_prince_teen", "the_prince_adult", "the_princess", "the_princess_teen", "the_princess_adult" -> true;
+                case "mantis", "bird", "butterfly", "firefly", "mosquito", "dragonfly", "moth", "mothra", "brutalfly", "vortex", "spyro", "gammametroid", "the_prince", "the_prince_teen", "the_prince_adult", "the_princess", "the_princess_teen", "the_princess_adult" -> true;
                 default -> false;
             };
         }

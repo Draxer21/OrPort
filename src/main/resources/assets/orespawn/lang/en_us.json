@@ -406,5 +406,10 @@
   "advancement.orespawn.royal.princess.title": "The Other Heir",
   "advancement.orespawn.royal.princess.description": "Bond with the Princess using a diamond block.",
   "advancement.orespawn.royal.ultimate_queen.title": "The Crown Reborn",
-  "advancement.orespawn.royal.ultimate_queen.description": "Offer a diamond block to the Adult Princess and witness her ascension."
+  "advancement.orespawn.royal.ultimate_queen.description": "Offer a diamond block to the Adult Princess and witness her ascension.",
+  "entity.orespawn.vortex": "Vortex",
+  "item.orespawn.vortex_egg": "Vortex Spawn Egg",
+  "item.orespawn.vortex_eye": "Vortex Eye",
+  "lore.orespawn.vortex_eye": "The ruler of Crystal hurls intruders into the sky. Her eye will become part of Big Bertha.",
+  "lore.orespawn.vortex_egg": "Its eyes watch over the Crystal Dimension."
 }

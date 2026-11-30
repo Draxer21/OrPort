@@ -53,6 +53,10 @@ La Ultimate Queen empieza con 15.000 de resistencia efectiva y 400 de daño; car
 
 ## El mundo que rodea al linaje
 
+### Vortex, los ojos de Cristal
+
+Vortex custodia la Dimensión de Cristal. Su cuerpo parece una mirada suspendida: atrae a los intrusos en un remolino y los lanza por el aire. Su ojo sobrevive al combate; una crónica de los artesanos de Big Bertha lo identifica como parte de su hoja. El botín está disponible ahora, mientras que la receta actual de la hoja permanece como adaptación temporal hasta recuperar los demás componentes clásicos. Su aparición natural se limita a Cristal; el huevo invocador permite crear encuentros controlados en cualquier dimensión.
+
 El Kraken domina el mar, Mobzilla arrasa la superficie y las hormigas abren rutas a dimensiones remotas. **Interpretación nueva:** ninguno sirve formalmente a la familia real. Su presencia explica por qué el linaje necesita guardianes y por qué una corona no basta para gobernar OreSpawn.
 
 ### Relatos para otras criaturas

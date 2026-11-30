@@ -406,5 +406,10 @@
   "advancement.orespawn.royal.princess.title": "La otra heredera",
   "advancement.orespawn.royal.princess.description": "Vincula a la Princesa con un bloque de diamante.",
   "advancement.orespawn.royal.ultimate_queen.title": "La corona renacida",
-  "advancement.orespawn.royal.ultimate_queen.description": "Entrega un bloque de diamante a la Princesa Adulta y presencia su ascensión."
+  "advancement.orespawn.royal.ultimate_queen.description": "Entrega un bloque de diamante a la Princesa Adulta y presencia su ascensión.",
+  "entity.orespawn.vortex": "Vórtice",
+  "item.orespawn.vortex_egg": "Huevo invocador de Vórtice",
+  "item.orespawn.vortex_eye": "Ojo de Vórtice",
+  "lore.orespawn.vortex_eye": "La soberana de Cristal lanza a los intrusos por los aires. Su ojo formará parte de Big Bertha.",
+  "lore.orespawn.vortex_egg": "Sus ojos vigilan la Dimensión de Cristal."
 }

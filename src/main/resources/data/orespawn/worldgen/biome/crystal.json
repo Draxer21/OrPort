@@ -52,6 +52,12 @@
     "misc": [],
     "monster": [
       {
+        "type": "orespawn:vortex",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
         "type": "orespawn:mantis",
         "weight": 1,
         "minCount": 1,

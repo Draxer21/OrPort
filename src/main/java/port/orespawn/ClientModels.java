@@ -48,6 +48,7 @@ public final class ClientModels {
         bind(event,"mantis",Shapes::ModelMantis, root -> new MantisPose(root,1.0F,1f),1f);
         bind(event,"mothra",Shapes::ModelButterfly, root -> new ButterflyPose(root,0.1F,8f),8f);
         bind(event,"brutalfly",Shapes::ModelBrutalfly, root -> new BrutalflyPose(root,0.1F,12f),12f);
+        bind(event,"vortex",VortexMesh::create,VortexPose::new,1f);
         bind(event,"beaver",Shapes::ModelBeaver, root -> new BeaverPose(root,1.0F,1f),1f);
         bind(event,"cassowary",Shapes::ModelCassowary, root -> new CassowaryPose(root,1.0F,1f),1f);
         bind(event,"termite",Shapes::ModelAnt, root -> new AntModel(root),0.4f);
@@ -103,6 +104,7 @@ public final class ClientModels {
             case "mantis" -> new String[]{"mantis.png"};
             case "mothra" -> new String[]{"eyemoth.png"};
             case "brutalfly" -> new String[]{"brutalfly.png"};
+            case "vortex" -> new String[]{"vortex.png"};
             case "beaver" -> new String[]{"beaver.png"};
             case "cassowary" -> new String[]{"cassowary.png"};
             case "termite" -> new String[]{"termite.png"};

@@ -34,6 +34,7 @@ public final class OreSpawn {
         ITEMS.registerItem("ultimate_bow",BowItem::new,p->p.durability(3000).enchantable(25));
         ITEMS.registerSimpleItem("emperor_scorpion_scale");
         ITEMS.registerSimpleItem("kraken_tooth");
+        ITEMS.registerItem("vortex_eye", RoyalLore.ItemWithLore::new);
         ITEMS.registerSimpleItem("dead_stinkbug");
         KrakenRepellent.register();
         ITEMS.registerSimpleItem("pink_tourmaline");

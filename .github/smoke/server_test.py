@@ -405,6 +405,34 @@ def main():
     rc.cmd("kill @e[tag=queen_regen]")
     rc.cmd("kill @e[type=orespawn:the_princess]")
     rc.cmd("kill @e[type=item]")
+    # Vortex: Crystal boss, original stats and a guaranteed Big Bertha component.
+    rc.cmd(f'summon orespawn:vortex 0 {Y} 28 {{NoAI:1b,Tags:["vortex_stat"]}}')
+    vortex = "@e[type=orespawn:vortex,tag=vortex_stat,limit=1]"
+    stats = [number(rc.cmd(f"attribute {vortex} minecraft:{name} get"))
+             for name in ("max_health", "attack_damage", "armor")]
+    check("Vortex: salud, daño y armadura", stats == [150, 26, 10], str(stats))
+    rc.cmd("kill @e[tag=vortex_stat]")
+    time.sleep(2)
+    check("Vortex deja su ojo", count(rc, '@e[type=item,nbt={Item:{id:"orespawn:vortex_eye"}}]') >= 1)
+    rc.cmd("kill @e[type=item]")
+    for item in ("vortex_eye", "vortex_egg"):
+        reply = rc.cmd(f'summon item 0 {Y} -20 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["vortex_item"]}}')
+        check(f"objeto de Vortex: {item}", "Summoned" in reply, reply)
+    rc.cmd("kill @e[tag=vortex_item]")
+    rc.cmd(f'summon minecraft:iron_golem 0 {Y} 31 {{Tags:["vortex_target"]}}')
+    golem = "@e[type=minecraft:iron_golem,tag=vortex_target,limit=1]"
+    ground = number(rc.cmd(f"data get entity {golem} Pos[1]"))
+    rc.cmd(f'summon orespawn:vortex 0 {Y + 10} 31 {{Tags:["vortex_ai"]}}')
+    heights = []
+    for _ in range(6):
+        time.sleep(1)
+        heights.append(number(rc.cmd(f"data get entity {golem} Pos[1]")))
+    check("Vortex levanta a su objetivo", ground is not None and any(
+          y is not None and y > ground + 1 for y in heights),
+          f"suelo={ground}, alturas={heights}")
+    rc.cmd("kill @e[tag=vortex_ai]")
+    rc.cmd("kill @e[tag=vortex_target]")
+    rc.cmd("kill @e[type=item]")
     rc.cmd(f'summon orespawn:the_king 0 {Y} 28 {{KingAscended:1b,KingAscensionCharge:499,Tags:["royal_phase"]}}')
     time.sleep(2)
     attack = number(rc.cmd("attribute @e[type=orespawn:the_king,tag=royal_phase,limit=1] minecraft:attack_damage get"))
