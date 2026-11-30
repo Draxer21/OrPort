@@ -1,7 +1,9 @@
 package port.orespawn;
 
+import java.util.Comparator;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
@@ -19,7 +21,14 @@ final class SpitBug extends Creatures.Creature {
         super.customServerAiStep(level);
         if (tickCount % 150 == 0 && getHealth() < getMaxHealth()) heal(1);
         if (spitCooldown > 0) spitCooldown--;
-        var target = getTarget();
+        LivingEntity target = getTarget();
+        if ((target == null || !target.isAlive()) && tickCount % 20 == 0) {
+            target = level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(20),
+                    e -> e != this && e.isAlive() && !(e instanceof JumpyBug) && !(e instanceof SpitBug))
+                .stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
+            if (target != null) setTarget(target);
+        }
+        setAggressive(target != null && target.isAlive());
         if (target == null || !target.isAlive() || spitCooldown > 0
                 || distanceToSqr(target) < 9 || distanceToSqr(target) > 400 || !hasLineOfSight(target)) return;
         var direction = target.getEyePosition().subtract(getEyePosition()).normalize();
