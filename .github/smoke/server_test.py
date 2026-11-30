@@ -365,7 +365,22 @@ def main():
     rc.cmd(f'summon orespawn:the_king 0 {Y} 28 {{KingAscended:1b,KingAscensionCharge:499,Tags:["royal_phase"]}}')
     time.sleep(2)
     attack = number(rc.cmd("attribute @e[type=orespawn:the_king,tag=royal_phase,limit=1] minecraft:attack_damage get"))
-    check("Rey definitivo entra en fase de combate", attack == 500, f"daño={attack}")
+    check("Rey definitivo entra en fase de combate", attack == 700, f"daño={attack}")
+    rc.cmd(f'summon orespawn:the_king 0 {Y} 32 {{NoAI:1b,Tags:["royal_normal"]}}')
+    normal = "@e[type=orespawn:the_king,tag=royal_normal,limit=1]"
+    ultimate = "@e[type=orespawn:the_king,tag=royal_phase,limit=1]"
+    before_normal = number(rc.cmd(f"data get entity {normal} Health"))
+    before_ultimate = number(rc.cmd(f"data get entity {ultimate} Health"))
+    rc.cmd(f"damage {normal} 100 minecraft:generic")
+    rc.cmd(f"damage {ultimate} 100 minecraft:generic")
+    after_normal = number(rc.cmd(f"data get entity {normal} Health"))
+    after_ultimate = number(rc.cmd(f"data get entity {ultimate} Health"))
+    normal_loss = before_normal - after_normal if before_normal is not None and after_normal is not None else None
+    ultimate_loss = before_ultimate - after_ultimate if before_ultimate is not None and after_ultimate is not None else None
+    check("Rey definitivo resiste mucho más que el Rey normal",
+          normal_loss is not None and ultimate_loss is not None and normal_loss > 0 and 0 < ultimate_loss < normal_loss / 2,
+          f"pérdida normal={normal_loss}, definitivo={ultimate_loss}")
+    rc.cmd("kill @e[tag=royal_normal]")
     rc.cmd("kill @e[tag=royal_phase]")
     rc.cmd("save-all flush")
     time.sleep(3)
