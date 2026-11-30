@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RRR",
+    "R R",
+    "R R"
+  ],
+  "key": {
+    "R": "orespawn:queen_scale"
+  },
+  "result": {
+    "id": "orespawn:queen_leggings"
+  }
+}

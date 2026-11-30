@@ -47,7 +47,7 @@ Estos relatos son semillas para libros, estructuras y avances futuros. Sus efect
 
 1. Encontrar los fragmentos del huevo seco de The Queen en la generación de minerales; reconstruir el huevo seco y usar agua para obtener su huevo invocador.
 2. Invocar a The Queen mediante su huevo o el bloque invocador y luchar contra ella.
-3. Recoger su botín y el huevo de The Prince; conocer a The Princess que aparece cuando muere la Reina.
+3. Recoger su botín y el huevo de The Prince; fabricar armadura de Reina con las escamas y conocer a The Princess que aparece cuando muere la Reina.
 4. Vincular a cualquiera de los dos herederos con un bloque de diamante. La carne les devuelve salud; una mano vacía alterna entre seguir y esperar.
 
 La derrota de The King también da paso a un Príncipe. Los fragmentos de lore visibles en las descripciones de Royal, las escamas y los huevos sirven como pistas dentro del juego.
