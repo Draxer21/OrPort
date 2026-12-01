@@ -136,9 +136,21 @@ final class TheKing extends FlyingBoss {
          );
    }
 
+   /** noPhysics lets the royal fly through terrain; never let it sink under the surface or into the void. */
+   private void keepAboveGround(ServerLevel level) {
+      int surface = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, getBlockX(), getBlockZ());
+      if (getY() < surface - 8 || getY() < level.getMinY()) {
+         setPos(getX(), surface + 2, getZ());
+         setDeltaMovement(getDeltaMovement().multiply(1, 0, 1));
+      } else if (getY() < surface) {
+         getMoveControl().setWantedPosition(getX(), surface + 8, getZ(), 1.0);
+      }
+   }
+
    @Override
    protected void customServerAiStep(ServerLevel var1) {
       super.customServerAiStep(var1);
+      keepAboveGround(var1);
       if (ascended) {
          updatePhase(var1);
          if (ascensionCharge < 500) {
