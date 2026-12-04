@@ -105,8 +105,8 @@ GIANT = ["big_bertha", "slice", "royal", "attitude_adjuster", "battle_axe", "que
 def giant_weapons(rc):
     """Armas gigantes: existen, se pueden equipar y quedan en soportes de armadura para la captura del cliente."""
     for i, item in enumerate(GIANT):
-        x = -9 + i * 3
-        reply = rc.cmd(f'summon minecraft:armor_stand {x} {Y} 4 {{ShowArms:1b,NoGravity:1b,Invulnerable:1b,Rotation:[180f,0f],Tags:["giant_weapon","giant_{item}"]}}')
+        x = -18 + i * 6
+        reply = rc.cmd(f'summon minecraft:armor_stand {x} {Y} 30 {{ShowArms:1b,NoGravity:1b,Invulnerable:1b,Rotation:[180f,0f],Tags:["giant_weapon","giant_{item}"]}}')
         check(f"soporte para {item}", "Summoned" in reply, reply)
         sel = f"@e[type=armor_stand,tag=giant_{item},limit=1]"
         reply = rc.cmd(f"item replace entity {sel} weapon.mainhand with orespawn:{item}")
@@ -452,6 +452,10 @@ def main():
     healed = number(rc.cmd(f"data get entity {target} Health"))
     check("Reina definitiva regenera salud", initial is not None and healed is not None and healed > initial,
           f"antes={initial}, después={healed}")
+    if not (initial is not None and healed is not None and healed > initial):
+        for key in ("Pos", "Fire", "fall_distance", "HurtTime", "OnGround"):
+            rc.cmd(f"data get entity {target} {key}")
+        rc.cmd(f"execute positioned 0 {Y} 28 run data get entity @e[distance=..20,type=!orespawn:the_queen,sort=nearest,limit=1] id")
     rc.cmd("kill @e[tag=queen_regen]")
     rc.cmd("kill @e[type=orespawn:the_princess]")
     rc.cmd("kill @e[type=item]")
