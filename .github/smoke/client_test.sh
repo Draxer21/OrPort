@@ -20,9 +20,10 @@ import -window root shots/inventario.png || echo "import falló"; ls -la shots
 pkill -f runClient || true; kill $pid 2>/dev/null || true; sleep 5; pkill -f java || true
 grep -E "INVTEST" client.log
 grep -nE "Exception|ERROR" client.log | grep -viE "realms|telemetry|narrator|openal|sound|Couldn't connect" | head -40
-for f in shots/*.png; do [ -e "$f" ] || continue; convert "$f" -quality 80 "/tmp/$(basename "$f" .png).jpg"; echo "IMG $(basename "$f" .png) $(base64 -w0 "/tmp/$(basename "$f" .png).jpg")"; done
 if [ $done_ != 1 ]; then echo "El cliente no completó la prueba"; tail -60 client.log; exit 1; fi
 line=$(grep "INVTEST extra_ocupadas" client.log | tail -1)
 filled=$(echo "$line" | sed -E 's/.*extra_ocupadas=([0-9]+).*/\1/')
 if [ "$filled" -lt 1 ]; then echo "[FALLO] ninguna celda extra recibió objetos"; exit 1; fi
 echo "[OK ] $filled celdas extra con objetos"
+[ -e shots/inventario.png ] && convert shots/inventario.png -crop 900x420+190+150 shots/detalle.png
+for f in shots/*.png; do convert "$f" -resize 800x -quality 70 "/tmp/$(basename "$f" .png).jpg"; echo "IMG $(basename "$f" .png) $(base64 -w0 "/tmp/$(basename "$f" .png).jpg")"; done

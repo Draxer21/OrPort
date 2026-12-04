@@ -9,7 +9,7 @@ Añade columnas extra a ambos lados del inventario del jugador. Las celdas extra
 
 ## Tamaño
 
-`saves/<mundo>/serverconfig/inventario-server.toml` (o `serverconfig/` en un servidor):
+`config/inventario-server.toml` (en la carpeta de Minecraft, o en la del servidor):
 
 ```toml
 columnasPorLado = 3   # 1 a 9
