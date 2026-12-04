@@ -27,6 +27,17 @@ public abstract class ContainerScreenMixin {
     @Inject(method = "<init>(Lnet/minecraft/world/inventory/AbstractContainerMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;II)V",
         at = @At("TAIL"))
     private void inventario$extraCells(AbstractContainerMenu menu, Inventory inventory, Component title, int width, int height, CallbackInfo ci) {
+        inventario$setUp(menu, inventory);
+    }
+
+    /** The short constructor too, in case it doesn't go through the long one (adding twice is prevented by eligible). */
+    @Inject(method = "<init>(Lnet/minecraft/world/inventory/AbstractContainerMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;)V",
+        at = @At("TAIL"))
+    private void inventario$extraCellsShort(AbstractContainerMenu menu, Inventory inventory, Component title, CallbackInfo ci) {
+        inventario$setUp(menu, inventory);
+    }
+
+    private void inventario$setUp(AbstractContainerMenu menu, Inventory inventory) {
         if (Inventario.eligible(menu, inventory))
             Inventario.addSlots(inventory.player, ((MenuAccessor) menu)::inventario$addSlot);
         Panels.arrange(menu.slots, imageWidth);

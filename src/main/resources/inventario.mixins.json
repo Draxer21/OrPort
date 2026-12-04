@@ -5,7 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": ["ContainerMenuMixin", "CreativeSlotPacketMixin", "InventoryMenuMixin", "InventoryMixin", "MenuAccessor",
     "PlayerMixin", "ServerPlayerMixin", "SlotAccessor"],
-  "client": ["ContainerScreenMixin", "CreativeScreenAccessor", "CreativeScreenMixin", "RecipeBookScreenAccessor",
+  "client": ["ContainerScreenAccessor", "ContainerScreenMixin", "CreativeScreenAccessor", "CreativeScreenMixin", "RecipeBookScreenAccessor",
     "RecipeBookScreenMixin", "SlotWrapperAccessor"],
   "injectors": {"defaultRequire": 1}
 }

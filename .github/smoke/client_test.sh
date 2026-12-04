@@ -35,6 +35,9 @@ check "celdas extra con objetos" "$(val extra_ocupadas extra_ocupadas)" 1 ge
 check "libro de recetas abierto" "$(val recetas libro)" true
 check "con el libro solo se ve la columna derecha" "$(val recetas visibles)" $((total / 2))
 check "celdas extra en el cofre" "$(val cofre extra)" $total
+check "mismas ranuras en servidor y cliente" "$(val servidor slots)" "$(val cofre slots)"
+check "objetos de las celdas extra sincronizados en el cofre" "$(val cofre ocupadas)" 1 ge
+check "mayús+clic de celda extra al cofre" "$(val cofre en_cofre)" 1 ge
 check "celdas extra en creativo" "$(val creativo extra)" $total
 check "celdas visibles en creativo" "$(val creativo visibles)" $total
 
