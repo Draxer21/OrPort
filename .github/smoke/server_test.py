@@ -95,7 +95,7 @@ def classic_bosses(rc):
     rc.cmd("kill @e[tag=classic_stat]")
     # Galería para la prueba de cliente: los jefes quedan quietos frente al punto de aparición.
     for i, mob in enumerate(CLASSIC):
-        x, z = -9 + (i % 10) * 2, 8 + (i // 10) * 5
+        x, z = -9 + (i % 10) * 2, 24 + (i // 10) * 5
         rc.cmd(f'summon orespawn:{mob} {x} {Y} {z} {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["classic_gallery"]}}')
 
 
@@ -106,7 +106,7 @@ def giant_weapons(rc):
     """Armas gigantes: existen, se pueden equipar y quedan en soportes de armadura para la captura del cliente."""
     for i, item in enumerate(GIANT):
         x = -18 + i * 6
-        reply = rc.cmd(f'summon minecraft:armor_stand {x} {Y} 30 {{ShowArms:1b,NoGravity:1b,Invulnerable:1b,Rotation:[180f,0f],Tags:["giant_weapon","giant_{item}"]}}')
+        reply = rc.cmd(f'summon minecraft:armor_stand {x} {Y} 12 {{ShowArms:1b,NoGravity:1b,Invulnerable:1b,Rotation:[180f,0f],Tags:["giant_weapon","giant_{item}"]}}')
         check(f"soporte para {item}", "Summoned" in reply, reply)
         sel = f"@e[type=armor_stand,tag=giant_{item},limit=1]"
         reply = rc.cmd(f"item replace entity {sel} weapon.mainhand with orespawn:{item}")
