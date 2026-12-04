@@ -84,7 +84,7 @@ final class ClassicMobs {
     /** Classic armour (MobStats.defense) for the new species. */
     static int armor(String id) {
         return switch (id) {
-            case "hammerhead" -> 20; case "molenoid" -> 12; case "nightmare" -> 18; case "sea_monster" -> 8; case "sea_viper" -> 12;
+            case "hammerhead" -> 20; case "molenoid" -> 12; case "nightmare" -> 12; case "sea_monster" -> 8; case "sea_viper" -> 12;
             case "bomb_omb" -> 2; case "robo_pounder" -> 18; case "robo_gunner" -> 14; case "robo_warrior" -> 18; case "robo_sniper" -> 6;
             case "jeffery" -> 18; case "ender_reaper" -> 8; case "ender_knight" -> 6; case "creeping_horror" -> 2; case "terrible_terror" -> 3;
             case "lurking_terror" -> 5; case "crystal_urchin" -> 4; case "irukandji" -> 0; case "leaf_monster" -> 1; case "crab" -> 18;

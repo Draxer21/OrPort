@@ -63,6 +63,42 @@ def number(reply):
     return float(m.group(1)) if m else None
 
 
+CLASSIC = {  # id: (vida, ataque, armadura, botín característico o None)
+    "hammerhead": (240, 75, 20, "orespawn:experience_catcher"), "molenoid": (200, 18, 12, "orespawn:molenoid_nose"),
+    "sea_monster": (110, 14, 8, "orespawn:sea_monster_scale"), "sea_viper": (160, 22, 12, "orespawn:sea_viper_tongue"),
+    "bomb_omb": (5, 4, 2, None), "robo_pounder": (200, 22, 18, "minecraft:iron_block"), "robo_gunner": (80, 16, 14, "orespawn:laser_ball"),
+    "robo_warrior": (170, 12, 18, "orespawn:ray_gun"), "robo_sniper": (20, 5, 6, "orespawn:laser_ball"), "jeffery": (550, 40, 18, "orespawn:laser_ball"),
+    "ender_reaper": (90, 18, 8, None), "ender_knight": (60, 12, 6, None), "creeping_horror": (10, 3, 2, None),
+    "terrible_terror": (10, 5, 3, None), "lurking_terror": (30, 6, 5, None), "crystal_urchin": (25, 10, 4, None),
+    "irukandji": (1, 20, 0, None), "leaf_monster": (6, 2, 1, None), "crab": (250, 24, 18, "orespawn:raw_crab_meat"),
+    "nightmare": (250, 30, 12, "orespawn:nightmare_scale"),  # escala 1: /summon con NBT no aplica la escala 4 natural
+}
+
+
+def classic_bosses(rc):
+    """Jefes clásicos portados en ClassicMobs: invocación, estadísticas del 1.7.10 y botín característico."""
+    rc.cmd("kill @e[type=item]")
+    rc.cmd(f"fill -8 {Y} 40 40 {Y+12} 70 minecraft:air")
+    for i, (mob, (hp, atk, arm, drop)) in enumerate(CLASSIC.items()):
+        x, z = -6 + (i % 5) * 10, 44 + (i // 5) * 8
+        reply = rc.cmd(f'summon orespawn:{mob} {x} {Y} {z} {{NoAI:1b,Tags:["classic_stat"]}}')
+        check(f"/summon orespawn:{mob}", "Summoned" in reply, reply)
+        sel = f"@e[type=orespawn:{mob},tag=classic_stat,limit=1]"
+        got = [number(rc.cmd(f"attribute {sel} minecraft:{a} get")) for a in ("max_health", "attack_damage", "armor")]
+        check(f"estadísticas clásicas de {mob}", got == [hp, atk, arm], f"{got} esperado {[hp, atk, arm]}")
+        rc.cmd(f"kill {sel}")
+        time.sleep(1.5)
+        if drop:
+            check(f"botín de {mob}: {drop}", count(rc, f'@e[type=item,nbt={{Item:{{id:"{drop}"}}}}]') > 0)
+        rc.cmd("kill @e[type=item]")
+        rc.cmd("kill @e[type=experience_orb]")
+    rc.cmd("kill @e[tag=classic_stat]")
+    # Galería para la prueba de cliente: los jefes quedan quietos frente al punto de aparición.
+    for i, mob in enumerate(CLASSIC):
+        x, z = -9 + (i % 10) * 2, 8 + (i // 10) * 5
+        rc.cmd(f'summon orespawn:{mob} {x} {Y} {z} {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["classic_gallery"]}}')
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -553,6 +589,7 @@ def main():
     rc.cmd('kill @e[tag=jumpy_summon]')
     rc.cmd('kill @e[tag=jumpy_target]')
     rc.cmd('kill @e[type=orespawn:spit_bug]')
+    classic_bosses(rc)
     rc.cmd("save-all flush")
     time.sleep(3)
     rc.cmd("stop")
