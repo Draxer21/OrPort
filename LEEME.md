@@ -119,3 +119,17 @@ Adaptaciones provisionales:
 - **Llegada.** El jugador y la hormiga de vuelta ya no aterrizan sobre troncos ni hojas; con 1 de vida, la hormiga moría al bajar de un árbol retorcido.
 - **Prueba de supervivencia obligatoria.** El servidor solo coloca los hormigueros. Con un jugador al lado, cada hormiguero genera su primera hormiga; se viaja con ella y se regresa con la que aparece al llegar, sin preparar hormigas en el destino. Los comandos de la prueba solo aceleran los ticks aleatorios, inmovilizan a la hormiga elegida, orientan la cámara y, para el regreso, nivelan unos bloques de suelo frente a la hormiga.
 - **Nota.** La hormiga de vuelta aparece donde llega el jugador, pero se mueve: si tardas, puede alejarse unos bloques.
+
+## Jefes clásicos en 0.10.0
+
+Se portan 20 criaturas del JAR 1.7.10 que faltaban. Los modelos y las animaciones se generaron desde las clases `Model*` originales (geometría, pivotes y rotaciones exactos; la animación traduce `render`/`setRotationAngles` instrucción por instrucción). Vida, ataque, armadura y experiencia salen de `MobStats` y de cada constructor; el botín, de `dropFewItems`. Las hitboxes se midieron sobre cada modelo.
+
+- **Danger Dimension:** Creeping Horror, Terrible Terror, Lurking Terror, Nightmare (PitchBlack, escala 4 como en el clásico salvo desde spawner), Leaf Monster y Ender Reaper, con los pesos de `setIslandCreatures`.
+- **Villages:** Bomb-Omb (explota junto a su objetivo), Robo-Pounder, Robo-Gunner, Robo-Warrior, Robo-Sniper y Jeffery. Los cuatro últimos disparan Cargas láser de robot (16 de daño y 1 s de fuego).
+- **Crystal:** Crystal Urchin (incendia 5 s), Crab (escala 0,35 natural, 1 desde huevo) e Irukandji en el agua.
+- **Chaos:** la lista de `setChaosCreatures`, incluidos Hammerhead y Molenoid (excava terreno blando hacia su presa si `mobGriefing` está activo).
+- **Océano y pantano:** Sea Monster y Sea Viper (veneno al 50 %); se secan fuera del agua y se curan dentro.
+- **Objetos de botín nuevos:** Carga láser de robot, Pistola de rayos (dispara cargas del inventario), Ajustador de Actitud (Bertha con el material HAMMY: 82 de daño), carne de cangrejo, escamas y lengua, nariz de Molenoide, Irukandji muerta, fragmento de Cuidador del Zoo, kits de robots, lanzacreepers, atrapaorbes, semilla de árbol de experiencia y repelente de creepers. Los cinco últimos todavía no tienen su función clásica.
+- Las criaturas genéricas ya portadas ahora dan la experiencia del clásico (antes daban 0).
+
+Adaptado: Jeffery no tiene la animación procedural de piernas del clásico; el Robo-Warrior no usa su escudo; Ender Reaper y Ender Knight se teletransportan con la lógica del enderman.
