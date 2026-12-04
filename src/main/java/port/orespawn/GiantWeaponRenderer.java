@@ -36,7 +36,7 @@ public final class GiantWeaponRenderer implements NoDataSpecialModelRenderer {
     static final Map<String, Spec> SPECS = Map.of(
         "bertha", new Spec(ClassicMeshes::WeaponBertha, "bertha", 0.25f, 0, false),
         "slice", new Spec(ClassicMeshes::WeaponSlice, "slice", 0.3f, 0, false),
-        "royal", new Spec(ClassicMeshes::WeaponSlice, "royal", 0.35f, 0, false),
+        "royal", new Spec(ClassicMeshes::WeaponRoyal, "royal", 0.35f, 0, false),
         "hammy", new Spec(ClassicMeshes::WeaponHammy, "hammy", 0.15f, 18, false),
         "battle_axe", new Spec(ClassicMeshes::WeaponBattleAxe, "battle_axe", 0.35f, 8, false),
         "queen_battle_axe", new Spec(ClassicMeshes::WeaponQueenBattleAxe, "queen_battle_axe", 0.35f, 8, false),

@@ -154,3 +154,7 @@ con el tamaño del 1.7.10 (un píxel del modelo = escala clásica en bloques). E
 Recetas clásicas: Slice = Big Bertha + lingote de hierro; Attitude Adjuster = 2 Ultimate Sword + Big Hammer + Green Goo;
 Battle Axe = Ultimate Sword + Ultimate Axe + Green Goo; Queen Scale Battle Axe = 4 escamas de la Reina + 3 lingotes de hierro;
 Chainsaw = Ultimate Axe rodeada de 8 bloques de redstone.
+
+En 0.11.1 Big Bertha, Slice y la Royal Guardian Sword tienen modelos nuevos más detallados (hoja afilada por tramos,
+nervio central, guarda ornamentada, pomo y empuñadura con textura de cuero), conservando colores y tamaño del original.
+La Royal deja de compartir el modelo de Slice.
