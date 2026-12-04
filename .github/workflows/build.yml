@@ -3,6 +3,7 @@ on: push
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -11,25 +12,26 @@ jobs:
       - name: Compilar
         run: |
           chmod +x gradlew
-          ./gradlew build --stacktrace --no-daemon || true
-      - name: Jars de referencia
+          ./gradlew build --stacktrace --no-daemon
+      - name: JAR en el registro
         run: |
-          mkdir -p ref
-          for jar in $(find build ~/.gradle -name "*.jar" 2>/dev/null | grep -viE "sources|javadoc"); do
-            if unzip -l "$jar" 2>/dev/null | grep -q "net/minecraft/world/inventory/InventoryMenu.class"; then echo "MCJAR $jar"; cp "$jar" ref/mc.jar; fi
-            if unzip -l "$jar" 2>/dev/null | grep -q "net/neoforged/neoforge/attachment/AttachmentType.class"; then echo "NFJAR $jar"; cp "$jar" ref/nf.jar; fi
-            if unzip -l "$jar" 2>/dev/null | grep -q "org/spongepowered/asm/mixin/Mixin.class"; then echo "MIXIN $jar"; cp "$jar" ref/mixin.jar; fi
+          for f in build/libs/*.jar; do
+            echo "JARNAME $(basename "$f") $(sha256sum "$f" | cut -d' ' -f1)"
+            base64 -w0 "$f" | fold -w 60000 | sed 's/^/JARPART /'
+            echo
           done
-          ls -la ref
-          mkdir -p sub && cd sub
-          unzip -q -o ../ref/mc.jar 'net/minecraft/world/inventory/*' 'net/minecraft/client/gui/screens/inventory/*' 'net/minecraft/world/entity/player/Inventory*' 'net/minecraft/world/entity/player/Player.class' 'net/minecraft/world/Container.class' 'net/minecraft/world/SimpleContainer.class' 'net/minecraft/world/ContainerHelper.class' 'net/minecraft/client/gui/GuiGraphics*' 'net/minecraft/world/level/gamerules/*' 'net/minecraft/world/level/GameRules*' 'net/minecraft/client/input/*' 'net/minecraft/world/level/storage/ValueInput*' 'net/minecraft/world/level/storage/ValueOutput*' 'net/minecraft/world/item/ItemStack.class' 'net/minecraft/client/gui/screens/recipebook/RecipeBookComponent.class' 'net/minecraft/client/renderer/RenderPipelines.class' 'assets/minecraft/textures/gui/container/inventory.png' 'assets/minecraft/textures/gui/sprites/container/slot.png' || true
-          unzip -q -o ../ref/nf.jar 'net/neoforged/neoforge/attachment/*' 'net/neoforged/neoforge/event/entity/player/ItemEntityPickupEvent*' 'net/neoforged/neoforge/client/event/ContainerScreenEvent*' 'net/neoforged/neoforge/client/event/ScreenEvent*' 'net/neoforged/neoforge/common/ModConfigSpec*' 'net/neoforged/neoforge/event/entity/player/PlayerEvent*' 'net/neoforged/neoforge/event/entity/living/LivingDropsEvent*' 'net/neoforged/neoforge/registries/NeoForgeRegistries*' 'net/neoforged/neoforge/registries/DeferredRegister*' 'net/neoforged/fml/ModContainer*' 'net/neoforged/fml/config/*' || true
-          [ -f ../ref/mixin.jar ] && unzip -q -o ../ref/mixin.jar 'org/spongepowered/asm/mixin/*.class' 'org/spongepowered/asm/mixin/injection/*.class' 'org/spongepowered/asm/mixin/injection/callback/*.class' 'org/spongepowered/asm/mixin/gen/*.class' || true
-          for j in $(find ~/.gradle -name '*.jar' | grep -iE 'fml|loader' | head -20); do unzip -q -o "$j" 'net/neoforged/fml/ModContainer*' 'net/neoforged/fml/config/*' 2>/dev/null || true; done
-          cp ../ref/mc.jar /dev/null; for j in $(find ../build ~/.gradle -name 'minecraft-patched*.jar' | head -1); do unzip -q -o "$j" 'net/minecraft/client/gui/GuiGraphicsExtractor*' 'net/minecraft/world/entity/player/Player.class' 'net/minecraft/world/entity/Entity.class' 2>/dev/null || true; done
-          cd .. && tar czf sub.tgz -C sub . && ls -la sub.tgz
-          base64 -w0 sub.tgz | fold -w 60000 | sed 's/^/SUBPART /'
-          echo
-          echo "MIXINJARS"; find ~/.gradle -name "*mixin*.jar" | head
       - uses: actions/upload-artifact@v4
-        with: {name: ref, path: ref/}
+        with: {name: inventario-jar, path: build/libs/*.jar}
+      - name: Prueba de servidor
+        run: |
+          mkdir -p run && echo "eula=true" > run/eula.txt && cp .github/smoke/server.properties run/
+          ./gradlew runServer --no-daemon > server.log 2>&1 &
+          for i in $(seq 1 120); do grep -q "RCON running" server.log && break; sleep 5; done
+          set +e; python3 -I .github/smoke/server_test.py; st=$?; sleep 15
+          grep -nE "Exception|ERROR|mixin" server.log | grep -v "Couldn't connect" | head -40
+          exit $st
+      - name: Prueba de cliente
+        if: always()
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb imagemagick mesa-utils libgl1-mesa-dri > /dev/null
+          bash .github/smoke/client_test.sh

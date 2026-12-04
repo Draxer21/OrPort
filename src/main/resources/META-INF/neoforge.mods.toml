@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All rights reserved"
+[[mods]]
+modId="inventario"
+version="${file.jarVersion}"
+displayName="Inventario Ampliado"
+description="Añade columnas extra a ambos lados del inventario del jugador, conectadas al inventario principal."
+[[mixins]]
+config="inventario.mixins.json"
+[[dependencies.inventario]]
+modId="neoforge"
+type="required"
+versionRange="[26.2.0.93,26.3)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.inventario]]
+modId="minecraft"
+type="required"
+versionRange="[26.2]"
+ordering="NONE"
+side="BOTH"
