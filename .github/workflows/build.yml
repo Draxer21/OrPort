@@ -21,5 +21,13 @@ jobs:
             if unzip -l "$jar" 2>/dev/null | grep -q "org/spongepowered/asm/mixin/Mixin.class"; then echo "MIXIN $jar"; cp "$jar" ref/mixin.jar; fi
           done
           ls -la ref
+          mkdir -p sub && cd sub
+          unzip -q -o ../ref/mc.jar 'net/minecraft/world/inventory/*' 'net/minecraft/client/gui/screens/inventory/*' 'net/minecraft/world/entity/player/Inventory*' 'net/minecraft/world/entity/player/Player.class' 'net/minecraft/world/Container.class' 'net/minecraft/world/SimpleContainer.class' 'net/minecraft/world/ContainerHelper.class' 'net/minecraft/client/gui/GuiGraphics*' 'net/minecraft/client/input/*' 'net/minecraft/world/level/storage/ValueInput*' 'net/minecraft/world/level/storage/ValueOutput*' 'net/minecraft/world/item/ItemStack.class' 'net/minecraft/client/gui/screens/recipebook/RecipeBookComponent.class' 'net/minecraft/client/renderer/RenderPipelines.class' 'assets/minecraft/textures/gui/container/inventory.png' 'assets/minecraft/textures/gui/sprites/container/slot.png' || true
+          unzip -q -o ../ref/nf.jar 'net/neoforged/neoforge/attachment/*' 'net/neoforged/neoforge/event/entity/player/ItemEntityPickupEvent*' 'net/neoforged/neoforge/client/event/ContainerScreenEvent*' 'net/neoforged/neoforge/client/event/ScreenEvent*' 'net/neoforged/neoforge/common/ModConfigSpec*' 'net/neoforged/neoforge/event/entity/player/PlayerEvent*' 'net/neoforged/neoforge/event/entity/living/LivingDropsEvent*' 'net/neoforged/neoforge/registries/NeoForgeRegistries*' 'net/neoforged/neoforge/registries/DeferredRegister*' || true
+          [ -f ../ref/mixin.jar ] && unzip -q -o ../ref/mixin.jar 'org/spongepowered/asm/mixin/*.class' 'org/spongepowered/asm/mixin/injection/*.class' 'org/spongepowered/asm/mixin/injection/callback/*.class' 'org/spongepowered/asm/mixin/gen/*.class' || true
+          cd .. && tar czf sub.tgz -C sub . && ls -la sub.tgz
+          base64 -w0 sub.tgz | fold -w 60000 | sed 's/^/SUBPART /'
+          echo
+          echo "MIXINJARS"; find ~/.gradle -name "*mixin*.jar" | head
       - uses: actions/upload-artifact@v4
         with: {name: ref, path: ref/}
