@@ -22,7 +22,7 @@ public abstract class CreativeScreenMixin {
     @Inject(method = "selectTab", at = @At("TAIL"))
     private void inventario$arrange(CreativeModeTab tab, CallbackInfo ci) {
         var screen = (AbstractContainerScreen<?>) (Object) this;
-        Panels.arrange(screen.getMenu().slots, screen.getXSize());
+        Panels.arrange(screen.getMenu().slots, screen.getImageWidth());
     }
 
     /** Also clears the flag vanilla keeps for the mouse release, so the held item isn't thrown. */

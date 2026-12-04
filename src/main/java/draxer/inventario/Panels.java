@@ -80,18 +80,18 @@ public final class Panels {
     }
 
     public static boolean inside(AbstractContainerScreen<?> screen, double mouseX, double mouseY) {
-        return inside(screen.getMenu().slots, mouseX - screen.getGuiLeft(), mouseY - screen.getGuiTop());
+        return inside(screen.getMenu().slots, mouseX - screen.getLeftPos(), mouseY - screen.getTopPos());
     }
 
     /** Right edge (relative to leftPos) of whatever this screen draws, counting the right panel. */
     public static int rightEdge(AbstractContainerScreen<?> screen) {
         int[] r = rect(screen.getMenu().slots, Layout.RIGHT);
-        return r == null ? screen.getXSize() : Math.max(screen.getXSize(), r[2]);
+        return r == null ? screen.getImageWidth() : Math.max(screen.getImageWidth(), r[2]);
     }
 
     public static void draw(GuiGraphicsExtractor g, AbstractContainerScreen<?> screen) {
         List<Slot> slots = screen.getMenu().slots;
-        int left = screen.getGuiLeft(), top = screen.getGuiTop();
+        int left = screen.getLeftPos(), top = screen.getTopPos();
         for (int side = 0; side < 2; side++) {
             int[] r = rect(slots, side);
             if (r == null) continue;

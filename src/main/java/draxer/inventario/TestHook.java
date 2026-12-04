@@ -49,12 +49,12 @@ public final class TestHook {
                 int[] n = count(player.inventoryMenu.slots);
                 System.out.println("INVTEST extra_ocupadas=" + n[0] + " extra_total=" + n[1]);
             }
-            case 300 -> { if (mc.screen instanceof InventoryScreen s) ((RecipeBookScreenAccessor) s).inventario$toggleRecipeBook(); }
+            case 300 -> { if (mc.gui.screen() instanceof InventoryScreen s) ((RecipeBookScreenAccessor) s).inventario$toggleRecipeBook(); }
             case 330 -> System.out.println("INVTEST recetas libro=" + Client.recipeBookOpen() + " visibles=" + count(player.inventoryMenu.slots)[2]);
-            case 345 -> { if (mc.screen instanceof InventoryScreen s) ((RecipeBookScreenAccessor) s).inventario$toggleRecipeBook(); }
+            case 345 -> { if (mc.gui.screen() instanceof InventoryScreen s) ((RecipeBookScreenAccessor) s).inventario$toggleRecipeBook(); }
             case 380 -> mc.gui.setScreen(new ContainerScreen(ChestMenu.threeRows(99, player.getInventory()), player.getInventory(), Component.literal("Cofre")));
             case 420 -> {
-                if (mc.screen instanceof AbstractContainerScreen<?> s) {
+                if (mc.gui.screen() instanceof AbstractContainerScreen<?> s) {
                     int[] n = count(s.getMenu().slots);
                     System.out.println("INVTEST cofre slots=" + s.getMenu().slots.size() + " extra=" + n[1] + " ocupadas=" + n[0]);
                 }
@@ -62,12 +62,12 @@ public final class TestHook {
             case 440 -> { mc.gui.setScreen(null); player.connection.sendCommand("gamemode creative"); }
             case 480 -> mc.gui.setScreen(new CreativeModeInventoryScreen(player, player.connection.enabledFeatures(), true));
             case 490 -> {
-                if (mc.screen instanceof CreativeModeInventoryScreen s)
+                if (mc.gui.screen() instanceof CreativeModeInventoryScreen s)
                     for (CreativeModeTab tab : CreativeModeTabs.allTabs())
                         if (tab.getType() == CreativeModeTab.Type.INVENTORY) ((CreativeScreenAccessor) s).inventario$selectTab(tab);
             }
             case 530 -> {
-                if (mc.screen instanceof AbstractContainerScreen<?> s) {
+                if (mc.gui.screen() instanceof AbstractContainerScreen<?> s) {
                     int[] n = count(s.getMenu().slots);
                     System.out.println("INVTEST creativo extra=" + n[1] + " ocupadas=" + n[0] + " visibles=" + n[2]);
                 }

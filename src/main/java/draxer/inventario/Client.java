@@ -20,14 +20,14 @@ public final class Client {
     }
 
     static boolean recipeBookOpen() {
-        return Minecraft.getInstance().screen instanceof AbstractRecipeBookScreen<?> screen
+        return Minecraft.getInstance().gui.screen() instanceof AbstractRecipeBookScreen<?> screen
             && ((RecipeBookScreenAccessor) screen).inventario$recipeBook().isVisible();
     }
 
     /** Potion effects go right after the screen; move them past the right panel (compact, so they fit). */
     @SubscribeEvent public static void effects(ScreenEvent.RenderInventoryMobEffects event) {
         if (!(event.getScreen() instanceof AbstractContainerScreen<?> screen)) return;
-        int shift = Panels.rightEdge(screen) - screen.getXSize();
+        int shift = Panels.rightEdge(screen) - screen.getImageWidth();
         if (shift <= 0 || event.getAvailableSpace() - shift < 32) return;
         event.addHorizontalOffset(shift);
         event.setCompact(true);
