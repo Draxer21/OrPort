@@ -28,7 +28,7 @@ public final class TestHook {
             // 36 main cells + 15 more: the last ones can only land in the extra cells.
             for (int i = 0; i < 51; i++) mc.player.connection.sendCommand("give @s minecraft:" + ITEMS[i % ITEMS.length] + " 64");
         }
-        if (ticks == 200) mc.setScreen(new InventoryScreen(mc.player)); // PENDIENTE
+        if (ticks == 200) mc.gui.setScreen(new InventoryScreen(mc.player));
         if (ticks == 240) {
             int filled = 0, total = 0;
             for (var slot : mc.player.inventoryMenu.slots) {
