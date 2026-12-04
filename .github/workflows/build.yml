@@ -14,6 +14,7 @@ jobs:
           chmod +x gradlew
           ./gradlew build --stacktrace --no-daemon
       - name: Sondeo de API
+        env: {PROBE_GREP: "screen"}
         if: always()
         run: |
           MC=$(find build ~/.gradle -name 'minecraft-patched*.jar' | head -1)
