@@ -40,7 +40,7 @@ public final class GiantWeaponRenderer implements NoDataSpecialModelRenderer {
         "hammy", new Spec(ClassicMeshes::WeaponHammy, "hammy", 0.15f, 18, false),
         "battle_axe", new Spec(ClassicMeshes::WeaponBattleAxe, "battle_axe", 0.35f, 8, false),
         "queen_battle_axe", new Spec(ClassicMeshes::WeaponQueenBattleAxe, "queen_battle_axe", 0.35f, 8, false),
-        "chainsaw", new Spec(ClassicMeshes::WeaponChainsaw, "chainsaw", 0.25f, 6, true));
+        "chainsaw", new Spec(ClassicMeshes::WeaponChainsaw, "chainsaw", 0.25f, 9, true));
 
     static final class WeaponModel extends Model<Unit> {
         WeaponModel(ModelPart root) { super(root, RenderTypes::entityCutout); }

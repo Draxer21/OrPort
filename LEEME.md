@@ -158,3 +158,5 @@ Chainsaw = Ultimate Axe rodeada de 8 bloques de redstone.
 En 0.11.1 Big Bertha, Slice y la Royal Guardian Sword tienen modelos nuevos más detallados (hoja afilada por tramos,
 nervio central, guarda ornamentada, pomo y empuñadura con textura de cuero), conservando colores y tamaño del original.
 La Royal deja de compartir el modelo de Slice.
+En 0.11.2 también se rehicieron Attitude Adjuster (mazo de madera con bandas de hierro), Battle Axe, Queen Scale Battle Axe
+(metal morado con filos rosados y gema) y Motosierra (motor rojo, espada con cadena).
