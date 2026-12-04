@@ -49,9 +49,13 @@ public final class TestHook {
                 int[] n = count(player.inventoryMenu.slots);
                 System.out.println("INVTEST extra_ocupadas=" + n[0] + " extra_total=" + n[1]);
             }
-            case 300 -> { if (mc.gui.screen() instanceof InventoryScreen s) ((RecipeBookScreenAccessor) s).inventario$toggleRecipeBook(); }
+            case 300 -> {
+                // The book remembers whether it is open; reopening the inventory lays the screen out with it open.
+                if (mc.gui.screen() instanceof InventoryScreen s) ((RecipeBookScreenAccessor) s).inventario$recipeBook().toggleVisibility();
+                mc.gui.setScreen(new InventoryScreen(player));
+            }
             case 330 -> System.out.println("INVTEST recetas libro=" + Client.recipeBookOpen() + " visibles=" + count(player.inventoryMenu.slots)[2]);
-            case 345 -> { if (mc.gui.screen() instanceof InventoryScreen s) ((RecipeBookScreenAccessor) s).inventario$toggleRecipeBook(); }
+            case 345 -> { if (mc.gui.screen() instanceof InventoryScreen s) ((RecipeBookScreenAccessor) s).inventario$recipeBook().toggleVisibility(); }
             case 380 -> mc.gui.setScreen(new ContainerScreen(ChestMenu.threeRows(99, player.getInventory()), player.getInventory(), Component.literal("Cofre")));
             case 420 -> {
                 if (mc.gui.screen() instanceof AbstractContainerScreen<?> s) {

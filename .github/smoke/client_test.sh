@@ -29,7 +29,7 @@ grep -nE "Exception|ERROR|Mixin" client.log | grep -viE "realms|telemetry|narrat
 if [ $ok != 1 ]; then echo "El cliente no completó la prueba"; tail -80 client.log; fi
 
 val() { grep "INVTEST $1" client.log | tail -1 | sed -E "s/.* $2=([a-z0-9]+).*/\1/"; }
-check() { if [ "$2" = "$3" ] || { [ "$4" = ge ] && [ "$2" -ge "$3" ] 2>/dev/null; }; then echo "[OK ] $1 ($2)"; else echo "[FALLO] $1: $2, se esperaba $3"; ok=0; fi; }
+check() { if [ "$2" = "$3" ] || { [ "${4:-}" = ge ] && [ "$2" -ge "$3" ] 2>/dev/null; }; then echo "[OK ] $1 ($2)"; else echo "[FALLO] $1: $2, se esperaba $3"; ok=0; fi; }
 cols=$(val columnas columnas); rows=$(val columnas filas); total=$((2 * ${cols:-0} * ${rows:-0}))
 check "celdas extra con objetos" "$(val extra_ocupadas extra_ocupadas)" 1 ge
 check "libro de recetas abierto" "$(val recetas libro)" true
