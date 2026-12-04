@@ -5,7 +5,7 @@ license="All rights reserved"
 modId="inventario"
 version="${file.jarVersion}"
 displayName="Inventario Ampliado"
-description="Añade columnas extra a ambos lados del inventario del jugador, conectadas al inventario principal."
+description="Añade columnas extra a ambos lados del inventario del jugador, conectadas al inventario principal, también con cofres y demás contenedores abiertos."
 [[mixins]]
 config="inventario.mixins.json"
 [[dependencies.inventario]]

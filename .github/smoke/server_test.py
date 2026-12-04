@@ -21,7 +21,7 @@ print(f"[{'OK ' if exists else 'FALLO'}] configuración creada en {path}")
 ok &= exists
 if exists:
     text = open(path).read(); print(text)
-    good = "columnasPorLado = 3" in text and "filas = 3" in text
-    print(f"[{'OK ' if good else 'FALLO'}] valores por defecto 3 columnas x 3 filas"); ok &= good
+    good = "columnasPorLado = 3" in text and "filas = 3" in text and "enContenedores = true" in text
+    print(f"[{'OK ' if good else 'FALLO'}] valores por defecto 3 columnas x 3 filas, también en contenedores"); ok &= good
 print(rcon("save-all flush")); time.sleep(2); print(rcon("stop"))
 sys.exit(0 if ok else 1)

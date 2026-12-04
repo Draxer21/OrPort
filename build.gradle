@@ -2,7 +2,7 @@ plugins {
     id 'java-library'
     id 'net.neoforged.moddev' version '2.0.148'
 }
-version = '0.1.0'
+version = '0.2.0'
 group = 'draxer.inventario'
 base.archivesName = 'inventario-ampliado'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
@@ -18,3 +18,7 @@ neoForge {
     }
     mods { inventario { sourceSet sourceSets.main } }
 }
+
+// Source files are UTF-8 (config comments have accents); the mod list reads the version from the manifest.
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.named('jar') { manifest { attributes('Implementation-Version': project.version) } }

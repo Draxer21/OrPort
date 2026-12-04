@@ -1,6 +1,9 @@
 package draxer.inventario;
 
-import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import draxer.inventario.mixin.RecipeBookScreenAccessor;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -10,12 +13,23 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 @EventBusSubscriber(modid = Inventario.MODID, value = Dist.CLIENT)
 public final class Client {
     private Client() {}
-    private static volatile boolean creative;
 
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
-        // The creative inventory tab would place these cells over the hotbar; hide them there.
-        ExtraSlot.hidden = () -> creative;
+        // An open recipe book sits exactly where the left column goes: hide that column until the book is closed.
+        ExtraSlot.hidden = slot -> slot.side() == Layout.LEFT && recipeBookOpen();
     }
-    @SubscribeEvent public static void opening(ScreenEvent.Opening event) { creative = event.getNewScreen() instanceof CreativeModeInventoryScreen; }
-    @SubscribeEvent public static void closing(ScreenEvent.Closing event) { if (event.getScreen() instanceof CreativeModeInventoryScreen) creative = false; }
+
+    static boolean recipeBookOpen() {
+        return Minecraft.getInstance().screen instanceof AbstractRecipeBookScreen<?> screen
+            && ((RecipeBookScreenAccessor) screen).inventario$recipeBook().isVisible();
+    }
+
+    /** Potion effects go right after the screen; move them past the right panel (compact, so they fit). */
+    @SubscribeEvent public static void effects(ScreenEvent.RenderInventoryMobEffects event) {
+        if (!(event.getScreen() instanceof AbstractContainerScreen<?> screen)) return;
+        int shift = Panels.rightEdge(screen) - screen.getXSize();
+        if (shift <= 0 || event.getAvailableSpace() - shift < 32) return;
+        event.addHorizontalOffset(shift);
+        event.setCompact(true);
+    }
 }

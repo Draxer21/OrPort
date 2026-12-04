@@ -3,7 +3,9 @@
   "minVersion": "0.8",
   "package": "draxer.inventario.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["InventoryMenuMixin", "InventoryMixin", "PlayerMixin"],
-  "client": ["InventoryScreenMixin", "RecipeBookScreenMixin"],
+  "mixins": ["ContainerMenuMixin", "CreativeSlotPacketMixin", "InventoryMenuMixin", "InventoryMixin", "MenuAccessor",
+    "PlayerMixin", "ServerPlayerMixin", "SlotAccessor"],
+  "client": ["ContainerScreenMixin", "CreativeScreenAccessor", "CreativeScreenMixin", "RecipeBookScreenAccessor",
+    "RecipeBookScreenMixin", "SlotWrapperAccessor"],
   "injectors": {"defaultRequire": 1}
 }

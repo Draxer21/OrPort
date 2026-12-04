@@ -1,13 +1,14 @@
 package draxer.inventario;
 
-import java.util.function.BooleanSupplier;
+import java.util.function.Predicate;
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;
 
-/** One extra cell in the player's inventory menu. */
+/** One extra cell. Positions start at 0,0 and are set on the client by {@link Panels#arrange}. */
 public final class ExtraSlot extends Slot {
-    /** Set by the client: true while the creative inventory is open (it would draw these cells over the hotbar). */
-    public static BooleanSupplier hidden = () -> false;
-    public ExtraSlot(Container container, int index, int x, int y) { super(container, index, x, y); }
-    @Override public boolean isActive() { return !hidden.getAsBoolean(); }
+    /** Set by the client: hides the left column while a recipe book covers it. Never set on a dedicated server. */
+    public static Predicate<ExtraSlot> hidden = slot -> false;
+    public ExtraSlot(Container container, int index) { super(container, index, 0, 0); }
+    public int side() { return Layout.sideOf(getContainerSlot()); }
+    @Override public boolean isActive() { return !hidden.test(this); }
 }
