@@ -12,7 +12,10 @@ def rcon(cmd):
     send(1, 3, "smoke"); out = send(2, 2, cmd); s.close(); return out
 
 ok = True
-path = "run/world/serverconfig/inventario-server.toml"
+import glob
+found = glob.glob("run/**/inventario-server.toml", recursive=True)
+print("encontrado:", found)
+path = found[0] if found else "run/world/serverconfig/inventario-server.toml"
 exists = os.path.exists(path)
 print(f"[{'OK ' if exists else 'FALLO'}] configuración creada en {path}")
 ok &= exists

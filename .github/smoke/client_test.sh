@@ -16,7 +16,7 @@ for i in $(seq 1 120); do
   sleep 5
 done
 sleep 3
-import -window root shots/inventario.png 2>/dev/null || true
+import -window root shots/inventario.png || echo "import falló"; ls -la shots
 pkill -f runClient || true; kill $pid 2>/dev/null || true; sleep 5; pkill -f java || true
 grep -E "INVTEST" client.log
 grep -nE "Exception|ERROR" client.log | grep -viE "realms|telemetry|narrator|openal|sound|Couldn't connect" | head -40
