@@ -55,11 +55,20 @@ final class Mobzilla extends FlyingBoss {
       }
    }
 
+   /**
+    * Walks straight at its target instead of pathfinding (a 10x25 box made each node scan ~2,500 blocks and the
+    * melee goal recomputed paths every few ticks); crushTerrain already clears what is in the way.
+    */
+   @Override
+   protected net.minecraft.world.entity.ai.navigation.PathNavigation createNavigation(Level level) {
+      return new DirectFlight.Navigation(this, level, false);
+   }
+
    @Override
    protected void registerGoals() {
       this.goalSelector.addGoal(0, new FloatGoal(this));
       this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.0, true));
-      this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.8));
+      this.goalSelector.addGoal(5, DirectFlight.Wander.walking(this, 0.8, 240, 12));
       this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 64.0F));
       this.targetSelector.addGoal(1, new HurtByTargetGoal(this, new Class[0]));
       this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, true));
@@ -109,14 +118,14 @@ final class Mobzilla extends FlyingBoss {
             var1.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 1.0, this.getZ(), 20, 5.0, 0.5, 5.0, 0.05);
          }
 
-         if (var3 > 144.0 && var3 < 4096.0 && this.fireCooldown == 0 && this.hasLineOfSight(var2)) {
+         if (var3 > 144.0 && var3 < 4096.0 && this.fireCooldown == 0 && !tooManyShots(9) && this.hasLineOfSight(var2)) {
             Vec3 var9 = var2.getEyePosition().subtract(this.getEyePosition()).normalize();
 
             for (int var10 = -1; var10 <= 1; var10++) {
                Vec3 var11 = var9.yRot(var10 * 0.12F);
                LargeFireball var8 = new LargeFireball(var1, this, var11, 2);
                var8.setPos(this.getEyePosition().add(var11.scale(5.0)));
-               var1.addFreshEntity(var8);
+               if (var1.addFreshEntity(var8)) trackShot(var8);
             }
 
             this.fireCooldown = 85;
@@ -143,11 +152,12 @@ final class Mobzilla extends FlyingBoss {
                for (int var6 = -5; var6 <= 5 && var2 < 12; var6++) {
                   BlockPos var7 = var3.offset(var5, var4, var6);
                   BlockState var8 = var1.getBlockState(var7);
+                  float hardness;
                   if (!var8.isAir()
                      && !var8.hasBlockEntity()
                      && var8.getFluidState().isEmpty()
-                     && !(var8.getDestroySpeed(var1, var7) < 0.0F)
-                     && !(var8.getDestroySpeed(var1, var7) > 5.0F)
+                     && (hardness = var8.getDestroySpeed(var1, var7)) >= 0.0F
+                     && hardness <= 5.0F
                      && var1.mayInteract(this, var7)
                      && var1.destroyBlock(var7, false, this)) {
                      var2++;

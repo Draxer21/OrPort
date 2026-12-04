@@ -205,7 +205,7 @@ public final class Creatures {
         SPECIES.forEach((id,data)->event.put(data.type.get(), Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, data.health).add(Attributes.MOVEMENT_SPEED, data.speed)
             .add(Attributes.ARMOR, defaultArmor(id))
-            .add(Attributes.FOLLOW_RANGE, switch(id){case "jeffery", "hammerhead", "nightmare" -> 40; case "robo_sniper" -> 40; case "robo_gunner", "robo_warrior", "robo_pounder" -> 24; case "mobzilla" -> 96; case "the_king", "the_queen" -> 128; case "scorpion" -> 8; case "emperor_scorpion" -> 24; case "kraken" -> 46; default -> 16;})
+            .add(Attributes.FOLLOW_RANGE, switch(id){case "jeffery", "hammerhead" -> 32; case "nightmare" -> 40; case "robo_sniper" -> 40; case "robo_gunner", "robo_warrior", "robo_pounder" -> 24; case "mobzilla" -> 96; case "the_king", "the_queen" -> 128; case "scorpion" -> 8; case "emperor_scorpion" -> 24; case "kraken" -> 46; default -> 16;})
             .add(Attributes.TEMPT_RANGE, 10).add(Attributes.FLYING_SPEED, data.speed).add(Attributes.ATTACK_DAMAGE, data.damage).build()));
     }
     private static String speciesKey(EntityType<?> type) {
@@ -309,11 +309,11 @@ public final class Creatures {
             super.aiStep();
             if (!(level() instanceof net.minecraft.server.level.ServerLevel server)) return;
             if (fireCooldown > 0) fireCooldown--;
-            var target = getTarget();
-            if (target == null || !target.isAlive() || fireCooldown != 0 || !hasLineOfSight(target)) return;
-            var id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
+            var id = species();
             if (!id.equals("mothra") && !id.equals("spyro") && !id.equals("kyuubi") && !id.equals("brutalfly")) return;
-            if (distanceToSqr(target) < 16 || distanceToSqr(target) > 1024) return;
+            var target = getTarget();
+            if (target == null || !target.isAlive() || fireCooldown != 0) return;
+            if (distanceToSqr(target) < 16 || distanceToSqr(target) > 1024 || !hasLineOfSight(target)) return;
             var direction = target.getEyePosition().subtract(getEyePosition()).normalize();
             boolean mothra=id.equals("mothra");
             var difficulty=server.getDifficulty();
@@ -361,7 +361,12 @@ public final class Creatures {
             super.readAdditionalSaveData(input);
             MobConfig.apply(this, false);
         }
-        final String species(){return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();}
+        private String speciesId;
+        /** Registry path of the type, looked up once (it was resolved several times per tick). */
+        final String species(){
+            if (speciesId == null) speciesId = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
+            return speciesId;
+        }
         @Override protected void dropCustomDeathLoot(net.minecraft.server.level.ServerLevel level,net.minecraft.world.damagesource.DamageSource source,boolean recent){
             super.dropCustomDeathLoot(level,source,recent);
             String swarm=switch(species()){case "brutalfly" -> "butterfly";case "mothra" -> "moth";default -> null;};
@@ -371,14 +376,22 @@ public final class Creatures {
             }
         }
         private boolean flies() {
-            String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
+            String id = species();
             return switch (id) {
                 case "nightmare", "terrible_terror", "lurking_terror", "mantis", "bird", "butterfly", "firefly", "mosquito", "dragonfly", "moth", "mothra", "brutalfly", "vortex", "spyro", "gammametroid", "the_prince", "the_prince_teen", "the_prince_adult", "the_princess", "the_princess_teen", "the_princess_adult" -> true;
                 default -> false;
             };
         }
+        /**
+         * Big fliers (2+ blocks wide) never pathfind: DirectFlight.Navigation moves them straight with the
+         * MoveControl. Big walkers (2.5+ wide) keep pathfinding but with half the node budget.
+         */
         @Override protected net.minecraft.world.entity.ai.navigation.PathNavigation createNavigation(Level level) {
-            return flies() ? new net.minecraft.world.entity.ai.navigation.FlyingPathNavigation(this, level) : super.createNavigation(level);
+            if (flies()) return DirectFlight.bigFlier(this) ? new DirectFlight.Navigation(this, level, true)
+                : new net.minecraft.world.entity.ai.navigation.FlyingPathNavigation(this, level);
+            var navigation = super.createNavigation(level);
+            if (DirectFlight.bigWalker(this)) navigation.setMaxVisitedNodesMultiplier(0.5f);
+            return navigation;
         }
 
         @Override protected void registerGoals() {
@@ -399,7 +412,13 @@ public final class Creatures {
                 goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.1, false));
             }
             targetSelector.addGoal(3, new HurtByTargetGoal(this));
-            goalSelector.addGoal(5, flies() ? new WaterAvoidingRandomFlyingGoal(this, 1.0) : new WaterAvoidingRandomStrollGoal(this, 1.0));
+            if (flies() && DirectFlight.bigFlier(this)) goalSelector.addGoal(5, DirectFlight.Wander.flying(this, 1.0, 10, 2, 9));
+            else if (flies()) goalSelector.addGoal(5, new WaterAvoidingRandomFlyingGoal(this, 1.0));
+            else {
+                var stroll = new WaterAvoidingRandomStrollGoal(this, 1.0);
+                if (DirectFlight.bigWalker(this)) stroll.setInterval(240);
+                goalSelector.addGoal(5, stroll);
+            }
             goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8));
             goalSelector.addGoal(7, new RandomLookAroundGoal(this));
         }

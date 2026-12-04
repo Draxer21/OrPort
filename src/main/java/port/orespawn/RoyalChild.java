@@ -68,8 +68,9 @@ final class RoyalChild extends Creatures.Creature {
         }
     }
 
+    /** Teen and adult stages (3+ blocks wide) fly without pathfinding; the small stages keep vanilla flight paths. */
     @Override protected PathNavigation createNavigation(Level level) {
-        return new FlyingPathNavigation(this, level);
+        return DirectFlight.bigFlier(this) ? new DirectFlight.Navigation(this, level, true) : new FlyingPathNavigation(this, level);
     }
 
     @Override public boolean isResting() { return waiting; }
@@ -141,11 +142,11 @@ final class RoyalChild extends Creatures.Creature {
             public boolean canContinueToUse() {
                 return leader != null && leader.isAlive() && leader.level() == level() && !waiting && distanceToSqr(leader) > 6;
             }
-            public void tick() { if (tickCount % 5 == 0) getNavigation().moveTo(leader, 1.25); }
+            public void tick() { if (tickCount % 5 == 0 || getNavigation().isDone()) getNavigation().moveTo(leader, 1.25); }
             public void stop() { leader = null; getNavigation().stop(); }
         });
         goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.0, true));
-        goalSelector.addGoal(5, new WaterAvoidingRandomFlyingGoal(this, .8));
+        goalSelector.addGoal(5, DirectFlight.bigFlier(this) ? DirectFlight.Wander.flying(this, .8, 10, 2, 8) : new WaterAvoidingRandomFlyingGoal(this, .8));
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8));
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
     }

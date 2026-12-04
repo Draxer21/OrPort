@@ -17,6 +17,14 @@ class FlyingBoss extends Creatures.Creature {
         bar = new ServerBossEvent(java.util.UUID.randomUUID(), getDisplayName(), color, BossEvent.BossBarOverlay.PROGRESS);
     }
 
+    /** Projectiles of this boss still in the world (server side), to cap volleys that miss and keep flying. */
+    private final java.util.List<net.minecraft.world.entity.Entity> shots = new java.util.ArrayList<>();
+    protected final void trackShot(net.minecraft.world.entity.Entity shot) { shots.add(shot); }
+    protected final boolean tooManyShots(int max) {
+        shots.removeIf(shot -> !shot.isAlive());
+        return shots.size() >= max;
+    }
+
     @Override protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
         bar.setProgress(getHealth() / getMaxHealth());

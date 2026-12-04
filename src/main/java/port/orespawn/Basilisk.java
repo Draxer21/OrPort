@@ -28,9 +28,11 @@ final class Basilisk extends Creatures.Creature {
         if (random.nextInt(75) == 0) heal(1);
         if (random.nextInt(5) != 0) return;
 
+        // Same choice (nearest visible), but line-of-sight rays only until the first visible one, nearest first.
         var target = level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(24, 7, 24),
-            entity -> !(entity instanceof Basilisk) && canAttack(entity) && hasLineOfSight(entity))
-            .stream().min(Comparator.comparingDouble(entity -> distanceToSqr(entity))).orElse(null);
+            entity -> !(entity instanceof Basilisk) && canAttack(entity))
+            .stream().sorted(Comparator.comparingDouble(entity -> distanceToSqr(entity)))
+            .filter(this::hasLineOfSight).findFirst().orElse(null);
         setTarget(target);
         if (target == null) {
             setAggressive(false);

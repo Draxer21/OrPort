@@ -53,15 +53,15 @@ final class Vortex extends FlyingBoss {
     @Override public int getMaxSpawnClusterSize() { return 1; }
 
     @Override protected PathNavigation createNavigation(Level level) {
-        return new FlyingPathNavigation(this, level);
+        return new DirectFlight.Navigation(this, level, true);
     }
 
     @Override protected void registerGoals() {
-        goalSelector.addGoal(3, new WaterAvoidingRandomFlyingGoal(this, 1));
+        goalSelector.addGoal(3, DirectFlight.Wander.flying(this, 1, 10, 3, 10));
         goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 64));
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
-        targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Mob.class, true,
+        targetSelector.addGoal(3, new DirectFlight.CappedTarget<>(this, Mob.class, 48,
             (mob, level) -> mob != this && !(mob instanceof Vortex)));
     }
 

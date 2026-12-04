@@ -40,7 +40,8 @@ final class JumpyBug extends FlyingBoss {
         if (leapCooldown > 0) leapCooldown--;
         if (summonCooldown > 0) summonCooldown--;
         LivingEntity target = getTarget();
-        if (target == null || !target.isAlive()) {
+        // Looking for prey scans a 59-block box: once a second (spread by entity id), not every tick.
+        if ((target == null || !target.isAlive()) && (tickCount + getId()) % 20 == 0) {
             target = level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(28),
                     e -> e != this && e.isAlive() && !(e instanceof JumpyBug) && !(e instanceof SpitBug))
                 .stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);

@@ -28,9 +28,14 @@ final class Kraken extends FlyingBoss {
         setNoGravity(true);
     }
 
+    /** Moves itself in customServerAiStep; no path search at all. */
+    @Override protected net.minecraft.world.entity.ai.navigation.PathNavigation createNavigation(Level level) {
+        return new DirectFlight.Navigation(this, level, true);
+    }
+
     @Override protected void registerGoals() {
         targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Mob.class, true,
+        targetSelector.addGoal(2, new DirectFlight.CappedTarget<>(this, Mob.class, 46,
             (mob, level) -> !(mob instanceof Kraken || mob instanceof AttackSquid)));
     }
 

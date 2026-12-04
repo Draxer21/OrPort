@@ -113,6 +113,41 @@ def giant_weapons(rc):
         check(f"equipar orespawn:{item}", "Replaced" in reply or "replaced" in reply.lower(), reply)
 
 
+def boss_performance(rc):
+    """Jefes grandes sin pathfinding: vuelan o caminan hacia un objetivo y el servidor mantiene el ritmo."""
+    rc.cmd("kill @e[type=!player]")
+    for rule in ("mobGriefing false", "mob_griefing false"):
+        rc.cmd(f"gamerule {rule}")
+    for x in (40, 50, 60):
+        rc.cmd(f'summon minecraft:cow {x} {Y} -50 {{Tags:["perf_bait"]}}')
+    bosses = {
+        "the_king": '{KingAscended:1b,KingAscensionCharge:500,Tags:["perf_boss"]}',
+        "the_queen": '{Tags:["perf_boss"]}',
+        "mobzilla": '{Tags:["perf_boss"]}',
+        "vortex": '{Tags:["perf_boss"]}',
+        "nightmare": '{Tags:["perf_boss"]}',
+    }
+    start = {}
+    for i, (mob, nbt) in enumerate(bosses.items()):
+        reply = rc.cmd(f"summon orespawn:{mob} {20 + i * 8} {Y + (25 if mob in ('the_king', 'the_queen') else 1)} -20 {nbt}")
+        check(f"rendimiento: invocar {mob}", "Summoned" in reply, reply)
+        start[mob] = rc.cmd(f"data get entity @e[type=orespawn:{mob},tag=perf_boss,limit=1] Pos")
+    time.sleep(20)
+    query = rc.cmd("tick query")
+    m = re.search(r"([0-9]+(?:[.,][0-9]+)?) ?ms", query)
+    mspt = float(m.group(1).replace(",", ".")) if m else None
+    check("rendimiento: tick medio con 5 jefes grandes activos < 50 ms", mspt is not None and mspt < 50, query)
+    for mob in ("the_king", "the_queen", "vortex"):
+        now = rc.cmd(f"data get entity @e[type=orespawn:{mob},tag=perf_boss,limit=1] Pos")
+        check(f"rendimiento: {mob} se mueve sin navegación", now != start[mob], f"{start[mob]} -> {now}")
+    rc.cmd("kill @e[tag=perf_boss]")
+    rc.cmd("kill @e[tag=perf_bait]")
+    rc.cmd("kill @e[type=minecraft:fireball]")
+    rc.cmd("kill @e[type=item]")
+    for rule in ("mobGriefing true", "mob_griefing true"):
+        rc.cmd(f"gamerule {rule}")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -607,6 +642,7 @@ def main():
     rc.cmd('kill @e[tag=jumpy_summon]')
     rc.cmd('kill @e[tag=jumpy_target]')
     rc.cmd('kill @e[type=orespawn:spit_bug]')
+    boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)
     rc.cmd("save-all flush")

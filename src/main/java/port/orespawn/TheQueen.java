@@ -86,21 +86,22 @@ final class TheQueen extends FlyingBoss {
       return ascended ? Math.min(super.healthScale(), getMaxHealth() / ULTIMATE_HEALTH) : super.healthScale();
    }
 
+   /** No pathfinding: the 22x24 box made every path node scan ~12,000 blocks (see DirectFlight). */
    @Override
    protected PathNavigation createNavigation(Level var1) {
-      return new FlyingPathNavigation(this, var1);
+      return new DirectFlight.Navigation(this, var1, true);
    }
 
    @Override
    protected void registerGoals() {
-      this.goalSelector.addGoal(3, new WaterAvoidingRandomFlyingGoal(this, 1.0));
+      this.goalSelector.addGoal(3, DirectFlight.Wander.flying(this, 1.0, 12, 4, 16));
       this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 96.0F));
       this.targetSelector.addGoal(1, new HurtByTargetGoal(this, new Class[0]));
       this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, true));
       this.targetSelector
          .addGoal(
             3,
-            new NearestAttackableTargetGoal(this, Mob.class, true, (var1, var2) -> var1 != this && !(var1 instanceof TheKing) && !(var1 instanceof TheQueen) && !(var1 instanceof Mobzilla) && !(var1 instanceof RoyalChild))
+            new DirectFlight.CappedTarget<>(this, Mob.class, 48, (var1, var2) -> var1 != this && !(var1 instanceof TheKing) && !(var1 instanceof TheQueen) && !(var1 instanceof Mobzilla) && !(var1 instanceof RoyalChild))
          );
    }
 
@@ -167,8 +168,7 @@ final class TheQueen extends FlyingBoss {
          }
 
          if (var3 < 10000.0 && this.volleyCooldown == 0 && this.hasLineOfSight(var2)) {
-            this.fireVolley(var1, var2);
-            this.volleyCooldown = ascended ? (combatPhase == 2 ? 25 : combatPhase == 1 ? 35 : 50)
+            this.volleyCooldown = !this.fireVolley(var1, var2) ? 10 : ascended ? (combatPhase == 2 ? 25 : combatPhase == 1 ? 35 : 50)
                : combatPhase == 2 ? 30 : combatPhase == 1 ? 50 : 75;
          }
       } else {
@@ -179,7 +179,9 @@ final class TheQueen extends FlyingBoss {
       }
    }
 
-   private void fireVolley(ServerLevel var1, LivingEntity var2) {
+   /** Nine fireballs; skipped (retried 10 ticks later) while three volleys are still in the air. */
+   private boolean fireVolley(ServerLevel var1, LivingEntity var2) {
+      if (tooManyShots(27)) return false;
       float var3 = (float)Math.toRadians(this.yBodyRot);
 
       for (int var4 = -1; var4 <= 1; var4++) {
@@ -190,9 +192,10 @@ final class TheQueen extends FlyingBoss {
             LargeFireball var8 = new LargeFireball(var1, this, var7,
                ascended ? (var4 == 0 && var6 == 0 ? 4 : 2) : (var4 == 0 && var6 == 0 ? 3 : 1));
             var8.setPos(var5.add(var7.scale(2.0)));
-            var1.addFreshEntity(var8);
+            if (var1.addFreshEntity(var8)) trackShot(var8);
          }
       }
+      return true;
    }
 
    @Override

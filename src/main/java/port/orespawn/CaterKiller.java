@@ -66,7 +66,11 @@ final class CaterKiller extends FlyingBoss {
                 metamorphose(level);
                 return;
             }
-            if (tickCount % 20 == 0 && nearTree(level)) heal(4);
+            if (tickCount % 20 == 0) {
+                // nearTree reads 567 blocks; remember the answer for 5 seconds.
+                if (treeCheckTick <= tickCount) { nearTreeCache = nearTree(level); treeCheckTick = tickCount + 100; }
+                if (nearTreeCache) heal(4);
+            }
         }
         if (tickCount % 40 == 0 && level.getGameRules().get(GameRules.MOB_GRIEFING)) clearPlant(level);
         if (webCooldown > 0) webCooldown--;
@@ -80,6 +84,9 @@ final class CaterKiller extends FlyingBoss {
         web.shoot(direction.x, direction.y, direction.z, 1.6f, 0);
         if (level.addFreshEntity(web)) webCooldown = 65;
     }
+
+    private boolean nearTreeCache;
+    private int treeCheckTick;
 
     private boolean nearTree(ServerLevel level) {
         BlockPos base = blockPosition();
