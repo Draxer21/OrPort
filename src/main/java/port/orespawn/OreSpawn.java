@@ -18,7 +18,7 @@ public final class OreSpawn {
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("orespawn");
     static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("orespawn");
 
-    public OreSpawn(IEventBus bus) {
+    public OreSpawn(IEventBus bus, net.neoforged.fml.ModContainer container) {
         for (String id : new String[]{"uranium_nugget", "titanium_nugget", "uranium_ingot", "titanium_ingot", "trextooth", "worm_tooth", "worm_food", "moth_scale", "amethyst","ruby","tigerseye"}) ITEMS.registerSimpleItem(id);
         for (String id : new String[]{"uranium_ore", "uranium_block", "titanium_ore", "titanium_block", "amethyst_ore", "amethyst_block","ruby_ore","ruby_block","tigerseye_ore","tigerseye_block"}) {
             ITEMS.registerSimpleBlockItem(BLOCKS.registerSimpleBlock(id,
@@ -71,6 +71,7 @@ public final class OreSpawn {
         Landscape.register(bus);
         CritterCage.register();
         Creatures.register(bus);
+        MobConfig.register(container);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(RoyalChild::onVictimDeath);
         BLOCKS.register(bus);
         ITEMS.register(bus);

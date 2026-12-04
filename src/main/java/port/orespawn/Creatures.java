@@ -116,6 +116,7 @@ public final class Creatures {
         add("crab", 5.0f, 2.15f, 250, 0.55, 24, true, "crab_egg");
         ClassicItems.register();
         ClassicMobs.register(bus);
+        MobConfig.build();
         TYPES.register(bus);
         CreatureSounds.register(bus);
         bus.addListener(Creatures::placements);
@@ -196,10 +197,14 @@ public final class Creatures {
         if (reason == EntitySpawnReason.SPAWNER) return true;
         return pos.getY() >= 50 && level.getEntitiesOfClass(Mantis.class, new net.minecraft.world.phys.AABB(pos).inflate(32, 16, 32)).isEmpty();
     }
+    /** Classic armour (MobStats.defense); the configurable default in orespawn-mobs.toml. */
+    static double defaultArmor(String id) {
+        return ClassicMobs.armor(id) >= 0 ? ClassicMobs.armor(id) : switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra" -> 8; case "brutalfly", "dungeon_beast" -> 6; default -> 0;};
+    }
     private static void attributes(EntityAttributeCreationEvent event) {
         SPECIES.forEach((id,data)->event.put(data.type.get(), Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, data.health).add(Attributes.MOVEMENT_SPEED, data.speed)
-            .add(Attributes.ARMOR, ClassicMobs.armor(id) >= 0 ? ClassicMobs.armor(id) : switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra" -> 8; case "brutalfly", "dungeon_beast" -> 6; default -> 0;})
+            .add(Attributes.ARMOR, defaultArmor(id))
             .add(Attributes.FOLLOW_RANGE, switch(id){case "jeffery", "hammerhead", "nightmare" -> 40; case "robo_sniper" -> 40; case "robo_gunner", "robo_warrior", "robo_pounder" -> 24; case "mobzilla" -> 96; case "the_king", "the_queen" -> 128; case "scorpion" -> 8; case "emperor_scorpion" -> 24; case "kraken" -> 46; default -> 16;})
             .add(Attributes.TEMPT_RANGE, 10).add(Attributes.FLYING_SPEED, data.speed).add(Attributes.ATTACK_DAMAGE, data.damage).build()));
     }
@@ -209,6 +214,7 @@ public final class Creatures {
     public static class Creature extends PathfinderMob {
         public Creature(EntityType<? extends PathfinderMob> type, Level level) { super(type, level);
             // Classic experienceValue (OreSpawn 1.7.10); subclasses with their own value overwrite it.
+            MobConfig.apply(this, true);
             xpReward = switch (speciesKey(type)) { case "red_ant", "termite" -> 1; case "crystal_cow", "redcow", "stinkbug" -> 2; case "baryonyx", "camarasaurus", "dragonfly", "mosquito", "velocityraptor", "beaver", "cassowary" -> 5; case "cryolophosaurus", "cavefisher", "scorpion" -> 10; case "gammametroid" -> 20; case "kyuubi" -> 30; case "spyro" -> 35; case "alosaurus", "pointysaurus", "nastysaurus" -> 40; case "triffid", "the_prince", "the_princess" -> 50; case "alien", "mantis", "mothra", "brutalfly" -> 100; case "trex", "basilisk" -> 150; case "hercules_beetle", "emperor_scorpion" -> 200; case "the_prince_teen" -> 300; case "large_worm" -> 2050; case "the_prince_adult" -> 3000; default -> 0; };
             if (flies()) {
                 moveControl = new net.minecraft.world.entity.ai.control.FlyingMoveControl<>(this, 18, true);
@@ -217,8 +223,8 @@ public final class Creatures {
         }
         /** Vanilla clamps max_health to 1024; preserve classical effective health for larger creatures. */
         protected float healthScale() {
-            Species data = SPECIES.get(species());
-            return data != null && data.health() > getMaxHealth() ? (float)(getMaxHealth() / data.health()) : 1f;
+            double health = MobConfig.health(species()) * getScale();
+            return health > getMaxHealth() ? (float)(getMaxHealth() / health) : 1f;
         }
         @Override public boolean hurtServer(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, float damage) {
             if (!source.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL)
@@ -349,6 +355,11 @@ public final class Creatures {
                 for(var nearby:server.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(8,5,8),e->e!=this && e.isAlive()))
                     nearby.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NAUSEA,300),this);
             super.die(source);
+        }
+        /** Re-apply the configured stats to creatures loaded from disk, keeping their current health. */
+        @Override protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+            super.readAdditionalSaveData(input);
+            MobConfig.apply(this, false);
         }
         final String species(){return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();}
         @Override protected void dropCustomDeathLoot(net.minecraft.server.level.ServerLevel level,net.minecraft.world.damagesource.DamageSource source,boolean recent){

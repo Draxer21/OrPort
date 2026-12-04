@@ -108,7 +108,7 @@ final class ClassicMobs {
 
     static final class ClassicMob extends Creatures.Creature {
         private final Spec spec;
-        private int attackCooldown, specialCooldown = 40, teleportDelay;
+        private int attackCooldown, specialCooldown = 40, teleportDelay, shieldTicks;
 
         ClassicMob(EntityType<? extends PathfinderMob> type, Level level) {
             super(type, level);
@@ -145,17 +145,13 @@ final class ClassicMobs {
         private void applyScale(float scale) {
             var size = getAttribute(Attributes.SCALE);
             if (size != null) size.setBaseValue(scale);
-            boolean nightmare = id().equals("nightmare");
-            setBase(Attributes.MAX_HEALTH, (nightmare ? 250 : 250) * scale);
-            setBase(Attributes.ATTACK_DAMAGE, (nightmare ? 30 : 24) * scale);
-            setBase(Attributes.ARMOR, Math.min(30, (nightmare ? 10 : 16) + 2 * scale));
-            if (nightmare) setBase(Attributes.FLYING_SPEED, 0.2 + 0.1 * scale);
+            MobConfig.apply(this, true);
+            if (id().equals("nightmare")) setBase(Attributes.FLYING_SPEED, 0.2 + 0.1 * scale);
             else setBase(Attributes.MOVEMENT_SPEED, 0.55 * scale);
-            setHealth(getMaxHealth());
         }
         private void setBase(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute, double value) {
             var instance = getAttribute(attribute);
-            if (instance != null) instance.setBaseValue(Math.min(value, attribute.value() instanceof net.minecraft.world.entity.ai.attributes.RangedAttribute r ? r.getMaxValue() : value));
+            if (instance != null) instance.setBaseValue(value);
         }
 
         @Override protected SoundEvent getAmbientSound() {
@@ -211,10 +207,18 @@ final class ClassicMobs {
                 if (hurt && random.nextInt(10) != 0) teleportRandomly();
                 return hurt;
             }
+            if (id().equals("robo_warrior") && !source.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL)) {
+                // Robot4.attackEntityFrom: after a hit the shield stays up for 65 ticks and blocks everything.
+                if (shieldTicks > 0) return false;
+                boolean hurt = super.hurtServer(level, source, damage);
+                if (hurt) { shieldTicks = 65; setAggressive(true); }
+                return hurt;
+            }
             return super.hurtServer(level, source, damage);
         }
 
         @Override public void aiStep() {
+            if (shieldTicks > 0) shieldTicks--;
             super.aiStep();
             if (!(level() instanceof ServerLevel server) || !isAlive()) return;
             if (attackCooldown > 0) attackCooldown--;
