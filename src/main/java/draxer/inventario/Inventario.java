@@ -42,7 +42,7 @@ public final class Inventario {
     public Inventario(IEventBus bus, ModContainer container) {
         ATTACHMENTS.register(bus);
         container.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
-        NeoForge.EVENT_BUS.addListener(Inventario::clone);
+        NeoForge.EVENT_BUS.addListener(Inventario::onClone);
         NeoForge.EVENT_BUS.addListener(Inventario::login);
     }
 
@@ -85,7 +85,7 @@ public final class Inventario {
     }
 
     /** Respawn or dimension change: the new player keeps whatever the old one still had. */
-    private static void clone(PlayerEvent.Clone event) {
+    private static void onClone(PlayerEvent.Clone event) {
         var from = extra(event.getOriginal()); var to = extra(event.getEntity());
         for (int i = 0; i < Layout.SIZE; i++) to.setItem(i, from.getItem(i).copy());
     }

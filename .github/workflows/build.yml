@@ -13,6 +13,11 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew build --stacktrace --no-daemon
+      - name: Sondeo de API
+        if: always()
+        run: |
+          MC=$(find build ~/.gradle -name 'minecraft-patched*.jar' | head -1)
+          for c in $(cat .github/probe.txt 2>/dev/null); do echo "=== $c"; javap -p -cp "$MC" "$c" 2>&1 | grep -v lambda | grep -iE "${PROBE_GREP:-.}" | head -80; done
       - name: JAR en el registro
         run: |
           for f in build/libs/*.jar; do
