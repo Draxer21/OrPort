@@ -1,0 +1,25 @@
+name: build
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '25'}
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compilar
+        run: |
+          chmod +x gradlew
+          ./gradlew build --stacktrace --no-daemon || true
+      - name: Jars de referencia
+        run: |
+          mkdir -p ref
+          for jar in $(find build ~/.gradle -name "*.jar" 2>/dev/null | grep -viE "sources|javadoc"); do
+            if unzip -l "$jar" 2>/dev/null | grep -q "net/minecraft/world/inventory/InventoryMenu.class"; then echo "MCJAR $jar"; cp "$jar" ref/mc.jar; fi
+            if unzip -l "$jar" 2>/dev/null | grep -q "net/neoforged/neoforge/attachment/AttachmentType.class"; then echo "NFJAR $jar"; cp "$jar" ref/nf.jar; fi
+            if unzip -l "$jar" 2>/dev/null | grep -q "org/spongepowered/asm/mixin/Mixin.class"; then echo "MIXIN $jar"; cp "$jar" ref/mixin.jar; fi
+          done
+          ls -la ref
+      - uses: actions/upload-artifact@v4
+        with: {name: ref, path: ref/}
