@@ -133,3 +133,24 @@ Se portan 20 criaturas del JAR 1.7.10 que faltaban. Los modelos y las animacione
 - Las criaturas genéricas ya portadas ahora dan la experiencia del clásico (antes daban 0).
 
 Adaptado: Jeffery no tiene la animación procedural de piernas del clásico; el Robo-Warrior no usa su escudo; Ender Reaper y Ender Knight se teletransportan con la lógica del enderman.
+
+## Configuración de vida, armadura y ataque (0.10.1)
+
+`config/orespawn-mobs.toml` (se crea al iniciar) tiene una sección `creatures.<id>` por criatura con `health`, `armor` y `attack`.
+Los valores por defecto son los del port; los cambios se aplican a las criaturas nuevas y a las que se cargan desde el mundo.
+
+## Armas gigantes (0.11.0)
+
+Modelos 3D en mano generados desde ModelBertha, ModelSlice, ModelHammy, ModelBattleAxe, ModelQueenBattleAxe y ModelChainsaw,
+con el tamaño del 1.7.10 (un píxel del modelo = escala clásica en bloques). En el inventario, el suelo y los marcos se ve el icono plano.
+
+| Arma | Alcance del golpe | Efecto al golpear lejos |
+|---|---|---|
+| Big Bertha, Slice | 9 bloques | 10 s de fuego, empuje fuerte |
+| Royal Guardian Sword (`orespawn:royal`) | 10 bloques | empuje |
+| Attitude Adjuster | 8 bloques | explosión pequeña (respeta mobGriefing) |
+| Battle Axe, Queen Scale Battle Axe, Chainsaw | normal | solo modelo grande; la motosierra suena al blandirla |
+
+Recetas clásicas: Slice = Big Bertha + lingote de hierro; Attitude Adjuster = 2 Ultimate Sword + Big Hammer + Green Goo;
+Battle Axe = Ultimate Sword + Ultimate Axe + Green Goo; Queen Scale Battle Axe = 4 escamas de la Reina + 3 lingotes de hierro;
+Chainsaw = Ultimate Axe rodeada de 8 bloques de redstone.

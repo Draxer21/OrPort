@@ -894,5 +894,13 @@
         "name": "orespawn:entity/classic/little_splat"
       }
     ]
+  },
+  "entity.classic.chainsawshort": {
+    "subtitle": "subtitles.orespawn.entity.classic.chainsawshort",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/chainsawshort"
+      }
+    ]
   }
 }

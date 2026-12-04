@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EIE",
+    "EIE",
+    " I "
+  ],
+  "key": {
+    "E": "orespawn:queen_scale",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "orespawn:queen_battle_axe"
+  }
+}

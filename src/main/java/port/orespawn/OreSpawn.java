@@ -28,7 +28,7 @@ public final class OreSpawn {
             ITEMS.registerSimpleBlockItem(BLOCKS.registerSimpleBlock(id, p -> p.strength(0.5f, 1)));
         }
         for (String part : new String[]{"big_bertha_blade","big_bertha_guard","big_bertha_handle"}) ITEMS.registerSimpleItem(part);
-        ITEMS.registerSimpleItem("big_bertha", p -> p.sword(new ToolMaterial(ToolMaterial.NETHERITE.incorrectBlocksForDrops(),5000,15,96,8,repairTag("ultimate")),3,-3f));
+        GiantWeapons.register();
         ITEMS.registerSimpleItem("crystal_apple", p -> p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(5).saturationModifier(0.85f).build()));
         ITEMS.registerSimpleItem("popcorn", p -> p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(0.4f).build()));
         ITEMS.registerItem("ultimate_bow",BowItem::new,p->p.durability(3000).enchantable(25));
@@ -44,7 +44,6 @@ public final class OreSpawn {
         ITEMS.registerSimpleItem("mobzilla_scale");
         ITEMS.registerSimpleBlockItem(BLOCKS.registerSimpleBlock("mobzilla_scale_block", p -> p.strength(25, 1200).requiresCorrectToolForDrops()));
         armor("mobzilla", 1000, 150, 7, 11, 13, 7);
-        ITEMS.registerItem("royal",RoyalLore.ItemWithLore::new);
         ITEMS.registerItem("royal_chronicle",RoyalChronicle::new,p -> p.stacksTo(1));
         armor("royal", 2000, 200, 8, 12, 14, 8);
         ITEMS.registerItem("queen_scale",RoyalLore.ItemWithLore::new);

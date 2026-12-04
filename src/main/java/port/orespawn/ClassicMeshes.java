@@ -753,4 +753,125 @@ final class ClassicMeshes {
         var p_Lmouth = root.addOrReplaceChild("Lmouth", CubeListBuilder.create().texOffs(0, 19).addBox(-6.0F, 0.0F, -0.5F, 6.0F, 3.0F, 1.0F), PartPose.offsetAndRotation(7.0F, 0.0F, -7.5F, 0.0F, -0.3665191F, 0.0F));
         return LayerDefinition.create(mesh, 256, 512).bakeRoot();
     }
+    static ModelPart WeaponBertha() {
+        var mesh = new MeshDefinition();
+        var root = mesh.getRoot();
+        var p_Grip = root.addOrReplaceChild("Grip", CubeListBuilder.create().texOffs(0, 0).addBox(0.0F, -6.0F, 0.0F, 1.0F, 12.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Blade = root.addOrReplaceChild("Blade", CubeListBuilder.create().texOffs(6, 0).addBox(0.0F, -41.0F, -1.0F, 1.0F, 34.0F, 3.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Handguard2 = root.addOrReplaceChild("Handguard2", CubeListBuilder.create().texOffs(16, 0).addBox(0.0F, -7.0F, -4.0F, 1.0F, 1.0F, 9.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Handguard1 = root.addOrReplaceChild("Handguard1", CubeListBuilder.create().texOffs(18, 12).addBox(-3.0F, -7.0F, 0.0F, 7.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_hg2 = root.addOrReplaceChild("hg2", CubeListBuilder.create().texOffs(0, 15).addBox(0.0F, -8.0F, -5.0F, 1.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_hg4 = root.addOrReplaceChild("hg4", CubeListBuilder.create().texOffs(0, 18).addBox(0.0F, -8.0F, 5.0F, 1.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_hg3 = root.addOrReplaceChild("hg3", CubeListBuilder.create().texOffs(0, 21).addBox(-4.0F, -8.0F, 0.0F, 1.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_hg1 = root.addOrReplaceChild("hg1", CubeListBuilder.create().texOffs(0, 24).addBox(4.0F, -8.0F, 0.0F, 1.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_BaseGrip = root.addOrReplaceChild("BaseGrip", CubeListBuilder.create().texOffs(0, 39).addBox(-1.0F, 5.0F, -1.0F, 3.0F, 1.0F, 3.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Tip1 = root.addOrReplaceChild("Tip1", CubeListBuilder.create().texOffs(21, 16).addBox(0.0F, -42.0F, -0.5F, 1.0F, 1.0F, 2.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Tip2 = root.addOrReplaceChild("Tip2", CubeListBuilder.create().texOffs(22, 20).addBox(0.0F, -43.0F, 0.0F, 1.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Bottom = root.addOrReplaceChild("Bottom", CubeListBuilder.create().texOffs(0, 45).addBox(0.0F, 6.0F, 0.0F, 1.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        return LayerDefinition.create(mesh, 64, 128).bakeRoot();
+    }
+    static ModelPart WeaponSlice() {
+        var mesh = new MeshDefinition();
+        var root = mesh.getRoot();
+        var p_Grip = root.addOrReplaceChild("Grip", CubeListBuilder.create().texOffs(0, 0).addBox(0.0F, -6.0F, 0.0F, 1.0F, 12.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Blade1 = root.addOrReplaceChild("Blade1", CubeListBuilder.create().texOffs(6, 49).addBox(0.0F, -41.0F, 0.0F, 1.0F, 34.0F, 3.0F), PartPose.offsetAndRotation(0.5F, 0.0F, -2.3F, 0.0F, 0.3490659F, 0.0F));
+        var p_Handguard2 = root.addOrReplaceChild("Handguard2", CubeListBuilder.create().texOffs(16, 0).addBox(0.0F, -7.0F, -4.0F, 1.0F, 1.0F, 9.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Handguard1 = root.addOrReplaceChild("Handguard1", CubeListBuilder.create().texOffs(18, 12).addBox(-3.0F, -7.0F, 0.0F, 7.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_hg2 = root.addOrReplaceChild("hg2", CubeListBuilder.create().texOffs(0, 15).addBox(0.0F, -9.0F, -7.0F, 1.0F, 3.0F, 3.0F), PartPose.offsetAndRotation(0.5F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_hg4 = root.addOrReplaceChild("hg4", CubeListBuilder.create().texOffs(0, 22).addBox(0.0F, -9.0F, 5.0F, 1.0F, 3.0F, 3.0F), PartPose.offsetAndRotation(0.5F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_hg3 = root.addOrReplaceChild("hg3", CubeListBuilder.create().texOffs(0, 29).addBox(-4.0F, -9.0F, 0.0F, 3.0F, 3.0F, 1.0F), PartPose.offsetAndRotation(-2.0F, 0.0F, 0.5F, 0.0F, 0.0F, 0.0F));
+        var p_hg1 = root.addOrReplaceChild("hg1", CubeListBuilder.create().texOffs(0, 34).addBox(4.0F, -9.0F, 0.0F, 3.0F, 3.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.5F, 0.0F, 0.0F, 0.0F));
+        var p_BaseGrip = root.addOrReplaceChild("BaseGrip", CubeListBuilder.create().texOffs(0, 39).addBox(-1.0F, 5.0F, -1.0F, 3.0F, 1.0F, 3.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Bottom = root.addOrReplaceChild("Bottom", CubeListBuilder.create().texOffs(0, 45).addBox(0.0F, 6.0F, 0.0F, 1.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Blade2 = root.addOrReplaceChild("Blade2", CubeListBuilder.create().texOffs(24, 49).addBox(-1.0F, -41.0F, 0.0F, 1.0F, 34.0F, 3.0F), PartPose.offsetAndRotation(0.5F, 0.0F, -2.3F, 0.0F, -0.3490659F, 0.0F));
+        var p_Blade3 = root.addOrReplaceChild("Blade3", CubeListBuilder.create().texOffs(15, 49).addBox(0.0F, -41.0F, 0.0F, 1.0F, 34.0F, 3.0F), PartPose.offsetAndRotation(1.5F, 0.0F, 0.4F, 0.0F, -0.3490659F, 0.0F));
+        var p_Blade4 = root.addOrReplaceChild("Blade4", CubeListBuilder.create().texOffs(33, 49).addBox(0.0F, -41.0F, 0.0F, 1.0F, 34.0F, 3.0F), PartPose.offsetAndRotation(-1.5F, 0.0F, 0.7F, 0.0F, 0.3490659F, 0.0F));
+        var p_Shape1 = root.addOrReplaceChild("Shape1", CubeListBuilder.create().texOffs(6, 0).addBox(0.0F, -6.0F, 0.0F, 1.0F, 6.0F, 3.0F), PartPose.offsetAndRotation(0.5F, -40.0F, -1.0F, 0.0F, 0.0F, 0.0F));
+        return LayerDefinition.create(mesh, 64, 128).bakeRoot();
+    }
+    static ModelPart WeaponHammy() {
+        var mesh = new MeshDefinition();
+        var root = mesh.getRoot();
+        var p_Handle1 = root.addOrReplaceChild("Handle1", CubeListBuilder.create().texOffs(0, 0).addBox(-0.5F, -12.0F, -1.0F, 1.0F, 36.0F, 2.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Handle2 = root.addOrReplaceChild("Handle2", CubeListBuilder.create().texOffs(7, 0).addBox(-0.5F, -12.0F, -1.0F, 1.0F, 36.0F, 2.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 1.047198F, 0.0F));
+        var p_Handle3 = root.addOrReplaceChild("Handle3", CubeListBuilder.create().texOffs(14, 0).addBox(-0.5F, -12.0F, -1.0F, 1.0F, 36.0F, 2.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, -1.047198F, 0.0F));
+        var p_Head1 = root.addOrReplaceChild("Head1", CubeListBuilder.create().texOffs(0, 230).addBox(-20.0F, -22.0F, -7.0F, 40.0F, 6.0F, 14.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Head2 = root.addOrReplaceChild("Head2", CubeListBuilder.create().texOffs(0, 184).addBox(-20.0F, -26.0F, -3.0F, 40.0F, 14.0F, 6.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Head3 = root.addOrReplaceChild("Head3", CubeListBuilder.create().texOffs(0, 161).addBox(-20.0F, -16.5F, 6.4F, 40.0F, 6.0F, 14.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.7853982F, 0.0F, 0.0F));
+        var p_Head4 = root.addOrReplaceChild("Head4", CubeListBuilder.create().texOffs(0, 207).addBox(-20.0F, -16.5F, -20.4F, 40.0F, 6.0F, 14.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.7853982F, 0.0F, 0.0F));
+        var p_Band1 = root.addOrReplaceChild("Band1", CubeListBuilder.create().texOffs(0, 88).addBox(12.0F, -22.5F, -8.0F, 5.0F, 7.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Band2 = root.addOrReplaceChild("Band2", CubeListBuilder.create().texOffs(0, 128).addBox(12.0F, -22.5F, 7.0F, 5.0F, 7.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Band3 = root.addOrReplaceChild("Band3", CubeListBuilder.create().texOffs(0, 98).addBox(12.0F, -17.0F, 5.4F, 5.0F, 7.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.7853982F, 0.0F, 0.0F));
+        var p_Band4 = root.addOrReplaceChild("Band4", CubeListBuilder.create().texOffs(0, 118).addBox(12.0F, -16.9F, -6.4F, 5.0F, 7.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.7853982F, 0.0F, 0.0F));
+        var p_Band5 = root.addOrReplaceChild("Band5", CubeListBuilder.create().texOffs(0, 108).addBox(12.0F, -12.0F, -3.5F, 5.0F, 1.0F, 7.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Band6 = root.addOrReplaceChild("Band6", CubeListBuilder.create().texOffs(0, 79).addBox(12.0F, -16.5F, -21.4F, 5.0F, 6.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.7853982F, 0.0F, 0.0F));
+        var p_Band7 = root.addOrReplaceChild("Band7", CubeListBuilder.create().texOffs(0, 138).addBox(12.0F, -17.0F, 20.4F, 5.0F, 7.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.7853982F, 0.0F, 0.0F));
+        var p_Band8 = root.addOrReplaceChild("Band8", CubeListBuilder.create().texOffs(0, 148).addBox(12.0F, -27.0F, -3.5F, 5.0F, 1.0F, 7.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Point1 = root.addOrReplaceChild("Point1", CubeListBuilder.create().texOffs(28, 130).addBox(-2.5F, -29.5F, -0.5F, 5.0F, 5.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.7853982F));
+        var p_Spike1 = root.addOrReplaceChild("Spike1", CubeListBuilder.create().texOffs(67, 0).addBox(14.0F, -20.0F, -10.0F, 1.0F, 1.0F, 20.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Spike2 = root.addOrReplaceChild("Spike2", CubeListBuilder.create().texOffs(49, 0).addBox(14.0F, -29.0F, 0.0F, 1.0F, 20.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Spike3 = root.addOrReplaceChild("Spike3", CubeListBuilder.create().texOffs(55, 0).addBox(14.0F, -23.5F, 13.0F, 1.0F, 20.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.7853982F, 0.0F, 0.0F));
+        var p_Spike4 = root.addOrReplaceChild("Spike4", CubeListBuilder.create().texOffs(61, 0).addBox(-15.0F, -23.5F, -14.0F, 1.0F, 20.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.7853982F, 0.0F, 0.0F));
+        var p_Band1b = root.addOrReplaceChild("Band1b", CubeListBuilder.create().texOffs(0, 88).addBox(-17.0F, -22.5F, -8.0F, 5.0F, 7.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Band2b = root.addOrReplaceChild("Band2b", CubeListBuilder.create().texOffs(0, 128).addBox(-17.0F, -22.5F, 7.0F, 5.0F, 7.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Band3b = root.addOrReplaceChild("Band3b", CubeListBuilder.create().texOffs(0, 98).addBox(-17.0F, -17.0F, 5.4F, 5.0F, 7.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.7853982F, 0.0F, 0.0F));
+        var p_Band4b = root.addOrReplaceChild("Band4b", CubeListBuilder.create().texOffs(0, 118).addBox(-17.0F, -16.9F, -6.4F, 5.0F, 7.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.7853982F, 0.0F, 0.0F));
+        var p_Band5b = root.addOrReplaceChild("Band5b", CubeListBuilder.create().texOffs(0, 108).addBox(-17.0F, -12.0F, -3.5F, 5.0F, 1.0F, 7.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Band6b = root.addOrReplaceChild("Band6b", CubeListBuilder.create().texOffs(0, 79).addBox(-17.0F, -16.5F, -21.4F, 5.0F, 6.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.7853982F, 0.0F, 0.0F));
+        var p_Band7b = root.addOrReplaceChild("Band7b", CubeListBuilder.create().texOffs(0, 138).addBox(-17.0F, -17.0F, 20.4F, 5.0F, 7.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.7853982F, 0.0F, 0.0F));
+        var p_Band8b = root.addOrReplaceChild("Band8b", CubeListBuilder.create().texOffs(0, 148).addBox(-17.0F, -27.0F, -3.5F, 5.0F, 1.0F, 7.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Point1b = root.addOrReplaceChild("Point1b", CubeListBuilder.create().texOffs(28, 130).addBox(-29.5F, -2.5F, -0.5F, 5.0F, 5.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.7853982F));
+        var p_Spike2b = root.addOrReplaceChild("Spike2b", CubeListBuilder.create().texOffs(49, 0).addBox(-15.0F, -29.0F, 0.0F, 1.0F, 20.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Spike1b = root.addOrReplaceChild("Spike1b", CubeListBuilder.create().texOffs(67, 0).addBox(-15.0F, -20.0F, -10.0F, 1.0F, 1.0F, 20.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Spike3b = root.addOrReplaceChild("Spike3b", CubeListBuilder.create().texOffs(55, 0).addBox(-15.0F, -23.5F, 13.0F, 1.0F, 20.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.7853982F, 0.0F, 0.0F));
+        var p_Spike4b = root.addOrReplaceChild("Spike4b", CubeListBuilder.create().texOffs(61, 0).addBox(14.0F, -23.5F, -14.0F, 1.0F, 20.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.7853982F, 0.0F, 0.0F));
+        return LayerDefinition.create(mesh, 128, 256).bakeRoot();
+    }
+    static ModelPart WeaponBattleAxe() {
+        var mesh = new MeshDefinition();
+        var root = mesh.getRoot();
+        var p_Handle1 = root.addOrReplaceChild("Handle1", CubeListBuilder.create().texOffs(0, 0).addBox(-7.0F, -0.5F, 0.0F, 31.0F, 2.0F, 1.0F), PartPose.offsetAndRotation(0.0F, -12.0F, 0.0F, 0.0F, 0.0F, 1.570796F));
+        var p_Head1 = root.addOrReplaceChild("Head1", CubeListBuilder.create().texOffs(29, 18).addBox(-2.0F, -4.5F, -0.5F, 3.0F, 4.0F, 2.0F), PartPose.offsetAndRotation(0.0F, -12.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Grip = root.addOrReplaceChild("Grip", CubeListBuilder.create().texOffs(0, 7).addBox(-1.92F, 13.0F, -0.5F, 3.0F, 11.0F, 2.0F), PartPose.offsetAndRotation(0.0F, -12.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Pin = root.addOrReplaceChild("Pin", CubeListBuilder.create().texOffs(38, 11).addBox(-1.0F, -3.0F, -1.0F, 1.0F, 1.0F, 3.0F), PartPose.offsetAndRotation(0.0F, -12.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Top = root.addOrReplaceChild("Top", CubeListBuilder.create().texOffs(24, 11).addBox(-2.0F, -8.0F, -0.5F, 3.0F, 2.0F, 2.0F), PartPose.offsetAndRotation(0.0F, -12.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Blade1 = root.addOrReplaceChild("Blade1", CubeListBuilder.create().texOffs(70, 0).addBox(6.0F, -8.0F, 0.0F, 3.0F, 10.0F, 1.0F), PartPose.offsetAndRotation(0.0F, -12.0F, 0.0F, 0.0F, 0.0F, 0.5061455F));
+        var p_Blade2 = root.addOrReplaceChild("Blade2", CubeListBuilder.create().texOffs(70, 0).addBox(8.5F, -6.9F, 0.0F, 3.0F, 10.0F, 1.0F), PartPose.offsetAndRotation(0.0F, -12.0F, 0.0F, 0.0F, 0.0F, -0.5061455F));
+        var p_Blade3 = root.addOrReplaceChild("Blade3", CubeListBuilder.create().texOffs(0, 0).addBox(-1.5F, -3.0F, 0.0F, 10.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(0.0F, -12.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Blade4 = root.addOrReplaceChild("Blade4", CubeListBuilder.create().texOffs(0, 0).addBox(-1.0F, -2.0F, 0.0F, 7.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(0.0F, -12.0F, 0.0F, 0.0F, 0.0F, 0.5061455F));
+        var p_Blade5 = root.addOrReplaceChild("Blade5", CubeListBuilder.create().texOffs(0, 0).addBox(0.5F, -3.5F, 0.0F, 8.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(0.0F, -12.0F, 0.0F, 0.0F, 0.0F, -0.5061455F));
+        var p_Blade6 = root.addOrReplaceChild("Blade6", CubeListBuilder.create().texOffs(70, 0).addBox(-12.2F, -5.2F, 0.0F, 3.0F, 10.0F, 1.0F), PartPose.offsetAndRotation(0.0F, -13.0F, 0.0F, 0.0F, 0.0F, 0.5061455F));
+        var p_Blade7 = root.addOrReplaceChild("Blade7", CubeListBuilder.create().texOffs(0, 0).addBox(-9.9F, -3.0F, 0.0F, 8.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(0.0F, -12.0F, 0.0F, 0.0F, 0.0F, 0.5061455F));
+        var p_Blade8 = root.addOrReplaceChild("Blade8", CubeListBuilder.create().texOffs(0, 0).addBox(-10.0F, -3.0F, 0.0F, 10.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(0.0F, -12.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Blade9 = root.addOrReplaceChild("Blade9", CubeListBuilder.create().texOffs(70, 0).addBox(-10.0F, -8.5F, 0.0F, 3.0F, 10.0F, 1.0F), PartPose.offsetAndRotation(0.0F, -12.0F, 0.0F, 0.0F, 0.0F, -0.5061455F));
+        var p_Blade10 = root.addOrReplaceChild("Blade10", CubeListBuilder.create().texOffs(0, 0).addBox(-7.0F, -2.5F, 0.0F, 7.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(0.0F, -12.0F, 0.0F, 0.0F, 0.0F, -0.5061455F));
+        return LayerDefinition.create(mesh, 128, 64).bakeRoot();
+    }
+    static ModelPart WeaponQueenBattleAxe() {
+        var mesh = new MeshDefinition();
+        var root = mesh.getRoot();
+        var p_Handle1 = root.addOrReplaceChild("Handle1", CubeListBuilder.create().texOffs(0, 0).addBox(-7.0F, -0.5F, 0.0F, 31.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(-0.5F, -12.0F, 0.0F, 0.0F, 0.0F, 1.570796F));
+        var p_Head1 = root.addOrReplaceChild("Head1", CubeListBuilder.create().texOffs(29, 18).addBox(-2.0F, -4.5F, -0.5F, 3.0F, 4.0F, 2.0F), PartPose.offsetAndRotation(0.0F, -12.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Grip = root.addOrReplaceChild("Grip", CubeListBuilder.create().texOffs(0, 7).addBox(-1.92F, 13.0F, -0.5F, 2.0F, 11.0F, 2.0F), PartPose.offsetAndRotation(0.5F, -12.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Pin = root.addOrReplaceChild("Pin", CubeListBuilder.create().texOffs(38, 11).addBox(-1.0F, -3.0F, -1.0F, 1.0F, 1.0F, 3.0F), PartPose.offsetAndRotation(0.0F, -12.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Blade1 = root.addOrReplaceChild("Blade1", CubeListBuilder.create().texOffs(70, 0).addBox(-10.0F, -2.0F, 0.0F, 20.0F, 4.0F, 1.0F), PartPose.offsetAndRotation(-0.5F, -14.5F, 0.0F, 0.0F, 0.0F, -0.5934119F));
+        var p_Blade2 = root.addOrReplaceChild("Blade2", CubeListBuilder.create().texOffs(70, 0).addBox(-10.0F, -2.0F, 0.0F, 20.0F, 4.0F, 1.0F), PartPose.offsetAndRotation(-0.5F, -14.5F, 0.0F, 0.0F, 0.0F, -0.1919862F));
+        var p_Blade3 = root.addOrReplaceChild("Blade3", CubeListBuilder.create().texOffs(70, 0).addBox(-10.0F, -2.0F, 0.0F, 20.0F, 4.0F, 1.0F), PartPose.offsetAndRotation(-0.5F, -14.5F, 0.0F, 0.0F, 0.0F, 0.2094395F));
+        var p_Blade4 = root.addOrReplaceChild("Blade4", CubeListBuilder.create().texOffs(70, 0).addBox(-10.0F, -2.0F, 0.0F, 20.0F, 4.0F, 1.0F), PartPose.offsetAndRotation(-0.5F, -14.5F, 0.0F, 0.0F, 0.0F, 0.5934119F));
+        var p_Top = root.addOrReplaceChild("Top", CubeListBuilder.create().texOffs(13, 4).addBox(0.0F, 0.0F, 0.0F, 2.0F, 2.0F, 2.0F), PartPose.offsetAndRotation(-1.5F, -21.0F, -0.5F, 0.0F, 0.0F, 0.0F));
+        return LayerDefinition.create(mesh, 128, 64).bakeRoot();
+    }
+    static ModelPart WeaponChainsaw() {
+        var mesh = new MeshDefinition();
+        var root = mesh.getRoot();
+        var p_engine = root.addOrReplaceChild("engine", CubeListBuilder.create().texOffs(0, 19).addBox(-2.0F, -4.0F, -4.0F, 4.0F, 7.0F, 8.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_handle1 = root.addOrReplaceChild("handle1", CubeListBuilder.create().texOffs(49, 0).addBox(0.0F, -3.0F, 3.0F, 1.0F, 1.0F, 5.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.1919862F, 0.0F, 0.0F));
+        var p_handle2 = root.addOrReplaceChild("handle2", CubeListBuilder.create().texOffs(50, 13).addBox(0.0F, 2.0F, 4.0F, 1.0F, 1.0F, 4.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_handle3 = root.addOrReplaceChild("handle3", CubeListBuilder.create().texOffs(52, 7).addBox(0.0F, -2.0F, 7.0F, 1.0F, 4.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.0872665F, 0.0F, 0.0F));
+        var p_muffler = root.addOrReplaceChild("muffler", CubeListBuilder.create().texOffs(14, 0).addBox(-3.0F, 0.0F, 1.0F, 1.0F, 3.0F, 3.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_blade1 = root.addOrReplaceChild("blade1", CubeListBuilder.create().texOffs(0, 35).addBox(0.0F, -2.0F, -28.0F, 1.0F, 4.0F, 24.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_blade2 = root.addOrReplaceChild("blade2", CubeListBuilder.create().texOffs(0, 8).addBox(0.0F, -2.5F, -2.5F, 1.0F, 5.0F, 5.0F), PartPose.offsetAndRotation(0.0F, 0.0F, -28.0F, 0.0F, 0.0F, 0.0F));
+        var p_tooth = root.addOrReplaceChild("tooth", CubeListBuilder.create().texOffs(0, 0).addBox(0.0F, -1.0F, -0.5F, 1.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(0.0F, -2.0F, -5.0F, 0.0F, 0.0F, 0.0F));
+        return LayerDefinition.create(mesh, 64, 64).bakeRoot();
+    }
 }

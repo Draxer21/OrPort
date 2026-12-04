@@ -339,7 +339,7 @@
   "subtitles.orespawn.entity.mobzilla.death": "Mobzilla muere",
   "entity.orespawn.the_king": "El Rey",
   "item.orespawn.the_king_egg": "Huevo del Rey",
-  "item.orespawn.royal": "Royal",
+  "item.orespawn.royal": "Espada del Guardián Real",
   "block.orespawn.king_spawner": "Invocador del Rey",
   "block.orespawn.the_king_ore": "Huevo seco ancestral del Rey",
   "block.orespawn.the_king_part_ore": "Fragmento del huevo seco del Rey",
@@ -514,5 +514,11 @@
   "subtitles.orespawn.entity.classic.leaves_death": "Se esparcen las hojas",
   "subtitles.orespawn.entity.classic.alo_hurt": "Criatura herida",
   "subtitles.orespawn.entity.classic.scorpion_hit": "Criatura herida",
-  "subtitles.orespawn.entity.classic.little_splat": "Aplastón"
+  "subtitles.orespawn.entity.classic.little_splat": "Aplastón",
+  "item.orespawn.slice": "Rebanadora",
+  "item.orespawn.battle_axe": "Hacha de batalla",
+  "item.orespawn.queen_battle_axe": "Hacha de batalla de escamas de la Reina",
+  "item.orespawn.chainsaw": "Motosierra",
+  "tooltip.orespawn.giant_reach": "Alcance: %s bloques",
+  "subtitles.orespawn.entity.classic.chainsawshort": "Motosierra ruge"
 }

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "EIE",
+    "EEE"
+  ],
+  "key": {
+    "E": "minecraft:redstone_block",
+    "I": "orespawn:ultimate_axe"
+  },
+  "result": {
+    "id": "orespawn:chainsaw"
+  }
+}

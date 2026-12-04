@@ -99,6 +99,20 @@ def classic_bosses(rc):
         rc.cmd(f'summon orespawn:{mob} {x} {Y} {z} {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["classic_gallery"]}}')
 
 
+GIANT = ["big_bertha", "slice", "royal", "attitude_adjuster", "battle_axe", "queen_battle_axe", "chainsaw"]
+
+
+def giant_weapons(rc):
+    """Armas gigantes: existen, se pueden equipar y quedan en soportes de armadura para la captura del cliente."""
+    for i, item in enumerate(GIANT):
+        x = -9 + i * 3
+        reply = rc.cmd(f'summon minecraft:armor_stand {x} {Y} 4 {{ShowArms:1b,NoGravity:1b,Invulnerable:1b,Rotation:[180f,0f],Tags:["giant_weapon"]}}')
+        check(f"soporte para {item}", "Summoned" in reply, reply)
+        sel = f"@e[type=armor_stand,tag=giant_weapon,x={x},y={Y},z=4,distance=..0.5,limit=1]"
+        reply = rc.cmd(f"item replace entity {sel} weapon.mainhand with orespawn:{item}")
+        check(f"equipar orespawn:{item}", "Replaced" in reply or "replaced" in reply.lower(), reply)
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -590,6 +604,7 @@ def main():
     rc.cmd('kill @e[tag=jumpy_target]')
     rc.cmd('kill @e[type=orespawn:spit_bug]')
     classic_bosses(rc)
+    giant_weapons(rc)
     rc.cmd("save-all flush")
     time.sleep(3)
     rc.cmd("stop")

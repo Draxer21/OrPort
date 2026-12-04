@@ -1,6 +1,28 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "orespawn:item/royal"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "ground",
+          "fixed",
+          "on_shelf"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "orespawn:item/royal"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "orespawn:item/royal",
+      "model": {
+        "type": "orespawn:giant_weapon",
+        "weapon": "royal"
+      }
+    }
   }
 }

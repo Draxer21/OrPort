@@ -8,7 +8,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.registries.DeferredItem;
 
@@ -22,10 +21,6 @@ final class ClassicItems {
     static void register() {
         // "A Freakin' Ray Gun!" (ItemRayGun): fires Robot Laser Charges from the inventory.
         OreSpawn.ITEMS.registerItem("ray_gun", RayGun::new, p -> p.stacksTo(1).durability(1000));
-        // "Attitude Adjuster" (Bertha with toolHAMMY: harvest 5, 2000 uses, efficiency 15, damage 82, enchantability 100).
-        OreSpawn.ITEMS.registerSimpleItem("attitude_adjuster", p -> p.sword(new ToolMaterial(ToolMaterial.NETHERITE.incorrectBlocksForDrops(),
-            2000, 15, 82, 100, net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
-                net.minecraft.resources.Identifier.fromNamespaceAndPath("orespawn", "repairs_ultimate"))), 3, -3f));
         // "Raw Crab Meat" (ItemPopcorn 4, 0.25).
         OreSpawn.ITEMS.registerSimpleItem("raw_crab_meat", p -> p.food(new net.minecraft.world.food.FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.25f).build()));

@@ -1,0 +1,28 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "ground",
+          "fixed",
+          "on_shelf"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "orespawn:item/chainsaw"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "orespawn:item/chainsaw",
+      "model": {
+        "type": "orespawn:giant_weapon",
+        "weapon": "chainsaw"
+      }
+    }
+  }
+}
