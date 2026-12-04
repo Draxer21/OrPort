@@ -510,5 +510,389 @@
         "stream": true
       }
     ]
+  },
+  "entity.classic.hammerhead_living": {
+    "subtitle": "subtitles.orespawn.entity.classic.hammerhead_living",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/hammerhead_living1"
+      },
+      {
+        "name": "orespawn:entity/classic/hammerhead_living2"
+      }
+    ]
+  },
+  "entity.classic.hammerhead_death": {
+    "subtitle": "subtitles.orespawn.entity.classic.hammerhead_death",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/hammerhead_death"
+      }
+    ]
+  },
+  "entity.classic.molenoid_living": {
+    "subtitle": "subtitles.orespawn.entity.classic.molenoid_living",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/molenoid_living1"
+      },
+      {
+        "name": "orespawn:entity/classic/molenoid_living2"
+      },
+      {
+        "name": "orespawn:entity/classic/molenoid_living3"
+      }
+    ]
+  },
+  "entity.classic.molenoid_hit": {
+    "subtitle": "subtitles.orespawn.entity.classic.molenoid_hit",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/molenoid_hit1"
+      },
+      {
+        "name": "orespawn:entity/classic/molenoid_hit2"
+      },
+      {
+        "name": "orespawn:entity/classic/molenoid_hit3"
+      },
+      {
+        "name": "orespawn:entity/classic/molenoid_hit4"
+      },
+      {
+        "name": "orespawn:entity/classic/molenoid_hit5"
+      },
+      {
+        "name": "orespawn:entity/classic/molenoid_hit6"
+      }
+    ]
+  },
+  "entity.classic.molenoid_death": {
+    "subtitle": "subtitles.orespawn.entity.classic.molenoid_death",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/molenoid_death"
+      }
+    ]
+  },
+  "entity.classic.pitchblack_living": {
+    "subtitle": "subtitles.orespawn.entity.classic.pitchblack_living",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/pitchblack_living"
+      }
+    ]
+  },
+  "entity.classic.pitchblack_hit": {
+    "subtitle": "subtitles.orespawn.entity.classic.pitchblack_hit",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/pitchblack_hit"
+      }
+    ]
+  },
+  "entity.classic.pitchblack_dead": {
+    "subtitle": "subtitles.orespawn.entity.classic.pitchblack_dead",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/pitchblack_dead"
+      }
+    ]
+  },
+  "entity.classic.seamonster_living": {
+    "subtitle": "subtitles.orespawn.entity.classic.seamonster_living",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/seamonster_living1"
+      },
+      {
+        "name": "orespawn:entity/classic/seamonster_living2"
+      }
+    ]
+  },
+  "entity.classic.seamonster_hit": {
+    "subtitle": "subtitles.orespawn.entity.classic.seamonster_hit",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/seamonster_hit"
+      }
+    ]
+  },
+  "entity.classic.seamonster_death": {
+    "subtitle": "subtitles.orespawn.entity.classic.seamonster_death",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/seamonster_death"
+      }
+    ]
+  },
+  "entity.classic.seaviper_living": {
+    "subtitle": "subtitles.orespawn.entity.classic.seaviper_living",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/seaviper_living"
+      }
+    ]
+  },
+  "entity.classic.seaviper_hit": {
+    "subtitle": "subtitles.orespawn.entity.classic.seaviper_hit",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/seaviper_hit1"
+      },
+      {
+        "name": "orespawn:entity/classic/seaviper_hit2"
+      },
+      {
+        "name": "orespawn:entity/classic/seaviper_hit3"
+      }
+    ]
+  },
+  "entity.classic.seaviper_death": {
+    "subtitle": "subtitles.orespawn.entity.classic.seaviper_death",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/seaviper_death"
+      }
+    ]
+  },
+  "entity.classic.kyuubi_living": {
+    "subtitle": "subtitles.orespawn.entity.classic.kyuubi_living",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/kyuubi_living"
+      }
+    ]
+  },
+  "entity.classic.robot1_death": {
+    "subtitle": "subtitles.orespawn.entity.classic.robot1_death",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/robot1_death"
+      }
+    ]
+  },
+  "entity.classic.robot_living": {
+    "subtitle": "subtitles.orespawn.entity.classic.robot_living",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/robot_living1"
+      },
+      {
+        "name": "orespawn:entity/classic/robot_living2"
+      },
+      {
+        "name": "orespawn:entity/classic/robot_living3"
+      },
+      {
+        "name": "orespawn:entity/classic/robot_living4"
+      }
+    ]
+  },
+  "entity.classic.robot_hurt": {
+    "subtitle": "subtitles.orespawn.entity.classic.robot_hurt",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/robot_hurt1"
+      },
+      {
+        "name": "orespawn:entity/classic/robot_hurt2"
+      },
+      {
+        "name": "orespawn:entity/classic/robot_hurt3"
+      },
+      {
+        "name": "orespawn:entity/classic/robot_hurt4"
+      },
+      {
+        "name": "orespawn:entity/classic/robot_hurt5"
+      },
+      {
+        "name": "orespawn:entity/classic/robot_hurt6"
+      },
+      {
+        "name": "orespawn:entity/classic/robot_hurt7"
+      },
+      {
+        "name": "orespawn:entity/classic/robot_hurt8"
+      }
+    ]
+  },
+  "entity.classic.robot_death": {
+    "subtitle": "subtitles.orespawn.entity.classic.robot_death",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/robot_death1"
+      },
+      {
+        "name": "orespawn:entity/classic/robot_death2"
+      },
+      {
+        "name": "orespawn:entity/classic/robot_death3"
+      },
+      {
+        "name": "orespawn:entity/classic/robot_death4"
+      },
+      {
+        "name": "orespawn:entity/classic/robot_death5"
+      }
+    ]
+  },
+  "entity.classic.creepinghorror_living": {
+    "subtitle": "subtitles.orespawn.entity.classic.creepinghorror_living",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/creepinghorror_living"
+      }
+    ]
+  },
+  "entity.classic.creepinghorror_hit": {
+    "subtitle": "subtitles.orespawn.entity.classic.creepinghorror_hit",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/creepinghorror_hit"
+      }
+    ]
+  },
+  "entity.classic.creepinghorror_dead": {
+    "subtitle": "subtitles.orespawn.entity.classic.creepinghorror_dead",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/creepinghorror_dead"
+      }
+    ]
+  },
+  "entity.classic.terribleterror_living": {
+    "subtitle": "subtitles.orespawn.entity.classic.terribleterror_living",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/terribleterror_living"
+      }
+    ]
+  },
+  "entity.classic.terribleterror_hit": {
+    "subtitle": "subtitles.orespawn.entity.classic.terribleterror_hit",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/terribleterror_hit"
+      }
+    ]
+  },
+  "entity.classic.terribleterror_dead": {
+    "subtitle": "subtitles.orespawn.entity.classic.terribleterror_dead",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/terribleterror_dead"
+      }
+    ]
+  },
+  "entity.classic.lurkinghorror_living": {
+    "subtitle": "subtitles.orespawn.entity.classic.lurkinghorror_living",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/lurkinghorror_living"
+      }
+    ]
+  },
+  "entity.classic.lurkinghorror_hit": {
+    "subtitle": "subtitles.orespawn.entity.classic.lurkinghorror_hit",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/lurkinghorror_hit"
+      }
+    ]
+  },
+  "entity.classic.lurkinghorror_dead": {
+    "subtitle": "subtitles.orespawn.entity.classic.lurkinghorror_dead",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/lurkinghorror_dead"
+      }
+    ]
+  },
+  "entity.classic.glasshit": {
+    "subtitle": "subtitles.orespawn.entity.classic.glasshit",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/glasshit1"
+      },
+      {
+        "name": "orespawn:entity/classic/glasshit2"
+      },
+      {
+        "name": "orespawn:entity/classic/glasshit3"
+      },
+      {
+        "name": "orespawn:entity/classic/glasshit4"
+      },
+      {
+        "name": "orespawn:entity/classic/glasshit5"
+      }
+    ]
+  },
+  "entity.classic.glassdead": {
+    "subtitle": "subtitles.orespawn.entity.classic.glassdead",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/glassdead1"
+      },
+      {
+        "name": "orespawn:entity/classic/glassdead2"
+      }
+    ]
+  },
+  "entity.classic.ratdead": {
+    "subtitle": "subtitles.orespawn.entity.classic.ratdead",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/ratdead1"
+      },
+      {
+        "name": "orespawn:entity/classic/ratdead2"
+      },
+      {
+        "name": "orespawn:entity/classic/ratdead3"
+      }
+    ]
+  },
+  "entity.classic.leaves_hit": {
+    "subtitle": "subtitles.orespawn.entity.classic.leaves_hit",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/leaves_hit"
+      }
+    ]
+  },
+  "entity.classic.leaves_death": {
+    "subtitle": "subtitles.orespawn.entity.classic.leaves_death",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/leaves_death"
+      }
+    ]
+  },
+  "entity.classic.alo_hurt": {
+    "subtitle": "subtitles.orespawn.entity.classic.alo_hurt",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/alo_hurt"
+      }
+    ]
+  },
+  "entity.classic.scorpion_hit": {
+    "subtitle": "subtitles.orespawn.entity.classic.scorpion_hit",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/scorpion_hit"
+      }
+    ]
+  },
+  "entity.classic.little_splat": {
+    "subtitle": "subtitles.orespawn.entity.classic.little_splat",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/little_splat"
+      }
+    ]
   }
 }

@@ -32,6 +32,10 @@ public final class Creatures {
         EntityType.Builder.<AcidShot>of(AcidShot::new, MobCategory.MISC).sized(0.25f,0.25f)
             .clientTrackingRange(5).build(ResourceKey.create(Registries.ENTITY_TYPE,key)));
 
+    static final DeferredHolder<EntityType<?>,EntityType<ClassicMobs.LaserBall>> LASER_BALL = TYPES.register("laser_ball", key ->
+        EntityType.Builder.<ClassicMobs.LaserBall>of(ClassicMobs.LaserBall::new, MobCategory.MISC).sized(0.25f,0.25f)
+            .clientTrackingRange(8).build(ResourceKey.create(Registries.ENTITY_TYPE,key)));
+
     static void register(IEventBus bus) {
         add("alosaurus", 1.9f, 3.6f, 50, 0.35, 18.0, true, "alosaurus_egg");
         add("trex", 2.0f, 4.2f, 160, 0.38, 22.0, true, "trex_egg");
@@ -89,13 +93,36 @@ public final class Creatures {
         add("the_princess", 0.75f, 1.25f, 400, 0.32, 10, false, "the_princess_egg");
         add("the_princess_teen", 1.4f, 2.2f, 1200, 0.34, 35, false, null);
         add("the_princess_adult", 2.6f, 4.0f, 2400, 0.36, 75, false, null);
+        // Classic bosses and mini-bosses (ClassicMobs): hitboxes measured from each classic model.
+        add("hammerhead", 4.8f, 4.6f, 240, 0.35, 75, true, "hammerhead_egg");
+        add("molenoid", 3.95f, 1.45f, 200, 0.35, 18, true, "molenoid_egg");
+        add("nightmare", 2.7f, 2.55f, 250, 0.2, 30, true, "nightmare_egg");
+        add("sea_monster", 1.35f, 3.0f, 110, 0.55, 14, true, "sea_monster_egg");
+        add("sea_viper", 1.5f, 1.6f, 160, 0.75, 22, true, "sea_viper_egg");
+        add("bomb_omb", 0.5f, 0.7f, 5, 0.2, 4, true, "bomb_omb_egg");
+        add("robo_pounder", 2.6f, 6.1f, 200, 0.3, 22, true, "robo_pounder_egg");
+        add("robo_gunner", 1.5f, 4.3f, 80, 0.35, 16, true, "robo_gunner_egg");
+        add("robo_warrior", 1.6f, 3.1f, 170, 0.34, 12, true, "robo_warrior_egg");
+        add("robo_sniper", 1.0f, 1.65f, 20, 0.3, 5, true, "robo_sniper_egg");
+        add("jeffery", 3.0f, 10.1f, 550, 0.55, 40, true, "jeffery_egg");
+        add("ender_reaper", 1.1f, 3.35f, 90, 0.37, 18, true, "ender_reaper_egg");
+        add("ender_knight", 0.5f, 3.25f, 60, 0.32, 12, true, "ender_knight_egg");
+        add("creeping_horror", 0.35f, 0.45f, 10, 0.25, 3, true, "creeping_horror_egg");
+        add("terrible_terror", 0.4f, 0.7f, 10, 0.3, 5, true, "terrible_terror_egg");
+        add("lurking_terror", 1.05f, 1.4f, 30, 0.25, 6, true, "lurking_terror_egg");
+        add("crystal_urchin", 1.35f, 2.1f, 25, 0.3, 10, true, "crystal_urchin_egg");
+        add("irukandji", 0.25f, 0.3f, 1, 0.15, 20, true, "irukandji_egg");
+        add("leaf_monster", 2.5f, 2.95f, 6, 0.25, 2, true, "leaf_monster_egg");
+        add("crab", 5.0f, 2.15f, 250, 0.55, 24, true, "crab_egg");
+        ClassicItems.register();
+        ClassicMobs.register(bus);
         TYPES.register(bus);
         CreatureSounds.register(bus);
         bus.addListener(Creatures::placements);
         bus.addListener(Creatures::attributes);
     }
     private static void add(String id, float width, float height, double health, double speed, double damage, boolean hostile, String egg) {
-        var category = id.equals("attack_squid") ? MobCategory.WATER_CREATURE : hostile ? MobCategory.MONSTER : MobCategory.CREATURE;
+        var category = id.equals("attack_squid") || ClassicMobs.water(id) ? MobCategory.WATER_CREATURE : hostile ? MobCategory.MONSTER : MobCategory.CREATURE;
         EntityType.EntityFactory<Creature> factory=switch(id){
             case "scorpion" -> Scorpion::new;
             case "emperor_scorpion" -> EmperorScorpion::new;
@@ -118,13 +145,17 @@ public final class Creatures {
             case "the_queen" -> TheQueen::new;
             case "the_prince", "the_prince_teen", "the_prince_adult", "the_princess", "the_princess_teen", "the_princess_adult" -> RoyalChild::new;
             case "attack_squid" -> AttackSquid::new;
+            case "hammerhead","molenoid","nightmare","sea_monster","sea_viper","bomb_omb","robo_pounder","robo_gunner","robo_warrior","robo_sniper","jeffery","ender_reaper","ender_knight","creeping_horror","terrible_terror","lurking_terror","crystal_urchin","irukandji","leaf_monster","crab" -> ClassicMobs.ClassicMob::new;
             case "dungeon_beast" -> DungeonBeast::new;
             case "crystal_cow" -> CrystalCow::new;
             case "redcow","baryonyx" -> BreedingCreature::new;
             default -> Companion.supports(id)?Companion::new:Creature::new;
         };
-        var type = TYPES.register(id, key -> EntityType.Builder.<Creature>of(factory, category)
-            .sized(width, height).clientTrackingRange(10).build(ResourceKey.create(Registries.ENTITY_TYPE, key)));
+        var type = TYPES.register(id, key -> {
+            var builder = EntityType.Builder.<Creature>of(factory, category).sized(width, height).clientTrackingRange(id.equals("jeffery") ? 16 : 10);
+            if (ClassicMobs.fireImmune(id)) builder = builder.fireImmune();
+            return builder.build(ResourceKey.create(Registries.ENTITY_TYPE, key));
+        });
         SPECIES.put(id, new Species(type, health, speed, damage));
         if (egg != null) OreSpawn.ITEMS.registerItem(egg,
             id.startsWith("the_") || id.equals("vortex") ? RoyalLore.EggWithLore::new : SpawnEggItem::new, p -> p.spawnEgg(type.get()));
@@ -132,7 +163,7 @@ public final class Creatures {
     private static void placements(net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent event) {
         SPECIES.forEach((id, data) -> event.register(data.type.get(),
             switch (id) {
-                case "attack_squid" -> SpawnPlacementTypes.IN_WATER;
+                case "attack_squid", "sea_monster", "sea_viper", "irukandji" -> SpawnPlacementTypes.IN_WATER;
                 case "dungeon_beast", "kraken", "the_king", "the_queen" -> SpawnPlacementTypes.NO_RESTRICTIONS;
                 default -> SpawnPlacementTypes.ON_GROUND;
             },
@@ -141,6 +172,7 @@ public final class Creatures {
                 case "scorpion" -> Scorpion::canSpawn;
                 case "emperor_scorpion" -> Scorpion::canSpawnEmperor;
                 case "attack_squid" -> AttackSquid::canSpawn;
+                case "sea_monster", "sea_viper", "irukandji" -> ClassicMobs::canSpawnInWater;
                 case "dungeon_beast" -> DungeonBeast::canSpawn;
                 case "mantis" -> Creatures::canSpawnMantis;
                 case "caterkiller" -> CaterKiller::canSpawn;
@@ -167,12 +199,17 @@ public final class Creatures {
     private static void attributes(EntityAttributeCreationEvent event) {
         SPECIES.forEach((id,data)->event.put(data.type.get(), Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, data.health).add(Attributes.MOVEMENT_SPEED, data.speed)
-            .add(Attributes.ARMOR, switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra" -> 8; case "brutalfly", "dungeon_beast" -> 6; default -> 0;})
-            .add(Attributes.FOLLOW_RANGE, switch(id){case "mobzilla" -> 96; case "the_king", "the_queen" -> 128; case "scorpion" -> 8; case "emperor_scorpion" -> 24; case "kraken" -> 46; default -> 16;})
+            .add(Attributes.ARMOR, ClassicMobs.armor(id) >= 0 ? ClassicMobs.armor(id) : switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra" -> 8; case "brutalfly", "dungeon_beast" -> 6; default -> 0;})
+            .add(Attributes.FOLLOW_RANGE, switch(id){case "jeffery", "hammerhead", "nightmare" -> 40; case "robo_sniper" -> 40; case "robo_gunner", "robo_warrior", "robo_pounder" -> 24; case "mobzilla" -> 96; case "the_king", "the_queen" -> 128; case "scorpion" -> 8; case "emperor_scorpion" -> 24; case "kraken" -> 46; default -> 16;})
             .add(Attributes.TEMPT_RANGE, 10).add(Attributes.FLYING_SPEED, data.speed).add(Attributes.ATTACK_DAMAGE, data.damage).build()));
+    }
+    private static String speciesKey(EntityType<?> type) {
+        return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath();
     }
     public static class Creature extends PathfinderMob {
         public Creature(EntityType<? extends PathfinderMob> type, Level level) { super(type, level);
+            // Classic experienceValue (OreSpawn 1.7.10); subclasses with their own value overwrite it.
+            xpReward = switch (speciesKey(type)) { case "red_ant", "termite" -> 1; case "crystal_cow", "redcow", "stinkbug" -> 2; case "baryonyx", "camarasaurus", "dragonfly", "mosquito", "velocityraptor", "beaver", "cassowary" -> 5; case "cryolophosaurus", "cavefisher", "scorpion" -> 10; case "gammametroid" -> 20; case "kyuubi" -> 30; case "spyro" -> 35; case "alosaurus", "pointysaurus", "nastysaurus" -> 40; case "triffid", "the_prince", "the_princess" -> 50; case "alien", "mantis", "mothra", "brutalfly" -> 100; case "trex", "basilisk" -> 150; case "hercules_beetle", "emperor_scorpion" -> 200; case "the_prince_teen" -> 300; case "large_worm" -> 2050; case "the_prince_adult" -> 3000; default -> 0; };
             if (flies()) {
                 moveControl = new net.minecraft.world.entity.ai.control.FlyingMoveControl<>(this, 18, true);
                 setNoGravity(true);
@@ -325,7 +362,7 @@ public final class Creatures {
         private boolean flies() {
             String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
             return switch (id) {
-                case "mantis", "bird", "butterfly", "firefly", "mosquito", "dragonfly", "moth", "mothra", "brutalfly", "vortex", "spyro", "gammametroid", "the_prince", "the_prince_teen", "the_prince_adult", "the_princess", "the_princess_teen", "the_princess_adult" -> true;
+                case "nightmare", "terrible_terror", "lurking_terror", "mantis", "bird", "butterfly", "firefly", "mosquito", "dragonfly", "moth", "mothra", "brutalfly", "vortex", "spyro", "gammametroid", "the_prince", "the_prince_teen", "the_prince_adult", "the_princess", "the_princess_teen", "the_princess_adult" -> true;
                 default -> false;
             };
         }

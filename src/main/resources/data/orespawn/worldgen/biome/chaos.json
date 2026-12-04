@@ -174,6 +174,96 @@
         "weight": 1,
         "minCount": 1,
         "maxCount": 1
+      },
+      {
+        "type": "orespawn:nightmare",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "orespawn:terrible_terror",
+        "weight": 4,
+        "minCount": 2,
+        "maxCount": 6
+      },
+      {
+        "type": "orespawn:bomb_omb",
+        "weight": 5,
+        "minCount": 2,
+        "maxCount": 8
+      },
+      {
+        "type": "orespawn:robo_pounder",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 4
+      },
+      {
+        "type": "orespawn:robo_gunner",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 4
+      },
+      {
+        "type": "orespawn:robo_warrior",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "orespawn:robo_sniper",
+        "weight": 2,
+        "minCount": 3,
+        "maxCount": 5
+      },
+      {
+        "type": "orespawn:creeping_horror",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 5
+      },
+      {
+        "type": "orespawn:crystal_urchin",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 5
+      },
+      {
+        "type": "orespawn:ender_knight",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "orespawn:ender_reaper",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "orespawn:hammerhead",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "orespawn:molenoid",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "orespawn:leaf_monster",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 4
+      },
+      {
+        "type": "orespawn:lurking_terror",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "underground_water_creature": [],

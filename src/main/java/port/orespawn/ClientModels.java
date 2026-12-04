@@ -17,6 +17,7 @@ public final class ClientModels {
         event.registerEntityRenderer(Creatures.SQUID_SHOT.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(Creatures.CATER_WEB.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(Creatures.ACID_SHOT.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(Creatures.LASER_BALL.get(), ThrownItemRenderer::new);
         bind(event,"alosaurus",Shapes::ModelAlosaurus, root -> new AlosaurusPose(root,1.5F,1f),1f);
         bind(event,"trex",Shapes::ModelTRex, root -> new TRexPose(root,1.5F,1f),1f);
         bind(event,"baryonyx",Shapes::ModelBaryonyx, root -> new BaryonyxPose(root,1.5F,1f),1f);
@@ -73,6 +74,26 @@ public final class ClientModels {
         bind(event,"the_princess",PrincessMesh::create,RoyalChildPose::new,1f);
         bind(event,"the_princess_teen",PrincessMesh::create,RoyalChildPose::new,1.65f);
         bind(event,"the_princess_adult",PrincessMesh::create,RoyalChildPose::new,2.7f);
+        bind(event,"hammerhead",ClassicMeshes::ClassicHammerhead, root -> new ClassicHammerheadPose(root,0.33F,1f),2.5f);
+        bind(event,"molenoid",ClassicMeshes::ClassicMolenoid, root -> new ClassicMolenoidPose(root,0.5F,1f),1.0f);
+        bind(event,"nightmare",ClassicMeshes::ClassicPitchBlack, root -> new ClassicPitchBlackPose(root,0.65F,1f),1.0f);
+        bind(event,"sea_monster",ClassicMeshes::ClassicSeaMonster, root -> new ClassicSeaMonsterPose(root,0.5F,1f),1.0f);
+        bind(event,"sea_viper",ClassicMeshes::ClassicSeaViper, root -> new ClassicSeaViperPose(root,0.5F,1f),1.0f);
+        bind(event,"bomb_omb",ClassicMeshes::ClassicRobot1, root -> new ClassicRobot1Pose(root,2.0F,1f),1.0f);
+        bind(event,"robo_pounder",ClassicMeshes::ClassicRobot2, root -> new ClassicRobot2Pose(root,1.0F,1f),1.0f);
+        bind(event,"robo_gunner",ClassicMeshes::ClassicRobot3, root -> new ClassicRobot3Pose(root,1.0F,1f),0.5f);
+        bind(event,"robo_warrior",ClassicMeshes::ClassicRobot4, root -> new ClassicRobot4Pose(root,1.0F,1f),1.0f);
+        bind(event,"robo_sniper",ClassicMeshes::ClassicRobot5, root -> new ClassicRobot5Pose(root,1.0F,1f),1.0f);
+        bind(event,"jeffery",ClassicMeshes::ClassicGiantRobot, root -> new ClassicGiantRobotPose(root,0.25F,1f),1.0f);
+        bind(event,"ender_reaper",ClassicMeshes::ClassicEnderReaper, root -> new ClassicEnderReaperPose(root,0.23F,1f),1.0f);
+        bind(event,"ender_knight",ClassicMeshes::ClassicEnderKnight, root -> new ClassicEnderKnightPose(root,0.21F,1f),1.0f);
+        bind(event,"creeping_horror",ClassicMeshes::ClassicCreepingHorror, root -> new ClassicCreepingHorrorPose(root,1.0F,1f),0.75f);
+        bind(event,"terrible_terror",ClassicMeshes::ClassicTerribleTerror, root -> new ClassicTerribleTerrorPose(root,1.0F,1f),0.75f);
+        bind(event,"lurking_terror",ClassicMeshes::ClassicLurkingTerror, root -> new ClassicLurkingTerrorPose(root,1.0F,1f),0.85f);
+        bind(event,"crystal_urchin",ClassicMeshes::ClassicUrchin, root -> new ClassicUrchinPose(root,1.0F,1f),1.25f);
+        bind(event,"irukandji",ClassicMeshes::ClassicIrukandji, root -> new ClassicIrukandjiPose(root,1.0F,1f),0.25f);
+        bind(event,"leaf_monster",ClassicMeshes::ClassicLeafMonster, root -> new ClassicLeafMonsterPose(root,1.0F,1f),1.0f);
+        bind(event,"crab",ClassicMeshes::ClassicCrab, root -> new ClassicCrabPose(root,1.0F,1f),1.0f);
     }
     private static void bind(EntityRenderersEvent.RegisterRenderers event,String id,Supplier<ModelPart> mesh,java.util.function.Function<ModelPart,EntityModel<LivingEntityRenderState>> model,float scale){
         String[] names=switch(id){
@@ -130,6 +151,7 @@ public final class ClientModels {
             case "the_prince_adult" -> new String[]{"the_king.png"};
             case "the_princess" -> new String[]{"the_princess.png"};
             case "the_princess_teen", "the_princess_adult" -> new String[]{"the_princess.png"};
+            case "hammerhead", "molenoid", "nightmare", "sea_monster", "sea_viper", "bomb_omb", "robo_pounder", "robo_gunner", "robo_warrior", "robo_sniper", "jeffery", "ender_reaper", "ender_knight", "creeping_horror", "terrible_terror", "lurking_terror", "crystal_urchin", "irukandji", "leaf_monster", "crab" -> new String[]{id + ".png"};
             default -> throw new IllegalArgumentException(id);
         };
         Identifier[] skins=java.util.Arrays.stream(names).map(n -> Identifier.fromNamespaceAndPath("orespawn","textures/entity/"+n)).toArray(Identifier[]::new);
