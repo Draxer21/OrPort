@@ -74,7 +74,7 @@ final class GiantWeapons {
             if (hand == InteractionHand.MAIN_HAND && entity instanceof Player player && player.level() instanceof ServerLevel level) {
                 if (stack.is(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("orespawn", "chainsaw"))))
                     level.playSound(null, player.getX(), player.getY(), player.getZ(), ClassicMobs.sound("chainsawshort"), SoundSource.PLAYERS,
-                        1, level.random.nextFloat() * 0.2f + 0.9f);
+                        1, level.getRandom().nextFloat() * 0.2f + 0.9f);
                 if (hit != Hit.NONE && player.getAttackStrengthScale(0.5f) > 0.9f) bigSwing(level, player, stack);
             }
             return super.onEntitySwing(stack, entity, hand);
