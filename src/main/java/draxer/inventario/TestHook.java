@@ -20,7 +20,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 /**
  * Automatic check used only by the CI client test (JVM flag -Dinventario.test=true). Each INVTEST line is followed by
- * a screenshot in client_test.sh: inventory overflowing into the extra cells (with potion effects), the same with the
+ * a screenshot in client_test.sh (taken up to ~3 s later, so each stage stays on screen for 100 ticks): inventory overflowing into the extra cells (with potion effects), the same with the
  * recipe book open, a chest screen, and the creative inventory tab.
  */
 @EventBusSubscriber(modid = Inventario.MODID, value = Dist.CLIENT)
@@ -49,34 +49,33 @@ public final class TestHook {
                 int[] n = count(player.inventoryMenu.slots);
                 System.out.println("INVTEST extra_ocupadas=" + n[0] + " extra_total=" + n[1]);
             }
-            case 300 -> {
+            case 340 -> {
                 // The book remembers whether it is open; reopening the inventory lays the screen out with it open.
                 if (mc.gui.screen() instanceof InventoryScreen s) ((RecipeBookScreenAccessor) s).inventario$recipeBook().toggleVisibility();
                 mc.gui.setScreen(new InventoryScreen(player));
             }
-            case 330 -> System.out.println("INVTEST recetas libro=" + Client.recipeBookOpen() + " visibles=" + count(player.inventoryMenu.slots)[2]);
-            case 345 -> { if (mc.gui.screen() instanceof InventoryScreen s) ((RecipeBookScreenAccessor) s).inventario$recipeBook().toggleVisibility(); }
-            case 380 -> mc.gui.setScreen(new ContainerScreen(ChestMenu.threeRows(99, player.getInventory()), player.getInventory(), Component.literal("Cofre")));
-            case 420 -> {
+            case 380 -> System.out.println("INVTEST recetas libro=" + Client.recipeBookOpen() + " visibles=" + count(player.inventoryMenu.slots)[2]);
+            case 480 -> mc.gui.setScreen(new ContainerScreen(ChestMenu.threeRows(99, player.getInventory()), player.getInventory(), Component.literal("Cofre")));
+            case 520 -> {
                 if (mc.gui.screen() instanceof AbstractContainerScreen<?> s) {
                     int[] n = count(s.getMenu().slots);
                     System.out.println("INVTEST cofre slots=" + s.getMenu().slots.size() + " extra=" + n[1] + " ocupadas=" + n[0]);
                 }
             }
-            case 440 -> { mc.gui.setScreen(null); player.connection.sendCommand("gamemode creative"); }
-            case 480 -> mc.gui.setScreen(new CreativeModeInventoryScreen(player, player.connection.enabledFeatures(), true));
-            case 490 -> {
+            case 620 -> { mc.gui.setScreen(null); player.connection.sendCommand("gamemode creative"); }
+            case 660 -> mc.gui.setScreen(new CreativeModeInventoryScreen(player, player.connection.enabledFeatures(), true));
+            case 670 -> {
                 if (mc.gui.screen() instanceof CreativeModeInventoryScreen s)
                     for (CreativeModeTab tab : CreativeModeTabs.allTabs())
                         if (tab.getType() == CreativeModeTab.Type.INVENTORY) ((CreativeScreenAccessor) s).inventario$selectTab(tab);
             }
-            case 530 -> {
+            case 710 -> {
                 if (mc.gui.screen() instanceof AbstractContainerScreen<?> s) {
                     int[] n = count(s.getMenu().slots);
                     System.out.println("INVTEST creativo extra=" + n[1] + " ocupadas=" + n[0] + " visibles=" + n[2]);
                 }
             }
-            case 570 -> System.out.println("INVTEST fin");
+            case 810 -> System.out.println("INVTEST fin");
             default -> {}
         }
     }
