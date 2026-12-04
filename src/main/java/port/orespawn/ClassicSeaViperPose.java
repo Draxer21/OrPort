@@ -115,12 +115,12 @@ final class ClassicSeaViperPose extends CreaturePose {
                 ForkRight.xRot = (0.087F + r9);
                 r9 = ((cos(((age * 1.5F) * this.wingspeed)) * 3.1415927F) * 0.05F);
                 rt594 = r9;
-                ForkRight.z = ForkRight.getInitialPose().z + 16F * rt594;
+                ForkRight.z = ForkRight.getInitialPose().z() + 16F * rt594;
                 rt598 = rt594;
-                ForkLeft.z = ForkLeft.getInitialPose().z + 16F * rt598;
+                ForkLeft.z = ForkLeft.getInitialPose().z() + 16F * rt598;
                 rt602 = rt598;
-                MiddleTounge.z = MiddleTounge.getInitialPose().z + 16F * rt602;
-                ToungBase.z = ToungBase.getInitialPose().z + 16F * rt602;
+                MiddleTounge.z = MiddleTounge.getInitialPose().z() + 16F * rt602;
+                ToungBase.z = ToungBase.getInitialPose().z() + 16F * rt602;
                 pc = 779; continue;
             case 612:
                 r9 = ((cos(((age * 0.2F) * this.wingspeed)) * 3.1415927F) * 0.02F);
@@ -132,12 +132,12 @@ final class ClassicSeaViperPose extends CreaturePose {
                 ForkRight.xRot = (0.087F + r9);
                 r9 = ((cos(((age * 0.5F) * this.wingspeed)) * 3.1415927F) * 0.05F);
                 rt764 = r9;
-                ForkRight.z = ForkRight.getInitialPose().z + 16F * rt764;
+                ForkRight.z = ForkRight.getInitialPose().z() + 16F * rt764;
                 rt768 = rt764;
-                ForkLeft.z = ForkLeft.getInitialPose().z + 16F * rt768;
+                ForkLeft.z = ForkLeft.getInitialPose().z() + 16F * rt768;
                 rt772 = rt768;
-                MiddleTounge.z = MiddleTounge.getInitialPose().z + 16F * rt772;
-                ToungBase.z = ToungBase.getInitialPose().z + 16F * rt772;
+                MiddleTounge.z = MiddleTounge.getInitialPose().z() + 16F * rt772;
+                ToungBase.z = ToungBase.getInitialPose().z() + 16F * rt772;
             case 779:
                 r9 = (((float)Math.toRadians(((double)yaw))) * 0.5F);
                 rt810 = r9;
