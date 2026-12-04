@@ -106,9 +106,9 @@ def giant_weapons(rc):
     """Armas gigantes: existen, se pueden equipar y quedan en soportes de armadura para la captura del cliente."""
     for i, item in enumerate(GIANT):
         x = -9 + i * 3
-        reply = rc.cmd(f'summon minecraft:armor_stand {x} {Y} 4 {{ShowArms:1b,NoGravity:1b,Invulnerable:1b,Rotation:[180f,0f],Tags:["giant_weapon"]}}')
+        reply = rc.cmd(f'summon minecraft:armor_stand {x} {Y} 4 {{ShowArms:1b,NoGravity:1b,Invulnerable:1b,Rotation:[180f,0f],Tags:["giant_weapon","giant_{item}"]}}')
         check(f"soporte para {item}", "Summoned" in reply, reply)
-        sel = f"@e[type=armor_stand,tag=giant_weapon,x={x},y={Y},z=4,distance=..0.5,limit=1]"
+        sel = f"@e[type=armor_stand,tag=giant_{item},limit=1]"
         reply = rc.cmd(f"item replace entity {sel} weapon.mainhand with orespawn:{item}")
         check(f"equipar orespawn:{item}", "Replaced" in reply or "replaced" in reply.lower(), reply)
 
