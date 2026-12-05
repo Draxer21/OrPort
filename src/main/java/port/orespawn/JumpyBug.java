@@ -17,6 +17,14 @@ import net.minecraft.world.phys.AABB;
 final class JumpyBug extends FlyingBoss {
     private int leapCooldown = 45;
     private int summonCooldown = 100;
+    private boolean leaping;
+
+    /** Prey for the bug swarm: no creative/spectator players, armor stands or fellow bugs. */
+    static boolean isPrey(Mob hunter, LivingEntity e) {
+        return e != hunter && e.isAlive() && e.attackable()
+            && EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(e)
+            && !(e instanceof JumpyBug) && !(e instanceof SpitBug) && hunter.canAttack(e);
+    }
 
     JumpyBug(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level, BossEvent.BossBarColor.GREEN);
@@ -39,11 +47,19 @@ final class JumpyBug extends FlyingBoss {
         if (tickCount % 150 == 0 && getHealth() < getMaxHealth()) heal(1);
         if (leapCooldown > 0) leapCooldown--;
         if (summonCooldown > 0) summonCooldown--;
+        // A ~9 block leap would otherwise cost the bug ~6 HP of fall damage on every landing.
+        if (leaping) {
+            resetFallDistance();
+            if (onGround() && getDeltaMovement().y <= 0) leaping = false;
+        }
         LivingEntity target = getTarget();
-        // Looking for prey scans a 59-block box: once a second (spread by entity id), not every tick.
-        if ((target == null || !target.isAlive()) && (tickCount + getId()) % 20 == 0) {
-            target = level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(28),
-                    e -> e != this && e.isAlive() && !(e instanceof JumpyBug) && !(e instanceof SpitBug))
+        if (target != null && !isPrey(this, target)) {
+            setTarget(null);
+            target = null;
+        }
+        // Looking for prey scans a 59-block box: every 10 ticks, spread by entity id so a swarm doesn't search together.
+        if (target == null && (tickCount + getId()) % 10 == 0) {
+            target = level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(28), e -> isPrey(this, e))
                 .stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
             if (target != null) setTarget(target);
         }
@@ -52,6 +68,7 @@ final class JumpyBug extends FlyingBoss {
         if (leapCooldown == 0 && onGround() && distanceToSqr(target) > 16 && distanceToSqr(target) < 400) {
             var horizontal = target.position().subtract(position()).multiply(1, 0, 1).normalize();
             setDeltaMovement(horizontal.x * .55, 1.25, horizontal.z * .55);
+            leaping = true;
             leapCooldown = 55 + random.nextInt(35);
         }
         if (summonCooldown != 0 || distanceToSqr(target) > 625) return;

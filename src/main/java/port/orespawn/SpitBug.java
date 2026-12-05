@@ -22,9 +22,12 @@ final class SpitBug extends Creatures.Creature {
         if (tickCount % 150 == 0 && getHealth() < getMaxHealth()) heal(1);
         if (spitCooldown > 0) spitCooldown--;
         LivingEntity target = getTarget();
-        if ((target == null || !target.isAlive()) && tickCount % 20 == 0) {
-            target = level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(20),
-                    e -> e != this && e.isAlive() && !(e instanceof JumpyBug) && !(e instanceof SpitBug))
+        if (target != null && !JumpyBug.isPrey(this, target)) {
+            setTarget(null);
+            target = null;
+        }
+        if (target == null && tickCount % 20 == 0) {
+            target = level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(20), e -> JumpyBug.isPrey(this, e))
                 .stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
             if (target != null) setTarget(target);
         }

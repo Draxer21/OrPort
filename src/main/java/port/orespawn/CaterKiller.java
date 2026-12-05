@@ -71,6 +71,9 @@ final class CaterKiller extends FlyingBoss {
                 if (treeCheckTick <= tickCount) { nearTreeCache = nearTree(level); treeCheckTick = tickCount + 100; }
                 if (nearTreeCache) heal(4);
             }
+        } else {
+            // Fully healed: the next wound starts a fresh 2400-tick countdown.
+            woundedTicks = 0;
         }
         if (tickCount % 40 == 0 && level.getGameRules().get(GameRules.MOB_GRIEFING)) clearPlant(level);
         if (webCooldown > 0) webCooldown--;
