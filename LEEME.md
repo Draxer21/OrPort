@@ -160,3 +160,12 @@ nervio central, guarda ornamentada, pomo y empuñadura con textura de cuero), co
 La Royal deja de compartir el modelo de Slice.
 En 0.11.2 también se rehicieron Attitude Adjuster (mazo de madera con bandas de hierro), Battle Axe, Queen Scale Battle Axe
 (metal morado con filos rosados y gema) y Motosierra (motor rojo, espada con cadena).
+
+## Jaulas (0.12.0)
+
+Como en el 1.7.10, clic derecho lanza la jaula (también apuntando a una criatura). Una jaula vacía que golpea una criatura
+se cierra 8 de cada 10 veces (humo, chispas rojas y un estallido agudo) y, si la criatura cabe en una jaula, la atrapa con su
+segunda probabilidad clásica (p. ej. Mothra 6/10, Caterkiller 3/10, Kraken 5/100). Cae la jaula llena; si falla, cae la vacía.
+Una jaula llena se abre usándola sobre un bloque o lanzándola, y deja una jaula vacía.
+Hay 78 jaulas: las 32 anteriores, 24 criaturas de OreSpawn ya portadas y 22 de vanilla de la lista clásica. Se dejó fuera
+al dragón del End (capturarlo rompería la pelea del End). Las mascotas domesticadas no se pueden enjaular.

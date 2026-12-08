@@ -257,6 +257,23 @@ def main():
     check("jaula vacía captura escorpión", caught >= 1, f"capturas={caught}/12")
     rc.cmd("kill @e[type=!player]")
 
+    #    jaulas nuevas de la lista clásica: capturan criaturas de OreSpawn y vanilla, y la llena las libera
+    for n, mob in enumerate(("orespawn:crab", "minecraft:villager", "minecraft:sheep")):
+        for i in range(8):
+            x, z = -60 + i * 4, -60 + n * 5
+            rc.cmd(f"summon {mob} {x} {Y} {z} {{NoAI:1b}}")
+            rc.cmd(f"summon orespawn:thrown_critter_cage {x} {Y + 4} {z} "
+                   f"{{Item:{{id:\"orespawn:empty_cage\",count:1}},Motion:[0.0,-1.0,0.0]}}")
+    time.sleep(3)
+    for cage in ("crab_cage", "villager_cage", "sheep_cage"):
+        got = count(rc, f"@e[type=item,nbt={{Item:{{id:\"orespawn:{cage}\"}}}}]")
+        check(f"jaula vacía captura ({cage})", got >= 1, f"capturas={got}/8")
+    rc.cmd("kill @e[type=!player]")
+    rc.cmd(f"summon orespawn:thrown_critter_cage 20 {Y + 6} -60 {{Item:{{id:\"orespawn:villager_cage\",count:1}},Motion:[0.0,-1.0,0.0]}}")
+    time.sleep(3)
+    check("jaula con aldeano lo libera", count(rc, f"@e[type=minecraft:villager,x=20,y={Y},z=-60,distance=..8]") >= 1)
+    rc.cmd("kill @e[type=!player]")
+
     # 7. IA (informativo): el común caza una vaca; el emperador invoca escorpiones
     rc.cmd(f"summon orespawn:scorpion 0 {Y} 0")
     rc.cmd(f"summon minecraft:cow 2 {Y} 0 {{NoAI:1b,Tags:[\"prey\"]}}")
