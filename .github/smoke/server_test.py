@@ -173,21 +173,24 @@ def common_tags(rc):
 def armor_limits(rc):
     """Sets jefe por encima de los topes vanilla: 42 de armadura con la Real y reducción de daño hasta 86 % / 85 %."""
     rc.cmd("kill @e[tag=armor_limit]")
-    prot = '{"minecraft:protection":10}'
-    eq = ",".join(f'{slot}:{{id:"orespawn:royal_{piece}",count:1,components:{{"minecraft:enchantments":{prot}}}}}'
-                  for slot, piece in (("head", "helmet"), ("chest", "chestplate"), ("legs", "leggings"), ("feet", "boots")))
-    rc.cmd(f'summon minecraft:husk 0 {Y} -45 {{NoAI:1b,PersistenceRequired:1b,Tags:["armor_limit"],'
-           f'attributes:[{{id:"minecraft:max_health",base:1000}}],Health:1000f,equipment:{{{eq}}}}}')
+    rc.cmd(f'summon minecraft:husk 0 {Y} -45 {{NoAI:1b,PersistenceRequired:1b,Tags:["armor_limit"]}}')
     husk = "@e[tag=armor_limit,limit=1]"
+    for slot, piece in (("head", "helmet"), ("chest", "chestplate"), ("legs", "leggings"), ("feet", "boots")):
+        reply = rc.cmd(f"item replace entity {husk} armor.{slot} with orespawn:royal_{piece}[minecraft:enchantments={{\"minecraft:protection\":10}}]")
+        if "eplaced" not in reply:
+            print("  equipar:", reply)
+    rc.cmd(f"attribute {husk} minecraft:max_health base set 1000")
+    rc.cmd(f"data merge entity {husk} {{Health:1000f}}")
     armor = number(rc.cmd(f"attribute {husk} minecraft:armor get"))
     check("armadura Real completa pasa el tope de 30", armor == 42, f"armadura={armor}")
-    rc.cmd(f"damage {husk} 100 minecraft:generic")
-    health = number(rc.cmd(f"data get entity {husk} Health"))
-    taken = None if health is None else 1000 - health
+    before = number(rc.cmd(f"data get entity {husk} Health"))
+    reply = rc.cmd(f"damage {husk} 100 minecraft:generic")
+    after = number(rc.cmd(f"data get entity {husk} Health"))
+    taken = None if before is None or after is None else before - after
     # vanilla: 30 de armadura y 80 % + 80 % -> ~7.4; con los topes nuevos: 86 % y 85 % -> 2.1
-    check("daño reducido más allá del 80 % vanilla (100 -> ~2.1)", taken is not None and 1.5 <= taken <= 3.0, f"daño={taken}")
+    check("daño reducido más allá del 80 % vanilla (100 -> ~2.1)", taken is not None and 1.5 <= taken <= 3.0,
+          f"salud {before} -> {after}, daño={taken}, {reply}")
     rc.cmd("kill @e[tag=armor_limit]")
-
 
 def main():
     rc = Rcon()
