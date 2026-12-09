@@ -181,10 +181,11 @@ def armor_limits(rc):
             print("  equipar:", reply)
     rc.cmd(f"attribute {husk} minecraft:max_health base set 1000")
     rc.cmd(f"data merge entity {husk} {{Health:1000f}}")
+    time.sleep(1)  # los modificadores del equipo se aplican en el siguiente tick
     armor = number(rc.cmd(f"attribute {husk} minecraft:armor get"))
     check("armadura Real completa pasa el tope de 30", armor == 42, f"armadura={armor}")
     before = number(rc.cmd(f"data get entity {husk} Health"))
-    reply = rc.cmd(f"damage {husk} 100 minecraft:generic")
+    reply = rc.cmd(f"damage {husk} 100 minecraft:mob_attack")  # generic ignora la armadura
     after = number(rc.cmd(f"data get entity {husk} Health"))
     taken = None if before is None or after is None else before - after
     # vanilla: 30 de armadura y 80 % + 80 % -> ~7.4; con los topes nuevos: 86 % y 85 % -> 2.1
