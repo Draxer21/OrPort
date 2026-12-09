@@ -246,3 +246,6 @@ Con 30 de armadura o menos y 20 puntos de protección o menos, todo funciona igu
 Durante los 25 s en que el Príncipe adulto recién transformado carga su poder, habla a los jugadores a 128 bloques: agradece
 a su dueño por nombre ("Fue divertido, …"), anuncia que es momento de terminar con todo y muestra una cuenta regresiva en
 pantalla de 5 a 0. Al llegar a 0 empieza a atacar.
+
+La Princesa adulta, al convertirse en La Reina Definitiva, también habla durante sus 15 s de carga (más triste que el Rey:
+se despide de su dueño) y cuenta de 3 a 0 antes de atacar.

@@ -533,5 +533,12 @@
   "message.orespawn.ultimate_king.speech.3": "But a king has no master.",
   "message.orespawn.ultimate_king.speech.4": "It is time to end it all.",
   "message.orespawn.ultimate_king.speech.5": "I will give you a few seconds. Use them well.",
-  "message.orespawn.ultimate_king.speech.zero": "Game over."
+  "message.orespawn.ultimate_king.speech.zero": "Game over.",
+  "message.orespawn.ultimate_queen.speaker": "<The Ultimate Queen> ",
+  "message.orespawn.ultimate_queen.speech.nobody": "little human",
+  "message.orespawn.ultimate_queen.speech.1": "...I can hear them. Every queen who came before me.",
+  "message.orespawn.ultimate_queen.speech.2": "%s... I truly loved you. You were my whole world.",
+  "message.orespawn.ultimate_queen.speech.3": "But a queen cannot love the one she is meant to rule.",
+  "message.orespawn.ultimate_queen.speech.4": "Don't make this harder. Run... or face me.",
+  "message.orespawn.ultimate_queen.speech.zero": "Goodbye."
 }

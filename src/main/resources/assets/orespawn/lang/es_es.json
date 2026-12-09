@@ -533,5 +533,12 @@
   "message.orespawn.ultimate_king.speech.3": "Pero un rey no tiene dueño.",
   "message.orespawn.ultimate_king.speech.4": "Es momento de terminar con todo.",
   "message.orespawn.ultimate_king.speech.5": "Te daré unos segundos. Úsalos bien.",
-  "message.orespawn.ultimate_king.speech.zero": "Se acabó el juego."
+  "message.orespawn.ultimate_king.speech.zero": "Se acabó el juego.",
+  "message.orespawn.ultimate_queen.speaker": "<La Reina Definitiva> ",
+  "message.orespawn.ultimate_queen.speech.nobody": "pequeño humano",
+  "message.orespawn.ultimate_queen.speech.1": "...Puedo oírlas. A todas las reinas que vinieron antes que yo.",
+  "message.orespawn.ultimate_queen.speech.2": "%s... te quise de verdad. Fuiste todo mi mundo.",
+  "message.orespawn.ultimate_queen.speech.3": "Pero una reina no puede amar a quien está destinada a gobernar.",
+  "message.orespawn.ultimate_queen.speech.4": "No me lo hagas más difícil. Huye... o enfréntame.",
+  "message.orespawn.ultimate_queen.speech.zero": "Adiós."
 }

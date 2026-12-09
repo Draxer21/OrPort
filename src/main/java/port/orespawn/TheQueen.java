@@ -69,6 +69,40 @@ final class TheQueen extends FlyingBoss {
 
    boolean isAscended() { return entityData.get(ULTIMATE_QUEEN); }
 
+   /**
+    * What the new Ultimate Queen says while it charges (300 ticks), to every player within 128 blocks: softer than
+    * the King, she says goodbye to her owner and counts down from 3. At 0 the charge ends and she starts attacking.
+    */
+   private void ascensionSpeech(ServerLevel level) {
+      int line = switch (ascensionCharge) {
+         case 20 -> 1; case 75 -> 2; case 135 -> 3; case 195 -> 4;
+         default -> 0;
+      };
+      boolean count = ascensionCharge >= 240 && ascensionCharge % 20 == 0;
+      if (line == 0 && !count) return;
+      var ownerPlayer = princessOwner == null ? null : level.getServer().getPlayerList().getPlayer(princessOwner);
+      Component ownerName = ownerPlayer != null ? ownerPlayer.getDisplayName()
+         : Component.translatable("message.orespawn.ultimate_queen.speech.nobody");
+      int seconds = (300 - ascensionCharge) / 20;
+      Component speech = line > 0 ? Component.translatable("message.orespawn.ultimate_queen.speech." + line, ownerName)
+         .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE)
+         : seconds == 0 ? Component.translatable("message.orespawn.ultimate_queen.speech.zero").withStyle(net.minecraft.ChatFormatting.DARK_RED)
+         : null;
+      for (var player : level.getPlayers(p -> p.distanceToSqr(this) < 128 * 128)) {
+         if (speech != null) player.sendSystemMessage(Component.translatable("message.orespawn.ultimate_queen.speaker").append(speech));
+         if (count) {
+            player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(0, 20, 5));
+            player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal(String.valueOf(seconds))
+               .withStyle(seconds == 0 ? net.minecraft.ChatFormatting.DARK_RED : net.minecraft.ChatFormatting.LIGHT_PURPLE)));
+            if (seconds == 0) player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(
+               Component.translatable("message.orespawn.ultimate_queen.speech.zero").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE)));
+         }
+      }
+      var sound = count && seconds == 0 ? net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL
+         : count ? net.minecraft.sounds.SoundEvents.NOTE_BLOCK_CHIME.value() : net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_RESONATE;
+      level.playSound(null, getX(), getY(), getZ(), sound, net.minecraft.sounds.SoundSource.HOSTILE, count && seconds > 0 ? 3 : 6, 1);
+   }
+
    void ascend(java.util.UUID owner) {
       ascended = true;
       princessOwner = owner;
@@ -123,6 +157,7 @@ final class TheQueen extends FlyingBoss {
       if (ascended) {
          if (ascensionCharge < 300) {
             ascensionCharge++;
+            ascensionSpeech(var1);
             setTarget(null);
             getNavigation().stop();
             if (ascensionCharge % 10 == 0)
