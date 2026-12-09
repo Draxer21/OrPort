@@ -227,3 +227,16 @@ todas las piezas, Respiración y Afinidad acuática en el casco, Caída de pluma
 
 La Reina no traía encantamientos en el original. Respiración III e Irrompibilidad V del Ultimate son una mejora sobre el
 original (traía Respiración II y nada de Irrompibilidad). El juego corta la protección total en un 80 % de reducción.
+
+### Topes de armadura para los sets jefe (0.11.9)
+
+Los valores clásicos pasan los topes vanilla (Real 42 de armadura, Reina 48; Protección X en Mobzilla y Real), y los jefes
+pegan acorde. Por eso:
+
+- Armadura hasta 100 (antes 30) y dureza hasta 50 (antes 20).
+- Reducción por armadura: la fórmula vanilla, pero sobre 30 de armadura el tope de 80 % sube 0,5 % por punto, hasta 90 % con
+  50 (Ultimate 34: 82 %, Real 42: 86 %, Reina 48: 89 %).
+- Encantamientos de protección: sobre 20 puntos el tope de 80 % sube 0,25 % por punto, hasta 85 % con 40 (Protección X
+  en las 4 piezas).
+
+Con 30 de armadura o menos y 20 puntos de protección o menos, todo funciona igual que en vanilla.
