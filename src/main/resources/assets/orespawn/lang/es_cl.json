@@ -520,5 +520,10 @@
   "item.orespawn.dungeon_beast_cage": "Bestia del laberinto enjaulada",
   "item.orespawn.pink_tourmaline": "Lingote de turmalina rosa",
   "subtitles.orespawn.entity.dungeon_beast.hurt": "Bestia del laberinto herida",
-  "subtitles.orespawn.entity.dungeon_beast.death": "Muere la bestia del laberinto"
+  "subtitles.orespawn.entity.dungeon_beast.death": "Muere la bestia del laberinto",
+  "block.orespawn.deepslate_ruby_ore": "Mena de rubí de pizarra profunda",
+  "block.orespawn.deepslate_amethyst_ore": "Mena de amatista de pizarra profunda",
+  "block.orespawn.deepslate_tigerseye_ore": "Mena de ojo de tigre de pizarra profunda",
+  "block.orespawn.deepslate_uranium_ore": "Mena de uranio de pizarra profunda",
+  "block.orespawn.deepslate_titanium_ore": "Mena de titanio de pizarra profunda"
 }

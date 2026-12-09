@@ -520,5 +520,10 @@
   "item.orespawn.queen_battle_axe": "Hacha de batalla de escamas de la Reina",
   "item.orespawn.chainsaw": "Motosierra",
   "tooltip.orespawn.giant_reach": "Alcance: %s bloques",
-  "subtitles.orespawn.entity.classic.chainsawshort": "Motosierra ruge"
+  "subtitles.orespawn.entity.classic.chainsawshort": "Motosierra ruge",
+  "block.orespawn.deepslate_ruby_ore": "Mena de rubí de pizarra profunda",
+  "block.orespawn.deepslate_amethyst_ore": "Mena de amatista de pizarra profunda",
+  "block.orespawn.deepslate_tigerseye_ore": "Mena de ojo de tigre de pizarra profunda",
+  "block.orespawn.deepslate_uranium_ore": "Mena de uranio de pizarra profunda",
+  "block.orespawn.deepslate_titanium_ore": "Mena de titanio de pizarra profunda"
 }

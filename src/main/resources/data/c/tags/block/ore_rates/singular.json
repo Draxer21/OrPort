@@ -1,9 +1,14 @@
 {
   "values": [
     "orespawn:ruby_ore",
+    "orespawn:deepslate_ruby_ore",
     "orespawn:amethyst_ore",
+    "orespawn:deepslate_amethyst_ore",
     "orespawn:tigerseye_ore",
+    "orespawn:deepslate_tigerseye_ore",
     "orespawn:uranium_ore",
-    "orespawn:titanium_ore"
+    "orespawn:deepslate_uranium_ore",
+    "orespawn:titanium_ore",
+    "orespawn:deepslate_titanium_ore"
   ]
 }

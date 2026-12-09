@@ -178,6 +178,37 @@ Las recetas de herramientas, armaduras y bloques aceptan la etiqueta (sirve el r
 herramientas de rubí, amatista y ojo de tigre se reparan con cualquier gema de su etiqueta. La amatista vanilla también
 está en `c:gems/amethyst`, así que sirve en esas recetas.
 
+## Materiales, minerales y generación (0.11.6)
+
+Herramientas con los valores clásicos de OreSpawn (usos, velocidad, daño, encantabilidad); el nivel 3 clásico es diamante y
+4–5 (que pasaba al diamante) es el nivel netherite actual:
+
+| Material | Nivel | Usos | Velocidad | Daño extra (espada) | Encantabilidad |
+|---|---|---|---|---|---|
+| Esmeralda | diamante | 1300 | 10 | 6 (10) | 75 |
+| Ojo de tigre | netherite | 1600 | 12 | 8 (12) | 75 |
+| Amatista | netherite | 2000 | 11 | 11 (15) | 70 |
+| Rubí | netherite | 1500 | 11 | 16 (20) | 85 |
+| Ultimate (titanio + uranio) | netherite | 3000 | 15 | 36 (40) | 100 |
+
+Armaduras con la protección clásica por pieza (casco, peto, grebas, botas) —antes estaban invertidas— y dureza y
+resistencia al empuje modernas: rubí 4/9/8/4, ojo de tigre 4/8/7/4, amatista 4/8/7/3, esmeralda 3/8/6/3, polilla 2/7/5/2,
+Ultimate 6/12/10/6, Mobzilla 7/13/11/7, Real 8/14/12/8, Reina 9/16/14/9.
+
+Generación adaptada al mundo actual (el suelo pasó de y=0 a y=-64; las profundidades clásicas se desplazan igual) y
+variantes de pizarra profunda para cada mineral:
+
+| Mineral | Altura Y | Vetas por chunk | Tamaño |
+|---|---|---|---|
+| Rubí | −64 a −14 | 8 | 3 |
+| Amatista | −64 a −39 | 2 | 6 |
+| Uranio | −64 a −34 | 3 | 4 |
+| Titanio | −64 a −44 | 3 | 4 |
+| Ojo de tigre | −64 a −24 | 1 | 4 |
+| Criaturas (38 tipos) | 50 a 128 | ~0,75 por tipo (≈28 en total, como el clásico) | 4 |
+| Mobzilla, The King, The Queen y partes | 50 a 128 | igual que antes (1 cada 10–45 chunks) | 2–3 |
+
 `data/factorycraft/data_maps/item/forge_materials.json` trae las estadísticas de forja de estos materiales para FactoriaCraft
-(durabilidad, velocidad, daño, encantabilidad, nivel, color), con los valores de las herramientas de OreSpawn. Si
+(durabilidad, velocidad, daño, encantabilidad, nivel, color): las gemas con los valores clásicos y el daño en la escala de
+FactoriaCraft; el titanio y el uranio, que forman el equipo Ultimate, entre la netherite y el Ultimate. Si
 FactoriaCraft no está instalado, el archivo no hace nada.

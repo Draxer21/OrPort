@@ -1,7 +1,7 @@
 {
   "type": "minecraft:ore",
   "config": {
-    "size": 5,
+    "size": 4,
     "discard_chance_on_air_exposure": 0,
     "targets": [
       {
@@ -11,6 +11,15 @@
         },
         "state": {
           "Name": "orespawn:ruby_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:tag_match",
+          "tag": "minecraft:deepslate_ore_replaceables"
+        },
+        "state": {
+          "Name": "orespawn:deepslate_ruby_ore"
         }
       }
     ]

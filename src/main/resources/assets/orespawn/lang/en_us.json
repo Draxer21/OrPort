@@ -520,5 +520,10 @@
   "item.orespawn.queen_battle_axe": "Queen Scale Battle Axe",
   "item.orespawn.chainsaw": "Chainsaw",
   "tooltip.orespawn.giant_reach": "Reach: %s blocks",
-  "subtitles.orespawn.entity.classic.chainsawshort": "Chainsaw revs"
+  "subtitles.orespawn.entity.classic.chainsawshort": "Chainsaw revs",
+  "block.orespawn.deepslate_ruby_ore": "Deepslate Ruby Ore",
+  "block.orespawn.deepslate_amethyst_ore": "Deepslate Amethyst Ore",
+  "block.orespawn.deepslate_tigerseye_ore": "Deepslate Tiger’s Eye Ore",
+  "block.orespawn.deepslate_uranium_ore": "Deepslate Uranium Ore",
+  "block.orespawn.deepslate_titanium_ore": "Deepslate Titanium Ore"
 }
