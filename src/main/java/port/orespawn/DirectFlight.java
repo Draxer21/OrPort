@@ -164,7 +164,7 @@ final class DirectFlight {
     static final class CappedTarget<T extends LivingEntity> extends NearestAttackableTargetGoal<T> {
         private final double cap;
         CappedTarget(Mob mob, Class<T> type, double cap, TargetingConditions.Selector selector) {
-            super(mob, type, 40, true, false, selector);
+            super(mob, type, 20, true, false, selector);
             this.cap = cap;
         }
         @Override protected AABB getTargetSearchArea(double distance) { return super.getTargetSearchArea(Math.min(distance, cap)); }

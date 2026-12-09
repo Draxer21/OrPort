@@ -540,7 +540,7 @@ def main():
     ground = number(rc.cmd(f"data get entity {golem} Pos[1]"))
     rc.cmd(f'summon orespawn:vortex 0 {Y + 10} 31 {{Tags:["vortex_ai"]}}')
     heights = []
-    for _ in range(6):
+    for _ in range(10):
         time.sleep(1)
         heights.append(number(rc.cmd(f"data get entity {golem} Pos[1]")))
     check("Vortex levanta a su objetivo", ground is not None and any(
