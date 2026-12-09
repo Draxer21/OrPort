@@ -154,7 +154,7 @@ def common_tags(rc):
              ("uranium_ingot", "#c:ingots/uranium"), ("titanium_nugget", "#c:nuggets/titanium"),
              ("ruby_ore", "#c:ores"), ("titanium_block", "#c:storage_blocks/titanium"),
              ("deepslate_ruby_ore", "#c:ores/ruby"), ("deepslate_uranium_ore", "#c:ores_in_ground/deepslate"),
-             ("deepslate_tigerseye_ore", "#minecraft:mineable/pickaxe")]
+             ("deepslate_tigerseye_ore", "#c:ores/tigerseye")]
     for i, (item, tag) in enumerate(pairs):
         rc.cmd(f'summon minecraft:armor_stand {-20 + i * 2} {Y} -40 {{NoGravity:1b,Tags:["tagtest_{item}"],'
                f'equipment:{{mainhand:{{id:"orespawn:{item}",count:1}}}}}}')
