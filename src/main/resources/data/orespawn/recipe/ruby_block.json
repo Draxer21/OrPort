@@ -6,7 +6,7 @@
     "XXX"
   ],
   "key": {
-    "X": "orespawn:ruby"
+    "X": "#c:gems/ruby"
   },
   "result": {
     "id": "orespawn:ruby_block"

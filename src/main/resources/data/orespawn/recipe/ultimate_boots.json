@@ -6,8 +6,8 @@
     "U U"
   ],
   "key": {
-    "U": "orespawn:uranium_ingot",
-    "T": "orespawn:titanium_ingot"
+    "U": "#c:ingots/uranium",
+    "T": "#c:ingots/titanium"
   },
   "result": {
     "id": "orespawn:ultimate_boots"

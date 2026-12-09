@@ -160,3 +160,24 @@ nervio central, guarda ornamentada, pomo y empuñadura con textura de cuero), co
 La Royal deja de compartir el modelo de Slice.
 En 0.11.2 también se rehicieron Attitude Adjuster (mazo de madera con bandas de hierro), Battle Axe, Queen Scale Battle Axe
 (metal morado con filos rosados y gema) y Motosierra (motor rojo, espada con cadena).
+
+## Etiquetas comunes y compatibilidad (0.11.5)
+
+Los minerales del mod usan las etiquetas comunes `c:` de NeoForge, para que otros mods los reconozcan y para aceptar los suyos:
+
+| Material | Gema / lingote | Pepita | Mineral | Bloque |
+|---|---|---|---|---|
+| Rubí | `c:gems/ruby` | | `c:ores/ruby` | `c:storage_blocks/ruby` |
+| Amatista | `c:gems/amethyst` | | `c:ores/amethyst` | `c:storage_blocks/amethyst` |
+| Ojo de tigre | `c:gems/tigerseye` | | `c:ores/tigerseye` | `c:storage_blocks/tigerseye` |
+| Uranio | `c:ingots/uranium` | `c:nuggets/uranium` | `c:ores/uranium` | `c:storage_blocks/uranium` |
+| Titanio | `c:ingots/titanium` | `c:nuggets/titanium` | `c:ores/titanium` | `c:storage_blocks/titanium` |
+
+Además: `c:gems`, `c:ingots`, `c:nuggets`, `c:ores`, `c:storage_blocks`, `c:ores_in_ground/stone` y `c:ore_rates/singular`.
+Las recetas de herramientas, armaduras y bloques aceptan la etiqueta (sirve el rubí o el titanio de otro mod), y las
+herramientas de rubí, amatista y ojo de tigre se reparan con cualquier gema de su etiqueta. La amatista vanilla también
+está en `c:gems/amethyst`, así que sirve en esas recetas.
+
+`data/factorycraft/data_maps/item/forge_materials.json` trae las estadísticas de forja de estos materiales para FactoriaCraft
+(durabilidad, velocidad, daño, encantabilidad, nivel, color), con los valores de las herramientas de OreSpawn. Si
+FactoriaCraft no está instalado, el archivo no hace nada.

@@ -6,8 +6,8 @@
     " TS"
   ],
   "key": {
-    "T": "orespawn:titanium_ingot",
-    "U": "orespawn:uranium_ingot",
+    "T": "#c:ingots/titanium",
+    "U": "#c:ingots/uranium",
     "S": "minecraft:string",
     "B": "minecraft:bow"
   },

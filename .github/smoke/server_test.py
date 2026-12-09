@@ -148,6 +148,19 @@ def boss_performance(rc):
         rc.cmd(f"gamerule {rule}")
 
 
+def common_tags(rc):
+    """Etiquetas comunes c: de los minerales (las leen otros mods y las recetas del port)."""
+    pairs = [("ruby", "#c:gems/ruby"), ("amethyst", "#c:gems/amethyst"), ("tigerseye", "#c:gems/tigerseye"),
+             ("uranium_ingot", "#c:ingots/uranium"), ("titanium_nugget", "#c:nuggets/titanium"),
+             ("ruby_ore", "#c:ores"), ("titanium_block", "#c:storage_blocks/titanium")]
+    for i, (item, tag) in enumerate(pairs):
+        rc.cmd(f'summon minecraft:armor_stand {-20 + i * 2} {Y} -40 {{NoGravity:1b,Tags:["tagtest_{item}"],'
+               f'equipment:{{mainhand:{{id:"orespawn:{item}",count:1}}}}}}')
+        reply = rc.cmd(f"execute if items entity @e[tag=tagtest_{item},limit=1] weapon.mainhand {tag}")
+        check(f"orespawn:{item} en {tag}", "passed" in reply.lower(), reply)
+    rc.cmd("kill @e[type=armor_stand,tag=!giant_weapon]")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -642,6 +655,7 @@ def main():
     rc.cmd('kill @e[tag=jumpy_summon]')
     rc.cmd('kill @e[tag=jumpy_target]')
     rc.cmd('kill @e[type=orespawn:spit_bug]')
+    common_tags(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)

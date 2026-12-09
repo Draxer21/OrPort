@@ -1,0 +1,55 @@
+{
+  "replace": false,
+  "values": {
+    "orespawn:ruby": {
+      "durability": 1800,
+      "speed": 9.0,
+      "attack": 7.0,
+      "enchantability": 16,
+      "tier": 3,
+      "color": "#D01818",
+      "fireproof": false,
+      "trait": ""
+    },
+    "orespawn:tigerseye": {
+      "durability": 1600,
+      "speed": 8.0,
+      "attack": 6.0,
+      "enchantability": 15,
+      "tier": 3,
+      "color": "#D8A848",
+      "fireproof": false,
+      "trait": ""
+    },
+    "orespawn:amethyst": {
+      "durability": 1000,
+      "speed": 6.5,
+      "attack": 3.0,
+      "enchantability": 12,
+      "tier": 2,
+      "color": "#A040E8",
+      "fireproof": false,
+      "trait": ""
+    },
+    "orespawn:titanium_ingot": {
+      "durability": 1400,
+      "speed": 7.5,
+      "attack": 3.0,
+      "enchantability": 12,
+      "tier": 3,
+      "color": "#DCE8EC",
+      "fireproof": false,
+      "trait": ""
+    },
+    "orespawn:uranium_ingot": {
+      "durability": 1200,
+      "speed": 7.0,
+      "attack": 4.0,
+      "enchantability": 10,
+      "tier": 3,
+      "color": "#E8E070",
+      "fireproof": false,
+      "trait": ""
+    }
+  }
+}
