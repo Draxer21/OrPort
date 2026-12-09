@@ -44,7 +44,12 @@
     "orespawn:the_king_ore",
     "orespawn:the_king_part_ore",
     "orespawn:the_queen_ore",
-    "orespawn:the_queen_part_ore"
+    "orespawn:the_queen_part_ore",
+    "orespawn:ruby_ore_upper",
+    "orespawn:amethyst_ore_upper",
+    "orespawn:uranium_ore_upper",
+    "orespawn:titanium_ore_upper",
+    "orespawn:tigerseye_ore_upper"
   ],
   "step": "underground_ores"
 }

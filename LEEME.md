@@ -200,11 +200,11 @@ variantes de pizarra profunda para cada mineral:
 
 | Mineral | Altura Y | Vetas por chunk | Tamaño |
 |---|---|---|---|
-| Rubí | −64 a −14 | 8 | 3 |
-| Amatista | −64 a −39 | 2 | 6 |
-| Uranio | −64 a −34 | 3 | 4 |
-| Titanio | −64 a −44 | 3 | 4 |
-| Ojo de tigre | −64 a −24 | 1 | 4 |
+| Rubí | −64 a −14, y 0 a 48 | 8 + 3 | 3 |
+| Amatista | −64 a −39, y 0 a 32 | 2 + 1 | 6 |
+| Uranio | −64 a −34, y 0 a 40 | 3 + 2 | 4 |
+| Titanio | −64 a −44, y 0 a 32 | 3 + 2 | 4 |
+| Ojo de tigre | −64 a −24, y 0 a 24 | 1 + 1 | 4 |
 | Criaturas (38 tipos) | 50 a 128 | ~0,75 por tipo (≈28 en total, como el clásico) | 4 |
 | Mobzilla, The King, The Queen y partes | 50 a 128 | igual que antes (1 cada 10–45 chunks) | 2–3 |
 
