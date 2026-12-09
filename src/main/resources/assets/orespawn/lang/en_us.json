@@ -525,5 +525,13 @@
   "block.orespawn.deepslate_amethyst_ore": "Deepslate Amethyst Ore",
   "block.orespawn.deepslate_tigerseye_ore": "Deepslate Tiger’s Eye Ore",
   "block.orespawn.deepslate_uranium_ore": "Deepslate Uranium Ore",
-  "block.orespawn.deepslate_titanium_ore": "Deepslate Titanium Ore"
+  "block.orespawn.deepslate_titanium_ore": "Deepslate Titanium Ore",
+  "message.orespawn.ultimate_king.speaker": "<The Ultimate King> ",
+  "message.orespawn.ultimate_king.speech.nobody": "human",
+  "message.orespawn.ultimate_king.speech.1": "...So this is the power of a king.",
+  "message.orespawn.ultimate_king.speech.2": "It was fun, %s. You fed me, we fought together, I grew up at your side.",
+  "message.orespawn.ultimate_king.speech.3": "But a king has no master.",
+  "message.orespawn.ultimate_king.speech.4": "It is time to end it all.",
+  "message.orespawn.ultimate_king.speech.5": "I will give you a few seconds. Use them well.",
+  "message.orespawn.ultimate_king.speech.zero": "Game over."
 }

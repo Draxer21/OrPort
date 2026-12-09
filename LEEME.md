@@ -240,3 +240,9 @@ pegan acorde. Por eso:
   en las 4 piezas).
 
 Con 30 de armadura o menos y 20 puntos de protección o menos, todo funciona igual que en vanilla.
+
+### Diálogo de la transformación en El Rey Definitivo (0.11.10)
+
+Durante los 25 s en que el Príncipe adulto recién transformado carga su poder, habla a los jugadores a 128 bloques: agradece
+a su dueño por nombre ("Fue divertido, …"), anuncia que es momento de terminar con todo y muestra una cuenta regresiva en
+pantalla de 5 a 0. Al llegar a 0 empieza a atacar.

@@ -102,6 +102,41 @@ final class TheKing extends FlyingBoss {
       }
    }
 
+   /**
+    * What the new Ultimate King says while it charges (500 ticks), to every player within 128 blocks: it thanks its
+    * owner, turns on them and counts down from 5. At 0 the charge ends and it starts attacking.
+    */
+   private void ascensionSpeech(ServerLevel level) {
+      int line = switch (ascensionCharge) {
+         case 20 -> 1; case 100 -> 2; case 180 -> 3; case 260 -> 4; case 340 -> 5;
+         default -> 0;
+      };
+      boolean count = ascensionCharge >= 400 && ascensionCharge % 20 == 0;
+      if (line == 0 && !count) return;
+      var ownerPlayer = princeOwner == null ? null : level.getServer().getPlayerList().getPlayer(princeOwner);
+      Component ownerName = ownerPlayer != null ? ownerPlayer.getDisplayName()
+         : Component.translatable("message.orespawn.ultimate_king.speech.nobody");
+      int seconds = (500 - ascensionCharge) / 20;
+      Component title = count ? Component.literal(seconds == 0 ? "0" : String.valueOf(seconds))
+         .withStyle(seconds == 0 ? net.minecraft.ChatFormatting.DARK_RED : net.minecraft.ChatFormatting.GOLD) : null;
+      Component speech = line > 0 ? Component.translatable("message.orespawn.ultimate_king.speech." + line, ownerName)
+         .withStyle(net.minecraft.ChatFormatting.DARK_PURPLE)
+         : seconds == 0 ? Component.translatable("message.orespawn.ultimate_king.speech.zero").withStyle(net.minecraft.ChatFormatting.DARK_RED)
+         : null;
+      for (var player : level.getPlayers(p -> p.distanceToSqr(this) < 128 * 128)) {
+         if (speech != null) player.sendSystemMessage(Component.translatable("message.orespawn.ultimate_king.speaker").append(speech));
+         if (title != null) {
+            player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(0, 20, 5));
+            player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(title));
+            if (seconds == 0) player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(
+               Component.translatable("message.orespawn.ultimate_king.speech.zero").withStyle(net.minecraft.ChatFormatting.DARK_PURPLE)));
+         }
+      }
+      var sound = seconds == 0 && count ? net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL
+         : count ? net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BASS.value() : net.minecraft.sounds.SoundEvents.ENDER_DRAGON_AMBIENT;
+      level.playSound(null, getX(), getY(), getZ(), sound, net.minecraft.sounds.SoundSource.HOSTILE, count && seconds > 0 ? 3 : 6, 1);
+   }
+
    void ascend(java.util.UUID owner) {
       ascended = true;
       princeOwner = owner;
@@ -155,6 +190,7 @@ final class TheKing extends FlyingBoss {
          updatePhase(var1);
          if (ascensionCharge < 500) {
             ascensionCharge++;
+            ascensionSpeech(var1);
             setTarget(null);
             getNavigation().stop();
             if (ascensionCharge % 10 == 0)

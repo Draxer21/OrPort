@@ -525,5 +525,13 @@
   "block.orespawn.deepslate_amethyst_ore": "Mena de amatista de pizarra profunda",
   "block.orespawn.deepslate_tigerseye_ore": "Mena de ojo de tigre de pizarra profunda",
   "block.orespawn.deepslate_uranium_ore": "Mena de uranio de pizarra profunda",
-  "block.orespawn.deepslate_titanium_ore": "Mena de titanio de pizarra profunda"
+  "block.orespawn.deepslate_titanium_ore": "Mena de titanio de pizarra profunda",
+  "message.orespawn.ultimate_king.speaker": "<El Rey Definitivo> ",
+  "message.orespawn.ultimate_king.speech.nobody": "humano",
+  "message.orespawn.ultimate_king.speech.1": "...Así que este es el poder de un rey.",
+  "message.orespawn.ultimate_king.speech.2": "Fue divertido, %s. Me alimentaste, peleamos juntos y crecí a tu lado.",
+  "message.orespawn.ultimate_king.speech.3": "Pero un rey no tiene dueño.",
+  "message.orespawn.ultimate_king.speech.4": "Es momento de terminar con todo.",
+  "message.orespawn.ultimate_king.speech.5": "Te daré unos segundos. Úsalos bien.",
+  "message.orespawn.ultimate_king.speech.zero": "Se acabó el juego."
 }
