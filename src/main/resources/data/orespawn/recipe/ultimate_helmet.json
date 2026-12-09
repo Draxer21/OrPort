@@ -11,6 +11,17 @@
     "T": "#c:ingots/titanium"
   },
   "result": {
-    "id": "orespawn:ultimate_helmet"
+    "id": "orespawn:ultimate_helmet",
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 5,
+        "minecraft:fire_protection": 5,
+        "minecraft:blast_protection": 5,
+        "minecraft:projectile_protection": 5,
+        "minecraft:unbreaking": 5,
+        "minecraft:respiration": 3,
+        "minecraft:aqua_affinity": 1
+      }
+    }
   }
 }

@@ -3,19 +3,7 @@
   "placement": [
     {
       "type": "minecraft:count",
-      "count": {
-        "type": "minecraft:weighted_list",
-        "distribution": [
-          {
-            "weight": 1,
-            "data": 0
-          },
-          {
-            "weight": 3,
-            "data": 1
-          }
-        ]
-      }
+      "count": 8
     },
     {
       "type": "minecraft:in_square"
@@ -25,10 +13,10 @@
       "height": {
         "type": "minecraft:uniform",
         "min_inclusive": {
-          "absolute": 50
+          "absolute": -64
         },
         "max_inclusive": {
-          "absolute": 128
+          "absolute": -39
         }
       }
     },

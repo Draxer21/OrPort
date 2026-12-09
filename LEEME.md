@@ -200,15 +200,30 @@ variantes de pizarra profunda para cada mineral:
 
 | Mineral | Altura Y | Vetas por chunk | Tamaño |
 |---|---|---|---|
-| Rubí | −64 a −14, y 0 a 48 | 8 + 3 | 3 |
-| Amatista | −64 a −39, y 0 a 32 | 2 + 1 | 6 |
-| Uranio | −64 a −34, y 0 a 40 | 3 + 2 | 4 |
-| Titanio | −64 a −44, y 0 a 32 | 3 + 2 | 4 |
-| Ojo de tigre | −64 a −24, y 0 a 24 | 1 + 1 | 4 |
-| Criaturas (38 tipos) | 50 a 128 | ~0,75 por tipo (≈28 en total, como el clásico) | 4 |
+| Rubí | −64 a −14, y 0 a 48 | 32 + 9 | 3 |
+| Amatista | −64 a −39, y 0 a 32 | 8 + 3 | 6 |
+| Uranio | −64 a −34, y 0 a 40 | 12 + 6 | 4 |
+| Titanio | −64 a −44, y 0 a 32 | 12 + 6 | 4 |
+| Ojo de tigre | −64 a −24, y 0 a 24 | 4 + 3 | 4 |
+| Criaturas (33 tipos) | 50 a 128 | ~0,75 por tipo (≈25 en total, cerca de las 28 del clásico) | 4 |
 | Mobzilla, The King, The Queen y partes | 50 a 128 | igual que antes (1 cada 10–45 chunks) | 2–3 |
 
 `data/factorycraft/data_maps/item/forge_materials.json` trae las estadísticas de forja de estos materiales para FactoriaCraft
 (durabilidad, velocidad, daño, encantabilidad, nivel, color): las gemas con los valores clásicos y el daño en la escala de
 FactoriaCraft; el titanio y el uranio, que forman el equipo Ultimate, entre la netherite y el Ultimate. Si
 FactoriaCraft no está instalado, el archivo no hace nada.
+
+### Encantamientos de fábrica de las armaduras (0.11.8)
+
+Como en el 1.7.10 (ArmorStats), al fabricarlas, en el botín y en el inventario creativo. Protecciones e Irrompibilidad en
+todas las piezas, Respiración y Afinidad acuática en el casco, Caída de pluma en las botas:
+
+| Armadura | Todas las piezas | Casco | Botas |
+|---|---|---|---|
+| Polilla | Protección III, contra fuego III, contra explosiones III | | Caída de pluma V |
+| Ultimate | Protección V, fuego V, explosiones V, proyectiles V, Irrompibilidad V | Respiración III, Afinidad acuática | Caída de pluma III |
+| Mobzilla | Protección X, fuego X, explosiones X, proyectiles X, Irrompibilidad V | | Caída de pluma X |
+| Real | Protección X, fuego X, explosiones X, proyectiles X, Irrompibilidad V | Respiración I, Afinidad acuática | Caída de pluma X |
+
+La Reina no traía encantamientos en el original. Respiración III e Irrompibilidad V del Ultimate son una mejora sobre el
+original (traía Respiración II y nada de Irrompibilidad). El juego corta la protección total en un 80 % de reducción.

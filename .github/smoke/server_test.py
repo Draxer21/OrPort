@@ -161,6 +161,13 @@ def common_tags(rc):
         reply = rc.cmd(f"execute if items entity @e[tag=tagtest_{item},limit=1] weapon.mainhand {tag}")
         check(f"orespawn:{item} en {tag}", "passed" in reply.lower(), reply)
     rc.cmd("kill @e[type=armor_stand,tag=!giant_weapon]")
+    # Encantamientos de fábrica (clásicos) en el botín de The King
+    rc.cmd("kill @e[type=item]")
+    rc.cmd(f"loot spawn 0 {Y + 1} -40 loot orespawn:entities/the_king")
+    time.sleep(1)
+    found = count(rc, '@e[type=item,nbt={Item:{id:"orespawn:royal_boots",components:{"minecraft:enchantments":{"minecraft:protection":10,"minecraft:feather_falling":10}}}}]')
+    check("armadura Real con encantamientos clásicos (Protección X, Caída de pluma X)", found >= 1, f"{found}")
+    rc.cmd("kill @e[type=item]")
 
 
 def main():

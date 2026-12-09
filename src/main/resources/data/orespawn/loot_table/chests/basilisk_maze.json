@@ -200,22 +200,77 @@
         {
           "type": "minecraft:item",
           "name": "orespawn:ultimate_chestplate",
-          "weight": 15
+          "weight": 15,
+          "functions": [
+            {
+              "function": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:protection": 5,
+                "minecraft:fire_protection": 5,
+                "minecraft:blast_protection": 5,
+                "minecraft:projectile_protection": 5,
+                "minecraft:unbreaking": 5
+              },
+              "add": false
+            }
+          ]
         },
         {
           "type": "minecraft:item",
           "name": "orespawn:ultimate_leggings",
-          "weight": 15
+          "weight": 15,
+          "functions": [
+            {
+              "function": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:protection": 5,
+                "minecraft:fire_protection": 5,
+                "minecraft:blast_protection": 5,
+                "minecraft:projectile_protection": 5,
+                "minecraft:unbreaking": 5
+              },
+              "add": false
+            }
+          ]
         },
         {
           "type": "minecraft:item",
           "name": "orespawn:ultimate_helmet",
-          "weight": 15
+          "weight": 15,
+          "functions": [
+            {
+              "function": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:protection": 5,
+                "minecraft:fire_protection": 5,
+                "minecraft:blast_protection": 5,
+                "minecraft:projectile_protection": 5,
+                "minecraft:unbreaking": 5,
+                "minecraft:respiration": 3,
+                "minecraft:aqua_affinity": 1
+              },
+              "add": false
+            }
+          ]
         },
         {
           "type": "minecraft:item",
           "name": "orespawn:ultimate_boots",
-          "weight": 15
+          "weight": 15,
+          "functions": [
+            {
+              "function": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:protection": 5,
+                "minecraft:fire_protection": 5,
+                "minecraft:blast_protection": 5,
+                "minecraft:projectile_protection": 5,
+                "minecraft:unbreaking": 5,
+                "minecraft:feather_falling": 3
+              },
+              "add": false
+            }
+          ]
         },
         {
           "type": "minecraft:item",

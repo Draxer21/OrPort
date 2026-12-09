@@ -88,7 +88,8 @@ public final class OreSpawn {
 
     private static void creative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey().identifier().equals(Identifier.withDefaultNamespace("ingredients"))) {
-            ITEMS.getEntries().forEach(entry -> event.accept(entry.get()));
+            var registries = event.getParameters().holders();
+            ITEMS.getEntries().forEach(entry -> event.accept(ArmorEnchants.apply(new ItemStack(entry.get()), registries)));
         }
     }
 
