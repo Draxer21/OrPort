@@ -6,7 +6,9 @@
       "biome": "orespawn:danger",
       "features": true,
       "lakes": false,
-      "structure_overrides": [],
+      "structure_overrides": [
+        "orespawn:challenge_castle"
+      ],
       "layers": [
         {
           "block": "minecraft:bedrock",
