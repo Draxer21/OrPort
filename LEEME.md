@@ -1,5 +1,8 @@
-# OreSpawn 0.3.6 · Proyecto fuente para Minecraft 26.2
-Esta entrega contiene el proyecto editable. Cada envío al repositorio compila el JAR en GitHub Actions (pestaña Actions, artefacto `orespawn-jar`).
+# OrPort · Historial y notas detalladas
+Resumen del estado actual, descarga y hoja de ruta: [README.md](README.md). Este archivo guarda el detalle de cada
+versión en orden: valores, recetas, comportamiento y qué se adaptó. Las secciones antiguas describen el estado de su
+versión; cuando algo cambió después, manda la sección más nueva. Los JAR se publican en
+[Releases](https://github.com/Draxer21/OrPort/releases).
 
 ## Compilar en Windows
 Con Java 25, abre una terminal en la carpeta proyecto y ejecuta `gradlew.bat build`. Gradle descarga las dependencias la primera vez. El mod compilado se encuentra en `build/libs`. Usa NeoForge 26.2.0.93.
@@ -22,7 +25,12 @@ El emperador regenera dos puntos ocasionalmente, puede invocar escorpiones y su 
 - **Equipo.** Las herramientas y la armadura Ultimate recuperan sus encantamientos al entrar sin encantamientos al inventario. El pico de esmeralda recibe Toque de seda. La azada Ultimate prepara e hidrata hasta nueve parcelas y admite un bloque de desnivel. La pala de amatista tiene receta.
 - **Doom Worm.** Atraviesa el terreno y sus cien segmentos siguen el recorrido de la cabeza. El atributo de salud del motor llega a 1024. El daño normal se ajusta para que 300 puntos consuman una décima parte de su vida efectiva. La orden de muerte directa conserva su efecto.
 
-## Contenido adaptado a partir de texturas del JAR antiguo
+## Contenido adaptado a partir de texturas del JAR antiguo (0.3.x)
+> Big Bertha: la tabla de abajo es la receta adaptada que sigue vigente. La clásica vuelve cuando se porte el Water
+> Dragon: empuñadura con Ray Gun, gran martillo, garra de mantis, escama de Water Dragon y baba verde; guarda con nariz
+> de Molenoid y escamas de Sea Monster, polilla, basilisco, Nightmare, escorpión emperador y Jumpy Bug; hoja con dientes
+> de Kraken, gusano y T-Rex, espada Ultimate, mandíbula de Caterkiller, lengua de Sea Viper y ojo de Vortex.
+
 El archivo 1.12.2 contiene imágenes de objetos que esa compilación nunca registró. Para esta edición se añadieron recetas y valores propios para Big Bertha, el arco Ultimate, los equipos de rubí y ojo de tigre y las palomitas. Los materiales se pueden obtener en supervivencia. El libro de recetas desbloquea las fórmulas al encontrar un ingrediente.
  
 | Objeto | Cómo se obtiene |

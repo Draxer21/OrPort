@@ -1,127 +1,141 @@
-# Criaturas clásicas y port 0.3.3 (fuentes)
+# Criaturas clásicas y del port (0.15.0)
 
-Comparación estática de OreSpawn 1.7.10-20.3 con los identificadores de NeoForge. Se siguió la superclase de cada tipo encontrado en las llamadas directas al registro global del clásico. Los emparejamientos indican presencia, no equivalencia de IA o botín. Los proyectiles, vehículos y registros que usan otro mecanismo quedan fuera del conteo.
+Comparación generada desde el JAR de OreSpawn 1.7.10 v20.3: se tomaron todas las clases registradas con
+`registerModEntity` o `registerGlobalEntityID` que son seres vivos (se excluyen proyectiles, cabezas de jefes, rocas,
+ascensores y efectos) y se emparejaron por su nombre clásico con los identificadores del port. Un emparejamiento
+indica que la criatura existe en el port, no que su IA o su botín sean idénticos; las diferencias están en el LEEME.
 
-El port registra 37 criaturas. Se identificaron 107 clases de criaturas clásicas en esta revisión y 72 sin equivalente directo identificado.
+**74 de 114** criaturas clásicas están portadas. Faltan 40. El port suma 4 propias.
 
-## Sin equivalente identificado
+## Faltan
 
-- AntRobot
-- AttackSquid
-- Bee
-- Boyfriend
-- CaterKiller
-- Cephadrome
-- Chipmunk
-- CliffRacer
-- CloudShark
-- Cockateil
-- Crab
-- CreepingHorror
-- Cricket
-- CrystalCow
-- Dragon
-- DungeonBeast
-- EasterBunny
-- EnchantedCow
-- EnderKnight
-- EnderReaper
-- EntityAnt
-- EntityRainbowAnt
-- EntityUnstableAnt
-- Fairy
-- Flounder
-- Frog
-- Gazelle
-- Ghost
-- GhostSkelly
-- GiantRobot
-- Girlfriend
-- Godzilla
-- GoldCow
-- GoldFish
-- Hammerhead
-- Hydrolisc
-- Irukandji
-- Kraken
-- LeafMonster
-- Leon
-- Lizard
-- LurkingTerror
-- Molenoid
-- Ostrich
-- Peacock
-- PitchBlack
-- Rat
-- Robot1
-- Robot2
-- Robot3
-- Robot4
-- Robot5
-- RubberDucky
-- RubyBird
-- SeaMonster
-- SeaViper
-- SpiderDriver
-- SpiderRobot
-- SpitBug
-- Stinky
-- TerribleTerror
-- TheKing
-- ThePrince
-- ThePrinceAdult
-- ThePrincess
-- ThePrinceTeen
-- TheQueen
-- TrooperBug
-- Urchin
-- Vortex
-- WaterDragon
-- Whale
+- AntRobot — Robot Red Ant
+- BandP — Criminal
+- Bee — Bee
+- Boyfriend — Boyfriend
+- Cephadrome — Cephadrome
+- Chipmunk — Chipmunk
+- CliffRacer — Cliff Racer
+- CloudShark — Cloud Shark
+- Coin — Coin
+- Cricket — Cricket
+- Dragon — Dragon
+- EasterBunny — Easter Bunny
+- EnchantedCow — Enchanted Golden Apple Cow
+- Fairy — Fairy
+- Flounder — Flounder
+- Frog — Frog
+- Gazelle — Gazelle
+- Ghost — Ghost
+- GhostSkelly — Ghost Pumpkin Skelly
+- Girlfriend — Girlfriend
+- GoldCow — Golden Apple Cow
+- GoldFish — Gold Fish
+- Hydrolisc — Hydrolisc
+- Island — Island
+- IslandToo — IslandToo
+- Leon — Leonopteryx
+- Lizard — Lizard
+- Ostrich — Ostrich
+- Peacock — Peacock
+- Rat — Rat
+- Rotator — Rotator
+- RubberDucky — Rubber Ducky
+- RubyBird — Ruby Bird
+- Skate — Skate
+- SpiderDriver — Spider Driver
+- SpiderRobot — Robot Spider
+- Stinky — Stinky
+- Tshirt — T-Shirt
+- WaterDragon — Water Dragon
+- Whale — Whale
 
-## Correspondencias identificadas
+## Portadas
 
-- Alien → orespawn:alien
-- Alosaurus → orespawn:alosaurus
-- Baryonyx → orespawn:baryonyx
-- Basilisk → orespawn:basilisk
-- Beaver → orespawn:beaver
-- Brutalfly → orespawn:brutalfly
-- Camarasaurus → orespawn:camarasaurus
-- Cassowary → orespawn:cassowary
-- CaveFisher → orespawn:cavefisher
-- Cryolophosaurus → orespawn:cryolophosaurus
-- Dragonfly → orespawn:dragonfly
-- EntityButterfly → orespawn:butterfly
-- EntityLunaMoth → orespawn:moth
-- EntityMosquito → orespawn:mosquito
-- EntityRedAnt → orespawn:red_ant
-- Firefly → orespawn:firefly
-- GammaMetroid → orespawn:gammametroid
-- HerculesBeetle → orespawn:hercules_beetle
-- Kyuubi → orespawn:kyuubi
-- Mantis → orespawn:mantis
-- Mothra → orespawn:mothra
-- Nastysaurus → orespawn:nastysaurus
-- Pointysaurus → orespawn:pointysaurus
-- RedCow → orespawn:redcow
-- Spyro → orespawn:spyro
-- StinkBug → orespawn:stinkbug
-- TRex → orespawn:trex
-- Termite → orespawn:termite
-- Triffid → orespawn:triffid
-- VelocityRaptor → orespawn:velocityraptor
-- WormLarge → orespawn:large_worm
-- WormMedium → orespawn:medium_worm
-- WormSmall → orespawn:small_worm
+- Alien (Alien) → orespawn:alien
+- Alosaurus (Alosaurus) → orespawn:alosaurus
+- AttackSquid (Attack Squid) → orespawn:attack_squid
+- Baryonyx (Baryonyx) → orespawn:baryonyx
+- Basilisk (Basilisk) → orespawn:basilisk
+- Beaver (Beaver) → orespawn:beaver
+- Brutalfly (Brutalfly) → orespawn:brutalfly
+- Camarasaurus (Camarasaurus) → orespawn:camarasaurus
+- Cassowary (Cassowary) → orespawn:cassowary
+- CaterKiller (CaterKiller) → orespawn:caterkiller
+- CaveFisher (CaveFisher) → orespawn:cavefisher
+- Cockateil (Bird) → orespawn:bird
+- Crab (Crab) → orespawn:crab
+- CreepingHorror (Creeping Horror) → orespawn:creeping_horror
+- Cryolophosaurus (Cryolophosaurus) → orespawn:cryolophosaurus
+- CrystalCow (Crystal Apple Cow) → orespawn:crystal_cow
+- Dragonfly (Dragonfly) → orespawn:dragonfly
+- DungeonBeast (Dungeon Beast) → orespawn:dungeon_beast
+- EmperorScorpion (Emperor Scorpion) → orespawn:emperor_scorpion
+- EnderKnight (Ender Knight) → orespawn:ender_knight
+- EnderReaper (Ender Reaper) → orespawn:ender_reaper
+- EntityAnt (Ant) → orespawn:ant
+- EntityButterfly (Butterfly) → orespawn:butterfly
+- EntityLunaMoth (Moth) → orespawn:moth
+- EntityMosquito (Mosquito) → orespawn:mosquito
+- EntityRainbowAnt (Rainbow Ant) → orespawn:rainbow_ant
+- EntityRedAnt (Red Ant) → orespawn:red_ant
+- EntityUnstableAnt (Unstable Ant) → orespawn:unstable_ant
+- Firefly (Firefly) → orespawn:firefly
+- GammaMetroid (WTF?) → orespawn:gammametroid
+- GiantRobot (Jeffery) → orespawn:jeffery
+- Godzilla (Mobzilla) → orespawn:mobzilla
+- Hammerhead (Hammerhead) → orespawn:hammerhead
+- HerculesBeetle (Hercules Beetle) → orespawn:hercules_beetle
+- Irukandji (Irukandji) → orespawn:irukandji
+- Kraken (The Kraken) → orespawn:kraken
+- Kyuubi (Kyuubi) → orespawn:kyuubi
+- LeafMonster (Leaf Monster) → orespawn:leaf_monster
+- LurkingTerror (Lurking Terror) → orespawn:lurking_terror
+- Mantis (Mantis) → orespawn:mantis
+- Molenoid (Molenoid) → orespawn:molenoid
+- Mothra (Mothra) → orespawn:mothra
+- Nastysaurus (Nastysaurus) → orespawn:nastysaurus
+- PitchBlack (Nightmare) → orespawn:nightmare
+- Pointysaurus (Pointysaurus) → orespawn:pointysaurus
+- RedCow (Apple Cow) → orespawn:redcow
+- Robot1 (Bomb-Omb) → orespawn:bomb_omb
+- Robot2 (Robo-Pounder) → orespawn:robo_pounder
+- Robot3 (Robo-Gunner) → orespawn:robo_gunner
+- Robot4 (Robo-Warrior) → orespawn:robo_warrior
+- Robot5 (Robo-Sniper) → orespawn:robo_sniper
+- Scorpion (Scorpion) → orespawn:scorpion
+- SeaMonster (Sea Monster) → orespawn:sea_monster
+- SeaViper (Sea Viper) → orespawn:sea_viper
+- SpitBug (Spit Bug) → orespawn:spit_bug
+- Spyro (Baby Dragon) → orespawn:spyro
+- StinkBug (Stink Bug) → orespawn:stinkbug
+- TRex (T. Rex) → orespawn:trex
+- Termite (Termite) → orespawn:termite
+- TerribleTerror (Terrible Terror) → orespawn:terrible_terror
+- TheKing (The King) → orespawn:the_king
+- ThePrince (The Prince) → orespawn:the_prince
+- ThePrinceAdult (The Young Adult Prince) → orespawn:the_prince_adult
+- ThePrinceTeen (The Young Prince) → orespawn:the_prince_teen
+- ThePrincess (The Princess) → orespawn:the_princess
+- TheQueen (The Queen) → orespawn:the_queen
+- Triffid (Triffid) → orespawn:triffid
+- TrooperBug (Jumpy Bug) → orespawn:jumpy_bug
+- Urchin (Crystal Urchin) → orespawn:crystal_urchin
+- VelocityRaptor (Velocity Raptor) → orespawn:velocityraptor
+- Vortex (Vortex) → orespawn:vortex
+- WormLarge (Large Worm) → orespawn:large_worm
+- WormMedium (Medium Worm) → orespawn:medium_worm
+- WormSmall (Small Worm) → orespawn:small_worm
 
-- EmperorScorpion → orespawn:emperor_scorpion
-- Scorpion → orespawn:scorpion
+## Propias del port
+
+- orespawn:doom_worm — gusano gigante de cien segmentos
+- orespawn:space_mobzilla — jefe cósmico que cae al morir el Dragón del End
+- orespawn:the_princess_teen — etapa adolescente de la Princesa
+- orespawn:the_princess_adult — etapa adulta de la Princesa
 
 ## Otros registros del port
 
-- orespawn:ant (hormiga negra, viaja a Utopía)
-- orespawn:space_mobzilla (criatura propia, sin equivalente clásico)
 - orespawn:cosmic_asteroid (escudo y meteoritos del Mobzilla Espacial)
-- orespawn:bird
-- orespawn:doom_worm
+- orespawn:thrown_critter_cage (jaula lanzada), orespawn:laser_ball, orespawn:acid_shot, orespawn:squid_shot,
+  orespawn:cater_web (proyectiles)
