@@ -15,17 +15,20 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 /**
- * Hormigas arcoíris e inestable (EntityRainbowAnt, EntityUnstableAnt). Son pasivas, huyen al
+ * Hormigas negra, arcoíris e inestable (EntityAnt, EntityRainbowAnt, EntityUnstableAnt). Son pasivas, huyen al
  * recibir daño y, con clic derecho y la mano vacía, llevan a su dimensión o devuelven al mundo
  * principal si el jugador ya está en ella.
  */
 final class TravelAnt extends Creatures.Creature {
     static final ResourceKey<Level> VILLAGES = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath("orespawn", "villages"));
+    static final ResourceKey<Level> UTOPIA = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath("orespawn", "utopia"));
     static final ResourceKey<Level> DANGER = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath("orespawn", "danger"));
 
     TravelAnt(EntityType<? extends PathfinderMob> type, Level level) { super(type, level); }
 
-    ResourceKey<Level> destination() { return species().equals("rainbow_ant") ? VILLAGES : DANGER; }
+    ResourceKey<Level> destination() {
+        return switch (species()) { case "rainbow_ant" -> VILLAGES; case "ant" -> UTOPIA; default -> DANGER; };
+    }
 
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new PanicGoal(this, 1.4));

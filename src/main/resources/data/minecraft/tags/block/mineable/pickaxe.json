@@ -56,6 +56,7 @@
     "orespawn:deepslate_amethyst_ore",
     "orespawn:deepslate_tigerseye_ore",
     "orespawn:deepslate_uranium_ore",
-    "orespawn:deepslate_titanium_ore"
+    "orespawn:deepslate_titanium_ore",
+    "orespawn:random_teleporter"
   ]
 }

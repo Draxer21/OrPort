@@ -169,7 +169,7 @@
   "item.orespawn.redcow_cage": "Redcow Cage",
   "item.orespawn.stinkbug_cage": "Stinkbug Cage",
   "item.orespawn.cassowary_cage": "Cassowary Cage",
-  "block.orespawn.ant_block": "Red Ant Nest",
+  "block.orespawn.ant_block": "Ant Nest",
   "item.orespawn.corn": "Corn",
   "block.orespawn.corn_plant": "Corn Plant",
   "item.orespawn.butterfly_seed": "Butterfly Seed",
@@ -585,5 +585,9 @@
   "message.orespawn.space_mobzilla.shield_up": "A ring of asteroids surrounds Space Mobzilla. Break them!",
   "message.orespawn.space_mobzilla.shield_broken": "The asteroid shield is broken!",
   "message.orespawn.space_mobzilla.gravity": "Gravity turns upside down...",
-  "message.orespawn.space_mobzilla.frenzy": "Space Mobzilla's crystals blaze with fury. Its asteroids return."
+  "message.orespawn.space_mobzilla.frenzy": "Space Mobzilla's crystals blaze with fury. Its asteroids return.",
+  "entity.orespawn.ant": "Ant",
+  "item.orespawn.ant_egg": "Ant Spawn Egg",
+  "block.orespawn.red_ant_block": "Red Ant Nest",
+  "block.orespawn.random_teleporter": "Teleport Block"
 }

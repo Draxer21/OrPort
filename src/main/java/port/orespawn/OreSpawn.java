@@ -58,6 +58,7 @@ public final class OreSpawn {
         ITEMS.registerItem("queen_scale",RoyalLore.ItemWithLore::new);
         armor("queen", 1500, 150, 9, 16, 14, 9, 5, 0.25f);
         ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("king_spawner", KingSpawner::new, p -> p.strength(0.5f).noOcclusion().noCollision()));
+        ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("random_teleporter", RandomTeleporter::new, p -> p.strength(50f, 1200f).requiresCorrectToolForDrops()));
         ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("queen_spawner", QueenSpawner::new, p -> p.strength(0.5f).noOcclusion().noCollision()));
         ITEMS.registerSimpleItem("green_goo");
         ITEMS.registerItem("big_hammer",BigHammer::new);
@@ -77,7 +78,8 @@ public final class OreSpawn {
         armor("emerald", 60, 40, 3, 8, 6, 3, 2, 0);
         armor("moth", 50, 50, 2, 7, 5, 2, 1, 0);
         armor("amethyst", 100, 40, 4, 8, 7, 3, 2.5f, 0);
-        for (String[] nest : new String[][]{{"ant_block", "red_ant"}, {"rainbow_ant_block", "rainbow_ant"}, {"unstable_ant_block", "unstable_ant"}})
+        // 1.7.10: AntBlock releases black ants (to Utopia) and RedAntBlock red ants (to the Mining dimension).
+        for (String[] nest : new String[][]{{"ant_block", "ant"}, {"red_ant_block", "red_ant"}, {"rainbow_ant_block", "rainbow_ant"}, {"unstable_ant_block", "unstable_ant"}})
             ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock(nest[0], p -> new AntNest(p, nest[1]), p -> p.strength(0.6f).randomTicks()));
         CrystalBlocks.register();
         Landscape.register(bus);

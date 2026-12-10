@@ -2,6 +2,7 @@
   "type": "neoforge:add_features",
   "biomes": "#minecraft:is_overworld",
   "features": [
+    "orespawn:red_ant_nest",
     "orespawn:rainbow_ant_nest",
     "orespawn:unstable_ant_nest"
   ],

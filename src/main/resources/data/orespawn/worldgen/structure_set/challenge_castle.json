@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "orespawn:challenge_castle",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 28,
+    "separation": 12,
+    "salt": 1984101204
+  }
+}

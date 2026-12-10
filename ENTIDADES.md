@@ -120,6 +120,7 @@ El port registra 37 criaturas. Se identificaron 107 clases de criaturas clásica
 
 ## Otros registros del port
 
+- orespawn:ant (hormiga negra, viaja a Utopía)
 - orespawn:space_mobzilla (criatura propia, sin equivalente clásico)
 - orespawn:cosmic_asteroid (escudo y meteoritos del Mobzilla Espacial)
 - orespawn:bird

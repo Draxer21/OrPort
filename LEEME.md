@@ -285,3 +285,24 @@ rodillas (se mueven con brazos y piernas).
 - **Botín:** 44–68 escamas cósmicas, estrellas del Nether, cristales del End y gemas.
 - **Armadura cósmica:** se fabrica con escamas cósmicas (mismos patrones que la de Mobzilla). 7/14/12/7, dureza 4,5,
   durabilidad 1500, Protección X y Caída de pluma X en las botas. Con el set completo: sin daño por caída y Salto II.
+
+## Progresión clásica: Utopía, altares reales y castillos de desafío (0.14.0)
+Las estructuras se generaron ejecutando los métodos originales de 1.7.10 (`GenericDungeon.makeKingAltar`,
+`makeQueenAltar`, `makeEnormousCastle`, `makeEnormousCastleQ`) en un intérprete del bytecode, con los mismos números
+aleatorios de Java: cada bloque, cofre y generador sale de ahí y se guardó como plantilla de estructura.
+- **Hormiga negra (EntityAnt).** 1 de vida, pasiva. Sale del hormiguero clásico (`ant_block`, el más común en el mundo
+  normal) y con clic derecho y la mano vacía lleva a **Utopía** o devuelve al mundo normal. Las hormigas rojas ahora
+  salen de su propio hormiguero (`red_ant_block`), como en el clásico.
+- **Utopía.** Dimensión pacífica sin monstruos, terreno de llanuras con flores, minerales del mod y criaturas pasivas
+  (mariposas, luciérnagas, vacas rojas, polillas). Se puede dormir y reaparecer allí.
+- **Altares del Rey y la Reina (Utopía).** Estructuras raras de 61×59×61: cuarzo y oro para el Rey, obsidiana, rubí y
+  amatista para la Reina. En el centro hay un cofre con el **huevo del Rey** o de la **Reina**.
+- **Castillos de desafío (Peligro).** Torres de 1 a 6 pisos (más probable 4–6) de lecho de roca o de obsidiana, con
+  generadores de criaturas en cada piso, cofres con botín creciente (esmeralda → rubí → huevos) y bloques
+  teletransportadores. El castillo de 6 pisos guarda arriba el **huevo del Príncipe** (o de la Princesa) y la armadura
+  Real (o de la Reina).
+- **Bloque teletransportador (RTPBlock).** Al pisarlo, lanza al jugador a 8–24 bloques a un lugar seguro.
+- **Adaptado:** Cloud Shark, Rotator y Bee aún no existen; sus generadores usan Gammametroid, Gammametroid y Mantis.
+  La antorcha de cristal se reemplazó por la antorcha extrema. Los objetos de cofre que no existen en el port
+  (armaduras de cristal rosa y de experiencia, Magic Apple, Miner's Dream, espadas de rata, hada, veneno, pesadilla,
+  Thunder Staff, Squid Zooka, Zoo Keeper y huevos de criaturas faltantes) se omiten del botín.

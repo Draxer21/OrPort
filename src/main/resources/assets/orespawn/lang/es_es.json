@@ -585,5 +585,9 @@
   "message.orespawn.space_mobzilla.shield_up": "Un anillo de asteroides envuelve a Mobzilla Espacial. ¡Rómpelos!",
   "message.orespawn.space_mobzilla.shield_broken": "¡El escudo de asteroides se ha roto!",
   "message.orespawn.space_mobzilla.gravity": "La gravedad se invierte...",
-  "message.orespawn.space_mobzilla.frenzy": "Los cristales de Mobzilla Espacial brillan con furia. Sus asteroides vuelven."
+  "message.orespawn.space_mobzilla.frenzy": "Los cristales de Mobzilla Espacial brillan con furia. Sus asteroides vuelven.",
+  "entity.orespawn.ant": "Hormiga negra",
+  "item.orespawn.ant_egg": "Huevo de hormiga negra",
+  "block.orespawn.red_ant_block": "Hormiguero rojo",
+  "block.orespawn.random_teleporter": "Bloque teletransportador"
 }

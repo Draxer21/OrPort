@@ -48,6 +48,7 @@ public final class Creatures {
         add("pointysaurus", 2.9f, 2.9f, 40, 0.35, 15.0, true, "pointysaurus_egg");
         add("cryolophosaurus", 0.75f, 0.75f, 45, 0.25, 8.0, true, "cryolophosaurus_egg");
         add("cavefisher", 1.35f, 0.75f, 20, 0.2, 4.0, true, "cavefisher_egg");
+        add("ant", 0.2f, 0.2f, 1, 0.15, 0, false, "ant_egg");
         add("red_ant", 0.2f, 0.2f, 2, 0.2, 1.0, false, "red_ant_egg");
         add("rainbow_ant", 0.1f, 0.1f, 1, 0.15, 0, false, "rainbow_ant_egg");
         add("unstable_ant", 0.1f, 0.1f, 1, 0.15, 0, false, "unstable_ant_egg");
@@ -143,6 +144,7 @@ public final class Creatures {
             case "butterfly" -> Butterfly::new;
             case "termite" -> Termite::new;
             case "red_ant" -> RedAnt::new;
+            case "ant" -> TravelAnt::new;
             case "rainbow_ant", "unstable_ant" -> TravelAnt::new;
             case "doom_worm" -> DoomWorm::new;
             case "kraken" -> Kraken::new;

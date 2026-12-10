@@ -263,6 +263,61 @@ def space_mobzilla(rc):
     rc.cmd(f"{end} forceload remove all")
 
 
+def classic_progression(rc):
+    """Utopía (hormiga negra), altares del Rey y la Reina y castillos de desafío en Peligro."""
+    #    Hormiga negra: 1 de vida y sale del hormiguero clásico (AntBlock)
+    rc.cmd(f'summon orespawn:ant 60 {Y} -60 {{Tags:["blackant"]}}')
+    hp = number(rc.cmd("attribute @e[tag=blackant,limit=1] minecraft:max_health get"))
+    check("hormiga negra (vida 1)", hp == 1, f"vida={hp}")
+    rc.cmd("kill @e[tag=blackant]")
+    rc.cmd(f"fill 66 {Y} -66 74 {Y + 3} -58 air")
+    rc.cmd(f"setblock 70 {Y - 1} -62 orespawn:ant_block")
+    rc.cmd(f"setblock 80 {Y - 1} -62 orespawn:red_ant_block")
+    time.sleep(7)
+    black = count(rc, f"@e[type=orespawn:ant,x=70,y={Y},z=-62,distance=..12]")
+    red = count(rc, f"@e[type=orespawn:red_ant,x=80,y={Y},z=-62,distance=..12]")
+    check("hormiguero clásico suelta hormigas negras", black >= 1, f"negras={black}")
+    check("hormiguero rojo suelta hormigas rojas", red >= 1, f"rojas={red}")
+    rc.cmd("kill @e[type=orespawn:ant]")
+    rc.cmd("kill @e[type=orespawn:red_ant]")
+    rc.cmd(f"setblock 70 {Y - 1} -62 grass_block")
+    rc.cmd(f"setblock 80 {Y - 1} -62 grass_block")
+
+    #    Utopía: dimensión propia, pacífica, con su bioma y sus altares reales
+    utopia = "execute in orespawn:utopia run"
+    biome = rc.cmd(f"{utopia} locate biome orespawn:utopia")
+    check("Utopía: bioma propio", "orespawn:utopia" in biome and "nearest" in biome.lower(), biome)
+    altar = rc.cmd(f"{utopia} locate structure orespawn:royal_altar")
+    check("Utopía: altar del Rey o la Reina", "nearest" in altar.lower(), altar)
+    rc.cmd(f"{utopia} forceload add 0 0 63 63")
+    time.sleep(3)
+    for who, egg in (("king", "the_king_egg"), ("queen", "the_queen_egg")):
+        placed = rc.cmd(f"{utopia} place template orespawn:utopia/{who}_altar 0 150 0")
+        items = rc.cmd(f"{utopia} data get block 30 154 30 Items")
+        check(f"altar {who}: cofre con el huevo", f"orespawn:{egg}" in items, f"{placed} / {items[:160]}")
+    rc.cmd(f"{utopia} forceload remove all")
+
+    #    Peligro: castillos de desafío del Rey y la Reina
+    danger = "execute in orespawn:danger run"
+    castle = rc.cmd(f"{danger} locate structure orespawn:challenge_castle")
+    check("Peligro: castillo de desafío", "nearest" in castle.lower(), castle)
+    rc.cmd(f"{danger} forceload add 400 400 495 495")
+    time.sleep(3)
+    rc.cmd(f"{danger} place template orespawn:danger/king_castle_6 400 -58 400")
+    prince = rc.cmd(f"{danger} data get block 439 -40 442 Items")
+    check("castillo del Rey (6 pisos): huevo del Príncipe arriba", "orespawn:the_prince_egg" in prince, prince[:160])
+    royal = rc.cmd(f"{danger} data get block 462 -40 442 Items")
+    check("castillo del Rey: armadura real", "orespawn:royal_helmet" in royal, royal[:160])
+    loot = rc.cmd(f"{danger} data get block 451 -30 430 LootTable")
+    check("castillo: cofre con botín del piso", "orespawn:chests/castle_level5" in loot, loot)
+    spawner = rc.cmd(f"{danger} data get block 423 -58 400 SpawnData")
+    check("castillo: generador de criaturas", "orespawn:large_worm" in spawner, spawner[:160])
+    rc.cmd(f"{danger} place template orespawn:danger/queen_castle_4 400 -58 400")
+    queen = rc.cmd(f"{danger} data get block 434 -57 401 SpawnData")
+    check("castillo de la Reina: generador", "orespawn:" in queen, queen[:160])
+    rc.cmd(f"{danger} forceload remove all")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -761,6 +816,7 @@ def main():
     armor_limits(rc)
     royal_drama(rc)
     space_mobzilla(rc)
+    classic_progression(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)
