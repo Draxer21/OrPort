@@ -77,6 +77,7 @@ final class Mobzilla extends FlyingBoss {
    @Override
    protected void customServerAiStep(ServerLevel var1) {
       super.customServerAiStep(var1);
+      RoyalDrama.intro(var1, this, "mobzilla", net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL);
       if (this.fireCooldown > 0) {
          this.fireCooldown--;
       }

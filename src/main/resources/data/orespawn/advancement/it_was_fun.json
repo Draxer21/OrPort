@@ -1,0 +1,23 @@
+{
+  "parent": "orespawn:root",
+  "display": {
+    "icon": {
+      "id": "orespawn:ultimate_king_crown"
+    },
+    "title": {
+      "translate": "advancement.orespawn.it_was_fun.title"
+    },
+    "description": {
+      "translate": "advancement.orespawn.it_was_fun.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

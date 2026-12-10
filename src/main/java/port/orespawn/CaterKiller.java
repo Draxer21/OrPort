@@ -61,6 +61,7 @@ final class CaterKiller extends FlyingBoss {
 
     @Override protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
+        RoyalDrama.intro(level, this, "caterkiller", net.minecraft.sounds.SoundEvents.SPIDER_AMBIENT);
         if (getHealth() < getMaxHealth() - 1) {
             if (++woundedTicks > 2400) {
                 metamorphose(level);
@@ -121,7 +122,9 @@ final class CaterKiller extends FlyingBoss {
         grown.setCustomName(getCustomName());
         grown.setCustomNameVisible(isCustomNameVisible());
         for (String tag : entityTags()) grown.addTag(tag);
+        grown.removeTag("orespawn_intro");
         if (!level.addFreshEntity(grown)) return;
+        RoyalDrama.intro(level, grown, "metamorphosis", net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL);
         for (int i = 0; i < 10; i++) {
             var butterfly = Creatures.SPECIES.get("butterfly").type().get().create(level, EntitySpawnReason.TRIGGERED);
             if (butterfly == null) continue;

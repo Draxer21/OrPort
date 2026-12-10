@@ -193,6 +193,23 @@ def armor_limits(rc):
           f"salud {before} -> {after}, daño={taken}, {reply}")
     rc.cmd("kill @e[tag=armor_limit]")
 
+def royal_drama(rc):
+    """Rey Definitivo: al morir suelta su corona; los jefes grandes marcan su presentación."""
+    rc.cmd("kill @e[type=item]")
+    rc.cmd(f'summon orespawn:the_king 30 {Y + 20} -45 {{KingAscended:1b,KingAscensionCharge:500,NoAI:1b,Tags:["drama_king"]}}')
+    rc.cmd(f'summon orespawn:caterkiller 40 {Y} -45 {{NoAI:0b,Tags:["drama_cater"]}}')
+    time.sleep(2)
+    rc.cmd("kill @e[tag=drama_king]")
+    time.sleep(2)
+    crowns = count(rc, '@e[type=item,nbt={Item:{id:"orespawn:ultimate_king_crown"}}]')
+    check("El Rey Definitivo suelta su corona al morir", crowns >= 1, f"coronas={crowns}")
+    intro = count(rc, "@e[tag=drama_cater,tag=orespawn_intro]")
+    check("presentación del Caterkiller", intro == 1, f"{intro}")
+    rc.cmd("kill @e[tag=drama_cater]")
+    rc.cmd("kill @e[type=orespawn:the_prince]")
+    rc.cmd("kill @e[type=item]")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -689,6 +706,7 @@ def main():
     rc.cmd('kill @e[type=orespawn:spit_bug]')
     common_tags(rc)
     armor_limits(rc)
+    royal_drama(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)

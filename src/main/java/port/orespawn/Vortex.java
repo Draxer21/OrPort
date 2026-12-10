@@ -67,6 +67,7 @@ final class Vortex extends FlyingBoss {
 
     @Override protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
+        RoyalDrama.intro(level, this, "vortex", net.minecraft.sounds.SoundEvents.ENDER_DRAGON_FLAP);
         if (cycloneCooldown > 0) cycloneCooldown--;
         if (meleeCooldown > 0) meleeCooldown--;
 

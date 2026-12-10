@@ -249,3 +249,20 @@ pantalla de 5 a 0. Al llegar a 0 empieza a atacar.
 
 La Princesa adulta, al convertirse en La Reina Definitiva, también habla durante sus 15 s de carga (más triste que el Rey:
 se despide de su dueño) y cuenta de 3 a 0 antes de atacar.
+
+### La historia del Rey y la Reina Definitivos (0.12.0)
+
+- **Último intento:** durante la cuenta regresiva, si el dueño se agacha cerca (24 bloques) con un bloque de diamante en la
+  mano, el jefe le responde y le da 5 segundos más. Una sola vez; la pelea no se evita.
+- **Tormenta:** al empezar la cuenta el cielo se cierra en tormenta; en el 0 cae un rayo (solo visual) junto al jefe.
+- **Arena:** donde terminó la cuenta queda una arena de 48 bloques de radio. Quien sale (en supervivencia, a menos de 128
+  bloques) recibe Lentitud II y ve el borde.
+- **Música de jefe** (la de la pelea del dragón) mientras haya un Rey o Reina Definitivos a 128 bloques.
+- **Burlas:** si el dueño muere en la pelea o huye a más de 128 bloques, el jefe lo comenta.
+- **Rey y Reina juntos:** se hablan una vez si están a 64 bloques; si uno muere, el otro entra en furia (+25 % de daño y
+  +50 % de velocidad) con su propia línea.
+- **Últimas palabras y recuerdo:** al morir dicen unas palabras al dueño y sueltan la *Corona del Rey Definitivo* o la
+  *Tiara de la Reina Definitiva*, con el nombre del dueño en la descripción.
+- **Logros:** pestaña OreSpawn con *Fue divertido* (derrota al Rey o Reina que criaste) y *Regicidio* (derrota a ambos).
+- **Presentaciones:** Mobzilla, Kraken, Vortex y Caterkiller aparecen con título y sonido la primera vez; la metamorfosis
+  del Caterkiller en Brutalfly también.

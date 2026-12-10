@@ -47,6 +47,9 @@ final class TheKing extends FlyingBoss {
    private boolean ascended;
    private int ascensionCharge;
    private java.util.UUID princeOwner;
+   private final RoyalDrama drama = new RoyalDrama(this, true);
+   RoyalDrama drama() { return drama; }
+   java.util.UUID owner() { return princeOwner; }
    private int lastImmuneNoticeTick = -100;
 
    TheKing(EntityType<? extends PathfinderMob> var1, Level var2) {
@@ -189,8 +192,12 @@ final class TheKing extends FlyingBoss {
       if (ascended) {
          updatePhase(var1);
          if (ascensionCharge < 500) {
-            ascensionCharge++;
-            ascensionSpeech(var1);
+            if (!drama.pauseCharge(var1, princeOwner, ascensionCharge >= 400)) {
+               ascensionCharge++;
+               ascensionSpeech(var1);
+               if (ascensionCharge == 400) drama.storm(var1);
+               if (ascensionCharge == 500) drama.zero(var1);
+            }
             setTarget(null);
             getNavigation().stop();
             if (ascensionCharge % 10 == 0)
@@ -198,6 +205,7 @@ final class TheKing extends FlyingBoss {
                   getX(), getY() + getBbHeight() / 2, getZ(), 8, 4, 5, 4, .02);
             return;
          }
+         drama.fightTick(var1, princeOwner);
          if (tickCount % 12 == 0 && royalPhase() > 1) {
             var particle = switch (royalPhase()) {
                case 2 -> net.minecraft.core.particles.ParticleTypes.END_ROD;
@@ -325,6 +333,7 @@ final class TheKing extends FlyingBoss {
    @Override
    public void die(DamageSource source) {
       boolean heirs = !dead && level() instanceof ServerLevel;
+      if (heirs && ascended && level() instanceof ServerLevel server) drama.died(server, princeOwner, source);
       super.die(source);
       if (heirs && level() instanceof ServerLevel server) {
          var prince = Creatures.SPECIES.get("the_prince").type().get().create(server, EntitySpawnReason.TRIGGERED);
@@ -340,6 +349,7 @@ final class TheKing extends FlyingBoss {
       super.addAdditionalSaveData(var1);
       var1.putBoolean("KingAscended", ascended);
       var1.putInt("KingAscensionCharge", ascensionCharge);
+      drama.save(var1);
       var1.putInt("KingPhase", phaseFromHealth());
       if (princeOwner != null) var1.putString("KingPrinceOwner", princeOwner.toString());
       if (this.guardHome != null) {
@@ -354,6 +364,7 @@ final class TheKing extends FlyingBoss {
       super.readAdditionalSaveData(var1);
       ascended = var1.getBooleanOr("KingAscended", false);
       ascensionCharge = Math.max(0, var1.getIntOr("KingAscensionCharge", 0));
+      drama.load(var1);
       try { princeOwner = java.util.UUID.fromString(var1.getStringOr("KingPrinceOwner", "")); }
       catch (IllegalArgumentException ignored) { princeOwner = null; }
       if (ascended) {
