@@ -261,8 +261,6 @@ def space_mobzilla(rc):
     rc.cmd(f"{end} kill @e[type=minecraft:ender_dragon]")
     rc.cmd(f"{end} kill @e[type=item]")
     rc.cmd(f"{end} forceload remove all")
-    # Galería: queda quieto al fondo de la escena del cliente para ver el modelo y los cristales.
-    rc.cmd(f'summon orespawn:space_mobzilla 6 {Y} 58 {{NoAI:1b,Silent:1b,Rotation:[160f,0f],Tags:["space_gallery"]}}')
 
 
 def main():
@@ -766,6 +764,9 @@ def main():
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)
+    # Galería del Mobzilla Espacial (después de las pruebas que limpian el mundo): modelo y cristales en la captura.
+    rc.cmd(f'summon orespawn:space_mobzilla 16 {Y} 40 {{NoAI:1b,Silent:1b,Rotation:[160f,0f],Tags:["space_gallery"]}}')
+    check("galería del Mobzilla Espacial", count(rc, "@e[tag=space_gallery]") == 1)
     rc.cmd("save-all flush")
     time.sleep(3)
     rc.cmd("stop")
