@@ -283,6 +283,10 @@ def classic_progression(rc):
     rc.cmd(f"setblock 70 {Y - 1} -62 grass_block")
     rc.cmd(f"setblock 80 {Y - 1} -62 grass_block")
 
+    reply = rc.cmd(f'summon item 60 {Y} -60 {{Item:{{id:"orespawn:miners_dream",count:16}},Tags:["probe"]}}')
+    check("objeto orespawn:miners_dream (Sueño del Minero)", "Summoned" in reply, reply)
+    rc.cmd("kill @e[tag=probe]")
+
     #    Utopía: dimensión propia, pacífica, con su bioma y sus altares reales
     utopia = "execute in orespawn:utopia run"
     biome = rc.cmd(f"{utopia} locate biome orespawn:utopia")

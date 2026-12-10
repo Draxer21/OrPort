@@ -589,5 +589,6 @@
   "entity.orespawn.ant": "Hormiga negra",
   "item.orespawn.ant_egg": "Huevo de hormiga negra",
   "block.orespawn.red_ant_block": "Hormiguero rojo",
-  "block.orespawn.random_teleporter": "Bloque teletransportador"
+  "block.orespawn.random_teleporter": "Bloque teletransportador",
+  "item.orespawn.miners_dream": "Sueño del Minero"
 }

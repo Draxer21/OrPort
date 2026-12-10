@@ -589,5 +589,6 @@
   "entity.orespawn.ant": "Ant",
   "item.orespawn.ant_egg": "Ant Spawn Egg",
   "block.orespawn.red_ant_block": "Red Ant Nest",
-  "block.orespawn.random_teleporter": "Teleport Block"
+  "block.orespawn.random_teleporter": "Teleport Block",
+  "item.orespawn.miners_dream": "Miner's Dream"
 }

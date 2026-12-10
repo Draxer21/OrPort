@@ -25,6 +25,21 @@
         },
         {
           "type": "minecraft:item",
+          "name": "orespawn:miners_dream",
+          "weight": 15,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
           "name": "orespawn:emerald_pickaxe",
           "weight": 15
         },

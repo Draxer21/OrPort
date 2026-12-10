@@ -301,8 +301,16 @@ aleatorios de Java: cada bloque, cofre y generador sale de ahí y se guardó com
   generadores de criaturas en cada piso, cofres con botín creciente (esmeralda → rubí → huevos) y bloques
   teletransportadores. El castillo de 6 pisos guarda arriba el **huevo del Príncipe** (o de la Princesa) y la armadura
   Real (o de la Reina).
+- **Sueño del Minero (Miner's Dream).** Se usa sobre un bloque alineado con el jugador (misma fila en X o en Z) y abre
+  un túnel recto de 64 bloques de largo, 11 de ancho y 5 de alto a la altura de los pies. Quita piedra, tierra, grava,
+  netherrack, piedra del End, piedra de cristal, agua y lava; los minerales quedan en las paredes. La grava, la arena y
+  los líquidos que quedan justo encima se tapan con piedra labrada (piedra de cristal en la Dimensión de Cristal), salvo
+  que encima de esa fila no haya nada. Pone una antorcha cada 5 bloques sobre suelo de piedra. Se apila de a 16 y vuelve
+  al botín del primer piso de los castillos. Receta clásica: 3 cactus, 3 bloques de redstone y 3 pólvoras.
+  Adaptado: también quita granito, diorita, andesita, toba y pizarra profunda, que no existían en 1.7.10, y usa la
+  antorcha extrema donde el clásico ponía la de cristal.
 - **Bloque teletransportador (RTPBlock).** Al pisarlo, lanza al jugador a 8–24 bloques a un lugar seguro.
 - **Adaptado:** Cloud Shark, Rotator y Bee aún no existen; sus generadores usan Gammametroid, Gammametroid y Mantis.
   La antorcha de cristal se reemplazó por la antorcha extrema. Los objetos de cofre que no existen en el port
-  (armaduras de cristal rosa y de experiencia, Magic Apple, Miner's Dream, espadas de rata, hada, veneno, pesadilla,
+  (armaduras de cristal rosa y de experiencia, Magic Apple, espadas de rata, hada, veneno, pesadilla,
   Thunder Staff, Squid Zooka, Zoo Keeper y huevos de criaturas faltantes) se omiten del botín.
