@@ -7,10 +7,19 @@
   ],
   "key": {
     "I": "minecraft:iron_ingot",
-    "U": "orespawn:uranium_ingot",
-    "T": "orespawn:titanium_ingot"
+    "U": "#c:ingots/uranium",
+    "T": "#c:ingots/titanium"
   },
   "result": {
-    "id": "orespawn:ultimate_chestplate"
+    "id": "orespawn:ultimate_chestplate",
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 5,
+        "minecraft:fire_protection": 5,
+        "minecraft:blast_protection": 5,
+        "minecraft:projectile_protection": 5,
+        "minecraft:unbreaking": 5
+      }
+    }
   }
 }

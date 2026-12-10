@@ -44,6 +44,9 @@ final class TheQueen extends FlyingBoss {
    private boolean ascended;
    private int ascensionCharge;
    private java.util.UUID princessOwner;
+   private final RoyalDrama drama = new RoyalDrama(this, false);
+   RoyalDrama drama() { return drama; }
+   java.util.UUID owner() { return princessOwner; }
 
    TheQueen(EntityType<? extends PathfinderMob> var1, Level var2) {
       super(var1, var2, BossBarColor.PINK);
@@ -68,6 +71,40 @@ final class TheQueen extends FlyingBoss {
    }
 
    boolean isAscended() { return entityData.get(ULTIMATE_QUEEN); }
+
+   /**
+    * What the new Ultimate Queen says while it charges (300 ticks), to every player within 128 blocks: softer than
+    * the King, she says goodbye to her owner and counts down from 3. At 0 the charge ends and she starts attacking.
+    */
+   private void ascensionSpeech(ServerLevel level) {
+      int line = switch (ascensionCharge) {
+         case 20 -> 1; case 75 -> 2; case 135 -> 3; case 195 -> 4;
+         default -> 0;
+      };
+      boolean count = ascensionCharge >= 240 && ascensionCharge % 20 == 0;
+      if (line == 0 && !count) return;
+      var ownerPlayer = princessOwner == null ? null : level.getServer().getPlayerList().getPlayer(princessOwner);
+      Component ownerName = ownerPlayer != null ? ownerPlayer.getDisplayName()
+         : Component.translatable("message.orespawn.ultimate_queen.speech.nobody");
+      int seconds = (300 - ascensionCharge) / 20;
+      Component speech = line > 0 ? Component.translatable("message.orespawn.ultimate_queen.speech." + line, ownerName)
+         .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE)
+         : seconds == 0 ? Component.translatable("message.orespawn.ultimate_queen.speech.zero").withStyle(net.minecraft.ChatFormatting.DARK_RED)
+         : null;
+      for (var player : level.getPlayers(p -> p.distanceToSqr(this) < 128 * 128)) {
+         if (speech != null) player.sendSystemMessage(Component.translatable("message.orespawn.ultimate_queen.speaker").append(speech));
+         if (count) {
+            player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(0, 20, 5));
+            player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal(String.valueOf(seconds))
+               .withStyle(seconds == 0 ? net.minecraft.ChatFormatting.DARK_RED : net.minecraft.ChatFormatting.LIGHT_PURPLE)));
+            if (seconds == 0) player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(
+               Component.translatable("message.orespawn.ultimate_queen.speech.zero").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE)));
+         }
+      }
+      var sound = count && seconds == 0 ? net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL
+         : count ? net.minecraft.sounds.SoundEvents.NOTE_BLOCK_CHIME.value() : net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_RESONATE;
+      level.playSound(null, getX(), getY(), getZ(), sound, net.minecraft.sounds.SoundSource.HOSTILE, count && seconds > 0 ? 3 : 6, 1);
+   }
 
    void ascend(java.util.UUID owner) {
       ascended = true;
@@ -122,7 +159,12 @@ final class TheQueen extends FlyingBoss {
       keepAboveGround(var1);
       if (ascended) {
          if (ascensionCharge < 300) {
-            ascensionCharge++;
+            if (!drama.pauseCharge(var1, princessOwner, ascensionCharge >= 240)) {
+               ascensionCharge++;
+               ascensionSpeech(var1);
+               if (ascensionCharge == 240) drama.storm(var1);
+               if (ascensionCharge == 300) drama.zero(var1);
+            }
             setTarget(null);
             getNavigation().stop();
             if (ascensionCharge % 10 == 0)
@@ -130,6 +172,7 @@ final class TheQueen extends FlyingBoss {
                   getX(), getY() + getBbHeight() / 2, getZ(), 8, 4, 5, 4, .02);
             return;
          }
+         drama.fightTick(var1, princessOwner);
          if (tickCount % 100 == 0) {
             heal(60);
             var1.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER,
@@ -241,6 +284,7 @@ final class TheQueen extends FlyingBoss {
    @Override
    public void die(DamageSource source) {
       boolean heirs = !dead && level() instanceof ServerLevel;
+      if (heirs && ascended && level() instanceof ServerLevel server) drama.died(server, princessOwner, source);
       super.die(source);
       if (heirs && level() instanceof ServerLevel server) {
          var princess = Creatures.SPECIES.get("the_princess").type().get().create(server, EntitySpawnReason.TRIGGERED);
@@ -260,6 +304,7 @@ final class TheQueen extends FlyingBoss {
       super.addAdditionalSaveData(var1);
       var1.putBoolean("QueenAscended", ascended);
       var1.putInt("QueenAscensionCharge", ascensionCharge);
+      drama.save(var1);
       if (princessOwner != null) var1.putString("QueenPrincessOwner", princessOwner.toString());
       if (this.guardHome != null) {
          var1.putInt("QueenHomeX", this.guardHome.getX());
@@ -273,6 +318,7 @@ final class TheQueen extends FlyingBoss {
       super.readAdditionalSaveData(var1);
       ascended = var1.getBooleanOr("QueenAscended", false);
       ascensionCharge = Math.max(0, var1.getIntOr("QueenAscensionCharge", 0));
+      drama.load(var1);
       try { princessOwner = java.util.UUID.fromString(var1.getStringOr("QueenPrincessOwner", "")); }
       catch (IllegalArgumentException ignored) { princessOwner = null; }
       entityData.set(ULTIMATE_QUEEN, ascended);

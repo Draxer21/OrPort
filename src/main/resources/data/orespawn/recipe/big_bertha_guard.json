@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "orespawn:titanium_ingot",
+    "#c:ingots/titanium",
     "orespawn:moth_scale",
     "orespawn:jumpy_bug_scale",
     "orespawn:basilisk_scale",

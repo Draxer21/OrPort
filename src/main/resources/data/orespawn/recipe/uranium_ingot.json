@@ -6,7 +6,7 @@
     "XXX"
   ],
   "key": {
-    "X": "orespawn:uranium_nugget"
+    "X": "#c:nuggets/uranium"
   },
   "result": {
     "id": "orespawn:uranium_ingot"

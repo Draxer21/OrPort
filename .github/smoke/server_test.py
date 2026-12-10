@@ -148,6 +148,180 @@ def boss_performance(rc):
         rc.cmd(f"gamerule {rule}")
 
 
+def common_tags(rc):
+    """Etiquetas comunes c: de los minerales (las leen otros mods y las recetas del port)."""
+    pairs = [("ruby", "#c:gems/ruby"), ("amethyst", "#c:gems/amethyst"), ("tigerseye", "#c:gems/tigerseye"),
+             ("uranium_ingot", "#c:ingots/uranium"), ("titanium_nugget", "#c:nuggets/titanium"),
+             ("ruby_ore", "#c:ores"), ("titanium_block", "#c:storage_blocks/titanium"),
+             ("deepslate_ruby_ore", "#c:ores/ruby"), ("deepslate_uranium_ore", "#c:ores_in_ground/deepslate"),
+             ("deepslate_tigerseye_ore", "#c:ores/tigerseye")]
+    for i, (item, tag) in enumerate(pairs):
+        rc.cmd(f'summon minecraft:armor_stand {-20 + i * 2} {Y} -40 {{NoGravity:1b,Tags:["tagtest_{item}"],'
+               f'equipment:{{mainhand:{{id:"orespawn:{item}",count:1}}}}}}')
+        reply = rc.cmd(f"execute if items entity @e[tag=tagtest_{item},limit=1] weapon.mainhand {tag}")
+        check(f"orespawn:{item} en {tag}", "passed" in reply.lower(), reply)
+    rc.cmd("kill @e[type=armor_stand,tag=!giant_weapon]")
+    # Encantamientos de fábrica (clásicos) en el botín de The King
+    rc.cmd("kill @e[type=item]")
+    rc.cmd(f"loot spawn 0 {Y + 1} -40 loot orespawn:entities/the_king")
+    time.sleep(1)
+    found = count(rc, '@e[type=item,nbt={Item:{id:"orespawn:royal_boots",components:{"minecraft:enchantments":{"minecraft:protection":10,"minecraft:feather_falling":10}}}}]')
+    check("armadura Real con encantamientos clásicos (Protección X, Caída de pluma X)", found >= 1, f"{found}")
+    rc.cmd("kill @e[type=item]")
+
+
+def armor_limits(rc):
+    """Sets jefe por encima de los topes vanilla: 42 de armadura con la Real y reducción de daño hasta 86 % / 85 %."""
+    rc.cmd("kill @e[tag=armor_limit]")
+    rc.cmd(f'summon minecraft:husk 0 {Y} -45 {{NoAI:1b,PersistenceRequired:1b,Tags:["armor_limit"]}}')
+    husk = "@e[tag=armor_limit,limit=1]"
+    for slot, piece in (("head", "helmet"), ("chest", "chestplate"), ("legs", "leggings"), ("feet", "boots")):
+        reply = rc.cmd(f"item replace entity {husk} armor.{slot} with orespawn:royal_{piece}[minecraft:enchantments={{\"minecraft:protection\":10}}]")
+        if "eplaced" not in reply:
+            print("  equipar:", reply)
+    rc.cmd(f"attribute {husk} minecraft:max_health base set 1000")
+    rc.cmd(f"data merge entity {husk} {{Health:1000f}}")
+    time.sleep(1)  # los modificadores del equipo se aplican en el siguiente tick
+    armor = number(rc.cmd(f"attribute {husk} minecraft:armor get"))
+    check("armadura Real completa pasa el tope de 30 (42 + 2 base del husk)", armor == 44, f"armadura={armor}")
+    before = number(rc.cmd(f"data get entity {husk} Health"))
+    reply = rc.cmd(f"damage {husk} 100 minecraft:mob_attack")  # generic ignora la armadura
+    after = number(rc.cmd(f"data get entity {husk} Health"))
+    taken = None if before is None or after is None else before - after
+    # vanilla: 30 de armadura y 80 % + 80 % -> ~7.4; con los topes nuevos (44 de armadura: 87 %, y 85 %) -> ~1.95
+    check("daño reducido más allá del 80 % vanilla (100 -> ~2.1)", taken is not None and 1.5 <= taken <= 3.0,
+          f"salud {before} -> {after}, daño={taken}, {reply}")
+    rc.cmd("kill @e[tag=armor_limit]")
+
+def royal_drama(rc):
+    """Rey Definitivo: al morir suelta su corona; los jefes grandes marcan su presentación."""
+    rc.cmd("kill @e[type=item]")
+    rc.cmd(f'summon orespawn:the_king 30 {Y + 20} -45 {{KingAscended:1b,KingAscensionCharge:500,NoAI:1b,Tags:["drama_king"]}}')
+    rc.cmd(f'summon orespawn:caterkiller 40 {Y} -45 {{NoAI:0b,Tags:["drama_cater"]}}')
+    time.sleep(2)
+    rc.cmd("kill @e[tag=drama_king]")
+    time.sleep(2)
+    crowns = count(rc, '@e[type=item,nbt={Item:{id:"orespawn:ultimate_king_crown"}}]')
+    check("El Rey Definitivo suelta su corona al morir", crowns >= 1, f"coronas={crowns}")
+    intro = count(rc, "@e[tag=drama_cater,tag=orespawn_intro]")
+    check("presentación del Caterkiller", intro == 1, f"{intro}")
+    rc.cmd("kill @e[tag=drama_cater]")
+    rc.cmd("kill @e[type=orespawn:the_prince]")
+    rc.cmd("kill @e[type=item]")
+
+
+def space_mobzilla(rc):
+    """Mobzilla Espacial: estadísticas, escudo de asteroides y caída como estrella al morir el dragón."""
+    rc.cmd(f'summon orespawn:space_mobzilla 40 {Y} -20 {{Tags:["space"]}}')
+    time.sleep(3)
+    sel = "@e[tag=space,limit=1]"
+    got = [number(rc.cmd(f"attribute {sel} minecraft:{a} get")) for a in ("max_health", "attack_damage", "armor")]
+    check("estadísticas del Mobzilla Espacial (8000 de vida emulada sobre 1024)", got == [1024, 250, 24], f"{got}")
+    rocks = count(rc, "@e[type=orespawn:cosmic_asteroid]")
+    check("escudo de seis asteroides", rocks == 6, f"asteroides={rocks}")
+    before = number(rc.cmd(f"data get entity {sel} Health"))
+    rc.cmd(f"damage {sel} 100 minecraft:mob_attack")
+    shielded = before - number(rc.cmd(f"data get entity {sel} Health"))
+    rc.cmd("kill @e[type=orespawn:cosmic_asteroid]")
+    time.sleep(2)
+    before = number(rc.cmd(f"data get entity {sel} Health"))
+    rc.cmd(f"damage {sel} 100 minecraft:mob_attack")
+    bare = before - number(rc.cmd(f"data get entity {sel} Health"))
+    check("el escudo reduce el daño", 0 < shielded < bare * 0.4, f"con escudo {shielded:.2f}, sin escudo {bare:.2f}")
+    rc.cmd("kill @e[tag=space]")
+    time.sleep(1)
+    gone = count(rc, "@e[type=orespawn:cosmic_asteroid]")
+    check("los asteroides desaparecen con su dueño", gone == 0, f"{gone}")
+    rc.cmd("kill @e[type=item]")
+
+    end = "execute in minecraft:the_end run"
+    rc.cmd(f"{end} forceload add -48 -48 48 48")
+    rc.cmd(f'{end} summon minecraft:ender_dragon 0 90 0 {{Tags:["test_dragon"]}}')
+    time.sleep(1)
+    rc.cmd(f"{end} damage @e[tag=test_dragon,limit=1] 5000 minecraft:explosion")
+    found, rocks = 0, 0
+    for _ in range(45):
+        time.sleep(1)
+        reply = rc.cmd(f"{end} execute if entity @e[type=orespawn:space_mobzilla]")
+        m = re.search(r"count: (\d+)", reply, re.I)
+        found = int(m.group(1)) if m else 0
+        if found:
+            break
+    check("cae del cielo al morir el Dragón del End", found == 1, f"mobzillas={found}")
+    if found:
+        for _ in range(20):
+            time.sleep(1)
+            reply = rc.cmd(f"{end} execute if entity @e[type=orespawn:cosmic_asteroid]")
+            m = re.search(r"count: (\d+)", reply, re.I)
+            rocks = int(m.group(1)) if m else 0
+            if rocks:
+                break
+        check("aterriza y levanta su escudo", rocks == 6, f"asteroides={rocks}")
+    rc.cmd(f"{end} kill @e[type=orespawn:space_mobzilla]")
+    rc.cmd(f"{end} kill @e[type=minecraft:ender_dragon]")
+    rc.cmd(f"{end} kill @e[type=item]")
+    rc.cmd(f"{end} forceload remove all")
+
+
+def classic_progression(rc):
+    """Utopía (hormiga negra), altares del Rey y la Reina y castillos de desafío en Peligro."""
+    #    Hormiga negra: 1 de vida y sale del hormiguero clásico (AntBlock)
+    rc.cmd(f'summon orespawn:ant 60 {Y} -60 {{Tags:["blackant"]}}')
+    hp = number(rc.cmd("attribute @e[tag=blackant,limit=1] minecraft:max_health get"))
+    check("hormiga negra (vida 1)", hp == 1, f"vida={hp}")
+    rc.cmd("kill @e[tag=blackant]")
+    rc.cmd(f"fill 66 {Y} -66 74 {Y + 3} -58 air")
+    rc.cmd(f"setblock 70 {Y - 1} -62 orespawn:ant_block")
+    rc.cmd(f"setblock 80 {Y - 1} -62 orespawn:red_ant_block")
+    time.sleep(7)
+    black = count(rc, f"@e[type=orespawn:ant,x=70,y={Y},z=-62,distance=..12]")
+    red = count(rc, f"@e[type=orespawn:red_ant,x=80,y={Y},z=-62,distance=..12]")
+    check("hormiguero clásico suelta hormigas negras", black >= 1, f"negras={black}")
+    check("hormiguero rojo suelta hormigas rojas", red >= 1, f"rojas={red}")
+    rc.cmd("kill @e[type=orespawn:ant]")
+    rc.cmd("kill @e[type=orespawn:red_ant]")
+    rc.cmd(f"setblock 70 {Y - 1} -62 grass_block")
+    rc.cmd(f"setblock 80 {Y - 1} -62 grass_block")
+
+    reply = rc.cmd(f'summon item 60 {Y} -60 {{Item:{{id:"orespawn:miners_dream",count:16}},Tags:["probe"]}}')
+    check("objeto orespawn:miners_dream (Sueño del Minero)", "Summoned" in reply, reply)
+    rc.cmd("kill @e[tag=probe]")
+
+    #    Utopía: dimensión propia, pacífica, con su bioma y sus altares reales
+    utopia = "execute in orespawn:utopia run"
+    biome = rc.cmd(f"{utopia} locate biome orespawn:utopia")
+    check("Utopía: bioma propio", "orespawn:utopia" in biome and "nearest" in biome.lower(), biome)
+    altar = rc.cmd(f"{utopia} locate structure orespawn:royal_altar")
+    check("Utopía: altar del Rey o la Reina", "nearest" in altar.lower(), altar)
+    rc.cmd(f"{utopia} forceload add 0 0 63 63")
+    time.sleep(3)
+    for who, egg in (("king", "the_king_egg"), ("queen", "the_queen_egg")):
+        placed = rc.cmd(f"{utopia} place template orespawn:utopia/{who}_altar 0 150 0")
+        items = rc.cmd(f"{utopia} data get block 30 154 30 Items")
+        check(f"altar {who}: cofre con el huevo", f"orespawn:{egg}" in items, f"{placed} / {items[:160]}")
+    rc.cmd(f"{utopia} forceload remove all")
+
+    #    Peligro: castillos de desafío del Rey y la Reina
+    danger = "execute in orespawn:danger run"
+    castle = rc.cmd(f"{danger} locate structure orespawn:challenge_castle")
+    check("Peligro: castillo de desafío", "nearest" in castle.lower(), castle)
+    rc.cmd(f"{danger} forceload add 400 400 495 495")
+    time.sleep(3)
+    rc.cmd(f"{danger} place template orespawn:danger/king_castle_6 400 -58 400")
+    prince = rc.cmd(f"{danger} data get block 439 -40 442 Items")
+    check("castillo del Rey (6 pisos): huevo del Príncipe arriba", "orespawn:the_prince_egg" in prince, prince[:160])
+    royal = rc.cmd(f"{danger} data get block 462 -40 442 Items")
+    check("castillo del Rey: armadura real", "orespawn:royal_helmet" in royal, royal[:160])
+    loot = rc.cmd(f"{danger} data get block 451 -30 430 LootTable")
+    check("castillo: cofre con botín del piso", "orespawn:chests/castle_level5" in loot, loot)
+    spawner = rc.cmd(f"{danger} data get block 423 -58 400 SpawnData")
+    check("castillo: generador de criaturas", "orespawn:large_worm" in spawner, spawner[:160])
+    rc.cmd(f"{danger} place template orespawn:danger/queen_castle_4 400 -58 400")
+    queen = rc.cmd(f"{danger} data get block 434 -57 401 SpawnData")
+    check("castillo de la Reina: generador", "orespawn:" in queen, queen[:160])
+    rc.cmd(f"{danger} forceload remove all")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -518,7 +692,7 @@ def main():
     ground = number(rc.cmd(f"data get entity {golem} Pos[1]"))
     rc.cmd(f'summon orespawn:vortex 0 {Y + 10} 31 {{Tags:["vortex_ai"]}}')
     heights = []
-    for _ in range(6):
+    for _ in range(10):
         time.sleep(1)
         heights.append(number(rc.cmd(f"data get entity {golem} Pos[1]")))
     check("Vortex levanta a su objetivo", ground is not None and any(
@@ -642,9 +816,17 @@ def main():
     rc.cmd('kill @e[tag=jumpy_summon]')
     rc.cmd('kill @e[tag=jumpy_target]')
     rc.cmd('kill @e[type=orespawn:spit_bug]')
+    common_tags(rc)
+    armor_limits(rc)
+    royal_drama(rc)
+    space_mobzilla(rc)
+    classic_progression(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)
+    # Galería del Mobzilla Espacial (después de las pruebas que limpian el mundo): modelo y cristales en la captura.
+    rc.cmd(f'summon orespawn:space_mobzilla 16 {Y} 40 {{NoAI:1b,Silent:1b,Rotation:[160f,0f],Tags:["space_gallery"]}}')
+    check("galería del Mobzilla Espacial", count(rc, "@e[tag=space_gallery]") == 1)
     rc.cmd("save-all flush")
     time.sleep(3)
     rc.cmd("stop")

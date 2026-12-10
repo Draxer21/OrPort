@@ -32,7 +32,9 @@
     "orespawn:largeworm_ore",
     "orespawn:doomworm_ore",
     "orespawn:mantis_ore",
-    "orespawn:kraken_ore", "orespawn:attack_squid_ore", "orespawn:scorpion_ore",
+    "orespawn:kraken_ore",
+    "orespawn:attack_squid_ore",
+    "orespawn:scorpion_ore",
     "orespawn:emperor_scorpion_ore",
     "orespawn:basilisk_ore",
     "orespawn:beaver_ore",
@@ -48,6 +50,13 @@
     "orespawn:tigerseye_block",
     "orespawn:crystal_stone",
     "orespawn:crystal_coal_ore",
-    "orespawn:dungeon_beast_ore", "orespawn:crystal_cow_ore"
+    "orespawn:dungeon_beast_ore",
+    "orespawn:crystal_cow_ore",
+    "orespawn:deepslate_ruby_ore",
+    "orespawn:deepslate_amethyst_ore",
+    "orespawn:deepslate_tigerseye_ore",
+    "orespawn:deepslate_uranium_ore",
+    "orespawn:deepslate_titanium_ore",
+    "orespawn:random_teleporter"
   ]
 }

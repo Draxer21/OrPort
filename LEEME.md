@@ -160,3 +160,157 @@ nervio central, guarda ornamentada, pomo y empuñadura con textura de cuero), co
 La Royal deja de compartir el modelo de Slice.
 En 0.11.2 también se rehicieron Attitude Adjuster (mazo de madera con bandas de hierro), Battle Axe, Queen Scale Battle Axe
 (metal morado con filos rosados y gema) y Motosierra (motor rojo, espada con cadena).
+
+## Etiquetas comunes y compatibilidad (0.11.5)
+
+Los minerales del mod usan las etiquetas comunes `c:` de NeoForge, para que otros mods los reconozcan y para aceptar los suyos:
+
+| Material | Gema / lingote | Pepita | Mineral | Bloque |
+|---|---|---|---|---|
+| Rubí | `c:gems/ruby` | | `c:ores/ruby` | `c:storage_blocks/ruby` |
+| Amatista | `c:gems/amethyst` | | `c:ores/amethyst` | `c:storage_blocks/amethyst` |
+| Ojo de tigre | `c:gems/tigerseye` | | `c:ores/tigerseye` | `c:storage_blocks/tigerseye` |
+| Uranio | `c:ingots/uranium` | `c:nuggets/uranium` | `c:ores/uranium` | `c:storage_blocks/uranium` |
+| Titanio | `c:ingots/titanium` | `c:nuggets/titanium` | `c:ores/titanium` | `c:storage_blocks/titanium` |
+
+Además: `c:gems`, `c:ingots`, `c:nuggets`, `c:ores`, `c:storage_blocks`, `c:ores_in_ground/stone` y `c:ore_rates/singular`.
+Las recetas de herramientas, armaduras y bloques aceptan la etiqueta (sirve el rubí o el titanio de otro mod), y las
+herramientas de rubí, amatista y ojo de tigre se reparan con cualquier gema de su etiqueta. La amatista vanilla también
+está en `c:gems/amethyst`, así que sirve en esas recetas.
+
+## Materiales, minerales y generación (0.11.6)
+
+Herramientas con los valores clásicos de OreSpawn (usos, velocidad, daño, encantabilidad); el nivel 3 clásico es diamante y
+4–5 (que pasaba al diamante) es el nivel netherite actual:
+
+| Material | Nivel | Usos | Velocidad | Daño extra (espada) | Encantabilidad |
+|---|---|---|---|---|---|
+| Esmeralda | diamante | 1300 | 10 | 6 (10) | 75 |
+| Ojo de tigre | netherite | 1600 | 12 | 8 (12) | 75 |
+| Amatista | netherite | 2000 | 11 | 11 (15) | 70 |
+| Rubí | netherite | 1500 | 11 | 16 (20) | 85 |
+| Ultimate (titanio + uranio) | netherite | 3000 | 15 | 36 (40) | 100 |
+
+Armaduras con la protección clásica por pieza (casco, peto, grebas, botas) —antes estaban invertidas— y dureza y
+resistencia al empuje modernas: rubí 4/9/8/4, ojo de tigre 4/8/7/4, amatista 4/8/7/3, esmeralda 3/8/6/3, polilla 2/7/5/2,
+Ultimate 6/12/10/6, Mobzilla 7/13/11/7, Real 8/14/12/8, Reina 9/16/14/9.
+
+Generación adaptada al mundo actual (el suelo pasó de y=0 a y=-64; las profundidades clásicas se desplazan igual) y
+variantes de pizarra profunda para cada mineral:
+
+| Mineral | Altura Y | Vetas por chunk | Tamaño |
+|---|---|---|---|
+| Rubí | −64 a −14, y 0 a 48 | 32 + 9 | 3 |
+| Amatista | −64 a −39, y 0 a 32 | 8 + 3 | 6 |
+| Uranio | −64 a −34, y 0 a 40 | 12 + 6 | 4 |
+| Titanio | −64 a −44, y 0 a 32 | 12 + 6 | 4 |
+| Ojo de tigre | −64 a −24, y 0 a 24 | 4 + 3 | 4 |
+| Criaturas (33 tipos) | 50 a 128 | ~0,75 por tipo (≈25 en total, cerca de las 28 del clásico) | 4 |
+| Mobzilla, The King, The Queen y partes | 50 a 128 | igual que antes (1 cada 10–45 chunks) | 2–3 |
+
+`data/factorycraft/data_maps/item/forge_materials.json` trae las estadísticas de forja de estos materiales para FactoriaCraft
+(durabilidad, velocidad, daño, encantabilidad, nivel, color): las gemas con los valores clásicos y el daño en la escala de
+FactoriaCraft; el titanio y el uranio, que forman el equipo Ultimate, entre la netherite y el Ultimate. Si
+FactoriaCraft no está instalado, el archivo no hace nada.
+
+### Encantamientos de fábrica de las armaduras (0.11.8)
+
+Como en el 1.7.10 (ArmorStats), al fabricarlas, en el botín y en el inventario creativo. Protecciones e Irrompibilidad en
+todas las piezas, Respiración y Afinidad acuática en el casco, Caída de pluma en las botas:
+
+| Armadura | Todas las piezas | Casco | Botas |
+|---|---|---|---|
+| Polilla | Protección III, contra fuego III, contra explosiones III | | Caída de pluma V |
+| Ultimate | Protección V, fuego V, explosiones V, proyectiles V, Irrompibilidad V | Respiración III, Afinidad acuática | Caída de pluma III |
+| Mobzilla | Protección X, fuego X, explosiones X, proyectiles X, Irrompibilidad V | | Caída de pluma X |
+| Real | Protección X, fuego X, explosiones X, proyectiles X, Irrompibilidad V | Respiración I, Afinidad acuática | Caída de pluma X |
+
+La Reina no traía encantamientos en el original. Respiración III e Irrompibilidad V del Ultimate son una mejora sobre el
+original (traía Respiración II y nada de Irrompibilidad). El juego corta la protección total en un 80 % de reducción.
+
+### Topes de armadura para los sets jefe (0.11.9)
+
+Los valores clásicos pasan los topes vanilla (Real 42 de armadura, Reina 48; Protección X en Mobzilla y Real), y los jefes
+pegan acorde. Por eso:
+
+- Armadura hasta 100 (antes 30) y dureza hasta 50 (antes 20).
+- Reducción por armadura: la fórmula vanilla, pero sobre 30 de armadura el tope de 80 % sube 0,5 % por punto, hasta 90 % con
+  50 (Ultimate 34: 82 %, Real 42: 86 %, Reina 48: 89 %).
+- Encantamientos de protección: sobre 20 puntos el tope de 80 % sube 0,25 % por punto, hasta 85 % con 40 (Protección X
+  en las 4 piezas).
+
+Con 30 de armadura o menos y 20 puntos de protección o menos, todo funciona igual que en vanilla.
+
+### Diálogo de la transformación en El Rey Definitivo (0.11.10)
+
+Durante los 25 s en que el Príncipe adulto recién transformado carga su poder, habla a los jugadores a 128 bloques: agradece
+a su dueño por nombre ("Fue divertido, …"), anuncia que es momento de terminar con todo y muestra una cuenta regresiva en
+pantalla de 5 a 0. Al llegar a 0 empieza a atacar.
+
+La Princesa adulta, al convertirse en La Reina Definitiva, también habla durante sus 15 s de carga (más triste que el Rey:
+se despide de su dueño) y cuenta de 3 a 0 antes de atacar.
+
+### La historia del Rey y la Reina Definitivos (0.12.0)
+
+- **Último intento:** durante la cuenta regresiva, si el dueño se agacha cerca (24 bloques) con un bloque de diamante en la
+  mano, el jefe le responde y le da 5 segundos más. Una sola vez; la pelea no se evita.
+- **Tormenta:** al empezar la cuenta el cielo se cierra en tormenta; en el 0 cae un rayo (solo visual) junto al jefe.
+- **Arena:** donde terminó la cuenta queda una arena de 48 bloques de radio. Quien sale (en supervivencia, a menos de 128
+  bloques) recibe Lentitud II y ve el borde.
+- **Música de jefe** (la de la pelea del dragón) mientras haya un Rey o Reina Definitivos a 128 bloques.
+- **Burlas:** si el dueño muere en la pelea o huye a más de 128 bloques, el jefe lo comenta.
+- **Rey y Reina juntos:** se hablan una vez si están a 64 bloques; si uno muere, el otro entra en furia (+25 % de daño y
+  +50 % de velocidad) con su propia línea.
+- **Últimas palabras y recuerdo:** al morir dicen unas palabras al dueño y sueltan la *Corona del Rey Definitivo* o la
+  *Tiara de la Reina Definitiva*, con el nombre del dueño en la descripción.
+- **Logros:** pestaña OreSpawn con *Fue divertido* (derrota al Rey o Reina que criaste) y *Regicidio* (derrota a ambos).
+- **Presentaciones:** Mobzilla, Kraken, Vortex y Caterkiller aparecen con título y sonido la primera vez; la metamorfosis
+  del Caterkiller en Brutalfly también.
+
+## Mobzilla Espacial (criatura propia del port, 0.13.0)
+No existe en OreSpawn clásico. Es un Mobzilla hecho de cielo nocturno, con cúmulos de cristal en los hombros y las
+rodillas (se mueven con brazos y piernas).
+- **Aparición:** unos 12 s después de que muere el Dragón del End en el End, cae como estrella fugaz cerca de la isla
+  central y aterriza con una onda de choque. No aparece de forma natural. También tiene huevo y `/summon orespawn:space_mobzilla`.
+- **Dificultad:** 8000 de vida, 250 de daño, 24 de armadura, golpe máximo recibido 600. Más que Mobzilla (4000/175/21) y
+  bastante menos que el Rey Definitivo (21 000/700), que sigue siendo el jefe más difícil.
+- **Escudo de asteroides:** seis rocas giran alrededor de sus piernas, al alcance de la espada; cada una se rompe con
+  3 golpes (cuerpo a cuerpo o flechas). Mientras quede alguna recibe solo el 20 % del daño.
+- **Gravedad:** marca un anillo de partículas y luego atrae a los jugadores cercanos y los eleva (Levitación); la caída duele.
+- **Lluvia de meteoritos:** marca con fuego 6 puntos alrededor de su objetivo y 2,5 s después caen meteoritos que explotan
+  (respetan la regla de daño de criaturas al terreno).
+- **Aliento cósmico:** en lugar de bolas de fuego carga 1,5 s y dispara un rayo de 64 bloques (80 de daño y Lentitud II).
+- **Fase 2 (mitad de vida):** +35 % de velocidad, ataques un tercio más frecuentes, 9 meteoritos y el escudo vuelve
+  (y se regenera 45 s después de romperse).
+- **Botín:** 44–68 escamas cósmicas, estrellas del Nether, cristales del End y gemas.
+- **Armadura cósmica:** se fabrica con escamas cósmicas (mismos patrones que la de Mobzilla). 7/14/12/7, dureza 4,5,
+  durabilidad 1500, Protección X y Caída de pluma X en las botas. Con el set completo: sin daño por caída y Salto II.
+
+## Progresión clásica: Utopía, altares reales y castillos de desafío (0.14.0)
+Las estructuras se generaron ejecutando los métodos originales de 1.7.10 (`GenericDungeon.makeKingAltar`,
+`makeQueenAltar`, `makeEnormousCastle`, `makeEnormousCastleQ`) en un intérprete del bytecode, con los mismos números
+aleatorios de Java: cada bloque, cofre y generador sale de ahí y se guardó como plantilla de estructura.
+- **Hormiga negra (EntityAnt).** 1 de vida, pasiva. Sale del hormiguero clásico (`ant_block`, el más común en el mundo
+  normal) y con clic derecho y la mano vacía lleva a **Utopía** o devuelve al mundo normal. Las hormigas rojas ahora
+  salen de su propio hormiguero (`red_ant_block`), como en el clásico.
+- **Utopía.** Dimensión pacífica sin monstruos, terreno de llanuras con flores, minerales del mod y criaturas pasivas
+  (mariposas, luciérnagas, vacas rojas, polillas). Se puede dormir y reaparecer allí.
+- **Altares del Rey y la Reina (Utopía).** Estructuras raras de 61×59×61: cuarzo y oro para el Rey, obsidiana, rubí y
+  amatista para la Reina. En el centro hay un cofre con el **huevo del Rey** o de la **Reina**.
+- **Castillos de desafío (Peligro).** Torres de 1 a 6 pisos (más probable 4–6) de lecho de roca o de obsidiana, con
+  generadores de criaturas en cada piso, cofres con botín creciente (esmeralda → rubí → huevos) y bloques
+  teletransportadores. El castillo de 6 pisos guarda arriba el **huevo del Príncipe** (o de la Princesa) y la armadura
+  Real (o de la Reina).
+- **Sueño del Minero (Miner's Dream).** Se usa sobre un bloque alineado con el jugador (misma fila en X o en Z) y abre
+  un túnel recto de 64 bloques de largo, 11 de ancho y 5 de alto a la altura de los pies. Quita piedra, tierra, grava,
+  netherrack, piedra del End, piedra de cristal, agua y lava; los minerales quedan en las paredes. La grava, la arena y
+  los líquidos que quedan justo encima se tapan con piedra labrada (piedra de cristal en la Dimensión de Cristal), salvo
+  que encima de esa fila no haya nada. Pone una antorcha cada 5 bloques sobre suelo de piedra. Se apila de a 16 y vuelve
+  al botín del primer piso de los castillos. Receta clásica: 3 cactus, 3 bloques de redstone y 3 pólvoras.
+  Adaptado: también quita granito, diorita, andesita, toba y pizarra profunda, que no existían en 1.7.10, y usa la
+  antorcha extrema donde el clásico ponía la de cristal.
+- **Bloque teletransportador (RTPBlock).** Al pisarlo, lanza al jugador a 8–24 bloques a un lugar seguro.
+- **Adaptado:** Cloud Shark, Rotator y Bee aún no existen; sus generadores usan Gammametroid, Gammametroid y Mantis.
+  La antorcha de cristal se reemplazó por la antorcha extrema. Los objetos de cofre que no existen en el port
+  (armaduras de cristal rosa y de experiencia, Magic Apple, espadas de rata, hada, veneno, pesadilla,
+  Thunder Staff, Squid Zooka, Zoo Keeper y huevos de criaturas faltantes) se omiten del botín.

@@ -4,7 +4,7 @@
     "orespawn:big_hammer",
     "orespawn:mantis_claw",
     "orespawn:green_goo",
-    "orespawn:uranium_ingot"
+    "#c:ingots/uranium"
   ],
   "result": {
     "id": "orespawn:big_bertha_handle"

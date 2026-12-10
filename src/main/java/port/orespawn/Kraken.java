@@ -53,6 +53,7 @@ final class Kraken extends FlyingBoss {
 
     @Override protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
+        RoyalDrama.intro(level, this, "kraken", net.minecraft.sounds.SoundEvents.ELDER_GUARDIAN_CURSE);
         if (life > 0) life--;
         if (damageCooldown > 0) damageCooldown--;
         if (grabCooldown > 0) grabCooldown--;

@@ -35,6 +35,10 @@ public final class Creatures {
     static final DeferredHolder<EntityType<?>,EntityType<ClassicMobs.LaserBall>> LASER_BALL = TYPES.register("laser_ball", key ->
         EntityType.Builder.<ClassicMobs.LaserBall>of(ClassicMobs.LaserBall::new, MobCategory.MISC).sized(0.25f,0.25f)
             .clientTrackingRange(8).build(ResourceKey.create(Registries.ENTITY_TYPE,key)));
+    /** Space Mobzilla's shield rocks and meteors. */
+    static final DeferredHolder<EntityType<?>,EntityType<CosmicAsteroid>> ASTEROID = TYPES.register("cosmic_asteroid", key ->
+        EntityType.Builder.<CosmicAsteroid>of(CosmicAsteroid::new, MobCategory.MISC).sized(1.5f,1.5f)
+            .clientTrackingRange(10).updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE,key)));
 
     static void register(IEventBus bus) {
         add("alosaurus", 1.9f, 3.6f, 50, 0.35, 18.0, true, "alosaurus_egg");
@@ -44,6 +48,7 @@ public final class Creatures {
         add("pointysaurus", 2.9f, 2.9f, 40, 0.35, 15.0, true, "pointysaurus_egg");
         add("cryolophosaurus", 0.75f, 0.75f, 45, 0.25, 8.0, true, "cryolophosaurus_egg");
         add("cavefisher", 1.35f, 0.75f, 20, 0.2, 4.0, true, "cavefisher_egg");
+        add("ant", 0.2f, 0.2f, 1, 0.15, 0, false, "ant_egg");
         add("red_ant", 0.2f, 0.2f, 2, 0.2, 1.0, false, "red_ant_egg");
         add("rainbow_ant", 0.1f, 0.1f, 1, 0.15, 0, false, "rainbow_ant_egg");
         add("unstable_ant", 0.1f, 0.1f, 1, 0.15, 0, false, "unstable_ant_egg");
@@ -85,6 +90,7 @@ public final class Creatures {
         add("stinkbug", 0.55f, 0.55f, 5, 0.15, 0.0, false, "stinkbug_egg");
         add("doom_worm", 0.8f, 0.8f, 3000, 0.1, 2, true, "doomworm_egg");
         add("mobzilla", 9.9f, 25f, 4000, 0.75, 175, true, "mobzilla_egg");
+        add("space_mobzilla", 9.9f, 25f, 8000, 0.8, 250, true, "space_mobzilla_egg");
         add("the_king", 22f, 24f, 7000, 0.62, 350, true, "the_king_egg");
         add("the_queen", 22f, 24f, 6000, 0.62, 225, true, "the_queen_egg");
         add("the_prince", 0.75f, 1.25f, 500, 0.32, 10, false, "the_prince_egg");
@@ -138,10 +144,12 @@ public final class Creatures {
             case "butterfly" -> Butterfly::new;
             case "termite" -> Termite::new;
             case "red_ant" -> RedAnt::new;
+            case "ant" -> TravelAnt::new;
             case "rainbow_ant", "unstable_ant" -> TravelAnt::new;
             case "doom_worm" -> DoomWorm::new;
             case "kraken" -> Kraken::new;
             case "mobzilla" -> Mobzilla::new;
+            case "space_mobzilla" -> SpaceMobzilla::new;
             case "the_king" -> TheKing::new;
             case "the_queen" -> TheQueen::new;
             case "the_prince", "the_prince_teen", "the_prince_adult", "the_princess", "the_princess_teen", "the_princess_adult" -> RoyalChild::new;
@@ -199,13 +207,13 @@ public final class Creatures {
     }
     /** Classic armour (MobStats.defense); the configurable default in orespawn-mobs.toml. */
     static double defaultArmor(String id) {
-        return ClassicMobs.armor(id) >= 0 ? ClassicMobs.armor(id) : switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra" -> 8; case "brutalfly", "dungeon_beast" -> 6; default -> 0;};
+        return ClassicMobs.armor(id) >= 0 ? ClassicMobs.armor(id) : switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "space_mobzilla" -> 24; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra" -> 8; case "brutalfly", "dungeon_beast" -> 6; default -> 0;};
     }
     private static void attributes(EntityAttributeCreationEvent event) {
         SPECIES.forEach((id,data)->event.put(data.type.get(), Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, data.health).add(Attributes.MOVEMENT_SPEED, data.speed)
             .add(Attributes.ARMOR, defaultArmor(id))
-            .add(Attributes.FOLLOW_RANGE, switch(id){case "jeffery", "hammerhead" -> 32; case "nightmare" -> 40; case "robo_sniper" -> 40; case "robo_gunner", "robo_warrior", "robo_pounder" -> 24; case "mobzilla" -> 96; case "the_king", "the_queen" -> 128; case "scorpion" -> 8; case "emperor_scorpion" -> 24; case "kraken" -> 46; default -> 16;})
+            .add(Attributes.FOLLOW_RANGE, switch(id){case "jeffery", "hammerhead" -> 32; case "nightmare" -> 40; case "robo_sniper" -> 40; case "robo_gunner", "robo_warrior", "robo_pounder" -> 24; case "mobzilla", "space_mobzilla" -> 96; case "the_king", "the_queen" -> 128; case "scorpion" -> 8; case "emperor_scorpion" -> 24; case "kraken" -> 46; default -> 16;})
             .add(Attributes.TEMPT_RANGE, 10).add(Attributes.FLYING_SPEED, data.speed).add(Attributes.ATTACK_DAMAGE, data.damage).build()));
     }
     private static String speciesKey(EntityType<?> type) {
@@ -237,7 +245,7 @@ public final class Creatures {
         }
         @Override protected net.minecraft.sounds.SoundEvent getAmbientSound() {
             String sound = switch (net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath()) {
-                case "mobzilla" -> "entity.mobzilla.living";
+                case "mobzilla", "space_mobzilla" -> "entity.mobzilla.living";
                 case "the_king", "the_queen" -> "entity.the_king.living";
                 case "kraken" -> getRandom().nextInt(5) == 0 ? "entity.kraken.ambient" : null;
                 case "basilisk" -> getRandom().nextBoolean() ? "entity.basilisk.ambient" : null;
@@ -283,7 +291,7 @@ public final class Creatures {
         }
         @Override protected net.minecraft.sounds.SoundEvent getDeathSound() {
             String sound = switch (net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath()) {
-                case "mobzilla" -> "entity.mobzilla.death";
+                case "mobzilla", "space_mobzilla" -> "entity.mobzilla.death";
                 case "the_king", "the_queen" -> "entity.trex.death";
                 case "basilisk" -> "entity.basilisk.death";
                 case "dungeon_beast" -> "entity.dungeon_beast.death";

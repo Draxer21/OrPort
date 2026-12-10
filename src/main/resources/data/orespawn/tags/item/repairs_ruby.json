@@ -1,5 +1,6 @@
 {
   "values": [
-    "orespawn:ruby"
+    "orespawn:ruby",
+    "#c:gems/ruby"
   ]
 }

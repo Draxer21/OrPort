@@ -1,0 +1,34 @@
+{
+  "parent": "orespawn:root",
+  "display": {
+    "icon": {
+      "id": "orespawn:ultimate_queen_tiara"
+    },
+    "title": {
+      "translate": "advancement.orespawn.regicide.title"
+    },
+    "description": {
+      "translate": "advancement.orespawn.regicide.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "king": {
+      "trigger": "minecraft:impossible"
+    },
+    "queen": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "king"
+    ],
+    [
+      "queen"
+    ]
+  ]
+}

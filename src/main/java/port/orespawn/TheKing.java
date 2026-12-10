@@ -47,6 +47,9 @@ final class TheKing extends FlyingBoss {
    private boolean ascended;
    private int ascensionCharge;
    private java.util.UUID princeOwner;
+   private final RoyalDrama drama = new RoyalDrama(this, true);
+   RoyalDrama drama() { return drama; }
+   java.util.UUID owner() { return princeOwner; }
    private int lastImmuneNoticeTick = -100;
 
    TheKing(EntityType<? extends PathfinderMob> var1, Level var2) {
@@ -102,6 +105,41 @@ final class TheKing extends FlyingBoss {
       }
    }
 
+   /**
+    * What the new Ultimate King says while it charges (500 ticks), to every player within 128 blocks: it thanks its
+    * owner, turns on them and counts down from 5. At 0 the charge ends and it starts attacking.
+    */
+   private void ascensionSpeech(ServerLevel level) {
+      int line = switch (ascensionCharge) {
+         case 20 -> 1; case 100 -> 2; case 180 -> 3; case 260 -> 4; case 340 -> 5;
+         default -> 0;
+      };
+      boolean count = ascensionCharge >= 400 && ascensionCharge % 20 == 0;
+      if (line == 0 && !count) return;
+      var ownerPlayer = princeOwner == null ? null : level.getServer().getPlayerList().getPlayer(princeOwner);
+      Component ownerName = ownerPlayer != null ? ownerPlayer.getDisplayName()
+         : Component.translatable("message.orespawn.ultimate_king.speech.nobody");
+      int seconds = (500 - ascensionCharge) / 20;
+      Component title = count ? Component.literal(seconds == 0 ? "0" : String.valueOf(seconds))
+         .withStyle(seconds == 0 ? net.minecraft.ChatFormatting.DARK_RED : net.minecraft.ChatFormatting.GOLD) : null;
+      Component speech = line > 0 ? Component.translatable("message.orespawn.ultimate_king.speech." + line, ownerName)
+         .withStyle(net.minecraft.ChatFormatting.DARK_PURPLE)
+         : seconds == 0 ? Component.translatable("message.orespawn.ultimate_king.speech.zero").withStyle(net.minecraft.ChatFormatting.DARK_RED)
+         : null;
+      for (var player : level.getPlayers(p -> p.distanceToSqr(this) < 128 * 128)) {
+         if (speech != null) player.sendSystemMessage(Component.translatable("message.orespawn.ultimate_king.speaker").append(speech));
+         if (title != null) {
+            player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(0, 20, 5));
+            player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(title));
+            if (seconds == 0) player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(
+               Component.translatable("message.orespawn.ultimate_king.speech.zero").withStyle(net.minecraft.ChatFormatting.DARK_PURPLE)));
+         }
+      }
+      var sound = seconds == 0 && count ? net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL
+         : count ? net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BASS.value() : net.minecraft.sounds.SoundEvents.ENDER_DRAGON_AMBIENT;
+      level.playSound(null, getX(), getY(), getZ(), sound, net.minecraft.sounds.SoundSource.HOSTILE, count && seconds > 0 ? 3 : 6, 1);
+   }
+
    void ascend(java.util.UUID owner) {
       ascended = true;
       princeOwner = owner;
@@ -154,7 +192,12 @@ final class TheKing extends FlyingBoss {
       if (ascended) {
          updatePhase(var1);
          if (ascensionCharge < 500) {
-            ascensionCharge++;
+            if (!drama.pauseCharge(var1, princeOwner, ascensionCharge >= 400)) {
+               ascensionCharge++;
+               ascensionSpeech(var1);
+               if (ascensionCharge == 400) drama.storm(var1);
+               if (ascensionCharge == 500) drama.zero(var1);
+            }
             setTarget(null);
             getNavigation().stop();
             if (ascensionCharge % 10 == 0)
@@ -162,6 +205,7 @@ final class TheKing extends FlyingBoss {
                   getX(), getY() + getBbHeight() / 2, getZ(), 8, 4, 5, 4, .02);
             return;
          }
+         drama.fightTick(var1, princeOwner);
          if (tickCount % 12 == 0 && royalPhase() > 1) {
             var particle = switch (royalPhase()) {
                case 2 -> net.minecraft.core.particles.ParticleTypes.END_ROD;
@@ -289,6 +333,7 @@ final class TheKing extends FlyingBoss {
    @Override
    public void die(DamageSource source) {
       boolean heirs = !dead && level() instanceof ServerLevel;
+      if (heirs && ascended && level() instanceof ServerLevel server) drama.died(server, princeOwner, source);
       super.die(source);
       if (heirs && level() instanceof ServerLevel server) {
          var prince = Creatures.SPECIES.get("the_prince").type().get().create(server, EntitySpawnReason.TRIGGERED);
@@ -304,6 +349,7 @@ final class TheKing extends FlyingBoss {
       super.addAdditionalSaveData(var1);
       var1.putBoolean("KingAscended", ascended);
       var1.putInt("KingAscensionCharge", ascensionCharge);
+      drama.save(var1);
       var1.putInt("KingPhase", phaseFromHealth());
       if (princeOwner != null) var1.putString("KingPrinceOwner", princeOwner.toString());
       if (this.guardHome != null) {
@@ -318,6 +364,7 @@ final class TheKing extends FlyingBoss {
       super.readAdditionalSaveData(var1);
       ascended = var1.getBooleanOr("KingAscended", false);
       ascensionCharge = Math.max(0, var1.getIntOr("KingAscensionCharge", 0));
+      drama.load(var1);
       try { princeOwner = java.util.UUID.fromString(var1.getStringOr("KingPrinceOwner", "")); }
       catch (IllegalArgumentException ignored) { princeOwner = null; }
       if (ascended) {

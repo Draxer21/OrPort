@@ -6,7 +6,7 @@
     "XXX"
   ],
   "key": {
-    "X": "orespawn:amethyst"
+    "X": "#c:gems/amethyst"
   },
   "result": {
     "id": "orespawn:amethyst_block"

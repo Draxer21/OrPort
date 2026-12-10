@@ -6,7 +6,7 @@
     "XXX"
   ],
   "key": {
-    "X": "orespawn:tigerseye"
+    "X": "#c:gems/tigerseye"
   },
   "result": {
     "id": "orespawn:tigerseye_block"

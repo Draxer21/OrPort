@@ -20,3 +20,6 @@ ordering="NONE"
 side="BOTH"
 
 
+
+[[accessTransformers]]
+file="META-INF/accesstransformer.cfg"

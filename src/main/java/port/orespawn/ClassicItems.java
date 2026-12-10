@@ -27,6 +27,8 @@ final class ClassicItems {
         for (String id : new String[]{"nightmare_scale", "sea_monster_scale", "sea_viper_tongue", "molenoid_nose", "dead_irukandji",
                 "zookeeper_shard", "creeper_launcher", "experience_catcher", "experience_tree_seed", "ant_robot_kit", "spider_robot_kit"})
             OreSpawn.ITEMS.registerSimpleItem(id);
+        // "Miner's Dream" (ItemMinersDream): blasts a 64-long, 11-wide, 5-tall tunnel and lights it.
+        OreSpawn.ITEMS.registerItem("miners_dream", MinersDream::new, p -> p.stacksTo(16));
         OreSpawn.ITEMS.registerSimpleBlockItem(OreSpawn.BLOCKS.registerSimpleBlock("creeper_repellent", p -> p.strength(1f)));
     }
 

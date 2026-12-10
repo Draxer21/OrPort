@@ -9,6 +9,13 @@
     "Y": "orespawn:moth_scale"
   },
   "result": {
-    "id": "orespawn:moth_chestplate"
+    "id": "orespawn:moth_chestplate",
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 3,
+        "minecraft:fire_protection": 3,
+        "minecraft:blast_protection": 3
+      }
+    }
   }
 }

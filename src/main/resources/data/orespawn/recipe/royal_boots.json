@@ -8,6 +8,16 @@
     "R": "orespawn:royal"
   },
   "result": {
-    "id": "orespawn:royal_boots"
+    "id": "orespawn:royal_boots",
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 10,
+        "minecraft:fire_protection": 10,
+        "minecraft:blast_protection": 10,
+        "minecraft:projectile_protection": 10,
+        "minecraft:unbreaking": 5,
+        "minecraft:feather_falling": 10
+      }
+    }
   }
 }

@@ -8,6 +8,17 @@
     "R": "orespawn:royal"
   },
   "result": {
-    "id": "orespawn:royal_helmet"
+    "id": "orespawn:royal_helmet",
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 10,
+        "minecraft:fire_protection": 10,
+        "minecraft:blast_protection": 10,
+        "minecraft:projectile_protection": 10,
+        "minecraft:unbreaking": 5,
+        "minecraft:respiration": 1,
+        "minecraft:aqua_affinity": 1
+      }
+    }
   }
 }
