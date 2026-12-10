@@ -306,7 +306,7 @@ class SpaceMobzilla extends Mobzilla {
       }
 
       static void fall(ServerLevel level, Vec3 near) {
-         double angle = level.random.nextDouble() * Math.PI * 2;
+         double angle = level.getRandom().nextDouble() * Math.PI * 2;
          int x = (int) Math.floor(near.x * 0.5 + Math.cos(angle) * 28), z = (int) Math.floor(near.z * 0.5 + Math.sin(angle) * 28);
          level.getChunk(x >> 4, z >> 4);
          int ground = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
@@ -317,7 +317,7 @@ class SpaceMobzilla extends Mobzilla {
          }
          var type = Creatures.SPECIES.get("space_mobzilla").type().get();
          if (!(type.create(level, EntitySpawnReason.EVENT) instanceof SpaceMobzilla star)) return;
-         star.snapTo(x + 0.5, ground + 70, z + 0.5, level.random.nextFloat() * 360, 0);
+         star.snapTo(x + 0.5, ground + 70, z + 0.5, level.getRandom().nextFloat() * 360, 0);
          star.arriving = true;
          star.setDeltaMovement(0, -1.2, 0);
          level.addFreshEntity(star);

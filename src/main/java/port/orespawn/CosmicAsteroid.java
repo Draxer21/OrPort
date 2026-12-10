@@ -41,7 +41,7 @@ final class CosmicAsteroid extends ThrowableItemProjectile {
         CosmicAsteroid rock = new CosmicAsteroid((EntityType) Creatures.ASTEROID.get(), level);
         rock.setItem(new ItemStack(Items.MAGMA_BLOCK));
         rock.setOwner(owner);
-        rock.setPos(target.x + (level.random.nextDouble() - 0.5) * 6, target.y + 36, target.z + (level.random.nextDouble() - 0.5) * 6);
+        rock.setPos(target.x + (level.getRandom().nextDouble() - 0.5) * 6, target.y + 36, target.z + (level.getRandom().nextDouble() - 0.5) * 6);
         rock.setDeltaMovement(target.subtract(rock.position()).normalize().scale(1.6));
         return rock;
     }
