@@ -19,7 +19,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -105,13 +104,12 @@ final class RoyalDrama {
 
     /** First number of the countdown: the sky closes in. */
     void storm(ServerLevel level) {
-        if (level.dimensionType().hasSkyLight() && !level.dimensionType().hasCeiling())
-            level.setWeatherParameters(0, 6000, true, true);
+        if (level.canHaveWeather()) level.getServer().setWeatherParameters(0, 6000, true, true);
     }
 
     /** Zero: a lightning strike next to the boss (harmless) and the arena is drawn where it stands. */
     void zero(ServerLevel level) {
-        var bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
+        var bolt = net.minecraft.world.entity.EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
         if (bolt != null) {
             bolt.snapTo(boss.getX() + boss.getBbWidth() / 2, boss.getY(), boss.getZ());
             bolt.setVisualOnly(true);
@@ -236,7 +234,7 @@ final class RoyalDrama {
 
     /** Intro line for the other big bosses the first time they appear (an entity tag remembers it). */
     static void intro(ServerLevel level, Mob mob, String id, SoundEvent sound) {
-        if (mob.getTags().contains("orespawn_intro")) return;
+        if (mob.entityTags().contains("orespawn_intro")) return;
         mob.addTag("orespawn_intro");
         Component title = mob.getDisplayName().copy().withStyle(ChatFormatting.DARK_RED);
         Component subtitle = Component.translatable("message.orespawn.intro." + id).withStyle(ChatFormatting.GRAY);
