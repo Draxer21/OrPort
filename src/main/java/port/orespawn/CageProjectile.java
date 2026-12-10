@@ -25,15 +25,22 @@ final class CageProjectile extends ThrowableItemProjectile {
                 if (released instanceof Companion pet) pet.unpack(getItem());
                 if (getItem().has(DataComponents.CUSTOM_NAME)) released.setCustomName(getItem().get(DataComponents.CUSTOM_NAME));
                 if (released instanceof Mob mob) mob.setPersistenceRequired();
+                CritterCage.puff(server, released.getX(), released.getY() + 0.5, released.getZ());
                 result = new ItemStack(CritterCage.empty.get());
             }
-        } else if (hit instanceof EntityHitResult e && e.getEntity() instanceof Mob mob && mob.isAlive() && !mob.isVehicle() && !mob.isPassenger()) {
-            var filled = CritterCage.CAGES.get(BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString());
-            if (filled != null && server.getRandom().nextFloat() < CritterCage.CAPTURE_CHANCE.getOrDefault(filled.getId().getPath(),1f)) {
-                result = new ItemStack(filled.get());
-                if (mob instanceof Companion pet) pet.pack(result);
-                if (mob.hasCustomName()) result.set(DataComponents.CUSTOM_NAME,mob.getCustomName());
-                mob.discard();
+        } else if (hit instanceof EntityHitResult e && server.getRandom().nextFloat() < CritterCage.BASE_CHANCE) {
+            // 1.7.10 EntityCage: 8 in 10 hits "close" the cage (puff and bang), then strong creatures roll again.
+            CritterCage.puff(server, e.getEntity().getX(), e.getEntity().getY() + e.getEntity().getBbHeight() * 0.5, e.getEntity().getZ());
+            if (e.getEntity() instanceof Mob mob && mob.isAlive() && !mob.isVehicle() && !mob.isPassenger()
+                    && !(mob instanceof TamableAnimal tamed && tamed.isTame())) {
+                var filled = CritterCage.CAGES.get(BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString());
+                float chance = filled == null ? 0 : CritterCage.CAPTURE_CHANCE.getOrDefault(filled.getId().getPath(), CritterCage.BASE_CHANCE);
+                if (filled != null && server.getRandom().nextFloat() < chance / CritterCage.BASE_CHANCE) {
+                    result = new ItemStack(filled.get());
+                    if (mob instanceof Companion pet) pet.pack(result);
+                    if (mob.hasCustomName()) result.set(DataComponents.CUSTOM_NAME,mob.getCustomName());
+                    mob.discard();
+                }
             }
         }
         spawnAtLocation(server,result);
