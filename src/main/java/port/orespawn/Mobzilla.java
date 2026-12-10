@@ -28,14 +28,18 @@ import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-final class Mobzilla extends FlyingBoss {
+class Mobzilla extends FlyingBoss {
    private int fireCooldown = 75;
    private int lightningCooldown = 160;
    private int stompCooldown = 110;
    private boolean jumped;
 
    Mobzilla(EntityType<? extends PathfinderMob> var1, Level var2) {
-      super(var1, var2, BossBarColor.RED);
+      this(var1, var2, BossBarColor.RED);
+   }
+
+   protected Mobzilla(EntityType<? extends PathfinderMob> var1, Level var2, BossBarColor color) {
+      super(var1, var2, color);
       this.xpReward = 10000;
       this.setPersistenceRequired();
    }
@@ -77,7 +81,7 @@ final class Mobzilla extends FlyingBoss {
    @Override
    protected void customServerAiStep(ServerLevel var1) {
       super.customServerAiStep(var1);
-      RoyalDrama.intro(var1, this, "mobzilla", net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL);
+      introduce(var1);
       if (this.fireCooldown > 0) {
          this.fireCooldown--;
       }
@@ -119,27 +123,37 @@ final class Mobzilla extends FlyingBoss {
             var1.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 1.0, this.getZ(), 20, 5.0, 0.5, 5.0, 0.05);
          }
 
-         if (var3 > 144.0 && var3 < 4096.0 && this.fireCooldown == 0 && !tooManyShots(9) && this.hasLineOfSight(var2)) {
-            Vec3 var9 = var2.getEyePosition().subtract(this.getEyePosition()).normalize();
+         this.rangedAttacks(var1, var2, var3);
+      }
+   }
 
-            for (int var10 = -1; var10 <= 1; var10++) {
-               Vec3 var11 = var9.yRot(var10 * 0.12F);
-               LargeFireball var8 = new LargeFireball(var1, this, var11, 2);
-               var8.setPos(this.getEyePosition().add(var11.scale(5.0)));
-               if (var1.addFreshEntity(var8)) trackShot(var8);
-            }
+   /** Title and roar the first time it acts; Space Mobzilla has its own. */
+   protected void introduce(ServerLevel level) {
+      RoyalDrama.intro(level, this, "mobzilla", net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL);
+   }
 
-            this.fireCooldown = 85;
+   /** Fireball fan and lightning strike; Space Mobzilla replaces them with its cosmic attacks. */
+   protected void rangedAttacks(ServerLevel var1, LivingEntity var2, double var3) {
+      if (var3 > 144.0 && var3 < 4096.0 && this.fireCooldown == 0 && !tooManyShots(9) && this.hasLineOfSight(var2)) {
+         Vec3 var9 = var2.getEyePosition().subtract(this.getEyePosition()).normalize();
+
+         for (int var10 = -1; var10 <= 1; var10++) {
+            Vec3 var11 = var9.yRot(var10 * 0.12F);
+            LargeFireball var8 = new LargeFireball(var1, this, var11, 2);
+            var8.setPos(this.getEyePosition().add(var11.scale(5.0)));
+            if (var1.addFreshEntity(var8)) trackShot(var8);
          }
 
-         if (var3 < 1024.0 && this.lightningCooldown == 0 && this.hasLineOfSight(var2)) {
-            if (var2.hurtServer(var1, this.damageSources().mobAttack(this), 100.0F)) {
-               var2.igniteForSeconds(5.0F);
-            }
+         this.fireCooldown = 85;
+      }
 
-            var1.sendParticles(ParticleTypes.ELECTRIC_SPARK, var2.getX(), var2.getY() + var2.getBbHeight() / 2.0F, var2.getZ(), 40, 1.2, 2.0, 1.2, 0.2);
-            this.lightningCooldown = 180;
+      if (var3 < 1024.0 && this.lightningCooldown == 0 && this.hasLineOfSight(var2)) {
+         if (var2.hurtServer(var1, this.damageSources().mobAttack(this), 100.0F)) {
+            var2.igniteForSeconds(5.0F);
          }
+
+         var1.sendParticles(ParticleTypes.ELECTRIC_SPARK, var2.getX(), var2.getY() + var2.getBbHeight() / 2.0F, var2.getZ(), 40, 1.2, 2.0, 1.2, 0.2);
+         this.lightningCooldown = 180;
       }
    }
 
@@ -171,8 +185,13 @@ final class Mobzilla extends FlyingBoss {
 
    public boolean hurtServer(ServerLevel var1, DamageSource var2, float var3) {
       return !var2.is(DamageTypes.GENERIC_KILL) && !var2.is(DamageTypes.FELL_OUT_OF_WORLD)
-         ? super.hurtServer(var1, var2, Math.min(750.0F, var3))
+         ? super.hurtServer(var1, var2, Math.min(this.damageCap(), var3))
          : super.hurtServer(var1, var2, var3);
+   }
+
+   /** Largest single hit it takes, so one-shot weapons cannot skip the fight. */
+   protected float damageCap() {
+      return 750.0F;
    }
 
    public boolean removeWhenFarAway(double var1) {

@@ -24,6 +24,7 @@ final class ArmorEnchants {
     static {
         ALL.put("moth", Map.of("protection", 3, "fire_protection", 3, "blast_protection", 3));
         ALL.put("ultimate", Map.of("protection", 5, "fire_protection", 5, "blast_protection", 5, "projectile_protection", 5, "unbreaking", 5));
+        ALL.put("cosmic", Map.of("protection", 10, "fire_protection", 10, "blast_protection", 10, "projectile_protection", 10, "unbreaking", 5));
         ALL.put("mobzilla", Map.of("protection", 10, "fire_protection", 10, "blast_protection", 10, "projectile_protection", 10, "unbreaking", 5));
         ALL.put("royal", Map.of("protection", 10, "fire_protection", 10, "blast_protection", 10, "projectile_protection", 10, "unbreaking", 5));
         HEAD.put("ultimate", Map.of("respiration", 3, "aqua_affinity", 1));
@@ -31,6 +32,7 @@ final class ArmorEnchants {
         FEET.put("moth", Map.of("feather_falling", 5));
         FEET.put("ultimate", Map.of("feather_falling", 3));
         FEET.put("mobzilla", Map.of("feather_falling", 10));
+        FEET.put("cosmic", Map.of("feather_falling", 10));
         FEET.put("royal", Map.of("feather_falling", 10));
     }
 

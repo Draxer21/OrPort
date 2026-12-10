@@ -18,6 +18,7 @@ public final class ClientModels {
         event.registerEntityRenderer(Creatures.CATER_WEB.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(Creatures.ACID_SHOT.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(Creatures.LASER_BALL.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(Creatures.ASTEROID.get(), context -> new ThrownItemRenderer<>(context, 4.0F, true));
         bind(event,"alosaurus",Shapes::ModelAlosaurus, root -> new AlosaurusPose(root,1.5F,1f),1f);
         bind(event,"trex",Shapes::ModelTRex, root -> new TRexPose(root,1.5F,1f),1f);
         bind(event,"baryonyx",Shapes::ModelBaryonyx, root -> new BaryonyxPose(root,1.5F,1f),1f);
@@ -66,6 +67,7 @@ public final class ClientModels {
         bind(event,"stinkbug",Shapes::ModelStinkBug, root -> new StinkBugPose(root,0.1F,1f),1f);
         bind(event,"doom_worm",Shapes::ModelWormDoom, root -> new DoomPose(root),2f);
         bind(event,"mobzilla",MobzillaMesh::create,MobzillaPose::new,2f);
+        bind(event,"space_mobzilla",SpaceMobzillaMesh::create,MobzillaPose::new,2f);
         bind(event,"the_king",KingMesh::create,KingPose::new,2.1f);
         bind(event,"the_queen",QueenMesh::create,QueenPose::new,2.1f);
         bind(event,"the_prince",PrinceMesh::create,RoyalChildPose::new,1f);
@@ -144,6 +146,7 @@ public final class ClientModels {
             case "stinkbug" -> new String[]{"stinkbug.png"};
             case "doom_worm" -> new String[]{"wormdoomtexture.png"};
             case "mobzilla" -> new String[]{"mobzilla.png"};
+            case "space_mobzilla" -> new String[]{"space_mobzilla.png"};
             case "the_king" -> new String[]{"the_king.png"};
             case "the_queen" -> new String[]{"the_queen.png"};
             case "the_prince" -> new String[]{"the_prince.png"};

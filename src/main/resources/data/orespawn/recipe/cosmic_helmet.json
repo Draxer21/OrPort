@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "S S"
+  ],
+  "key": {
+    "S": "orespawn:cosmic_scale"
+  },
+  "result": {
+    "id": "orespawn:cosmic_helmet",
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 10,
+        "minecraft:fire_protection": 10,
+        "minecraft:blast_protection": 10,
+        "minecraft:projectile_protection": 10,
+        "minecraft:unbreaking": 5
+      }
+    }
+  }
+}

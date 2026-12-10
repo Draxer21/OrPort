@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "orespawn:cosmic"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "orespawn:cosmic"
+      }
+    ]
+  }
+}

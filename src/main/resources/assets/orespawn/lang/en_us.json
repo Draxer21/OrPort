@@ -569,5 +569,21 @@
   "advancement.orespawn.it_was_fun.title": "It Was Fun",
   "advancement.orespawn.it_was_fun.description": "Defeat the Ultimate King or Queen you raised yourself",
   "advancement.orespawn.regicide.title": "Regicide",
-  "advancement.orespawn.regicide.description": "Defeat the Ultimate King and the Ultimate Queen"
+  "advancement.orespawn.regicide.description": "Defeat the Ultimate King and the Ultimate Queen",
+  "entity.orespawn.space_mobzilla": "Space Mobzilla",
+  "item.orespawn.space_mobzilla_egg": "Space Mobzilla Spawn Egg",
+  "entity.orespawn.cosmic_asteroid": "Cosmic Asteroid",
+  "item.orespawn.cosmic_scale": "Cosmic Scale",
+  "item.orespawn.cosmic_helmet": "Cosmic Helmet",
+  "item.orespawn.cosmic_chestplate": "Cosmic Chestplate",
+  "item.orespawn.cosmic_leggings": "Cosmic Leggings",
+  "item.orespawn.cosmic_boots": "Cosmic Boots",
+  "message.orespawn.intro.space_mobzilla": "A star falls from the sky...",
+  "message.orespawn.space_mobzilla.omen": "The stars tremble above the End. Something comes from the void.",
+  "message.orespawn.space_mobzilla.title": "A falling star!",
+  "message.orespawn.space_mobzilla.falling": "A star falls from the sky...",
+  "message.orespawn.space_mobzilla.shield_up": "A ring of asteroids surrounds Space Mobzilla. Break them!",
+  "message.orespawn.space_mobzilla.shield_broken": "The asteroid shield is broken!",
+  "message.orespawn.space_mobzilla.gravity": "Gravity turns upside down...",
+  "message.orespawn.space_mobzilla.frenzy": "Space Mobzilla's crystals blaze with fury. Its asteroids return."
 }

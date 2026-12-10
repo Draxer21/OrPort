@@ -569,5 +569,21 @@
   "advancement.orespawn.it_was_fun.title": "Fue divertido",
   "advancement.orespawn.it_was_fun.description": "Derrota al Rey o la Reina Definitivos que tú mismo criaste",
   "advancement.orespawn.regicide.title": "Regicidio",
-  "advancement.orespawn.regicide.description": "Derrota al Rey Definitivo y a la Reina Definitiva"
+  "advancement.orespawn.regicide.description": "Derrota al Rey Definitivo y a la Reina Definitiva",
+  "entity.orespawn.space_mobzilla": "Mobzilla Espacial",
+  "item.orespawn.space_mobzilla_egg": "Huevo de Mobzilla Espacial",
+  "entity.orespawn.cosmic_asteroid": "Asteroide cósmico",
+  "item.orespawn.cosmic_scale": "Escama cósmica",
+  "item.orespawn.cosmic_helmet": "Casco cósmico",
+  "item.orespawn.cosmic_chestplate": "Pechera cósmica",
+  "item.orespawn.cosmic_leggings": "Pantalones cósmicos",
+  "item.orespawn.cosmic_boots": "Botas cósmicas",
+  "message.orespawn.intro.space_mobzilla": "Una estrella cae del cielo...",
+  "message.orespawn.space_mobzilla.omen": "Las estrellas tiemblan sobre el End. Algo viene desde el vacío.",
+  "message.orespawn.space_mobzilla.title": "¡Una estrella fugaz!",
+  "message.orespawn.space_mobzilla.falling": "Una estrella cae del cielo...",
+  "message.orespawn.space_mobzilla.shield_up": "Un anillo de asteroides envuelve a Mobzilla Espacial. ¡Rómpelos!",
+  "message.orespawn.space_mobzilla.shield_broken": "¡El escudo de asteroides se ha roto!",
+  "message.orespawn.space_mobzilla.gravity": "La gravedad se invierte...",
+  "message.orespawn.space_mobzilla.frenzy": "Los cristales de Mobzilla Espacial brillan con furia. Sus asteroides vuelven."
 }

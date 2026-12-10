@@ -9,6 +9,11 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 
 final class MobzillaMesh {
    static ModelPart create() {
+      return LayerDefinition.create(mesh(), 1024, 1024).bakeRoot();
+   }
+
+   /** The classic mesh, also reused (with crystals added) by Space Mobzilla. */
+   static MeshDefinition mesh() {
       MeshDefinition var0 = new MeshDefinition();
       PartDefinition var1 = var0.getRoot().addOrReplaceChild("mobzilla", CubeListBuilder.create(), PartPose.offset(0.0F, -12.0F, 0.0F));
       PartDefinition var2 = var1.addOrReplaceChild("leftLeg", CubeListBuilder.create(), PartPose.offset(40.0F, -91.0F, 2.0F));
@@ -372,6 +377,6 @@ final class MobzillaMesh {
          CubeListBuilder.create().texOffs(500, 376).addBox(0.0F, -29.0F, 20.0F, 0.0F, 10.0F, 11.0F),
          PartPose.offsetAndRotation(0.0F, 49.0F, 40.0F, -0.7504916F, 0.0F, -0.0174533F)
       );
-      return LayerDefinition.create(var0, 1024, 1024).bakeRoot();
+      return var0;
    }
 }

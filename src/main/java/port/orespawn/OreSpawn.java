@@ -51,6 +51,8 @@ public final class OreSpawn {
         ITEMS.registerSimpleItem("mobzilla_scale");
         ITEMS.registerSimpleBlockItem(BLOCKS.registerSimpleBlock("mobzilla_scale_block", p -> p.strength(25, 1200).requiresCorrectToolForDrops()));
         armor("mobzilla", 1000, 150, 7, 13, 11, 7, 4, 0.2f);
+        ITEMS.registerSimpleItem("cosmic_scale");
+        armor("cosmic", 1500, 175, 7, 14, 12, 7, 4.5f, 0.2f);
         ITEMS.registerItem("royal_chronicle",RoyalChronicle::new,p -> p.stacksTo(1));
         armor("royal", 2000, 200, 8, 14, 12, 8, 5, 0.25f);
         ITEMS.registerItem("queen_scale",RoyalLore.ItemWithLore::new);

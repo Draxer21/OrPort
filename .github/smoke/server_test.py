@@ -210,6 +210,61 @@ def royal_drama(rc):
     rc.cmd("kill @e[type=item]")
 
 
+def space_mobzilla(rc):
+    """Mobzilla Espacial: estadísticas, escudo de asteroides y caída como estrella al morir el dragón."""
+    rc.cmd(f'summon orespawn:space_mobzilla 40 {Y} -20 {{Tags:["space"]}}')
+    time.sleep(3)
+    sel = "@e[tag=space,limit=1]"
+    got = [number(rc.cmd(f"attribute {sel} minecraft:{a} get")) for a in ("max_health", "attack_damage", "armor")]
+    check("estadísticas del Mobzilla Espacial (8000 de vida emulada sobre 1024)", got == [1024, 250, 24], f"{got}")
+    rocks = count(rc, "@e[type=orespawn:cosmic_asteroid]")
+    check("escudo de seis asteroides", rocks == 6, f"asteroides={rocks}")
+    before = number(rc.cmd(f"data get entity {sel} Health"))
+    rc.cmd(f"damage {sel} 100 minecraft:mob_attack")
+    shielded = before - number(rc.cmd(f"data get entity {sel} Health"))
+    rc.cmd("kill @e[type=orespawn:cosmic_asteroid]")
+    time.sleep(2)
+    before = number(rc.cmd(f"data get entity {sel} Health"))
+    rc.cmd(f"damage {sel} 100 minecraft:mob_attack")
+    bare = before - number(rc.cmd(f"data get entity {sel} Health"))
+    check("el escudo reduce el daño", 0 < shielded < bare * 0.4, f"con escudo {shielded:.2f}, sin escudo {bare:.2f}")
+    rc.cmd("kill @e[tag=space]")
+    time.sleep(1)
+    gone = count(rc, "@e[type=orespawn:cosmic_asteroid]")
+    check("los asteroides desaparecen con su dueño", gone == 0, f"{gone}")
+    rc.cmd("kill @e[type=item]")
+
+    end = "execute in minecraft:the_end run"
+    rc.cmd(f"{end} forceload add -48 -48 48 48")
+    rc.cmd(f'{end} summon minecraft:ender_dragon 0 90 0 {{Tags:["test_dragon"]}}')
+    time.sleep(1)
+    rc.cmd(f"{end} damage @e[tag=test_dragon,limit=1] 5000 minecraft:explosion")
+    found, rocks = 0, 0
+    for _ in range(45):
+        time.sleep(1)
+        reply = rc.cmd(f"{end} execute if entity @e[type=orespawn:space_mobzilla]")
+        m = re.search(r"count: (\d+)", reply, re.I)
+        found = int(m.group(1)) if m else 0
+        if found:
+            break
+    check("cae del cielo al morir el Dragón del End", found == 1, f"mobzillas={found}")
+    if found:
+        for _ in range(20):
+            time.sleep(1)
+            reply = rc.cmd(f"{end} execute if entity @e[type=orespawn:cosmic_asteroid]")
+            m = re.search(r"count: (\d+)", reply, re.I)
+            rocks = int(m.group(1)) if m else 0
+            if rocks:
+                break
+        check("aterriza y levanta su escudo", rocks == 6, f"asteroides={rocks}")
+    rc.cmd(f"{end} kill @e[type=orespawn:space_mobzilla]")
+    rc.cmd(f"{end} kill @e[type=minecraft:ender_dragon]")
+    rc.cmd(f"{end} kill @e[type=item]")
+    rc.cmd(f"{end} forceload remove all")
+    # Galería: queda quieto al fondo de la escena del cliente para ver el modelo y los cristales.
+    rc.cmd(f'summon orespawn:space_mobzilla 6 {Y} 58 {{NoAI:1b,Silent:1b,Rotation:[160f,0f],Tags:["space_gallery"]}}')
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -707,6 +762,7 @@ def main():
     common_tags(rc)
     armor_limits(rc)
     royal_drama(rc)
+    space_mobzilla(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)

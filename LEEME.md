@@ -266,3 +266,22 @@ se despide de su dueño) y cuenta de 3 a 0 antes de atacar.
 - **Logros:** pestaña OreSpawn con *Fue divertido* (derrota al Rey o Reina que criaste) y *Regicidio* (derrota a ambos).
 - **Presentaciones:** Mobzilla, Kraken, Vortex y Caterkiller aparecen con título y sonido la primera vez; la metamorfosis
   del Caterkiller en Brutalfly también.
+
+## Mobzilla Espacial (criatura propia del port, 0.13.0)
+No existe en OreSpawn clásico. Es un Mobzilla hecho de cielo nocturno, con cúmulos de cristal en los hombros y las
+rodillas (se mueven con brazos y piernas).
+- **Aparición:** unos 12 s después de que muere el Dragón del End en el End, cae como estrella fugaz cerca de la isla
+  central y aterriza con una onda de choque. No aparece de forma natural. También tiene huevo y `/summon orespawn:space_mobzilla`.
+- **Dificultad:** 8000 de vida, 250 de daño, 24 de armadura, golpe máximo recibido 600. Más que Mobzilla (4000/175/21) y
+  bastante menos que el Rey Definitivo (21 000/700), que sigue siendo el jefe más difícil.
+- **Escudo de asteroides:** seis rocas giran alrededor de sus piernas, al alcance de la espada; cada una se rompe con
+  3 golpes (cuerpo a cuerpo o flechas). Mientras quede alguna recibe solo el 20 % del daño.
+- **Gravedad:** marca un anillo de partículas y luego atrae a los jugadores cercanos y los eleva (Levitación); la caída duele.
+- **Lluvia de meteoritos:** marca con fuego 6 puntos alrededor de su objetivo y 2,5 s después caen meteoritos que explotan
+  (respetan la regla de daño de criaturas al terreno).
+- **Aliento cósmico:** en lugar de bolas de fuego carga 1,5 s y dispara un rayo de 64 bloques (80 de daño y Lentitud II).
+- **Fase 2 (mitad de vida):** +35 % de velocidad, ataques un tercio más frecuentes, 9 meteoritos y el escudo vuelve
+  (y se regenera 45 s después de romperse).
+- **Botín:** 44–68 escamas cósmicas, estrellas del Nether, cristales del End y gemas.
+- **Armadura cósmica:** se fabrica con escamas cósmicas (mismos patrones que la de Mobzilla). 7/14/12/7, dureza 4,5,
+  durabilidad 1500, Protección X y Caída de pluma X en las botas. Con el set completo: sin daño por caída y Salto II.
