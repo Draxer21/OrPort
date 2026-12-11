@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "D D",
+    " D ",
+    " D "
+  ],
+  "key": {
+    "D": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "orespawn:wrench"
+  }
+}

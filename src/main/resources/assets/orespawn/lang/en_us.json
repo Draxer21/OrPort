@@ -1012,5 +1012,12 @@
   "entity.orespawn.acid": "Acid",
   "block.orespawn.crystal_rat": "Crystalized Rats",
   "block.orespawn.crystal_fairy": "Crystalized Fairies",
-  "block.orespawn.termite_troll": "Termite Troll Block"
+  "block.orespawn.termite_troll": "Termite Troll Block",
+  "item.orespawn.irukandji_arrow": "Irukandji Arrow",
+  "item.orespawn.skate_bow": "Skate String Bow",
+  "item.orespawn.squidzooka": "SquidZooka!",
+  "item.orespawn.thunder_staff": "Thunder Staff",
+  "item.orespawn.wrench": "Wrench",
+  "entity.orespawn.irukandji_arrow": "Irukandji Arrow",
+  "entity.orespawn.thunder_bolt": "Thunder Bolt"
 }

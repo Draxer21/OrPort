@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "orespawn:peacock_feather",
+    "orespawn:dead_irukandji",
+    "orespawn:crystal_sticks"
+  ],
+  "result": {
+    "id": "orespawn:irukandji_arrow"
+  }
+}

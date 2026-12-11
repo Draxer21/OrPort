@@ -678,3 +678,18 @@ Sexta tanda de la auditoría.
   principal (altura 5 a 50) y suelta de 15 a 20 termitas.
 - **Ácido:** se lanza, pega 16 y quema un segundo. No daña a Jumpy Bugs ni a Spit Bugs. Sale de los dispensadores.
 - **Por probar jugando:** que las ratas de la espada sigan al dueño y no lo ataquen.
+
+## Arco de raya, bazuca de calamares, bastón del trueno y llave inglesa (0.30.0)
+Séptima tanda de la auditoría.
+- **Arco de cuerda de raya:** 300 usos. Solo dispara flechas de irukandji (pluma de pavo real, irukandji muerto y
+  astilla de cristal). Cada flecha pega 100 sin importar cuánto se tense, pero rebota en jugadores, novias, novios y
+  mascotas domesticadas. Una de cada 20 sale crítica.
+- **Bazuca de calamares:** 6 lingotes de hierro y 3 bolsas de tinta. Cada disparo lanza un calamar de ataque que vuela
+  hacia donde se mira, ataca a cualquier mob durante 12 s, no recibe daño por caída y desaparece. 100 disparos; se
+  recarga con una bolsa de tinta.
+- **Bastón del trueno:** diamante y 3 rubíes. Dispara un rayo que pega 40, explota y hace caer un relámpago. Tiene 50
+  cargas y se recarga solo durante las tormentas eléctricas.
+- **Llave inglesa:** 4 lingotes de hierro. Un golpe a un robot araña sin jinete lo guarda en su kit. Un robot hormiga
+  también se guarda si es tuyo o si le queda menos de la mitad de la vida (y pasa a ser tuyo).
+- **Adaptado:** la flecha de irukandji se ve como una flecha normal. El kit no guarda la vida que le faltaba al robot.
+- **Por probar jugando:** el arco, la bazuca y el bastón.

@@ -705,6 +705,18 @@ def classic_weapons(rc):
     rc.cmd("kill @e[tag=weapons]")
 
 
+def classic_gadgets(rc):
+    """Arco de raya, flechas de irukandji, bazuca de calamares, bastón del trueno y llave inglesa (0.30.0)."""
+    ids = ["irukandji_arrow", "skate_bow", "squidzooka", "thunder_staff", "wrench"]
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["gadgets"]}}')]
+    check(f"{len(ids)} artilugios clásicos nuevos", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=gadgets]")
+    for shot in ("irukandji_arrow", "thunder_bolt"):
+        reply = rc.cmd(f"summon orespawn:{shot} 26 {Y+40} -26 {{Tags:[\"gadgets\"]}}")
+        check(f"/summon orespawn:{shot}", "Summoned" in reply, reply)
+    rc.cmd("kill @e[tag=gadgets]")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -1238,6 +1250,7 @@ def main():
     classic_rocks(rc)
     classic_fish(rc)
     classic_weapons(rc)
+    classic_gadgets(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)

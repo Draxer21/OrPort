@@ -1012,5 +1012,12 @@
   "entity.orespawn.acid": "Ácido",
   "block.orespawn.crystal_rat": "Ratas cristalizadas",
   "block.orespawn.crystal_fairy": "Hadas cristalizadas",
-  "block.orespawn.termite_troll": "Bloque trampa de termitas"
+  "block.orespawn.termite_troll": "Bloque trampa de termitas",
+  "item.orespawn.irukandji_arrow": "Flecha de irukandji",
+  "item.orespawn.skate_bow": "Arco de cuerda de raya",
+  "item.orespawn.squidzooka": "¡Bazuca de calamares!",
+  "item.orespawn.thunder_staff": "Bastón del trueno",
+  "item.orespawn.wrench": "Llave inglesa",
+  "entity.orespawn.irukandji_arrow": "Flecha de irukandji",
+  "entity.orespawn.thunder_bolt": "Rayo"
 }

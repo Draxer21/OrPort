@@ -25,6 +25,15 @@ public final class ClientModels {
         event.registerEntityRenderer(ClassicFish.LAVA_BOBBER.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(ClassicFish.SUNSPOT_URCHIN_SHOT.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(ClassicWeapons.ACID_BALL.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(ClassicGadgets.THUNDER_BOLT.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(ClassicGadgets.IRUKANDJI_ARROW_SHOT.get(), context -> new ArrowRenderer<ClassicGadgets.IrukandjiArrow, net.minecraft.client.renderer.entity.state.ArrowRenderState>(context) {
+            @Override protected Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.ArrowRenderState state) {
+                return Identifier.withDefaultNamespace("textures/entity/projectiles/arrow.png");
+            }
+            @Override public net.minecraft.client.renderer.entity.state.ArrowRenderState createRenderState() {
+                return new net.minecraft.client.renderer.entity.state.ArrowRenderState();
+            }
+        });
         event.registerEntityRenderer(Creatures.ASTEROID.get(), context -> new ThrownItemRenderer<>(context, 4.0F, true));
         bind(event,"alosaurus",Shapes::ModelAlosaurus, root -> new AlosaurusPose(root,1.5F,1f),1f);
         bind(event,"trex",Shapes::ModelTRex, root -> new TRexPose(root,1.5F,1f),1f);
