@@ -1002,5 +1002,15 @@
   "item.orespawn.sunspot_urchin": "Sunspot Urchin",
   "item.orespawn.ultimate_fishing_rod": "The Ultimate Fishing Rod",
   "entity.orespawn.lava_bobber": "Lava Bobber",
-  "entity.orespawn.sunspot_urchin": "Sunspot Urchin"
+  "entity.orespawn.sunspot_urchin": "Sunspot Urchin",
+  "item.orespawn.nightmare_sword": "Nightmare Sword",
+  "item.orespawn.poison_sword": "Poison Sword",
+  "item.orespawn.rose_sword": "Rose Sword",
+  "item.orespawn.rat_sword": "Rat Sword",
+  "item.orespawn.fairy_sword": "Fairy Sword",
+  "item.orespawn.acid": "Acid",
+  "entity.orespawn.acid": "Acid",
+  "block.orespawn.crystal_rat": "Crystalized Rats",
+  "block.orespawn.crystal_fairy": "Crystalized Fairies",
+  "block.orespawn.termite_troll": "Termite Troll Block"
 }

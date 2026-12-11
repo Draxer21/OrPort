@@ -1002,5 +1002,15 @@
   "item.orespawn.sunspot_urchin": "Erizo de mancha solar",
   "item.orespawn.ultimate_fishing_rod": "La caña de pescar definitiva",
   "entity.orespawn.lava_bobber": "Corcho de lava",
-  "entity.orespawn.sunspot_urchin": "Erizo de mancha solar"
+  "entity.orespawn.sunspot_urchin": "Erizo de mancha solar",
+  "item.orespawn.nightmare_sword": "Espada de pesadilla",
+  "item.orespawn.poison_sword": "Espada venenosa",
+  "item.orespawn.rose_sword": "Espada de rosas",
+  "item.orespawn.rat_sword": "Espada de ratas",
+  "item.orespawn.fairy_sword": "Espada de hadas",
+  "item.orespawn.acid": "Ácido",
+  "entity.orespawn.acid": "Ácido",
+  "block.orespawn.crystal_rat": "Ratas cristalizadas",
+  "block.orespawn.crystal_fairy": "Hadas cristalizadas",
+  "block.orespawn.termite_troll": "Bloque trampa de termitas"
 }

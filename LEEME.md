@@ -662,3 +662,19 @@ Quinta tanda de la auditoría, copiada de UltimateFishingRod y UltimateFishHook.
 - **Adaptado:** en el clásico el anzuelo flotaba en la lava. Aquí la caña deja un corcho a prueba de fuego sobre la
   lava; cuando salta humo y lava es que pica, y se recoge usando la caña otra vez. El corcho no tiene hilo dibujado.
 - **Por probar jugando:** la pesca en lava y la mitad de peces de OreSpawn en agua.
+
+## Espadas especiales, ácido y bloques cristalizados (0.29.0)
+Sexta tanda de la auditoría.
+- **Espada de pesadilla:** 30 de daño, 1200 usos, Filo I, Empuje III y Aspecto ígneo I de serie. Receta clásica con
+  escamas de Nightmare, diamante, redstone, titanio y hierro.
+- **Espada venenosa:** espada de esmeralda rodeada de 8 chinches apestosas muertas. Cada golpe pone veneno, Wither y
+  debilidad de 10 a 19 s.
+- **Espada de rosas:** espada de esmeralda hecha con 2 amapolas y un palo.
+- **Espadas de ratas y de hadas:** cada golpe hace salir de 1 a 6 ratas o de 1 a 3 hadas que son del jugador: lo
+  siguen y no atacan a jugadores ni a mascotas domesticadas. Se hacen con ratas o hadas cristalizadas y astillas de
+  cristal.
+- **Ratas y hadas cristalizadas:** bloques de la piedra de cristal, en lo más hondo de la dimensión de cristal. Al
+  picarlos salen de 1 a 10 ratas o de 1 a 6 hadas. El **bloque trampa de termitas** aparece en la piedra del mundo
+  principal (altura 5 a 50) y suelta de 15 a 20 termitas.
+- **Ácido:** se lanza, pega 16 y quema un segundo. No daña a Jumpy Bugs ni a Spit Bugs. Sale de los dispensadores.
+- **Por probar jugando:** que las ratas de la espada sigan al dueño y no lo ataquen.

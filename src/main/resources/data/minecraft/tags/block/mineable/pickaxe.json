@@ -135,6 +135,9 @@
     "orespawn:sea_viper_ore",
     "orespawn:hammerhead_ore",
     "orespawn:salt_ore",
-    "orespawn:pink_tourmaline_block"
+    "orespawn:pink_tourmaline_block",
+    "orespawn:crystal_rat",
+    "orespawn:crystal_fairy",
+    "orespawn:termite_troll"
   ]
 }

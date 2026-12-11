@@ -126,7 +126,8 @@
     "orespawn:sea_monster_ore",
     "orespawn:sea_viper_ore",
     "orespawn:hammerhead_ore",
-    "orespawn:salt_ore"
+    "orespawn:salt_ore",
+    "orespawn:termite_troll"
   ],
   "step": "underground_ores"
 }

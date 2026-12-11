@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ODO",
+    "RTR",
+    "OIO"
+  ],
+  "key": {
+    "O": "orespawn:nightmare_scale",
+    "D": "minecraft:diamond",
+    "R": "minecraft:redstone",
+    "T": "orespawn:titanium_ingot",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "orespawn:nightmare_sword",
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:sharpness": 1,
+        "minecraft:knockback": 3,
+        "minecraft:fire_aspect": 1
+      }
+    }
+  }
+}

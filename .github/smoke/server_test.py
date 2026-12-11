@@ -694,6 +694,17 @@ def classic_fish(rc):
     rc.cmd("kill @e[tag=fish]")
 
 
+def classic_weapons(rc):
+    """Espadas especiales, ácido y bloques cristalizados (0.29.0)."""
+    ids = ["nightmare_sword", "poison_sword", "rose_sword", "rat_sword", "fairy_sword", "acid", "crystal_rat", "crystal_fairy", "termite_troll"]
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["weapons"]}}')]
+    check(f"{len(ids)} armas y bloques clásicos nuevos", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=weapons]")
+    reply = rc.cmd(f"summon orespawn:acid 26 {Y+5} -26 {{Tags:[\"weapons\"]}}")
+    check("/summon orespawn:acid", "Summoned" in reply, reply)
+    rc.cmd("kill @e[tag=weapons]")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -1226,6 +1237,7 @@ def main():
     classic_gear(rc)
     classic_rocks(rc)
     classic_fish(rc)
+    classic_weapons(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)

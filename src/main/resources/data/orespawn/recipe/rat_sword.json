@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "E",
+    "E",
+    "I"
+  ],
+  "key": {
+    "E": "orespawn:crystal_rat",
+    "I": "orespawn:crystal_sticks"
+  },
+  "result": {
+    "id": "orespawn:rat_sword"
+  }
+}
