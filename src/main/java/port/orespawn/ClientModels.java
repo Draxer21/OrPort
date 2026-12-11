@@ -161,6 +161,8 @@ public final class ClientModels {
         // Classic floating islands: RenderIsland/RenderIslandToo, three spinning cubes with ModelIsland.
         bind(event,"island",IslandModel::create, root -> new IslandModel.Pose(root,1F,1f),1f);
         bind(event,"island_too",IslandModel::create, root -> new IslandModel.Pose(root,1F,1f),1f);
+        // Classic Elevator: RenderElevator, ten colours (Elevator1..10), wobbles when hit like a boat.
+        bind(event,"hoverboard",HoverboardModel::create, root -> new HoverboardModel.Pose(root,1F,1f),1f);
     }
     private static void bind(EntityRenderersEvent.RegisterRenderers event,String id,Supplier<ModelPart> mesh,java.util.function.Function<ModelPart,EntityModel<LivingEntityRenderState>> model,float scale){
         String[] names=switch(id){
@@ -256,6 +258,7 @@ public final class ClientModels {
             case "ant_robot" -> new String[]{"antrobottexture.png"};
             case "spider_driver" -> new String[]{"spiderdriver.png"};
             case "island", "island_too" -> new String[]{id + ".png"};
+            case "hoverboard" -> java.util.stream.IntStream.rangeClosed(1, 10).mapToObj(i -> "hoverboard" + i + ".png").toArray(String[]::new);
             case "girlfriend" -> skins("girlfriend",41,"bikini",18,"frogprincess");
             case "boyfriend" -> skins("boyfriend",28,"swimshorts",18,"frogprince");
             default -> throw new IllegalArgumentException(id);
@@ -310,6 +313,7 @@ public final class ClientModels {
                 state.ri1=mob.getMainHandItem().isEmpty()?0:1;
             }
             state.ghostly=mob instanceof ClassicFoes.Spook;
+            if(mob instanceof Hoverboard board){state.skin=board.color()-1;state.rf1=board.hitTime(tick);state.rf2=board.damageTaken(tick);state.ri1=board.forward();}
             if(mob instanceof DoomWorm worm){
                 if(state.trail==null)state.trail=new float[100][3];
                 double yaw=Math.toRadians(mob.yBodyRot),cs=Math.cos(yaw),sn=Math.sin(yaw);

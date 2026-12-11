@@ -1065,5 +1065,9 @@
   "item.orespawn.zoo_cage_6": "Medium Zoo Cage",
   "item.orespawn.zoo_cage_8": "Large Zoo Cage",
   "item.orespawn.zoo_cage_10": "Extra Large Zoo Cage",
-  "item.orespawn.nether_tracker": "Nether Tracker"
+  "item.orespawn.nether_tracker": "Nether Tracker",
+  "item.orespawn.sifter": "Sifter",
+  "item.orespawn.hoverboard": "Hoverboard",
+  "entity.orespawn.hoverboard": "Hoverboard",
+  "subtitles.orespawn.entity.classic.hover": "Hoverboard hums"
 }

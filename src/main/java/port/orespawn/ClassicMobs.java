@@ -70,7 +70,7 @@ final class ClassicMobs {
         Map.entry("crab", new Spec(150, 1.15, 0.96, null, "leaves_hit", null, 0.75f)));
 
     /** Classic sound names copied from the 1.7.10 jar; registered as orespawn:entity.classic.<name>. */
-    static final String[] SOUNDS = {"hammerhead_living", "hammerhead_death", "molenoid_living", "molenoid_hit", "molenoid_death",
+    static final String[] SOUNDS = {"hover", "hammerhead_living", "hammerhead_death", "molenoid_living", "molenoid_hit", "molenoid_death",
         "pitchblack_living", "pitchblack_hit", "pitchblack_dead", "seamonster_living", "seamonster_hit", "seamonster_death",
         "seaviper_living", "seaviper_hit", "seaviper_death", "kyuubi_living", "robot1_death", "robot_living", "robot_hurt",
         "robot_death", "creepinghorror_living", "creepinghorror_hit", "creepinghorror_dead", "terribleterror_living",

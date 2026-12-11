@@ -769,3 +769,17 @@ Undécima tanda de la auditoría.
   los pies en cuarzo para dejar un camino de vuelta.
 - **Adaptado:** la carne del refugio va cruda, como en el original. La mazmorra aleatoria llega con las estructuras.
 - **Por probar jugando:** todas (cambian bloques alrededor del jugador).
+
+## Tamiz y hoverboard (0.35.0)
+Duodécima tanda de la auditoría.
+- **Tamiz:** 8 palos alrededor de una cuerda, 600 usos. Usado sobre agua (o el fondo de un estanque), arena, grava,
+  tierra o césped saca de vez en cuando un objeto con las probabilidades clásicas (1 de cada 160 en agua, 1 de 60 en
+  lo demás; las tiradas de esmeralda, rubí, amatista y diamante a veces dan grava).
+- **Hoverboard:** 3 tablas sobre diamante, redstone, diamante. Se coloca sobre un bloque y flota a casi un bloque del
+  suelo; clic derecho para subirse. Acelera mientras se avanza (hasta 0,85; hacia atrás hasta 0,35), sube por el
+  terreno que tiene delante y la punta sigue la vista del jugador, más lento cuanto más rápido va. Deja humo y polvo
+  rojo (y salpica sobre el agua). Chocar contra una pared a más de 0,75 lo rompe en palos y 2 diamantes; los golpes se
+  suman como en un bote y pasado 40 cae como objeto. Con la Espada Definitiva se cambia entre sus 10 colores.
+- **Adaptado:** el jugador lo maneja desde su cliente, así que el servidor detecta el choque por el frenazo junto a una
+  pared. La tecla clásica de "subir" (más velocidad) no existe en el port. El jugador va de pie a 0,1 sobre la tabla.
+- **Por probar jugando:** manejo, choque y que la tabla no se hunda con jugador.

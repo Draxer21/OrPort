@@ -1065,5 +1065,9 @@
   "item.orespawn.zoo_cage_6": "Jaula de zoológico mediana",
   "item.orespawn.zoo_cage_8": "Jaula de zoológico grande",
   "item.orespawn.zoo_cage_10": "Jaula de zoológico extragrande",
-  "item.orespawn.nether_tracker": "Rastreador del Nether"
+  "item.orespawn.nether_tracker": "Rastreador del Nether",
+  "item.orespawn.sifter": "Tamiz",
+  "item.orespawn.hoverboard": "Hoverboard",
+  "entity.orespawn.hoverboard": "Hoverboard",
+  "subtitles.orespawn.entity.classic.hover": "Zumba el hoverboard"
 }

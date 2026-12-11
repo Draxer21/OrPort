@@ -174,6 +174,8 @@ public final class Creatures {
         // Classic floating islands (ClassicIslands): cores with no spawn egg, as in the classic.
         add("island", 0.5f, 0.5f, 20, 0.1, 0, false, null);
         add("island_too", 0.5f, 0.5f, 20, 0.1, 0, false, null);
+        // Classic Elevator (the Hoverboard): rideable board placed with its item, no spawn egg.
+        add("hoverboard", 1.25f, 1.0f, 60, 1.33, 0, false, null);
         ClassicItems.register();
         ClassicPartners.register();
         ClassicIslands.register();
@@ -222,13 +224,15 @@ public final class Creatures {
             case "girlfriend", "boyfriend" -> ClassicPartners.factory(id);
             case "spider_robot", "ant_robot", "spider_driver" -> ClassicRobots.factory(id);
             case "island", "island_too" -> ClassicIslands.factory(id);
+            case "hoverboard" -> Hoverboard::new;
             default -> ClassicCritters.handles(id) ? ClassicCritters.factory(id) : ClassicFoes.handles(id) ? ClassicFoes.factory(id) : Companion.supports(id)?Companion::new:Creature::new;
         };
         var type = TYPES.register(id, key -> {
-            var builder = EntityType.Builder.<Creature>of(factory, ClassicIslands.handles(id) ? MobCategory.MISC : category).sized(width, height).clientTrackingRange(id.equals("jeffery") || ClassicIslands.handles(id) ? 16 : 10);
+            var builder = EntityType.Builder.<Creature>of(factory, ClassicIslands.handles(id) || id.equals("hoverboard") ? MobCategory.MISC : category).sized(width, height).clientTrackingRange(id.equals("jeffery") || ClassicIslands.handles(id) ? 16 : 10);
             if (ClassicMobs.fireImmune(id)) builder = builder.fireImmune();
             if (ClassicMounts.handles(id)) builder = builder.passengerAttachments(ClassicMounts.seat(id));
             if (id.equals("spider_robot") || id.equals("ant_robot")) builder = builder.passengerAttachments(ClassicRobots.seat(id));
+            if (id.equals("hoverboard")) builder = builder.passengerAttachments(new net.minecraft.world.phys.Vec3(0, 0.1, 0));
             return builder.build(ResourceKey.create(Registries.ENTITY_TYPE, key));
         });
         SPECIES.put(id, new Species(type, health, speed, damage));

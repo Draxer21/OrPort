@@ -768,6 +768,27 @@ def instant_builds(rc):
     rc.cmd("kill @e[tag=inst]")
 
 
+def sifter_hoverboard(rc):
+    """Tamiz y hoverboard (0.35.0): el hoverboard flota sobre el suelo, cambia de color y cae como objeto al romperse."""
+    for i in ("sifter", "hoverboard"):
+        reply = rc.cmd(f'summon item 20 {Y} -24 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["sift"]}}')
+        check(f"objeto orespawn:{i}", "Summoned" in reply, reply)
+    rc.cmd("kill @e[tag=sift]")
+    reply = rc.cmd(f'summon orespawn:hoverboard 24.5 {Y} 24.5 {{Tags:["hover"],HoverColor:7}}')
+    check("/summon orespawn:hoverboard", "Summoned" in reply, reply)
+    time.sleep(3)
+    height = number(rc.cmd("data get entity @e[tag=hover,limit=1] Pos[1] 100"))
+    check("el hoverboard flota sobre el suelo", height is not None and height > (Y + 0.4) * 100, f"{height}")
+    color = number(rc.cmd("data get entity @e[tag=hover,limit=1] HoverColor"))
+    check("el hoverboard guarda su color", color == 7, f"{color}")
+    rc.cmd("damage @e[tag=hover,limit=1] 10")
+    time.sleep(1)
+    check("el hoverboard golpeado se rompe", count(rc, "@e[tag=hover]") == 0)
+    check("y cae como objeto", count(rc, '@e[type=item,nbt={Item:{id:"orespawn:hoverboard"}}]') > 0)
+    rc.cmd("kill @e[tag=hover]")
+    rc.cmd("kill @e[type=item]")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -1305,6 +1326,7 @@ def main():
     classic_trees(rc)
     classic_blocks(rc)
     instant_builds(rc)
+    sifter_hoverboard(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)
