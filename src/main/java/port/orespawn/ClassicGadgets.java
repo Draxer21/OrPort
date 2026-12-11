@@ -199,7 +199,7 @@ final class ClassicGadgets {
             if (!(level() instanceof ServerLevel server)) return;
             server.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY(), getZ(), 20, 0.5, 0.5, 0.5, 0.02);
             server.explode(this, getX(), getY(), getZ(), 3, false, Level.ExplosionInteraction.MOB);
-            var lightning = EntityType.LIGHTNING_BOLT.create(server, EntitySpawnReason.TRIGGERED);
+            var lightning = BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("lightning_bolt")).create(server, EntitySpawnReason.TRIGGERED);
             if (lightning != null) {
                 lightning.snapTo(getX(), getY() + 1, getZ());
                 server.addFreshEntity(lightning);
