@@ -191,7 +191,7 @@ final class ClassicFish {
         boolean reelIn(ServerLevel level, Player player) {
             boolean caught = bite > 0;
             if (caught) {
-                var item = new ItemEntity(level, getX(), getY(), getZ(), pick(LAVA_FISH, random));
+                var item = new ItemEntity(level, getX(), getY(), getZ(), ClassicFish.pick(LAVA_FISH, random));
                 double dx = player.getX() - getX(), dy = player.getY() - getY(), dz = player.getZ() - getZ();
                 item.setDeltaMovement(dx * 0.1, dy * 0.1 + Math.sqrt(Math.sqrt(dx * dx + dy * dy + dz * dz)) * 0.08, dz * 0.1);
                 item.setInvulnerable(true);
