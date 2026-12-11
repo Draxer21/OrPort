@@ -7,6 +7,8 @@ final class CreatureFrame extends LivingEntityRenderState {
     float rf2,rf3,rf4;
     boolean ridden;
     float lspeed, yawDelta;
+    /** Leg state of the classic robots (ClassicRobots), copied by reference. */
+    RobotLegs legs;
     /** Vertical speed (the classic frog model spreads its legs while airborne). */
     float motionY;
     /** Texture chosen by the entity (hat colours of the soldiers); -1 picks one per individual. */

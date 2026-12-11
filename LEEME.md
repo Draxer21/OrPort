@@ -536,3 +536,24 @@ Copiados de Girlfriend y Boyfriend del JAR 1.7.10, con el modelo bípedo clásic
   ascensor no se portaron; el tope de armadura de 23 no se aplica.
 - **Falta probar jugando:** domesticar, dar objetos y armadura, el baile, el beso de la rana, los celos y que las
   voces suenen con su tono.
+
+## Robots, tanda 3d (0.22.0)
+Copiados de SpiderRobot, AntRobot y SpiderDriver del JAR 1.7.10. Las patas de los robots se portaron tal cual: cada
+pie se agarra de un bloque hasta que el cuerpo se aleja demasiado y entonces busca apoyo más adelante.
+- **Araña robot (Robot Spider).** 1500 de vida, 100 de ataque, 16 de armadura, no se quema. Flota sobre ocho patas
+  enormes. Con la mano vacía cualquiera se sube (queda más alta al montarla); avanza hasta 0,45 por tick y gira con el
+  jinete. Montada, muerde lo que tiene delante a 12 bloques y pisotea lo que está entre 12 y 18 (un décimo del daño).
+  No ataca arañas ni robots araña. Lingotes de hierro la reparan (hasta 100). Suelta 14–27 piezas de redstone
+  (polvo, repetidores, comparadores, bloques, dispensadores, pistones, palancas y placas de presión).
+- **Robot hormiga roja (Robot Red Ant).** 300 de vida, 30 de ataque, 16 de armadura, seis patas. Hecho con su kit es
+  tuyo y se monta igual (muerde a 6 y pisotea entre 6 y 9); encontrado sin dueño, persigue y ataca lo que ve en 24
+  bloques y no deja que lo monten. Suelta 7–13 piezas de redstone o hierro.
+- **Araña piloto (Spider Driver).** Araña de 16 de vida y 20 de armadura (8 manejando). Busca una araña robot vacía a
+  25 bloques, se sube y la lleva hacia lo que ve a 35 bloques; mientras la maneja, el robot ataca. Su mordida envenena
+  la mitad de las veces. Huevo, huevo fósil y jaula.
+- **Kits.** El kit de araña robot y el de robot hormiga roja (ya estaban en el botín de castillos y de Jeffery) ahora
+  construyen el robot sobre el bloque donde se usan.
+- **Adaptado:** la araña piloto no trepa paredes; los robots no pisan el pasto (en el clásico solo pasaba en la
+  pantalla del jugador); el refugio de arañas y el de hormigas rojas (mazmorras) siguen pendientes.
+- **Falta probar jugando:** montar y manejar los dos robots, que las patas se vean bien al caminar y subir cuestas, y
+  la araña piloto manejando un robot.

@@ -167,6 +167,10 @@ public final class Creatures {
         // Classic partners, tanda 3c (ClassicPartners).
         add("girlfriend", 0.5f, 1.6f, 80, 0.3, 8, false, "girlfriend_egg");
         add("boyfriend", 0.5f, 1.6f, 80, 0.3, 8, false, "boyfriend_egg");
+        // Classic robots, tanda 3d (ClassicRobots).
+        add("spider_robot", 3.25f, 2.25f, 1500, 0.35, 100, false, "spider_robot_egg");
+        add("ant_robot", 2.75f, 1.25f, 300, 0.3, 30, false, "ant_robot_egg");
+        add("spider_driver", 1.4f, 0.9f, 16, 0.3, 2, true, "spider_driver_egg");
         ClassicItems.register();
         ClassicPartners.register();
         ClassicMobs.register(bus);
@@ -212,12 +216,14 @@ public final class Creatures {
             case "stinky" -> ClassicPets.Stinky::new;
             case "ostrich", "cephadrome", "dragon", "leonopteryx" -> ClassicMounts.factory(id);
             case "girlfriend", "boyfriend" -> ClassicPartners.factory(id);
+            case "spider_robot", "ant_robot", "spider_driver" -> ClassicRobots.factory(id);
             default -> ClassicCritters.handles(id) ? ClassicCritters.factory(id) : ClassicFoes.handles(id) ? ClassicFoes.factory(id) : Companion.supports(id)?Companion::new:Creature::new;
         };
         var type = TYPES.register(id, key -> {
             var builder = EntityType.Builder.<Creature>of(factory, category).sized(width, height).clientTrackingRange(id.equals("jeffery") ? 16 : 10);
             if (ClassicMobs.fireImmune(id)) builder = builder.fireImmune();
             if (ClassicMounts.handles(id)) builder = builder.passengerAttachments(ClassicMounts.seat(id));
+            if (id.equals("spider_robot") || id.equals("ant_robot")) builder = builder.passengerAttachments(ClassicRobots.seat(id));
             return builder.build(ResourceKey.create(Registries.ENTITY_TYPE, key));
         });
         SPECIES.put(id, new Species(type, health, speed, damage));
@@ -270,7 +276,7 @@ public final class Creatures {
     }
     /** Classic armour (MobStats.defense); the configurable default in orespawn-mobs.toml. */
     static double defaultArmor(String id) {
-        return ClassicMobs.armor(id) >= 0 ? ClassicMobs.armor(id) : ClassicFoes.armor(id) >= 0 ? ClassicFoes.armor(id) : switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "space_mobzilla" -> 24; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra", "water_dragon" -> 8; case "brutalfly", "dungeon_beast" -> 6; case "rat" -> 1; case "lizard" -> 5; case "hydrolisc" -> 10; case "rubber_ducky" -> 1; case "stinky" -> 6; case "cephadrome", "leonopteryx" -> 16; case "dragon" -> 14; case "girlfriend", "boyfriend" -> 8; default -> 0;};
+        return ClassicMobs.armor(id) >= 0 ? ClassicMobs.armor(id) : ClassicFoes.armor(id) >= 0 ? ClassicFoes.armor(id) : switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "space_mobzilla" -> 24; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra", "water_dragon" -> 8; case "brutalfly", "dungeon_beast" -> 6; case "rat" -> 1; case "lizard" -> 5; case "hydrolisc" -> 10; case "rubber_ducky" -> 1; case "stinky" -> 6; case "cephadrome", "leonopteryx" -> 16; case "dragon" -> 14; case "girlfriend", "boyfriend" -> 8; case "spider_robot", "ant_robot" -> 16; default -> 0;};
     }
     private static void attributes(EntityAttributeCreationEvent event) {
         SPECIES.forEach((id,data)->event.put(data.type.get(), Mob.createMobAttributes()

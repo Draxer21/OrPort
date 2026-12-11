@@ -824,5 +824,15 @@
   "subtitles.orespawn.entity.classic.o_taunt": "Girlfriend talks",
   "subtitles.orespawn.entity.classic.o_thunder": "Girlfriend talks",
   "subtitles.orespawn.entity.classic.o_water": "Girlfriend talks",
-  "subtitles.orespawn.entity.classic.o_woohoo": "Girlfriend talks"
+  "subtitles.orespawn.entity.classic.o_woohoo": "Girlfriend talks",
+  "entity.orespawn.spider_robot": "Robot Spider",
+  "item.orespawn.spider_robot_egg": "Robot Spider Spawn Egg",
+  "entity.orespawn.ant_robot": "Robot Red Ant",
+  "item.orespawn.ant_robot_egg": "Robot Red Ant Spawn Egg",
+  "entity.orespawn.spider_driver": "Spider Driver",
+  "item.orespawn.spider_driver_egg": "Spider Driver Spawn Egg",
+  "block.orespawn.spider_driver_ore": "Ancient Dried Spider Driver Spawn Egg",
+  "item.orespawn.spider_driver_cage": "Caged Spider Driver",
+  "subtitles.orespawn.entity.classic.robotspider": "Robot clanks",
+  "subtitles.orespawn.entity.classic.robotspidermount": "Robot powers up"
 }

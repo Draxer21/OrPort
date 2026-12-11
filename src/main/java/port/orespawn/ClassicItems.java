@@ -36,8 +36,11 @@ final class ClassicItems {
         OreSpawn.ITEMS.registerSimpleItem("butter_candy", p -> p.food(new net.minecraft.world.food.FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.5f).build()));
         for (String id : new String[]{"nightmare_scale", "sea_monster_scale", "sea_viper_tongue", "molenoid_nose", "dead_irukandji",
-                "zookeeper_shard", "water_dragon_scale", "creeper_launcher", "experience_catcher", "experience_tree_seed", "ant_robot_kit", "spider_robot_kit"})
+                "zookeeper_shard", "water_dragon_scale", "creeper_launcher", "experience_catcher", "experience_tree_seed"})
             OreSpawn.ITEMS.registerSimpleItem(id);
+        // ItemSpiderRobotKit: "Spider Robot Kit" and "Red Ant Robot Kit" build the robot on the block they are used on.
+        OreSpawn.ITEMS.registerItem("spider_robot_kit", p -> new ClassicRobots.RobotKit(p, "spider_robot"), p -> p.stacksTo(1));
+        OreSpawn.ITEMS.registerItem("ant_robot_kit", p -> new ClassicRobots.RobotKit(p, "ant_robot"), p -> p.stacksTo(1));
         // "Miner's Dream" (ItemMinersDream): blasts a 64-long, 11-wide, 5-tall tunnel and lights it.
         OreSpawn.ITEMS.registerItem("miners_dream", MinersDream::new, p -> p.stacksTo(16));
         OreSpawn.ITEMS.registerSimpleBlockItem(OreSpawn.BLOCKS.registerSimpleBlock("creeper_repellent", p -> p.strength(1f)));

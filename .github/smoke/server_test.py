@@ -552,6 +552,43 @@ def classic_partners(rc):
     rc.cmd("kill @e[tag=probe]")
 
 
+def classic_robots(rc):
+    """Tanda 3d de criaturas clásicas: Spider Robot, Red Ant Robot y Spider Driver."""
+    rc.cmd("kill @e[type=item]")
+    stats = {"spider_robot": (1024, 100, 16), "ant_robot": (300, 30, 16), "spider_driver": (16, 2, 0)}
+    for i, (mob, expected) in enumerate(stats.items()):
+        reply = rc.cmd(f'summon orespawn:{mob} {20 + i * 8} {Y} -20 {{NoAI:1b,Tags:["robot"]}}')
+        check(f"/summon orespawn:{mob}", "Summoned" in reply, reply)
+        sel = f"@e[type=orespawn:{mob},tag=robot,limit=1]"
+        got = [number(rc.cmd(f"attribute {sel} minecraft:{a} get")) for a in ("max_health", "attack_damage", "armor")]
+        check(f"estadísticas clásicas de {mob}", got == list(expected), f"{got} esperado {list(expected)}")
+    rc.cmd("kill @e[tag=robot]")
+    time.sleep(1.5)
+    drops = sum(count(rc, f'@e[type=item,nbt={{Item:{{id:"minecraft:{d}"}}}}]') for d in ("redstone", "repeater", "comparator", "redstone_block", "dispenser", "sticky_piston", "piston", "lever"))
+    check("botín clásico de los robots (redstone y mecanismos)", drops > 0, f"{drops}")
+    rc.cmd("kill @e[type=item]")
+    rc.cmd("kill @e[type=experience_orb]")
+    # Un jinete se sube a la araña robot, y la araña piloto se mete sola en una vacía.
+    rc.cmd(f'summon orespawn:spider_robot 24 {Y} -10 {{NoAI:1b,Tags:["seat_robot"]}}')
+    rc.cmd(f'summon minecraft:zombie 24 {Y} -10 {{NoAI:1b,Tags:["robot_rider"]}}')
+    ride = rc.cmd("ride @e[tag=robot_rider,limit=1] mount @e[tag=seat_robot,limit=1]")
+    check("se puede montar la araña robot", "mount" in ride.lower() or "started" in ride.lower(), ride)
+    rc.cmd("kill @e[tag=robot_rider]")
+    rc.cmd("kill @e[tag=seat_robot]")
+    rc.cmd(f'summon orespawn:spider_robot 36 {Y} -10 {{NoAI:1b,Tags:["driver_robot"]}}')
+    rc.cmd(f'summon orespawn:spider_driver 38 {Y} -10 {{Tags:["driver"]}}')
+    time.sleep(4)
+    passengers = rc.cmd("data get entity @e[tag=driver_robot,limit=1] Passengers")
+    check("la araña piloto se sube a la araña robot", "spider_driver" in passengers, passengers)
+    rc.cmd("kill @e[tag=driver]")
+    rc.cmd("kill @e[tag=driver_robot]")
+    rc.cmd("kill @e[type=item]")
+    items = ["spider_robot_egg", "ant_robot_egg", "spider_driver_egg", "spider_driver_ore", "spider_driver_cage", "spider_robot_kit", "ant_robot_kit"]
+    missing = [item for item in items if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["probe"]}}')]
+    check(f"{len(items)} objetos de la tanda 3d", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=probe]")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -1077,6 +1114,7 @@ def main():
     classic_pets(rc)
     classic_mounts(rc)
     classic_partners(rc)
+    classic_robots(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)
@@ -1107,6 +1145,9 @@ def main():
     for i, mob in enumerate(("girlfriend", "boyfriend")):
         rc.cmd(f'summon orespawn:{mob} {-8 + i * 1.5} {Y} 6 {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["partner_gallery"]}}')
     check("galería de novia y novio de la tanda 3c", count(rc, "@e[tag=partner_gallery]") == 2)
+    for mob, x in (("ant_robot", -14), ("spider_driver", -11)):
+        rc.cmd(f'summon orespawn:{mob} {x} {Y} 8 {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["robot_gallery"]}}')
+    check("galería de robots de la tanda 3d", count(rc, "@e[tag=robot_gallery]") == 2)
     rc.cmd("save-all flush")
     time.sleep(3)
     rc.cmd("stop")

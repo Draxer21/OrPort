@@ -140,6 +140,10 @@ public final class ClientModels {
         // Classic partners, tanda 3c: ModelBiped, RenderGirlfriend/RenderBoyfriend at normal size.
         bind(event,"girlfriend",PartnerModel::create,PartnerModel.Pose::new,1f);
         bind(event,"boyfriend",PartnerModel::create,PartnerModel.Pose::new,1f);
+        // Classic robots, tanda 3d: RenderSpiderRobot/RenderAntRobot at full size, RenderSpiderDriver with ModelSpider.
+        bind(event,"spider_robot",SpiderRobotModel::create, root -> new SpiderRobotModel.Pose(root,1F,1f),1f);
+        bind(event,"ant_robot",AntRobotModel::create, root -> new AntRobotModel.Pose(root,1F,1f),1f);
+        bind(event,"spider_driver",SpiderDriverModel::create,SpiderDriverModel.Pose::new,1f);
     }
     private static void bind(EntityRenderersEvent.RegisterRenderers event,String id,Supplier<ModelPart> mesh,java.util.function.Function<ModelPart,EntityModel<LivingEntityRenderState>> model,float scale){
         String[] names=switch(id){
@@ -231,6 +235,9 @@ public final class ClientModels {
             case "leonopteryx" -> new String[]{"leon.png"};
             case "rubber_ducky" -> new String[]{"rubberduckytexture.png", "evilrubberduckytexture.png"};
             case "stinky" -> java.util.stream.IntStream.rangeClosed(1, 19).mapToObj(i -> "stinkytexture" + i + ".png").toArray(String[]::new);
+            case "spider_robot" -> new String[]{"spiderrobottexture.png"};
+            case "ant_robot" -> new String[]{"antrobottexture.png"};
+            case "spider_driver" -> new String[]{"spiderdriver.png"};
             case "girlfriend" -> skins("girlfriend",41,"bikini",18,"frogprincess");
             case "boyfriend" -> skins("boyfriend",28,"swimshorts",18,"frogprince");
             default -> throw new IllegalArgumentException(id);
@@ -277,6 +284,7 @@ public final class ClientModels {
             state.yawDelta=mob.yRotO-mob.getYRot();
             if(mob instanceof ClassicMounts.Mount mount)state.attacking=mount.attacking();
             if(mob instanceof ClassicMounts.Dragon dragon)state.skin=dragon.kind();
+            if(mob instanceof ClassicRobots.Robot robot){state.legs=robot.legs;state.attacking=robot.attacking();}
             if(mob instanceof ClassicPartners.Partner partner){
                 state.skin=partner.textureIndex();
                 state.sitting=mob.isResting() || partner.danceSquat();
@@ -318,6 +326,7 @@ public final class ClientModels {
         @Override protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(Creatures.Creature mob){
             var bounds=super.getBoundingBoxForCulling(mob);
             if(mob instanceof CaterKiller) bounds=bounds.inflate(4,2,4);
+            if(mob instanceof ClassicRobots.Robot robot) bounds=bounds.inflate(robot instanceof ClassicRobots.AntRobot?6:16,robot instanceof ClassicRobots.AntRobot?4:8,robot instanceof ClassicRobots.AntRobot?6:16);
             if(mob instanceof DoomWorm worm)for(int i=0;i<100;i+=2)bounds=bounds.minmax(new net.minecraft.world.phys.AABB(worm.segment(i),worm.segment(i)).inflate(3));
             return bounds;
         }

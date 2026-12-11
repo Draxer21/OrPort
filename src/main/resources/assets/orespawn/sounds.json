@@ -1515,5 +1515,51 @@
         "name": "orespawn:entity/classic/o_woohoo4"
       }
     ]
+  },
+  "entity.classic.robotspider": {
+    "subtitle": "subtitles.orespawn.entity.classic.robotspider",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/robotspider1"
+      },
+      {
+        "name": "orespawn:entity/classic/robotspider2"
+      },
+      {
+        "name": "orespawn:entity/classic/robotspider3"
+      },
+      {
+        "name": "orespawn:entity/classic/robotspider4"
+      },
+      {
+        "name": "orespawn:entity/classic/robotspider5"
+      },
+      {
+        "name": "orespawn:entity/classic/robotspider6"
+      },
+      {
+        "name": "orespawn:entity/classic/robotspider7"
+      },
+      {
+        "name": "orespawn:entity/classic/robotspider8"
+      },
+      {
+        "name": "orespawn:entity/classic/robotspider9"
+      },
+      {
+        "name": "orespawn:entity/classic/robotspider10"
+      },
+      {
+        "name": "orespawn:entity/classic/robotspider11"
+      }
+    ]
+  },
+  "entity.classic.robotspidermount": {
+    "subtitle": "subtitles.orespawn.entity.classic.robotspidermount",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/robotspidermount"
+      }
+    ]
   }
 }

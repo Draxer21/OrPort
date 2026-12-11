@@ -824,5 +824,15 @@
   "subtitles.orespawn.entity.classic.o_taunt": "Habla la novia",
   "subtitles.orespawn.entity.classic.o_thunder": "Habla la novia",
   "subtitles.orespawn.entity.classic.o_water": "Habla la novia",
-  "subtitles.orespawn.entity.classic.o_woohoo": "Habla la novia"
+  "subtitles.orespawn.entity.classic.o_woohoo": "Habla la novia",
+  "entity.orespawn.spider_robot": "Araña robot",
+  "item.orespawn.spider_robot_egg": "Huevo de Araña robot",
+  "entity.orespawn.ant_robot": "Robot hormiga roja",
+  "item.orespawn.ant_robot_egg": "Huevo de Robot hormiga roja",
+  "entity.orespawn.spider_driver": "Araña piloto",
+  "item.orespawn.spider_driver_egg": "Huevo de Araña piloto",
+  "block.orespawn.spider_driver_ore": "Huevo fósil de Araña piloto",
+  "item.orespawn.spider_driver_cage": "Jaula de Araña piloto",
+  "subtitles.orespawn.entity.classic.robotspider": "Traquetea un robot",
+  "subtitles.orespawn.entity.classic.robotspidermount": "Arranca un robot"
 }

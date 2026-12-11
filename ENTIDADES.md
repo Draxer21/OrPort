@@ -1,24 +1,22 @@
-# Criaturas clásicas y del port (0.21.0)
+# Criaturas clásicas y del port (0.22.0)
 
 Comparación generada desde el JAR de OreSpawn 1.7.10 v20.3: se tomaron todas las clases registradas con
 `registerModEntity` o `registerGlobalEntityID` que son seres vivos (se excluyen proyectiles, cabezas de jefes, rocas,
 ascensores y efectos) y se emparejaron por su nombre clásico con los identificadores del port. Un emparejamiento
 indica que la criatura existe en el port, no que su IA o su botín sean idénticos; las diferencias están en el LEEME.
 
-**109 de 114** criaturas clásicas están portadas. Faltan 5. El port suma 4 propias.
+**112 de 114** criaturas clásicas están portadas. Faltan 2. El port suma 4 propias.
 
 ## Faltan
 
-- AntRobot — Robot Red Ant
 - Island — Island
 - IslandToo — IslandToo
-- SpiderDriver — Spider Driver
-- SpiderRobot — Robot Spider
 
 ## Portadas
 
 - Alien (Alien) → orespawn:alien
 - Alosaurus (Alosaurus) → orespawn:alosaurus
+- AntRobot (Robot Red Ant) → orespawn:ant_robot
 - AttackSquid (Attack Squid) → orespawn:attack_squid
 - BandP (Criminal) → orespawn:criminal
 - Baryonyx (Baryonyx) → orespawn:baryonyx
@@ -86,14 +84,17 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - Nastysaurus (Nastysaurus) → orespawn:nastysaurus
 - orespawn:cosmic_asteroid (escudo y meteoritos del Mobzilla Espacial)
 - orespawn:cosmic_asteroid (escudo y meteoritos del Mobzilla Espacial)
+- orespawn:cosmic_asteroid (escudo y meteoritos del Mobzilla Espacial)
 - orespawn:doom_worm — gusano gigante de cien segmentos
 - orespawn:doom_worm — gusano gigante de cien segmentos
 - orespawn:space_mobzilla — jefe cósmico que cae al morir el Dragón del End
 - orespawn:space_mobzilla — jefe cósmico que cae al morir el Dragón del End
 - orespawn:the_princess_adult — etapa adulta de la Princesa
 - orespawn:the_princess_adult — etapa adulta de la Princesa
+- orespawn:the_princess_adult — etapa adulta de la Princesa
 - orespawn:the_princess_teen — etapa adolescente de la Princesa
 - orespawn:the_princess_teen — etapa adolescente de la Princesa
+- orespawn:thrown_critter_cage (jaula lanzada), orespawn:laser_ball, orespawn:acid_shot, orespawn:squid_shot, orespawn:water_ball,
 - orespawn:thrown_critter_cage (jaula lanzada), orespawn:laser_ball, orespawn:acid_shot, orespawn:squid_shot, orespawn:water_ball,
 - orespawn:thrown_critter_cage (jaula lanzada), orespawn:laser_ball, orespawn:acid_shot, orespawn:squid_shot, orespawn:water_ball,
 - Ostrich (Ostrich) → orespawn:ostrich
@@ -114,6 +115,8 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - SeaMonster (Sea Monster) → orespawn:sea_monster
 - SeaViper (Sea Viper) → orespawn:sea_viper
 - Skate (Skate) → orespawn:skate
+- SpiderDriver (Spider Driver) → orespawn:spider_driver
+- SpiderRobot (Robot Spider) → orespawn:spider_robot
 - SpitBug (Spit Bug) → orespawn:spit_bug
 - Spyro (Baby Dragon) → orespawn:spyro
 - StinkBug (Stink Bug) → orespawn:stinkbug
@@ -138,9 +141,6 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - WormLarge (Large Worm) → orespawn:large_worm
 - WormMedium (Medium Worm) → orespawn:medium_worm
 - WormSmall (Small Worm) → orespawn:small_worm
-- orespawn:the_princess_adult — etapa adulta de la Princesa
-
-## Otros registros del port
 
 - orespawn:cosmic_asteroid (escudo y meteoritos del Mobzilla Espacial)
 - orespawn:thrown_critter_cage (jaula lanzada), orespawn:laser_ball, orespawn:acid_shot, orespawn:squid_shot, orespawn:water_ball,
