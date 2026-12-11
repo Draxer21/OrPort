@@ -789,6 +789,26 @@ def sifter_hoverboard(rc):
     rc.cmd("kill @e[type=item]")
 
 
+OVERWORLD_STRUCTURES = ["play_pool", "goldfish_bowl", "girlfriend_island", "monster_island", "frog_pond", "leaf_monster_dungeon",
+                        "rubber_ducky_pond", "haunted_house", "spit_bug_lair", "igloo_classic", "bouncy_castle", "small_bee_hive", "mantis_hive"]
+
+
+def overworld_structures(rc):
+    """Estructuras clásicas del mundo normal (paso 6): cada una se puede colocar con /place structure."""
+    bad = []
+    rc.cmd("forceload add 1000 1000 1150 1150")
+    time.sleep(3)
+    for i, name in enumerate(OVERWORLD_STRUCTURES):
+        x = 1010 + (i % 4) * 36
+        z = 1010 + (i // 4) * 36
+        reply = rc.cmd(f"place structure orespawn:{name} {x} {z}")
+        if "generated" not in reply.lower():
+            bad.append(f"{name}: {reply}")
+    check(f"{len(OVERWORLD_STRUCTURES)} estructuras clásicas del mundo normal se colocan", not bad, "; ".join(bad)[:400])
+    time.sleep(1)
+    rc.cmd("forceload remove 1000 1000 1150 1150")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -1327,6 +1347,7 @@ def main():
     classic_blocks(rc)
     instant_builds(rc)
     sifter_hoverboard(rc)
+    overworld_structures(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)

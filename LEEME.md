@@ -783,3 +783,18 @@ Duodécima tanda de la auditoría.
 - **Adaptado:** el jugador lo maneja desde su cliente, así que el servidor detecta el choque por el frenazo junto a una
   pared. La tecla clásica de "subir" (más velocidad) no existe en el port. El jugador va de pie a 0,1 sobre la tabla.
 - **Por probar jugando:** manejo, choque y que la tabla no se hunda con jugador.
+
+## Estructuras clásicas del mundo normal (0.36.0)
+Paso 6 de la auditoría, primera tanda. Como los castillos, las plantillas salen de ejecutar los métodos originales de
+`GenericDungeon` (1.7.10) sobre un mundo de prueba y guardar cada bloque, cofre y generador; los cofres con lista
+aleatoria usan una tabla de botín con las mismas probabilidades y cantidades del clásico.
+- **Océano** (una de seis, 1 de 350 fragmentos en el clásico): piscina de calamares (cuatro generadores de Attack
+  Squid flotando sobre el mar), pecera de peces dorados, isla de la novia e isla de los monstruos.
+- **Llanuras:** charca de ranas, mazmorra del Leaf Monster y estanque de patitos de goma.
+- **Llanuras, taiga y pantano:** casa embrujada (ratas y fantasmas; cofres de supervivencia).
+- **Bosques y selvas:** colmena pequeña de abejas o colmena de mantis, mitad y mitad.
+- **Pantano:** guarida del Spit Bug. **Llanura nevada:** iglú clásico. **Desierto:** castillo inflable.
+- **Adaptado:** se colocan como estructuras modernas (sin chocar entre sí, con terreno ajustado debajo en tierra); la
+  frecuencia se aproximó con el espaciado de cada estructura. Las variantes aleatorias del clásico (por ejemplo, qué
+  hay en los cofres de la casa embrujada o del iglú) se guardaron como varias plantillas.
+- **Por probar jugando:** que aparezcan a la altura correcta (sobre todo las del océano) y que no queden flotando.

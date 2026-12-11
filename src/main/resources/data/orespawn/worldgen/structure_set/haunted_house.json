@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "orespawn:haunted_house",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 17,
+    "separation": 6,
+    "salt": 1987110108
+  }
+}
