@@ -799,7 +799,7 @@ def classic_structures(rc):
         x = 2000 + (i % 6) * 256
         z = 2000 + (i // 6) * 256
         rc.cmd(f"forceload add {x - 96} {z - 96} {x + 96} {z + 96}")
-        time.sleep(0.5)
+        time.sleep(2)
         reply = rc.cmd(f"place structure orespawn:{name} {x} {Y} {z}")
         if "generated" not in reply.lower():
             bad.append(f"{name}: {reply}")
