@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "orespawn:crystal_battle_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 17,
+    "separation": 5,
+    "salt": 1987110405
+  }
+}

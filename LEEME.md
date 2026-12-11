@@ -798,3 +798,20 @@ aleatoria usan una tabla de botín con las mismas probabilidades y cantidades de
   frecuencia se aproximó con el espaciado de cada estructura. Las variantes aleatorias del clásico (por ejemplo, qué
   hay en los cofres de la casa embrujada o del iglú) se guardaron como varias plantillas.
 - **Por probar jugando:** que aparezcan a la altura correcta (sobre todo las del océano) y que no queden flotando.
+
+## Estructuras clásicas de las dimensiones (0.37.0)
+Paso 6 de la auditoría, segunda tanda, con el mismo método (los métodos originales de `GenericDungeon` ejecutados
+bloque a bloque).
+- **Minería:** mazmorra del Kyuubi, colmena gigante, mazmorra de las sombras, mazmorra alienígena (WTF?), mazmorra del
+  Ender Knight y nido del Leonopteryx (1 de cada 95 fragmentos en el clásico, uno de siete tipos).
+- **Peligro:** altar del Cephadrome, invernadero, nidal de Nightmares, casa de Stinky, Casa Blanca, castillo del End,
+  pirámide inca, laboratorio de robots, mini mazmorra, calabaza gigante, arcoíris (flota en el aire) y mazmorra
+  genérica; la nube de los Cloud Sharks flota a altura 150.
+- **Cristal:** estación de Rotators (cuadrada y redonda), generador de erizos, casa embrujada de cristal y torre de
+  batalla de cristal.
+- **Aldeas:** damisela en apuros (con su novia), guarida de las arañas robot y de las hormigas robot.
+- **Adaptado:** el nido del Leonopteryx ya no exige montañas de más de 80 de altura; la pirámide, el laboratorio y el
+  castillo del End pueden quedar parcialmente enterrados según el terreno.
+- **Pendiente:** árboles enormes y del cielo de Utopía, mazmorra del Rubí en Peligro, cofres de cristal sueltos y el
+  hospital del dragón del End.
+- **Por probar jugando:** todas (altura sobre el terreno, botín y generadores).
