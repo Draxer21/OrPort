@@ -81,10 +81,7 @@ final class CannonFodder extends BreedingCreature implements ClassicCritters.Ani
             @Override public void stop() { leader = null; getNavigation().stop(); }
         });
         if (lizard()) {
-            goalSelector.addGoal(3, new TemptGoal(this, 1.25, Ingredient.of(Items.INK_SAC, Items.BONE_MEAL, Items.LAPIS_LAZULI, Items.COCOA_BEANS,
-                Items.RED_DYE, Items.GREEN_DYE, Items.PURPLE_DYE, Items.CYAN_DYE, Items.LIGHT_GRAY_DYE, Items.GRAY_DYE, Items.PINK_DYE,
-                Items.LIME_DYE, Items.YELLOW_DYE, Items.LIGHT_BLUE_DYE, Items.MAGENTA_DYE, Items.ORANGE_DYE, Items.WHITE_DYE,
-                Items.BLACK_DYE, Items.BLUE_DYE, Items.BROWN_DYE), false));
+            goalSelector.addGoal(3, new TemptGoal(this, 1.25, (java.util.function.Predicate<ItemStack>)CannonFodder::dye, false));
             goalSelector.addGoal(4, new RandomStrollGoal(this, 1.0));
             goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8));
             goalSelector.addGoal(5, new RandomLookAroundGoal(this));
@@ -111,6 +108,10 @@ final class CannonFodder extends BreedingCreature implements ClassicCritters.Ani
         setPersistenceRequired();
     }
     private boolean close(Player player) { return distanceToSqr(player) < 16; }
+    /** Items.dye of 1.7.10: every dye, with ink sac, bone meal, lapis and cocoa that were dyes back then. */
+    static boolean dye(ItemStack stack) {
+        return stack.getItem() instanceof net.minecraft.world.item.DyeItem || stack.is(Items.INK_SAC) || stack.is(Items.BONE_MEAL) || stack.is(Items.LAPIS_LAZULI) || stack.is(Items.COCOA_BEANS);
+    }
     private static boolean crystalApple(ItemStack stack) {
         return net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().equals("crystal_apple");
     }
@@ -154,7 +155,7 @@ final class CannonFodder extends BreedingCreature implements ClassicCritters.Ani
 
     private InteractionResult lizardInteract(Player player, InteractionHand hand, ItemStack stack) {
         if (crystalApple(stack)) return super.mobInteract(player, hand);
-        if (stack.getItem() instanceof net.minecraft.world.item.DyeItem || stack.is(Items.INK_SAC) || stack.is(Items.BONE_MEAL) || stack.is(Items.LAPIS_LAZULI) || stack.is(Items.COCOA_BEANS)) {
+        if (dye(stack)) {
             if (close(player)) {
                 buddy = player;
                 followTime = 3000 + random.nextInt(2000);
