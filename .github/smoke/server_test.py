@@ -316,6 +316,9 @@ def classic_progression(rc):
     check("castillo: cofre con botín del piso", "orespawn:chests/castle_level5" in loot, loot)
     spawner = rc.cmd(f"{danger} data get block 423 -58 400 SpawnData")
     check("castillo: generador de criaturas", "orespawn:large_worm" in spawner, spawner[:160])
+    for mob, (x, y, z) in (("cloud_shark", (435, -40, 426)), ("rotator", (436, -20, 427)), ("bee", (437, -11, 428))):
+        got = rc.cmd(f"{danger} data get block {x} {y} {z} SpawnData")
+        check(f"castillo del Rey: generador clásico de {mob}", f"orespawn:{mob}" in got, got[:160])
     rc.cmd(f"{danger} place template orespawn:danger/queen_castle_4 400 -58 400")
     queen = rc.cmd(f"{danger} data get block 434 -57 401 SpawnData")
     check("castillo de la Reina: generador", "orespawn:" in queen, queen[:160])

@@ -112,7 +112,7 @@ Comandos para probar:
 - `/execute in orespawn:danger run tp @s 0 -56 0`
 
 Adaptaciones provisionales:
-- **Criaturas pendientes.** Las criaturas propias de estas dimensiones aún no están portadas: robots, Godzilla y vacas doradas en Villages; Creeping Horror, Terrible Terror, Ender Reaper, Cliff Racer y otras en la Danger Dimension. Por eso Villages no tiene monstruos y la Danger Dimension todavía no es peligrosa.
+- **Criaturas de estas dimensiones.** Desde 0.23.0 todas las criaturas clásicas están portadas y aparecen en sus dimensiones.
 - **Hojas de manzano.** Los árboles retorcidos usan hojas de roble persistentes en lugar de las hojas de manzano.
 - **Mascotas.** El clásico llevaba consigo las mascotas que no estaban sentadas; el port todavía no lo hace.
 - **Vaca roja.** Se dibuja con el modelo de vaca de 1.7.10 que usaba el clásico. El modelo de vaca actual tiene otra disposición de textura y deformaba `red_cow.png`.
@@ -316,8 +316,10 @@ aleatorios de Java: cada bloque, cofre y generador sale de ahí y se guardó com
   Adaptado: también quita granito, diorita, andesita, toba y pizarra profunda, que no existían en 1.7.10, y usa la
   antorcha extrema donde el clásico ponía la de cristal.
 - **Bloque teletransportador (RTPBlock).** Al pisarlo, lanza al jugador a 8–24 bloques a un lugar seguro.
-- **Adaptado:** Cloud Shark, Rotator y Bee aún no existen; sus generadores usan Gammametroid, Gammametroid y Mantis.
-  La antorcha de cristal se reemplazó por la antorcha extrema. Los objetos de cofre que no existen en el port
+- **Generadores de los pisos:** desde 0.24.0 son los del clásico. Rey: Cloud Shark, Lurking Terror, Rotator, Bee,
+  Mantis y Mothra. Reina: Rotator, Bee, Mantis, Mothra, Brutalfly y Vortex, con el CaterKiller como guardián del primer
+  piso del castillo más difícil (antes eran Gammametroid, Mantis y cerdos).
+- **Adaptado:** la antorcha de cristal se reemplazó por la antorcha extrema. Los objetos de cofre que no existen en el port
   (armaduras de cristal rosa y de experiencia, Magic Apple, espadas de rata, hada, veneno, pesadilla,
   Thunder Staff, Squid Zooka, Zoo Keeper y huevos de criaturas faltantes) se omiten del botín.
 
