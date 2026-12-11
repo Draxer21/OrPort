@@ -751,3 +751,21 @@ Décima tanda de la auditoría.
   energía de cristal también sirve en hornos normales. El duplicador no copia bloques con inventario (cofres, hornos)
   para no duplicar su contenido. Los árboles del cielo y del viento de Utopía llegan con las estructuras.
 - **Por probar jugando:** el horno, la cinta y el duplicador.
+
+## Construcciones instantáneas (0.34.0)
+Undécima tanda de la auditoría.
+- **Escalera hacia arriba, hacia abajo y puente instantáneo:** pólvora y 3 adoquines (8 de cada uno). Usados sobre un
+  bloque construyen 32 escalones de adoquín hacia donde se mira (8 direcciones), con una antorcha extrema cada 8.
+  Se detienen al chocar con algo.
+- **Refugio de supervivencia instantáneo:** bloque de redstone, palo y adoquín. Usado sobre un bloque en línea recta
+  con el jugador construye una casita de 7x7 de tablas con ventanas, puerta abierta hacia ese lado, horno, mesa de
+  trabajo y un cofre con brújula, mapa, comida, antorchas, carbón, 2 camas, puerta, herramientas de hierro, balde,
+  sal y otro cofre.
+- **Huerto de supervivencia instantáneo:** bloque de redstone, trigo y pólvora. Limpia un terreno de 18x15 y planta
+  rábanos, lechugas, zanahorias, papas, trigo, tomates, maíz, frutillas y melones con tres canales de agua y caña.
+- **Jaulas de zoológico** (extrapequeña a extragrande): bloque de hierro, vidrio y bloque de cuarzo (cada una se hace
+  con la anterior). Encierran al jugador en una caja de vidrio con piso y techo de cuarzo, de 3 a 17 por dentro.
+- **Rastreador del Nether:** estrella del Nether y netherrack. En la mano, en el Nether, convierte el netherrack bajo
+  los pies en cuarzo para dejar un camino de vuelta.
+- **Adaptado:** la carne del refugio va cruda, como en el original. La mazmorra aleatoria llega con las estructuras.
+- **Por probar jugando:** todas (cambian bloques alrededor del jugador).

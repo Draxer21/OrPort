@@ -759,6 +759,15 @@ def classic_blocks(rc):
     rc.cmd(f"setblock 36 {Y} 34 minecraft:air")
 
 
+def instant_builds(rc):
+    """Escaleras y puente instantáneos, refugio, huerto, jaulas de zoológico y rastreador del Nether (0.34.0)."""
+    ids = ["step_up", "step_down", "step_across", "instant_shelter", "instant_garden", "zoo_cage_2", "zoo_cage_4",
+           "zoo_cage_6", "zoo_cage_8", "zoo_cage_10", "nether_tracker"]
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["inst"]}}')]
+    check(f"{len(ids)} objetos de construcción instantánea", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=inst]")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -1295,6 +1304,7 @@ def main():
     classic_gadgets(rc)
     classic_trees(rc)
     classic_blocks(rc)
+    instant_builds(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)

@@ -1054,5 +1054,16 @@
   "block.orespawn.duplicator_log": "Madera de árbol duplicador",
   "block.orespawn.crystal_workbench": "Mesa de trabajo de cristal",
   "block.orespawn.crystal_furnace": "Horno de cristal",
-  "block.orespawn.duct_tape": "¡Cinta adhesiva!"
+  "block.orespawn.duct_tape": "¡Cinta adhesiva!",
+  "item.orespawn.step_up": "Escalera hacia arriba",
+  "item.orespawn.step_down": "Escalera hacia abajo",
+  "item.orespawn.step_across": "Puente instantáneo",
+  "item.orespawn.instant_shelter": "Refugio de supervivencia instantáneo",
+  "item.orespawn.instant_garden": "Huerto de supervivencia instantáneo",
+  "item.orespawn.zoo_cage_2": "Jaula de zoológico extrapequeña",
+  "item.orespawn.zoo_cage_4": "Jaula de zoológico pequeña",
+  "item.orespawn.zoo_cage_6": "Jaula de zoológico mediana",
+  "item.orespawn.zoo_cage_8": "Jaula de zoológico grande",
+  "item.orespawn.zoo_cage_10": "Jaula de zoológico extragrande",
+  "item.orespawn.nether_tracker": "Rastreador del Nether"
 }

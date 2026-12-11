@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "orespawn:zoo_cage_2",
+    "minecraft:iron_block",
+    "minecraft:glass",
+    "minecraft:quartz_block"
+  ],
+  "result": {
+    "id": "orespawn:zoo_cage_4"
+  }
+}

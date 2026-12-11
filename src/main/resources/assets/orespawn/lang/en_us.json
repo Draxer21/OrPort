@@ -1054,5 +1054,16 @@
   "block.orespawn.duplicator_log": "Duplicator Tree Wood",
   "block.orespawn.crystal_workbench": "Crystal Workbench",
   "block.orespawn.crystal_furnace": "Crystal Furnace",
-  "block.orespawn.duct_tape": "Duct Tape!"
+  "block.orespawn.duct_tape": "Duct Tape!",
+  "item.orespawn.step_up": "Stairs going Up",
+  "item.orespawn.step_down": "Stairs going Down",
+  "item.orespawn.step_across": "Insta-Bridge",
+  "item.orespawn.instant_shelter": "Instant Survival Shelter",
+  "item.orespawn.instant_garden": "Instant Survival Garden",
+  "item.orespawn.zoo_cage_2": "Extra Small Zoo Cage",
+  "item.orespawn.zoo_cage_4": "Small Zoo Cage",
+  "item.orespawn.zoo_cage_6": "Medium Zoo Cage",
+  "item.orespawn.zoo_cage_8": "Large Zoo Cage",
+  "item.orespawn.zoo_cage_10": "Extra Large Zoo Cage",
+  "item.orespawn.nether_tracker": "Nether Tracker"
 }
