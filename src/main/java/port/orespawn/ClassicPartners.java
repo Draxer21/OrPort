@@ -191,6 +191,7 @@ final class ClassicPartners {
 
         @Override public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
             if (source.is(DamageTypes.CACTUS)) return false;
+            if (source.is(DamageTypes.GENERIC_KILL) || source.is(DamageTypes.FELL_OUT_OF_WORLD)) return super.hurtServer(level, source, amount);
             return super.hurtServer(level, source, Math.min(amount, 10));
         }
 
