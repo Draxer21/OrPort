@@ -38,6 +38,10 @@ public final class Creatures {
     static final DeferredHolder<EntityType<?>,EntityType<WaterBall>> WATER_BALL = TYPES.register("water_ball", key ->
         EntityType.Builder.<WaterBall>of(WaterBall::new, MobCategory.MISC).sized(0.25f,0.25f)
             .clientTrackingRange(5).build(ResourceKey.create(Registries.ENTITY_TYPE,key)));
+    /** Shoes and game controllers thrown by the Girlfriend, the Boyfriend and players (ClassicPartners). */
+    static final DeferredHolder<EntityType<?>,EntityType<ClassicPartners.ShoeShot>> SHOE = TYPES.register("thrown_shoe", key ->
+        EntityType.Builder.<ClassicPartners.ShoeShot>of(ClassicPartners.ShoeShot::new, MobCategory.MISC).sized(0.25f,0.25f)
+            .clientTrackingRange(5).build(ResourceKey.create(Registries.ENTITY_TYPE,key)));
     /** Space Mobzilla's shield rocks and meteors. */
     static final DeferredHolder<EntityType<?>,EntityType<CosmicAsteroid>> ASTEROID = TYPES.register("cosmic_asteroid", key ->
         EntityType.Builder.<CosmicAsteroid>of(CosmicAsteroid::new, MobCategory.MISC).sized(1.5f,1.5f)
@@ -160,7 +164,11 @@ public final class Creatures {
         add("cephadrome", 2.5f, 2.25f, 300, 0.25, 70, false, "cephadrome_egg");
         add("dragon", 1.5f, 1.25f, 200, 0.32, 35, false, "dragon_egg");
         add("leonopteryx", 3.5f, 3.5f, 250, 0.25, 55, false, "leonopteryx_egg");
+        // Classic partners, tanda 3c (ClassicPartners).
+        add("girlfriend", 0.5f, 1.6f, 80, 0.3, 8, false, "girlfriend_egg");
+        add("boyfriend", 0.5f, 1.6f, 80, 0.3, 8, false, "boyfriend_egg");
         ClassicItems.register();
+        ClassicPartners.register();
         ClassicMobs.register(bus);
         MobConfig.build();
         TYPES.register(bus);
@@ -203,6 +211,7 @@ public final class Creatures {
             case "rubber_ducky" -> ClassicPets.RubberDucky::new;
             case "stinky" -> ClassicPets.Stinky::new;
             case "ostrich", "cephadrome", "dragon", "leonopteryx" -> ClassicMounts.factory(id);
+            case "girlfriend", "boyfriend" -> ClassicPartners.factory(id);
             default -> ClassicCritters.handles(id) ? ClassicCritters.factory(id) : ClassicFoes.handles(id) ? ClassicFoes.factory(id) : Companion.supports(id)?Companion::new:Creature::new;
         };
         var type = TYPES.register(id, key -> {
@@ -261,13 +270,13 @@ public final class Creatures {
     }
     /** Classic armour (MobStats.defense); the configurable default in orespawn-mobs.toml. */
     static double defaultArmor(String id) {
-        return ClassicMobs.armor(id) >= 0 ? ClassicMobs.armor(id) : ClassicFoes.armor(id) >= 0 ? ClassicFoes.armor(id) : switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "space_mobzilla" -> 24; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra", "water_dragon" -> 8; case "brutalfly", "dungeon_beast" -> 6; case "rat" -> 1; case "lizard" -> 5; case "hydrolisc" -> 10; case "rubber_ducky" -> 1; case "stinky" -> 6; case "cephadrome", "leonopteryx" -> 16; case "dragon" -> 14; default -> 0;};
+        return ClassicMobs.armor(id) >= 0 ? ClassicMobs.armor(id) : ClassicFoes.armor(id) >= 0 ? ClassicFoes.armor(id) : switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "space_mobzilla" -> 24; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra", "water_dragon" -> 8; case "brutalfly", "dungeon_beast" -> 6; case "rat" -> 1; case "lizard" -> 5; case "hydrolisc" -> 10; case "rubber_ducky" -> 1; case "stinky" -> 6; case "cephadrome", "leonopteryx" -> 16; case "dragon" -> 14; case "girlfriend", "boyfriend" -> 8; default -> 0;};
     }
     private static void attributes(EntityAttributeCreationEvent event) {
         SPECIES.forEach((id,data)->event.put(data.type.get(), Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, data.health).add(Attributes.MOVEMENT_SPEED, data.speed)
             .add(Attributes.ARMOR, defaultArmor(id))
-            .add(Attributes.FOLLOW_RANGE, switch(id){case "jeffery", "hammerhead" -> 32; case "nightmare" -> 40; case "robo_sniper" -> 40; case "robo_gunner", "robo_warrior", "robo_pounder" -> 24; case "mobzilla", "space_mobzilla" -> 96; case "the_king", "the_queen" -> 128; case "scorpion" -> 8; case "emperor_scorpion" -> 24; case "kraken" -> 46; default -> 16;})
+            .add(Attributes.FOLLOW_RANGE, switch(id){case "jeffery", "hammerhead" -> 32; case "nightmare" -> 40; case "robo_sniper" -> 40; case "robo_gunner", "robo_warrior", "robo_pounder" -> 24; case "mobzilla", "space_mobzilla" -> 96; case "the_king", "the_queen" -> 128; case "scorpion" -> 8; case "emperor_scorpion" -> 24; case "kraken" -> 46; case "girlfriend", "boyfriend" -> 20; default -> 16;})
             .add(Attributes.TEMPT_RANGE, 10).add(Attributes.FLYING_SPEED, data.speed).add(Attributes.ATTACK_DAMAGE, data.damage).build()));
     }
     private static String speciesKey(EntityType<?> type) {

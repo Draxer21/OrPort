@@ -1,0 +1,20 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:beach"
+  ],
+  "spawners": [
+    {
+      "type": "orespawn:girlfriend",
+      "weight": 30,
+      "minCount": 8,
+      "maxCount": 15
+    },
+    {
+      "type": "orespawn:boyfriend",
+      "weight": 30,
+      "minCount": 8,
+      "maxCount": 15
+    }
+  ]
+}

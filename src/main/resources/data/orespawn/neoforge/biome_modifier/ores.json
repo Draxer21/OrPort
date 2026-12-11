@@ -78,7 +78,9 @@
     "orespawn:ostrich_ore",
     "orespawn:cephadrome_ore",
     "orespawn:dragon_ore",
-    "orespawn:leonopteryx_ore"
+    "orespawn:leonopteryx_ore",
+    "orespawn:girlfriend_ore",
+    "orespawn:boyfriend_ore"
   ],
   "step": "underground_ores"
 }

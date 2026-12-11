@@ -131,7 +131,9 @@
       "orespawn:ostrich_ore",
       "orespawn:cephadrome_ore",
       "orespawn:dragon_ore",
-      "orespawn:leonopteryx_ore"
+      "orespawn:leonopteryx_ore",
+      "orespawn:girlfriend_ore",
+      "orespawn:boyfriend_ore"
     ],
     [],
     [
@@ -265,6 +267,18 @@
         "weight": 5,
         "minCount": 2,
         "maxCount": 4
+      },
+      {
+        "type": "orespawn:girlfriend",
+        "weight": 5,
+        "minCount": 2,
+        "maxCount": 3
+      },
+      {
+        "type": "orespawn:boyfriend",
+        "weight": 5,
+        "minCount": 2,
+        "maxCount": 3
       }
     ],
     "misc": [],

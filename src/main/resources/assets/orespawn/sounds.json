@@ -1098,5 +1098,422 @@
         "name": "orespawn:entity/classic/leon_death"
       }
     ]
+  },
+  "entity.classic.b_dark": {
+    "subtitle": "subtitles.orespawn.entity.classic.b_dark",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/b_dark"
+      }
+    ]
+  },
+  "entity.classic.b_death_boyfriend": {
+    "subtitle": "subtitles.orespawn.entity.classic.b_death_boyfriend",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/b_death_boyfriend"
+      }
+    ]
+  },
+  "entity.classic.b_death_single": {
+    "subtitle": "subtitles.orespawn.entity.classic.b_death_single",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/b_death_single1"
+      },
+      {
+        "name": "orespawn:entity/classic/b_death_single2"
+      }
+    ]
+  },
+  "entity.classic.b_fight": {
+    "subtitle": "subtitles.orespawn.entity.classic.b_fight",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/b_fight1"
+      },
+      {
+        "name": "orespawn:entity/classic/b_fight2"
+      },
+      {
+        "name": "orespawn:entity/classic/b_fight3"
+      },
+      {
+        "name": "orespawn:entity/classic/b_fight4"
+      },
+      {
+        "name": "orespawn:entity/classic/b_fight5"
+      },
+      {
+        "name": "orespawn:entity/classic/b_fight6"
+      },
+      {
+        "name": "orespawn:entity/classic/b_fight7"
+      }
+    ]
+  },
+  "entity.classic.b_happy": {
+    "subtitle": "subtitles.orespawn.entity.classic.b_happy",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/b_happy1"
+      },
+      {
+        "name": "orespawn:entity/classic/b_happy2"
+      },
+      {
+        "name": "orespawn:entity/classic/b_happy3"
+      },
+      {
+        "name": "orespawn:entity/classic/b_happy4"
+      },
+      {
+        "name": "orespawn:entity/classic/b_happy5"
+      },
+      {
+        "name": "orespawn:entity/classic/b_happy6"
+      },
+      {
+        "name": "orespawn:entity/classic/b_happy7"
+      },
+      {
+        "name": "orespawn:entity/classic/b_happy8"
+      }
+    ]
+  },
+  "entity.classic.b_hurt": {
+    "subtitle": "subtitles.orespawn.entity.classic.b_hurt",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/b_hurt1"
+      },
+      {
+        "name": "orespawn:entity/classic/b_hurt10"
+      },
+      {
+        "name": "orespawn:entity/classic/b_hurt2"
+      },
+      {
+        "name": "orespawn:entity/classic/b_hurt3"
+      },
+      {
+        "name": "orespawn:entity/classic/b_hurt4"
+      },
+      {
+        "name": "orespawn:entity/classic/b_hurt5"
+      },
+      {
+        "name": "orespawn:entity/classic/b_hurt6"
+      },
+      {
+        "name": "orespawn:entity/classic/b_hurt7"
+      },
+      {
+        "name": "orespawn:entity/classic/b_hurt8"
+      },
+      {
+        "name": "orespawn:entity/classic/b_hurt9"
+      }
+    ]
+  },
+  "entity.classic.b_ow": {
+    "subtitle": "subtitles.orespawn.entity.classic.b_ow",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/b_ow1"
+      },
+      {
+        "name": "orespawn:entity/classic/b_ow2"
+      },
+      {
+        "name": "orespawn:entity/classic/b_ow3"
+      },
+      {
+        "name": "orespawn:entity/classic/b_ow4"
+      },
+      {
+        "name": "orespawn:entity/classic/b_ow5"
+      },
+      {
+        "name": "orespawn:entity/classic/b_ow6"
+      },
+      {
+        "name": "orespawn:entity/classic/b_ow7"
+      },
+      {
+        "name": "orespawn:entity/classic/b_ow8"
+      },
+      {
+        "name": "orespawn:entity/classic/b_ow9"
+      }
+    ]
+  },
+  "entity.classic.b_rain": {
+    "subtitle": "subtitles.orespawn.entity.classic.b_rain",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/b_rain1"
+      },
+      {
+        "name": "orespawn:entity/classic/b_rain2"
+      }
+    ]
+  },
+  "entity.classic.b_taunt": {
+    "subtitle": "subtitles.orespawn.entity.classic.b_taunt",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/b_taunt1"
+      },
+      {
+        "name": "orespawn:entity/classic/b_taunt2"
+      },
+      {
+        "name": "orespawn:entity/classic/b_taunt3"
+      },
+      {
+        "name": "orespawn:entity/classic/b_taunt4"
+      },
+      {
+        "name": "orespawn:entity/classic/b_taunt5"
+      },
+      {
+        "name": "orespawn:entity/classic/b_taunt6"
+      }
+    ]
+  },
+  "entity.classic.b_thunder": {
+    "subtitle": "subtitles.orespawn.entity.classic.b_thunder",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/b_thunder"
+      }
+    ]
+  },
+  "entity.classic.b_water": {
+    "subtitle": "subtitles.orespawn.entity.classic.b_water",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/b_water1"
+      },
+      {
+        "name": "orespawn:entity/classic/b_water2"
+      }
+    ]
+  },
+  "entity.classic.b_woohoo": {
+    "subtitle": "subtitles.orespawn.entity.classic.b_woohoo",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/b_woohoo1"
+      },
+      {
+        "name": "orespawn:entity/classic/b_woohoo2"
+      },
+      {
+        "name": "orespawn:entity/classic/b_woohoo3"
+      },
+      {
+        "name": "orespawn:entity/classic/b_woohoo4"
+      }
+    ]
+  },
+  "entity.classic.o_dark": {
+    "subtitle": "subtitles.orespawn.entity.classic.o_dark",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/o_dark"
+      }
+    ]
+  },
+  "entity.classic.o_death_girlfriend": {
+    "subtitle": "subtitles.orespawn.entity.classic.o_death_girlfriend",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/o_death_girlfriend"
+      }
+    ]
+  },
+  "entity.classic.o_death_single": {
+    "subtitle": "subtitles.orespawn.entity.classic.o_death_single",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/o_death_single"
+      }
+    ]
+  },
+  "entity.classic.o_fight": {
+    "subtitle": "subtitles.orespawn.entity.classic.o_fight",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/o_fight1"
+      },
+      {
+        "name": "orespawn:entity/classic/o_fight2"
+      },
+      {
+        "name": "orespawn:entity/classic/o_fight3"
+      },
+      {
+        "name": "orespawn:entity/classic/o_fight4"
+      },
+      {
+        "name": "orespawn:entity/classic/o_fight5"
+      },
+      {
+        "name": "orespawn:entity/classic/o_fight6"
+      },
+      {
+        "name": "orespawn:entity/classic/o_fight7"
+      }
+    ]
+  },
+  "entity.classic.o_happy": {
+    "subtitle": "subtitles.orespawn.entity.classic.o_happy",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/o_happy1"
+      },
+      {
+        "name": "orespawn:entity/classic/o_happy2"
+      },
+      {
+        "name": "orespawn:entity/classic/o_happy3"
+      },
+      {
+        "name": "orespawn:entity/classic/o_happy4"
+      },
+      {
+        "name": "orespawn:entity/classic/o_happy5"
+      },
+      {
+        "name": "orespawn:entity/classic/o_happy6"
+      },
+      {
+        "name": "orespawn:entity/classic/o_happy7"
+      }
+    ]
+  },
+  "entity.classic.o_hurt": {
+    "subtitle": "subtitles.orespawn.entity.classic.o_hurt",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/o_hurt1"
+      },
+      {
+        "name": "orespawn:entity/classic/o_hurt2"
+      },
+      {
+        "name": "orespawn:entity/classic/o_hurt3"
+      },
+      {
+        "name": "orespawn:entity/classic/o_hurt4"
+      },
+      {
+        "name": "orespawn:entity/classic/o_hurt5"
+      },
+      {
+        "name": "orespawn:entity/classic/o_hurt6"
+      },
+      {
+        "name": "orespawn:entity/classic/o_hurt7"
+      },
+      {
+        "name": "orespawn:entity/classic/o_hurt8"
+      },
+      {
+        "name": "orespawn:entity/classic/o_hurt9"
+      }
+    ]
+  },
+  "entity.classic.o_ow": {
+    "subtitle": "subtitles.orespawn.entity.classic.o_ow",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/o_ow1"
+      },
+      {
+        "name": "orespawn:entity/classic/o_ow2"
+      },
+      {
+        "name": "orespawn:entity/classic/o_ow3"
+      },
+      {
+        "name": "orespawn:entity/classic/o_ow4"
+      },
+      {
+        "name": "orespawn:entity/classic/o_ow5"
+      },
+      {
+        "name": "orespawn:entity/classic/o_ow6"
+      },
+      {
+        "name": "orespawn:entity/classic/o_ow7"
+      },
+      {
+        "name": "orespawn:entity/classic/o_ow8"
+      }
+    ]
+  },
+  "entity.classic.o_rain": {
+    "subtitle": "subtitles.orespawn.entity.classic.o_rain",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/o_rain"
+      }
+    ]
+  },
+  "entity.classic.o_taunt": {
+    "subtitle": "subtitles.orespawn.entity.classic.o_taunt",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/o_taunt1"
+      },
+      {
+        "name": "orespawn:entity/classic/o_taunt2"
+      },
+      {
+        "name": "orespawn:entity/classic/o_taunt3"
+      },
+      {
+        "name": "orespawn:entity/classic/o_taunt4"
+      }
+    ]
+  },
+  "entity.classic.o_thunder": {
+    "subtitle": "subtitles.orespawn.entity.classic.o_thunder",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/o_thunder"
+      }
+    ]
+  },
+  "entity.classic.o_water": {
+    "subtitle": "subtitles.orespawn.entity.classic.o_water",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/o_water1"
+      },
+      {
+        "name": "orespawn:entity/classic/o_water2"
+      }
+    ]
+  },
+  "entity.classic.o_woohoo": {
+    "subtitle": "subtitles.orespawn.entity.classic.o_woohoo",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/o_woohoo1"
+      },
+      {
+        "name": "orespawn:entity/classic/o_woohoo2"
+      },
+      {
+        "name": "orespawn:entity/classic/o_woohoo3"
+      },
+      {
+        "name": "orespawn:entity/classic/o_woohoo4"
+      }
+    ]
   }
 }

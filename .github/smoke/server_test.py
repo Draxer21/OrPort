@@ -512,6 +512,46 @@ def classic_mounts(rc):
     rc.cmd("kill @e[tag=probe]")
 
 
+def classic_partners(rc):
+    """Tanda 3c de criaturas clásicas: Girlfriend y Boyfriend."""
+    rc.cmd("kill @e[type=item]")
+    for i, mob in enumerate(("girlfriend", "boyfriend")):
+        reply = rc.cmd(f'summon orespawn:{mob} {20 + i * 4} {Y} -30 {{NoAI:1b,Tags:["partner"]}}')
+        check(f"/summon orespawn:{mob}", "Summoned" in reply, reply)
+        sel = f"@e[type=orespawn:{mob},tag=partner,limit=1]"
+        got = [number(rc.cmd(f"attribute {sel} minecraft:{a} get")) for a in ("max_health", "attack_damage", "armor")]
+        check(f"estadísticas clásicas de {mob}", got == [80, 8, 8], f"{got} esperado [80, 8, 8]")
+    rc.cmd("kill @e[tag=partner]")
+    time.sleep(1.5)
+    for drop in ("orespawn:red_heels", "orespawn:black_heels", "orespawn:slippers", "orespawn:boots", "orespawn:game_controller"):
+        check(f"botín clásico de novia y novio: {drop}", count(rc, f'@e[type=item,nbt={{Item:{{id:"{drop}"}}}}]') > 0)
+    rc.cmd("kill @e[type=item]")
+    rc.cmd("kill @e[type=experience_orb]")
+    # La ropa elegida y la princesa rana se guardan; no se queman en lava.
+    rc.cmd(f"fill 18 {Y - 1} -34 20 {Y} -32 minecraft:lava")
+    rc.cmd(f'summon orespawn:girlfriend 19 {Y} -33 {{NoAI:1b,PartnerSkin:7,PartnerRoyal:2,Tags:["lava_girl"]}}')
+    time.sleep(3)
+    health = rc.cmd("data get entity @e[tag=lava_girl,limit=1] Health")
+    check("la novia no se quema en lava", number(health) == 80, health)
+    skin = rc.cmd("data get entity @e[tag=lava_girl,limit=1] PartnerSkin")
+    check("la novia guarda su ropa", number(skin) == 7, skin)
+    royal = rc.cmd("data get entity @e[tag=lava_girl,limit=1] PartnerRoyal")
+    check("la novia guarda si es princesa rana", number(royal) == 2, royal)
+    rc.cmd("kill @e[tag=lava_girl]")
+    rc.cmd(f"fill 18 {Y - 1} -34 20 {Y} -32 minecraft:air")
+    rc.cmd(f"fill 18 {Y - 1} -34 20 {Y - 1} -32 minecraft:grass_block")
+    rc.cmd("kill @e[type=item]")
+    # Un zapato lanzado existe como entidad.
+    reply = rc.cmd(f"summon orespawn:thrown_shoe 24 {Y + 3} -34")
+    check("/summon orespawn:thrown_shoe", "Summoned" in reply, reply)
+    rc.cmd("kill @e[type=orespawn:thrown_shoe]")
+    items = ["red_heels", "black_heels", "slippers", "boots", "game_controller"]
+    for mob in ("girlfriend", "boyfriend"): items += [f"{mob}_egg", f"{mob}_ore", f"{mob}_cage"]
+    missing = [item for item in items if "Summoned" not in rc.cmd(f'summon item 20 {Y} -30 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["probe"]}}')]
+    check(f"{len(items)} objetos nuevos de la tanda 3c", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=probe]")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -1036,6 +1076,7 @@ def main():
     classic_foes(rc)
     classic_pets(rc)
     classic_mounts(rc)
+    classic_partners(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)
@@ -1063,6 +1104,9 @@ def main():
     for i, mob in enumerate(mounts):
         rc.cmd(f'summon orespawn:{mob} {6 + i * 4} {Y} 9 {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["mount_gallery"]}}')
     check("galería de monturas de la tanda 3b", count(rc, "@e[tag=mount_gallery]") == len(mounts))
+    for i, mob in enumerate(("girlfriend", "boyfriend")):
+        rc.cmd(f'summon orespawn:{mob} {-8 + i * 1.5} {Y} 6 {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["partner_gallery"]}}')
+    check("galería de novia y novio de la tanda 3c", count(rc, "@e[tag=partner_gallery]") == 2)
     rc.cmd("save-all flush")
     time.sleep(3)
     rc.cmd("stop")

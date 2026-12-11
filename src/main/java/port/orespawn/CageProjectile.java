@@ -33,7 +33,8 @@ final class CageProjectile extends ThrowableItemProjectile {
             // 1.7.10 EntityCage: 8 in 10 hits "close" the cage (puff and bang), then strong creatures roll again.
             CritterCage.puff(server, e.getEntity().getX(), e.getEntity().getY() + e.getEntity().getBbHeight() * 0.5, e.getEntity().getZ());
             if (e.getEntity() instanceof Mob mob && mob.isAlive() && !mob.isVehicle() && !mob.isPassenger()
-                    && !(mob instanceof TamableAnimal tamed && tamed.isTame())) {
+                    && !(mob instanceof TamableAnimal tamed && tamed.isTame())
+                    && !(mob instanceof ClassicPartners.Partner partner && partner.owner != null)) {
                 var filled = CritterCage.CAGES.get(BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString());
                 float chance = filled == null ? 0 : CritterCage.CAPTURE_CHANCE.getOrDefault(filled.getId().getPath(), CritterCage.BASE_CHANCE);
                 if (filled != null && server.getRandom().nextFloat() < chance / CritterCage.BASE_CHANCE) {

@@ -26,7 +26,7 @@ class BreedingCreature extends Creatures.Creature {
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(BABY,false);}
     @Override public boolean isBaby(){return entityData.get(BABY);}
     @Override public void setBaby(boolean baby){age=baby?-24000:0;entityData.set(BABY,baby);}
-    @Override protected void registerGoals(){super.registerGoals();if(!Companion.supports(species()) && !ClassicMounts.handles(species()) && !species().equals("water_dragon"))goalSelector.addGoal(3,new TemptGoal(this,1.15,Ingredient.of(breedingFood()),false));}
+    @Override protected void registerGoals(){super.registerGoals();if(!Companion.supports(species()) && !ClassicMounts.handles(species()) && !ClassicPartners.handles(species()) && !species().equals("water_dragon"))goalSelector.addGoal(3,new TemptGoal(this,1.15,Ingredient.of(breedingFood()),false));}
     @Override protected InteractionResult mobInteract(Player player,InteractionHand hand){
         var stack=player.getItemInHand(hand);
         if((species().equals("redcow") || species().equals("crystal_cow") || species().equals("gold_cow") || species().equals("enchanted_cow")) && !isBaby() && stack.is(Items.BUCKET)){

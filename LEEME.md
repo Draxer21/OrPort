@@ -509,3 +509,30 @@ soltar la tecla. Con agacharse uno se baja.
   bastón del trueno del botín del Cephadrome no se portaron.
 - **Falta probar jugando:** montar y volar las cuatro, los disparos del dragón, la caza de las monturas salvajes y el
   crecimiento del dragón bebé con diamante.
+
+## Novia y novio, tanda 3c (0.21.0)
+Copiados de Girlfriend y Boyfriend del JAR 1.7.10, con el modelo bípedo clásico (64 × 32) y todas sus texturas.
+- **Comunes.** 80 de vida, 8 de ataque, 8 de armadura (más la que lleven puesta), no se queman, nunca reciben más de 10
+  de daño por golpe, el cactus no les hace nada, se curan 1 cada 5 segundos y no desaparecen. Siguen a su dueño, pelean
+  con creepers y monstruos cercanos y les tiran zapatos (ellas) o controles de videojuego (ellos); con un Ultimate Bow
+  en la mano disparan flechas. Con un objeto en la mano también golpean de cerca (Big Bertha llega a 10 bloques). Un
+  domesticado ataca a los salvajes de su mismo tipo que se le acercan (celos).
+- **Dueño.** Comida los cura (nutrición × 5); cualquier otro objeto pasa a su mano y devuelven lo que tenían (con un
+  diamante se sientan); una pieza de armadura se la ponen si tenían la mano vacía. Con la mano vacía devuelven lo que
+  llevan o dicen cuánta vida tienen. Rubí los calla, amatista les devuelve la voz, arbusto seco los libera, etiqueta
+  los nombra. Un bloque de diamante se los queda (a cualquiera que lo use).
+- **Novia.** Una amapola la domestica una de cada tres veces; el diente de león le cambia la ropa (41 tenidas y 18
+  bikinis cuando está mojada). Suelta 4–19 tacones rojos, tacones negros, pantuflas y botas (domesticada, también
+  amapolas y lo que llevaba).
+- **Novio.** Carne de res cocida o pavo real cocido lo domestica una de cada tres veces; cuero o pluma de pavo real le
+  cambia la ropa (28 tenidas y 18 trajes de baño). Suelta 10–35 controles de videojuego.
+- **Baile.** De noche, sobre o junto a bloques de oro, diamante, esmeralda, rubí, amatista, titanio o uranio, se juntan
+  al centro y bailan; los que están cerca copian el paso del más antiguo.
+- **Rana.** Agachado y con la mano vacía, besar una rana la convierte en una princesa o un príncipe rana.
+- **Aparición.** Playas (mucho), bosques, ríos, costas pedregosas, llanuras, bosques de abedules, taigas, sabanas y
+  Utopía. Huevo, huevo fósil y jaula de ambos; la jaula solo atrapa a los salvajes. Los zapatos se pueden lanzar.
+- **Adaptado:** no muestran en el cuerpo lo que tienen en la mano ni la armadura puesta (sí la usan); aceptan cualquier
+  armadura (el clásico solo la de cristal rosa y la de ojo de tigre); el modo San Valentín, el modo "bro" y el viaje en
+  ascensor no se portaron; el tope de armadura de 23 no se aplica.
+- **Falta probar jugando:** domesticar, dar objetos y armadura, el baile, el beso de la rana, los celos y que las
+  voces suenen con su tono.

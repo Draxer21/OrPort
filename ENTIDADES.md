@@ -1,17 +1,15 @@
-# Criaturas clásicas y del port (0.20.0)
+# Criaturas clásicas y del port (0.21.0)
 
 Comparación generada desde el JAR de OreSpawn 1.7.10 v20.3: se tomaron todas las clases registradas con
 `registerModEntity` o `registerGlobalEntityID` que son seres vivos (se excluyen proyectiles, cabezas de jefes, rocas,
 ascensores y efectos) y se emparejaron por su nombre clásico con los identificadores del port. Un emparejamiento
 indica que la criatura existe en el port, no que su IA o su botín sean idénticos; las diferencias están en el LEEME.
 
-**107 de 114** criaturas clásicas están portadas. Faltan 7. El port suma 4 propias.
+**109 de 114** criaturas clásicas están portadas. Faltan 5. El port suma 4 propias.
 
 ## Faltan
 
 - AntRobot — Robot Red Ant
-- Boyfriend — Boyfriend
-- Girlfriend — Girlfriend
 - Island — Island
 - IslandToo — IslandToo
 - SpiderDriver — Spider Driver
@@ -27,6 +25,7 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - Basilisk (Basilisk) → orespawn:basilisk
 - Beaver (Beaver) → orespawn:beaver
 - Bee (Bee) → orespawn:bee
+- Boyfriend (Boyfriend) → orespawn:boyfriend
 - Brutalfly (Brutalfly) → orespawn:brutalfly
 - Camarasaurus (Camarasaurus) → orespawn:camarasaurus
 - Cassowary (Cassowary) → orespawn:cassowary
@@ -67,6 +66,7 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - Ghost (Ghost) → orespawn:ghost
 - GhostSkelly (Ghost Pumpkin Skelly) → orespawn:ghost_skelly
 - GiantRobot (Jeffery) → orespawn:jeffery
+- Girlfriend (Girlfriend) → orespawn:girlfriend
 - Godzilla (Mobzilla) → orespawn:mobzilla
 - GoldCow (Golden Apple Cow) → orespawn:gold_cow
 - GoldFish (Gold Fish) → orespawn:goldfish
@@ -85,10 +85,16 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - Mothra (Mothra) → orespawn:mothra
 - Nastysaurus (Nastysaurus) → orespawn:nastysaurus
 - orespawn:cosmic_asteroid (escudo y meteoritos del Mobzilla Espacial)
+- orespawn:cosmic_asteroid (escudo y meteoritos del Mobzilla Espacial)
+- orespawn:doom_worm — gusano gigante de cien segmentos
 - orespawn:doom_worm — gusano gigante de cien segmentos
 - orespawn:space_mobzilla — jefe cósmico que cae al morir el Dragón del End
+- orespawn:space_mobzilla — jefe cósmico que cae al morir el Dragón del End
+- orespawn:the_princess_adult — etapa adulta de la Princesa
 - orespawn:the_princess_adult — etapa adulta de la Princesa
 - orespawn:the_princess_teen — etapa adolescente de la Princesa
+- orespawn:the_princess_teen — etapa adolescente de la Princesa
+- orespawn:thrown_critter_cage (jaula lanzada), orespawn:laser_ball, orespawn:acid_shot, orespawn:squid_shot, orespawn:water_ball,
 - orespawn:thrown_critter_cage (jaula lanzada), orespawn:laser_ball, orespawn:acid_shot, orespawn:squid_shot, orespawn:water_ball,
 - Ostrich (Ostrich) → orespawn:ostrich
 - Peacock (Peacock) → orespawn:peacock
@@ -132,12 +138,6 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - WormLarge (Large Worm) → orespawn:large_worm
 - WormMedium (Medium Worm) → orespawn:medium_worm
 - WormSmall (Small Worm) → orespawn:small_worm
-
-## Propias del port
-
-- orespawn:doom_worm — gusano gigante de cien segmentos
-- orespawn:space_mobzilla — jefe cósmico que cae al morir el Dragón del End
-- orespawn:the_princess_teen — etapa adolescente de la Princesa
 - orespawn:the_princess_adult — etapa adulta de la Princesa
 
 ## Otros registros del port

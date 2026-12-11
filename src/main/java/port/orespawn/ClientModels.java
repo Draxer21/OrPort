@@ -19,6 +19,7 @@ public final class ClientModels {
         event.registerEntityRenderer(Creatures.ACID_SHOT.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(Creatures.LASER_BALL.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(Creatures.WATER_BALL.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(Creatures.SHOE.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(Creatures.ASTEROID.get(), context -> new ThrownItemRenderer<>(context, 4.0F, true));
         bind(event,"alosaurus",Shapes::ModelAlosaurus, root -> new AlosaurusPose(root,1.5F,1f),1f);
         bind(event,"trex",Shapes::ModelTRex, root -> new TRexPose(root,1.5F,1f),1f);
@@ -136,6 +137,9 @@ public final class ClientModels {
         bind(event,"cephadrome",CephadromeModel::create, root -> new CephadromeModel.Pose(root,0.55F,1f),1f);
         bind(event,"dragon",DragonModel::create, root -> new DragonModel.Pose(root,0.65F,1f),1f);
         bind(event,"leonopteryx",LeonModel::create, root -> new LeonModel.Pose(root,0.22F,1.75f),1.75f);
+        // Classic partners, tanda 3c: ModelBiped, RenderGirlfriend/RenderBoyfriend at normal size.
+        bind(event,"girlfriend",PartnerModel::create,PartnerModel.Pose::new,1f);
+        bind(event,"boyfriend",PartnerModel::create,PartnerModel.Pose::new,1f);
     }
     private static void bind(EntityRenderersEvent.RegisterRenderers event,String id,Supplier<ModelPart> mesh,java.util.function.Function<ModelPart,EntityModel<LivingEntityRenderState>> model,float scale){
         String[] names=switch(id){
@@ -227,10 +231,20 @@ public final class ClientModels {
             case "leonopteryx" -> new String[]{"leon.png"};
             case "rubber_ducky" -> new String[]{"rubberduckytexture.png", "evilrubberduckytexture.png"};
             case "stinky" -> java.util.stream.IntStream.rangeClosed(1, 19).mapToObj(i -> "stinkytexture" + i + ".png").toArray(String[]::new);
+            case "girlfriend" -> skins("girlfriend",41,"bikini",18,"frogprincess");
+            case "boyfriend" -> skins("boyfriend",28,"swimshorts",18,"frogprince");
             default -> throw new IllegalArgumentException(id);
         };
         Identifier[] skins=java.util.Arrays.stream(names).map(n -> Identifier.fromNamespaceAndPath("orespawn","textures/entity/"+n)).toArray(Identifier[]::new);
         event.registerEntityRenderer(Creatures.SPECIES.get(id).type().get(), context -> new Renderer(context,model.apply(mesh.get()),skins,scale));
+    }
+    /** Dry outfits, then swimwear, then the two frog royals (ClassicPartners.Partner.textureIndex). */
+    private static String[] skins(String dry,int dryCount,String wet,int wetCount,String royal){
+        var list=new java.util.ArrayList<String>();
+        for(int i=0;i<dryCount;i++)list.add(dry+i+".png");
+        for(int i=0;i<wetCount;i++)list.add(wet+i+".png");
+        list.add(royal+".png");list.add(royal+"2.png");
+        return list.toArray(String[]::new);
     }
     private static final class Renderer extends MobRenderer<Creatures.Creature,LivingEntityRenderState,EntityModel<LivingEntityRenderState>> {
         private final Identifier[] skins;
@@ -263,6 +277,12 @@ public final class ClientModels {
             state.yawDelta=mob.yRotO-mob.getYRot();
             if(mob instanceof ClassicMounts.Mount mount)state.attacking=mount.attacking();
             if(mob instanceof ClassicMounts.Dragon dragon)state.skin=dragon.kind();
+            if(mob instanceof ClassicPartners.Partner partner){
+                state.skin=partner.textureIndex();
+                state.sitting=mob.isResting() || partner.danceSquat();
+                state.rf1=mob.getAttackAnim(tick);
+                state.ri1=mob.getMainHandItem().isEmpty()?0:1;
+            }
             state.ghostly=mob instanceof ClassicFoes.Spook;
             if(mob instanceof DoomWorm worm){
                 if(state.trail==null)state.trail=new float[100][3];

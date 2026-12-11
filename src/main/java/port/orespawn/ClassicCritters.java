@@ -220,7 +220,7 @@ final class ClassicCritters {
 
     /**
      * Frog: a bigger cricket that eats bugs (ants, butterflies, crickets, mosquitoes, fireflies and small worms) and hops
-     * away when hit. Drops four slime balls. Kissing it (sneak with an empty hand) is the princes' business, still to come.
+     * away when hit. Drops four slime balls. Kissing it (sneak with an empty hand) turns it into a princess or a prince.
      */
     static final class Frog extends Cricket {
         Frog(EntityType<? extends PathfinderMob> type, Level level) { super(type, level); }
@@ -232,6 +232,11 @@ final class ClassicCritters {
         @Override public boolean canBreatheUnderwater() { return true; }
         @Override int jumpChance() { return 70; }
         @Override void hopNow() { hop(this, 0.75f, 0.55f, 0.7f, 0.75f, false); }
+        /** Kissing a frog (sneaking, empty hand) turns it into a princess or a prince (ClassicPartners). */
+        @Override protected net.minecraft.world.InteractionResult mobInteract(net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+            var kissed = ClassicPartners.kiss(this, player, hand);
+            return kissed != net.minecraft.world.InteractionResult.PASS ? kissed : super.mobInteract(player, hand);
+        }
         @Override int singTime() { return 35; }
         @Override String call() { return "frog"; }
         @Override protected SoundEvent getHurtSound(DamageSource source) { return sound("scorpion_hit"); }
