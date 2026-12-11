@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "orespawn:crystal_coal_ore",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "orespawn:crystal_torch",
+    "count": 6
+  }
+}

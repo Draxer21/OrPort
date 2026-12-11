@@ -39,6 +39,12 @@
         "weight": 5,
         "minCount": 4,
         "maxCount": 8
+      },
+      {
+        "type": "orespawn:fairy",
+        "weight": 10,
+        "minCount": 4,
+        "maxCount": 8
       }
     ],
     "axolotls": [],
@@ -99,6 +105,12 @@
         "weight": 40,
         "minCount": 4,
         "maxCount": 6
+      },
+      {
+        "type": "orespawn:rotator",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "underground_water_creature": [],
@@ -121,6 +133,12 @@
         "weight": 5,
         "minCount": 6,
         "maxCount": 8
+      },
+      {
+        "type": "orespawn:skate",
+        "weight": 2,
+        "minCount": 3,
+        "maxCount": 6
       }
     ]
   },

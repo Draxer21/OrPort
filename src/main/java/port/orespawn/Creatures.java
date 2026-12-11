@@ -141,6 +141,16 @@ public final class Creatures {
         add("ruby_bird", 0.4f, 0.4f, 2, 0.1, 2, false, null);
         add("chipmunk", 0.35f, 0.35f, 5, 0.38, 1, false, "chipmunk_egg");
         add("lizard", 1.5f, 1.25f, 30, 0.3, 6, false, "lizard_egg");
+        // Classic hostiles and odd fliers (ClassicFoes): size, health, speed and attack of each 1.7.10 class.
+        add("bee", 1.5f, 2.5f, 80, 0.32, 12, true, "bee_egg");
+        add("cloud_shark", 1.0f, 0.75f, 15, 0.3, 6, true, "cloud_shark_egg");
+        add("rotator", 1.0f, 2.0f, 35, 0.25, 10, true, "rotator_egg");
+        add("skate", 0.75f, 0.25f, 8, 0.25, 8, true, "skate_egg");
+        add("ghost", 0.5f, 1.5f, 2, 0.1, 0, false, "ghost_egg");
+        add("ghost_skelly", 1.5f, 2.0f, 5, 0.1, 0, false, "ghost_skelly_egg");
+        add("fairy", 0.4f, 0.8f, 40, 0.1, 3, false, "fairy_egg");
+        add("criminal", 0.75f, 1.75f, 100, 0.32, 1, true, "criminal_egg");
+        add("easter_bunny", 0.5f, 0.75f, 10, 0.45, 8, false, "easter_bunny_egg");
         ClassicItems.register();
         ClassicMobs.register(bus);
         MobConfig.build();
@@ -150,7 +160,7 @@ public final class Creatures {
         bus.addListener(Creatures::attributes);
     }
     private static void add(String id, float width, float height, double health, double speed, double damage, boolean hostile, String egg) {
-        var category = ClassicCritters.category(id) != null ? ClassicCritters.category(id) : id.equals("attack_squid") || id.equals("water_dragon") || ClassicMobs.water(id) ? MobCategory.WATER_CREATURE : hostile ? MobCategory.MONSTER : MobCategory.CREATURE;
+        var category = ClassicCritters.category(id) != null ? ClassicCritters.category(id) : ClassicFoes.category(id) != null ? ClassicFoes.category(id) : id.equals("attack_squid") || id.equals("water_dragon") || ClassicMobs.water(id) ? MobCategory.WATER_CREATURE : hostile ? MobCategory.MONSTER : MobCategory.CREATURE;
         EntityType.EntityFactory<Creature> factory=switch(id){
             case "scorpion" -> Scorpion::new;
             case "emperor_scorpion" -> EmperorScorpion::new;
@@ -181,7 +191,7 @@ public final class Creatures {
             case "crystal_cow" -> CrystalCow::new;
             case "redcow","baryonyx","gold_cow","enchanted_cow" -> BreedingCreature::new;
             case "chipmunk", "lizard" -> CannonFodder::new;
-            default -> ClassicCritters.handles(id) ? ClassicCritters.factory(id) : Companion.supports(id)?Companion::new:Creature::new;
+            default -> ClassicCritters.handles(id) ? ClassicCritters.factory(id) : ClassicFoes.handles(id) ? ClassicFoes.factory(id) : Companion.supports(id)?Companion::new:Creature::new;
         };
         var type = TYPES.register(id, key -> {
             var builder = EntityType.Builder.<Creature>of(factory, category).sized(width, height).clientTrackingRange(id.equals("jeffery") ? 16 : 10);
@@ -195,8 +205,8 @@ public final class Creatures {
     private static void placements(net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent event) {
         SPECIES.forEach((id, data) -> event.register(data.type.get(),
             switch (id) {
-                case "attack_squid", "water_dragon", "sea_monster", "sea_viper", "irukandji", "flounder", "whale" -> SpawnPlacementTypes.IN_WATER;
-                case "cliff_racer", "goldfish", "ruby_bird" -> SpawnPlacementTypes.NO_RESTRICTIONS;
+                case "attack_squid", "water_dragon", "sea_monster", "sea_viper", "irukandji", "flounder", "whale", "skate" -> SpawnPlacementTypes.IN_WATER;
+                case "cliff_racer", "goldfish", "ruby_bird", "bee", "cloud_shark", "rotator", "ghost", "ghost_skelly", "fairy" -> SpawnPlacementTypes.NO_RESTRICTIONS;
                 case "dungeon_beast", "kraken", "the_king", "the_queen" -> SpawnPlacementTypes.NO_RESTRICTIONS;
                 default -> SpawnPlacementTypes.ON_GROUND;
             },
@@ -220,6 +230,7 @@ public final class Creatures {
                 case "cricket", "frog", "coin", "tshirt", "cliff_racer", "goldfish", "flounder", "whale", "peacock", "rat", "ruby_bird" -> ClassicCritters::canSpawn;
                 case "gazelle" -> Companion::canSpawnGazelle;
                 case "chipmunk", "lizard" -> CannonFodder::canSpawn;
+                case "bee", "cloud_shark", "rotator", "skate", "ghost", "ghost_skelly", "fairy", "criminal", "easter_bunny" -> ClassicFoes::canSpawn;
                 case "the_king" -> TheKing::canSpawn;
                 case "the_queen" -> TheQueen::canSpawn;
                 default -> Mob::checkMobSpawnRules;
@@ -235,7 +246,7 @@ public final class Creatures {
     }
     /** Classic armour (MobStats.defense); the configurable default in orespawn-mobs.toml. */
     static double defaultArmor(String id) {
-        return ClassicMobs.armor(id) >= 0 ? ClassicMobs.armor(id) : switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "space_mobzilla" -> 24; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra", "water_dragon" -> 8; case "brutalfly", "dungeon_beast" -> 6; case "rat" -> 1; case "lizard" -> 5; default -> 0;};
+        return ClassicMobs.armor(id) >= 0 ? ClassicMobs.armor(id) : ClassicFoes.armor(id) >= 0 ? ClassicFoes.armor(id) : switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "space_mobzilla" -> 24; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra", "water_dragon" -> 8; case "brutalfly", "dungeon_beast" -> 6; case "rat" -> 1; case "lizard" -> 5; default -> 0;};
     }
     private static void attributes(EntityAttributeCreationEvent event) {
         SPECIES.forEach((id,data)->event.put(data.type.get(), Mob.createMobAttributes()

@@ -37,6 +37,12 @@
         "weight": 5,
         "minCount": 2,
         "maxCount": 4
+      },
+      {
+        "type": "orespawn:cloud_shark",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "axolotls": [],

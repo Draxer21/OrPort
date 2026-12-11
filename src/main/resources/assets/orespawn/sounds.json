@@ -999,5 +999,37 @@
         "name": "orespawn:entity/classic/rubybird"
       }
     ]
+  },
+  "entity.classic.beebuzz": {
+    "subtitle": "subtitles.orespawn.entity.classic.beebuzz",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/beebuzz"
+      }
+    ]
+  },
+  "entity.classic.dragonfly_hurt": {
+    "subtitle": "subtitles.orespawn.entity.classic.dragonfly_hurt",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/dragonfly_hurt"
+      }
+    ]
+  },
+  "entity.classic.ghost_sound": {
+    "subtitle": "subtitles.orespawn.entity.classic.ghost_sound",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/ghost_sound"
+      }
+    ]
+  },
+  "entity.classic.chain_rattles": {
+    "subtitle": "subtitles.orespawn.entity.classic.chain_rattles",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/chain_rattles"
+      }
+    ]
   }
 }

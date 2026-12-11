@@ -1,34 +1,25 @@
-# Criaturas clásicas y del port (0.17.0)
+# Criaturas clásicas y del port (0.18.0)
 
 Comparación generada desde el JAR de OreSpawn 1.7.10 v20.3: se tomaron todas las clases registradas con
 `registerModEntity` o `registerGlobalEntityID` que son seres vivos (se excluyen proyectiles, cabezas de jefes, rocas,
 ascensores y efectos) y se emparejaron por su nombre clásico con los identificadores del port. Un emparejamiento
 indica que la criatura existe en el port, no que su IA o su botín sean idénticos; las diferencias están en el LEEME.
 
-**91 de 114** criaturas clásicas están portadas. Faltan 23. El port suma 4 propias.
+**100 de 114** criaturas clásicas están portadas. Faltan 14. El port suma 4 propias.
 
 ## Faltan
 
 - AntRobot — Robot Red Ant
-- BandP — Criminal
-- Bee — Bee
 - Boyfriend — Boyfriend
 - Cephadrome — Cephadrome
-- CloudShark — Cloud Shark
 - Dragon — Dragon
-- EasterBunny — Easter Bunny
-- Fairy — Fairy
-- Ghost — Ghost
-- GhostSkelly — Ghost Pumpkin Skelly
 - Girlfriend — Girlfriend
 - Hydrolisc — Hydrolisc
 - Island — Island
 - IslandToo — IslandToo
 - Leon — Leonopteryx
 - Ostrich — Ostrich
-- Rotator — Rotator
 - RubberDucky — Rubber Ducky
-- Skate — Skate
 - SpiderDriver — Spider Driver
 - SpiderRobot — Robot Spider
 - Stinky — Stinky
@@ -38,9 +29,11 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - Alien (Alien) → orespawn:alien
 - Alosaurus (Alosaurus) → orespawn:alosaurus
 - AttackSquid (Attack Squid) → orespawn:attack_squid
+- BandP (Criminal) → orespawn:criminal
 - Baryonyx (Baryonyx) → orespawn:baryonyx
 - Basilisk (Basilisk) → orespawn:basilisk
 - Beaver (Beaver) → orespawn:beaver
+- Bee (Bee) → orespawn:bee
 - Brutalfly (Brutalfly) → orespawn:brutalfly
 - Camarasaurus (Camarasaurus) → orespawn:camarasaurus
 - Cassowary (Cassowary) → orespawn:cassowary
@@ -48,6 +41,7 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - CaveFisher (CaveFisher) → orespawn:cavefisher
 - Chipmunk (Chipmunk) → orespawn:chipmunk
 - CliffRacer (Cliff Racer) → orespawn:cliff_racer
+- CloudShark (Cloud Shark) → orespawn:cloud_shark
 - Cockateil (Bird) → orespawn:bird
 - Coin (Coin) → orespawn:coin
 - Crab (Crab) → orespawn:crab
@@ -57,6 +51,7 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - CrystalCow (Crystal Apple Cow) → orespawn:crystal_cow
 - Dragonfly (Dragonfly) → orespawn:dragonfly
 - DungeonBeast (Dungeon Beast) → orespawn:dungeon_beast
+- EasterBunny (Easter Bunny) → orespawn:easter_bunny
 - EmperorScorpion (Emperor Scorpion) → orespawn:emperor_scorpion
 - EnchantedCow (Enchanted Golden Apple Cow) → orespawn:enchanted_cow
 - EnderKnight (Ender Knight) → orespawn:ender_knight
@@ -68,11 +63,14 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - EntityRainbowAnt (Rainbow Ant) → orespawn:rainbow_ant
 - EntityRedAnt (Red Ant) → orespawn:red_ant
 - EntityUnstableAnt (Unstable Ant) → orespawn:unstable_ant
+- Fairy (Fairy) → orespawn:fairy
 - Firefly (Firefly) → orespawn:firefly
 - Flounder (Flounder) → orespawn:flounder
 - Frog (Frog) → orespawn:frog
 - GammaMetroid (WTF?) → orespawn:gammametroid
 - Gazelle (Gazelle) → orespawn:gazelle
+- Ghost (Ghost) → orespawn:ghost
+- GhostSkelly (Ghost Pumpkin Skelly) → orespawn:ghost_skelly
 - GiantRobot (Jeffery) → orespawn:jeffery
 - Godzilla (Mobzilla) → orespawn:mobzilla
 - GoldCow (Golden Apple Cow) → orespawn:gold_cow
@@ -89,6 +87,12 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - Molenoid (Molenoid) → orespawn:molenoid
 - Mothra (Mothra) → orespawn:mothra
 - Nastysaurus (Nastysaurus) → orespawn:nastysaurus
+- orespawn:cosmic_asteroid (escudo y meteoritos del Mobzilla Espacial)
+- orespawn:doom_worm — gusano gigante de cien segmentos
+- orespawn:space_mobzilla — jefe cósmico que cae al morir el Dragón del End
+- orespawn:the_princess_adult — etapa adulta de la Princesa
+- orespawn:the_princess_teen — etapa adolescente de la Princesa
+- orespawn:thrown_critter_cage (jaula lanzada), orespawn:laser_ball, orespawn:acid_shot, orespawn:squid_shot, orespawn:water_ball,
 - Peacock (Peacock) → orespawn:peacock
 - PitchBlack (Nightmare) → orespawn:nightmare
 - Pointysaurus (Pointysaurus) → orespawn:pointysaurus
@@ -99,10 +103,12 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - Robot3 (Robo-Gunner) → orespawn:robo_gunner
 - Robot4 (Robo-Warrior) → orespawn:robo_warrior
 - Robot5 (Robo-Sniper) → orespawn:robo_sniper
+- Rotator (Rotator) → orespawn:rotator
 - RubyBird (Ruby Bird) → orespawn:ruby_bird
 - Scorpion (Scorpion) → orespawn:scorpion
 - SeaMonster (Sea Monster) → orespawn:sea_monster
 - SeaViper (Sea Viper) → orespawn:sea_viper
+- Skate (Skate) → orespawn:skate
 - SpitBug (Spit Bug) → orespawn:spit_bug
 - Spyro (Baby Dragon) → orespawn:spyro
 - StinkBug (Stink Bug) → orespawn:stinkbug

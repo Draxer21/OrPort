@@ -10,6 +10,8 @@ final class CreatureFrame extends LivingEntityRenderState {
     float motionY;
     /** Texture chosen by the entity (hat colours of the soldiers); -1 picks one per individual. */
     int skin = -1;
+    /** Drawn translucent and grey (the classic ghosts). */
+    boolean ghostly;
     long individual;
     float[][] trail;
     final java.util.Random random=new java.util.Random(0);

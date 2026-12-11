@@ -397,6 +397,42 @@ def classic_critters(rc):
     rc.cmd("forceload remove 160 160 191 191")
 
 
+def classic_foes(rc):
+    """Tanda 2 de criaturas clásicas: hostiles y voladores (Bee, Cloud Shark, Rotator, Skate, fantasmas, Fairy, Criminal, Easter Bunny)."""
+    rc.cmd("kill @e[type=item]")
+    stats = {"bee": (80, 12, 5), "cloud_shark": (15, 6, 5), "rotator": (35, 10, 8), "skate": (8, 8, 4), "ghost": (2, 0, 0),
+             "ghost_skelly": (5, 0, 0), "fairy": (40, 3, 4), "criminal": (100, 1, 18), "easter_bunny": (10, 8, 0)}
+    for i, (mob, expected) in enumerate(stats.items()):
+        reply = rc.cmd(f'summon orespawn:{mob} {40 + (i % 5) * 6} {Y} {-70 - (i // 5) * 6} {{NoAI:1b,Tags:["foe"]}}')
+        check(f"/summon orespawn:{mob}", "Summoned" in reply, reply)
+        sel = f"@e[type=orespawn:{mob},tag=foe,limit=1]"
+        got = [number(rc.cmd(f"attribute {sel} minecraft:{a} get")) for a in ("max_health", "attack_damage", "armor")]
+        check(f"estadísticas clásicas de {mob}", got == list(expected), f"{got} esperado {list(expected)}")
+    rc.cmd("kill @e[tag=foe]")
+    time.sleep(1.5)
+    for drop in ("orespawn:butter_candy", "minecraft:sugar", "minecraft:emerald", "minecraft:chicken"):
+        check(f"botín clásico: {drop}", count(rc, f'@e[type=item,nbt={{Item:{{id:"{drop}"}}}}]') > 0)
+    rc.cmd("kill @e[type=item]")
+    rc.cmd("kill @e[type=experience_orb]")
+    items = ["butter_candy", "crystal_torch"]
+    for mob in stats:
+        items.append(f"{mob}_egg")
+        if not mob.startswith("ghost"): items += [f"{mob}_ore", f"{mob}_cage"]
+    missing = [item for item in items if "Summoned" not in rc.cmd(f'summon item 40 {Y} -70 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["probe"]}}')]
+    check(f"{len(items)} objetos nuevos de la tanda 2", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=probe]")
+    placed = rc.cmd(f"setblock 40 {Y} -70 orespawn:crystal_torch")
+    check("antorcha de cristal colocable", "changed" in placed.lower(), placed)
+    rc.cmd(f"setblock 40 {Y} -70 minecraft:air")
+    # Los fantasmas atraviesan paredes: uno encerrado en piedra sigue vivo tras unos segundos (inmune a la asfixia).
+    rc.cmd(f"fill 58 {Y} -82 60 {Y + 2} -80 minecraft:stone")
+    rc.cmd(f'summon orespawn:ghost 59 {Y + 1} -81 {{PersistenceRequired:0b,Tags:["walled"]}}')
+    time.sleep(3)
+    check("el fantasma no se asfixia en un muro", count(rc, "@e[tag=walled]") == 1)
+    rc.cmd("kill @e[tag=walled]")
+    rc.cmd(f"fill 58 {Y} -82 60 {Y + 2} -80 minecraft:air")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -915,6 +951,7 @@ def main():
     classic_progression(rc)
     water_dragon(rc)
     classic_critters(rc)
+    classic_foes(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)
@@ -930,6 +967,10 @@ def main():
         x, z = -7 + (i % 7) * 2.5, 12 + (i // 7) * 4
         rc.cmd(f'summon orespawn:{mob} {x} {Y} {z} {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["critter_gallery"]}}')
     check("galería de criaturas de la tanda 1", count(rc, "@e[tag=critter_gallery]") == len(critters))
+    foes = ["bee", "cloud_shark", "rotator", "skate", "ghost", "ghost_skelly", "fairy", "criminal", "easter_bunny"]
+    for i, mob in enumerate(foes):
+        rc.cmd(f'summon orespawn:{mob} {-9 + i * 2.2} {Y} 24 {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["foe_gallery"]}}')
+    check("galería de criaturas de la tanda 2", count(rc, "@e[tag=foe_gallery]") == len(foes))
     rc.cmd("save-all flush")
     time.sleep(3)
     rc.cmd("stop")

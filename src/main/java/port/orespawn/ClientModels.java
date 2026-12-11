@@ -117,6 +117,16 @@ public final class ClientModels {
         bind(event,"chipmunk",ChipmunkModel::create, root -> new ChipmunkModel.Pose(root,1.0F,0.9f),0.9f);
         bind(event,"lizard",LizardModel::create, root -> new LizardModel.Pose(root,0.65F,1f),1f);
         bind(event,"ruby_bird",Shapes::ModelBird, root -> new BirdPose(root,0.6F,1f),1f);
+        // ClassicFoes
+        bind(event,"bee",BeeModel::create, root -> new BeeModel.Pose(root,2.0F,1.1f),1.1f);
+        bind(event,"cloud_shark",CloudSharkModel::create, root -> new CloudSharkModel.Pose(root,1.0F,1f),1f);
+        bind(event,"rotator",RotatorModel::create, root -> new RotatorModel.Pose(root,0.25F,1f),1f);
+        bind(event,"skate",SkateModel::create, root -> new SkateModel.Pose(root,1.0F,0.75f),0.75f);
+        bind(event,"ghost",GhostModel::create, root -> new GhostModel.Pose(root,1.0F,0.65f),0.65f);
+        bind(event,"ghost_skelly",GhostSkellyModel::create, root -> new GhostSkellyModel.Pose(root,1.0F,1.05f),1.05f);
+        bind(event,"fairy",FairyModel::create, root -> new FairyModel.Pose(root,1.5F,0.35f),0.35f);
+        bind(event,"criminal",BandPModel::create, root -> new BandPModel.Pose(root,0.4F,1f),1f);
+        bind(event,"easter_bunny",EasterBunnyModel::create, root -> new EasterBunnyModel.Pose(root,0.55F,1f),1f);
     }
     private static void bind(EntityRenderersEvent.RegisterRenderers event,String id,Supplier<ModelPart> mesh,java.util.function.Function<ModelPart,EntityModel<LivingEntityRenderState>> model,float scale){
         String[] names=switch(id){
@@ -192,6 +202,15 @@ public final class ClientModels {
             case "ruby_bird" -> new String[]{"bird6.png"};
             case "chipmunk" -> new String[]{"chipmunktexture.png", "chipmunktexture2.png", "chipmunktexture3.png"};
             case "lizard" -> new String[]{"lizard.png", "lizard2.png", "lizard3.png"};
+            case "bee" -> new String[]{"beetexture.png"};
+            case "cloud_shark" -> new String[]{"cloudshark.png"};
+            case "rotator" -> new String[]{"rotatortexture.png"};
+            case "skate" -> new String[]{"skatetexture.png"};
+            case "ghost" -> new String[]{"ghosttexture.png"};
+            case "ghost_skelly" -> new String[]{"ghostskellytexture.png"};
+            case "fairy" -> new String[]{"fairytexture.png", "fairytexture2.png", "fairytexture3.png", "fairytexture4.png", "fairytexture5.png", "fairytexture6.png", "fairytexture7.png", "fairytexture8.png", "fairytexture9.png"};
+            case "criminal" -> new String[]{"bandptexture.png"};
+            case "easter_bunny" -> new String[]{"easterbunnytexture.png"};
             default -> throw new IllegalArgumentException(id);
         };
         Identifier[] skins=java.util.Arrays.stream(names).map(n -> Identifier.fromNamespaceAndPath("orespawn","textures/entity/"+n)).toArray(Identifier[]::new);
@@ -220,6 +239,8 @@ public final class ClientModels {
             state.motionY=(float)mob.getDeltaMovement().y;
             state.skin=-1;
             if(mob instanceof CannonFodder fodder){state.skin=fodder.skin();state.ri1=fodder.activated();}
+            if(mob instanceof ClassicFoes.Fairy fairy)state.skin=fairy.kind();
+            state.ghostly=mob instanceof ClassicFoes.Spook;
             if(mob instanceof DoomWorm worm){
                 if(state.trail==null)state.trail=new float[100][3];
                 double yaw=Math.toRadians(mob.yBodyRot),cs=Math.cos(yaw),sn=Math.sin(yaw);
@@ -232,10 +253,11 @@ public final class ClientModels {
             }
             state.scale*=modelScale;
             if ((mob instanceof CrystalCow || mob instanceof WaterDragon || mob instanceof ClassicCritters.Amphibian || mob instanceof ClassicCritters.Peacock
-                    || mob instanceof CannonFodder || mob.species().equals("gazelle") || mob.species().equals("gold_cow") || mob.species().equals("enchanted_cow")) && mob.isBaby()) state.scale *= state.ageScale;
+                    || mob instanceof CannonFodder || mob.species().equals("gazelle") || mob.species().equals("gold_cow") || mob.species().equals("enchanted_cow") || mob instanceof ClassicFoes.EasterBunny) && mob.isBaby()) state.scale *= state.ageScale;
         }
         @Override public LivingEntityRenderState createRenderState(){return new CreatureFrame();}
         @Override protected int getModelTint(LivingEntityRenderState raw){
+            if(((CreatureFrame)raw).ghostly)return 0x40bfbfbf; // the classic ghosts: colour 0.75, alpha 0.25
             return switch (((CreatureFrame)raw).royalPhase) {
                 case 2 -> 0xffb9c8d4; // metallic plates
                 case 3 -> 0xff70dfff; // crystalline shell
@@ -247,6 +269,7 @@ public final class ClientModels {
             };
         }
         @Override protected int getBlockLightLevel(Creatures.Creature mob,net.minecraft.core.BlockPos pos){
+            if(mob instanceof ClassicFoes.Fairy fairy && fairy.glowing())return 15; // the classic lit the body full bright while blinking
             return mob.species().equals("firefly") ? 15 : super.getBlockLightLevel(mob,pos);
         }
         @Override protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(Creatures.Creature mob){

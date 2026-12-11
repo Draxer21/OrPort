@@ -424,3 +424,40 @@ caja por caja con su animación original (`render()` del modelo clásico, línea
 - **Falta probar jugando:** los saltos del grillo y la rana, el vuelo del Cliff Racer y el pez dorado, que lenguado y
   ballena vuelvan al agua, la caza del pavo real y la rata, y la mazmorra del Ruby Bird en un mundo nuevo. La prueba de
   servidor revisa estadísticas, botín fijo, los 45 objetos nuevos y que la mazmorra se construya sobre lava.
+
+## Hostiles y voladores, tanda 2 (0.18.0)
+Copiados de sus clases del JAR 1.7.10 como la tanda 1, con sus modelos traducidos caja por caja.
+- **Abeja (Bee).** 80 de vida, 12 de ataque, 5 de armadura, 1,5 × 2,5 bloques. Vuela de a 4–12 bloques (si se atasca,
+  cambia de rumbo) y cada tanto persigue a quien la golpeó o al jugador, aldeano o novio/novia más cercano que no esté en
+  el agua; pica a 4 bloques y envenena 1 de cada 3 veces. En el agua se pica a sí misma. De día, sobre y 50. Suelta 2–11
+  de cada uno: pepitas de oro, **caramelo de mantequilla** (nuevo, 4 de comida), dientes de león y azúcar. Bosques, selvas,
+  abedules, taigas, sabanas y Caos. La jaula falla 3 de cada 10 veces.
+- **Tiburón de las nubes (Cloud Shark).** 15 de vida, 6 de ataque. Nada en el cielo de las islas entre y 120 y 140 y
+  muerde a jugadores, mariposas, pájaros, mosquitos, luciérnagas, peces dorados y Cliff Racers. Se va de noche. Suelta
+  papel, hilo o hueso. Peligro (islas) y Caos.
+- **Rotator.** 35 de vida, 10 de ataque, 8 de armadura. Tres anillos de cristal que giran. Sale de noche en Cristal y
+  Caos, rodea a su presa a 2,5 bloques, ataca a 3, lanza chispas, no se quema y las flechas no le hacen nada. De día se
+  desvanece si no está peleando (salvo los de generador). Suelta turmalina rosa, ojo de tigre, mineral de carbón de
+  cristal o hierro.
+- **Raya (Skate).** 8 de vida, 8 de ataque, 4 de armadura. Vive en los mares de Cristal y muerde a jugadores a 2 bloques;
+  fuera del agua busca agua y si no hay se seca. Suelta hilo.
+- **Fantasma y esqueleto fantasma de calabaza.** 2 y 5 de vida, inofensivos, translúcidos. De noche atraviesan paredes
+  hacia el jugador más cercano, gimen o hacen sonar cadenas; al esqueleto a veces le gira la cabeza. Con nombre dejan de
+  atravesar bloques. Taiga nevada, taiga, río helado, selva y bosque oscuro. Sin botín ni jaula, como en el clásico.
+- **Hada (Fairy).** 40 de vida, 4 de armadura, nueve colores. Revolotea, ataca a monstruos a 8 bloques (2 de daño), brilla
+  al parpadear y suelta chispas de noche. Suelta **antorchas de cristal** (nuevo bloque: 6 con mineral de carbón de
+  cristal y un palo). Bosque oscuro, Cristal y Caos. El hada con dueño (la que invoca la Fairy Sword, pendiente) lo sigue.
+- **Delincuente (Criminal).** 100 de vida, 18 de armadura, 1.000 de experiencia. Abre puertas y persigue a jugadores,
+  aldeanos y novios/novias a 20 bloques; cada golpe a un jugador le **roba** la pieza de armadura de más arriba (o, sin
+  armadura, el último objeto del inventario). Al morir devuelve lo robado y suelta 10–14 esmeraldas; uno de cada dos
+  además pepitas de uranio y titanio. Con botín no desaparece.
+- **Conejo de Pascua (Easter Bunny).** 10 de vida. Huye de jugadores y monstruos y cada tanto pone 1–3 **huevos de
+  aparición al azar** del mod. Se cruza con manzana de cristal y suelta pollo crudo. Solo aparece el **20 de abril**, la
+  fecha que el clásico usaba como Pascua.
+- **Objetos.** Huevo de cada una, huevo fósil y jaula (salvo los fantasmas, que no tenían).
+- **Adaptado:** la categoría de aparición es la de la lista clásica (ambiental para casi todas, monstruo para el Rotator,
+  acuática para la raya). El delincuente conserva la condición clásica (y 100 o más con un aldeano a 36 bloques), así que
+  en el mundo normal es muy raro; en la dimensión de Aldeas aparece por su lista. Los fantasmas de Halloween (31 de
+  octubre en todos los biomas) no se portaron. El Spider Driver pasa a la tanda 3 junto al Spider Robot que conduce.
+- **Falta probar jugando:** el vuelo y los ataques de abeja, tiburón y Rotator, el robo del delincuente, el paso de
+  los fantasmas por las paredes, el brillo del hada y los huevos del conejo.

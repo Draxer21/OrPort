@@ -37,6 +37,10 @@ final class Landscape {
         var torch = OreSpawn.BLOCKS.registerBlock("extreme_torch", p -> new TorchBlock(ParticleTypes.FLAME,p){}, p -> p.noCollision().instabreak().lightLevel(s->15));
         var wall = OreSpawn.BLOCKS.registerBlock("extreme_torch_wall", p -> new WallTorchBlock(ParticleTypes.FLAME,p){}, p -> p.noCollision().instabreak().lightLevel(s->15));
         OreSpawn.ITEMS.registerItem("extreme_torch", p -> new StandingAndWallBlockItem(torch.get(), wall.get(), Direction.DOWN,p.useBlockDescriptionPrefix()));
+        // Crystal Torch (BlockCrystalTorch, light 0.99): sparks and flame; dropped by fairies, 6 from crystal coal and a stick.
+        var crystalTorch = OreSpawn.BLOCKS.registerBlock("crystal_torch", p -> new TorchBlock(ParticleTypes.FLAME,p){}, p -> p.noCollision().instabreak().lightLevel(s->15));
+        var crystalWall = OreSpawn.BLOCKS.registerBlock("crystal_torch_wall", p -> new WallTorchBlock(ParticleTypes.FLAME,p){}, p -> p.noCollision().instabreak().lightLevel(s->15));
+        OreSpawn.ITEMS.registerItem("crystal_torch", p -> new StandingAndWallBlockItem(crystalTorch.get(), crystalWall.get(), Direction.DOWN,p.useBlockDescriptionPrefix()));
         OreSpawn.ITEMS.registerSimpleBlockItem(OreSpawn.BLOCKS.registerBlock("red_ant_troll_block", p -> new Block(p) {
             @Override public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
                 if (level instanceof ServerLevel server) for (int i=0;i<20;i++)

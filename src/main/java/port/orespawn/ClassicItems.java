@@ -32,6 +32,9 @@ final class ClassicItems {
         OreSpawn.ITEMS.registerSimpleItem("cooked_peacock", p -> p.food(new net.minecraft.world.food.FoodProperties.Builder()
             .nutrition(12).saturationModifier(1.4f).build()));
         OreSpawn.ITEMS.registerSimpleItem("peacock_feather");
+        // "Butter Candy" (ItemSunFish 4, 0.5), dropped by bees.
+        OreSpawn.ITEMS.registerSimpleItem("butter_candy", p -> p.food(new net.minecraft.world.food.FoodProperties.Builder()
+            .nutrition(4).saturationModifier(0.5f).build()));
         for (String id : new String[]{"nightmare_scale", "sea_monster_scale", "sea_viper_tongue", "molenoid_nose", "dead_irukandji",
                 "zookeeper_shard", "water_dragon_scale", "creeper_launcher", "experience_catcher", "experience_tree_seed", "ant_robot_kit", "spider_robot_kit"})
             OreSpawn.ITEMS.registerSimpleItem(id);
