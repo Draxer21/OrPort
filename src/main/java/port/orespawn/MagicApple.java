@@ -9,7 +9,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -164,7 +163,8 @@ final class MagicApple extends Item {
             return ItemStack.EMPTY;
         }
         private void golem(int x, int y, int z) {
-            var golem = EntityType.IRON_GOLEM.create(level, EntitySpawnReason.TRIGGERED);
+            var golem = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("iron_golem"))
+                .create(level, EntitySpawnReason.TRIGGERED);
             if (golem == null) return;
             golem.snapTo(x + 0.5, y + 1.01, z + 0.5, rand.nextFloat() * 360f, 0f);
             level.addFreshEntity(golem);
