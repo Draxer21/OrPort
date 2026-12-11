@@ -665,6 +665,23 @@ def classic_gear(rc):
     rc.cmd("kill @e[tag=gear]")
 
 
+def classic_rocks(rc):
+    """Piedras clásicas y bola de hielo (0.27.0)."""
+    ids = ["small_rock", "rock", "flame_rock", "poison_rock", "slowness_rock", "weakness_rock", "painful_rock",
+           "explosive_rock", "flame_crystal", "poison_crystal", "slowness_crystal", "explosive_crystal", "ice_ball"]
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["rocks"]}}')]
+    check(f"{len(ids)} piedras clásicas y la bola de hielo", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=rocks]")
+    rc.cmd(f"setblock 26 {Y-1} -26 minecraft:stone")
+    reply = rc.cmd(f"setblock 26 {Y} -26 orespawn:flame_crystal")
+    check("una piedra se deja en el suelo", "changed" in reply.lower(), reply)
+    rc.cmd(f"setblock 26 {Y} -26 minecraft:air")
+    for shot in ("thrown_rock", "ice_ball"):
+        reply = rc.cmd(f"summon orespawn:{shot} 26 {Y+5} -26 {{Tags:[\"rocks\"]}}")
+        check(f"/summon orespawn:{shot}", "Summoned" in reply, reply)
+    rc.cmd("kill @e[tag=rocks]")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -1195,6 +1212,7 @@ def main():
     classic_fossils(rc)
     classic_food(rc)
     classic_gear(rc)
+    classic_rocks(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)

@@ -20,6 +20,8 @@ public final class ClientModels {
         event.registerEntityRenderer(Creatures.LASER_BALL.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(Creatures.WATER_BALL.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(Creatures.SHOE.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(ClassicRocks.THROWN_ROCK.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(ClassicRocks.ICE_BALL_SHOT.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(Creatures.ASTEROID.get(), context -> new ThrownItemRenderer<>(context, 4.0F, true));
         bind(event,"alosaurus",Shapes::ModelAlosaurus, root -> new AlosaurusPose(root,1.5F,1f),1f);
         bind(event,"trex",Shapes::ModelTRex, root -> new TRexPose(root,1.5F,1f),1f);

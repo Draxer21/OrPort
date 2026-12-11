@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:river",
+    "minecraft:windswept_hills",
+    "minecraft:desert",
+    "orespawn:utopia",
+    "orespawn:danger",
+    "orespawn:crystal"
+  ],
+  "features": "orespawn:rocks",
+  "step": "vegetal_decoration"
+}

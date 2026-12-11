@@ -632,3 +632,19 @@ Tercera tanda de la auditoría, con los valores clásicos de WeaponStats y Armor
   premios clásicos.
 - **Adaptado:** dureza y resistencia al empuje no existían en 1.7.10; se dieron según el rango del material.
 - **Por probar jugando:** el planeo de las botas de pavo real y la experiencia de la armadura de experiencia.
+
+## Piedras y bola de hielo (0.27.0)
+Cuarta tanda de la auditoría, copiada de ItemRock, EntityThrownRock y RockBase.
+- **12 piedras:** pequeña, grande, de fuego, venenosa, de lentitud, de debilidad, dolorosa, explosiva y los cuatro
+  cristales (fuego, veneno, lentitud y explosivo). Se lanzan con clic derecho al aire. Contra un mob pegan desde 2
+  (pequeña) hasta 250 (cristal explosivo), lo empujan y suman su efecto: fuego, veneno, lentitud, debilidad o explosión.
+  Contra un bloque rompen el vidrio de alrededor y caen de vuelta como objeto. Rebotan en el agua si se lanzan rasantes.
+- **En el suelo:** con clic derecho sobre un bloque la piedra se deja encima, y se recoge de un golpe. Aparecen sueltas
+  sobre hierba, arena y hierba de cristal en ríos, colinas y desiertos del mundo principal, en Utopía, en la dimensión
+  peligrosa y en la de cristal (allí solo cristales). Las raras salen con la misma probabilidad que en el clásico.
+- **Bola de hielo:** se lanza, pega 16 y estalla, como la del clásico. No tiene receta (en el clásico tampoco).
+- **Dispensadores:** disparan piedras y bolas de hielo.
+- **Adaptado:** la piedra en el suelo era una entidad diminuta; aquí es un bloque pequeño con el mismo modelo. Los
+  cristales del modelo están inclinados en ángulos que los bloques no permiten; se usaron los más cercanos.
+- **También en Utopía:** los huevos fósiles nuevos, la mena de sal, los rábanos y las lechugas, como en el clásico.
+- **Por probar jugando:** lanzar piedras a mobs y ver el modelo de las piedras en el suelo.
