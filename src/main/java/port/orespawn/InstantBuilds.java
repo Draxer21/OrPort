@@ -1,6 +1,8 @@
 package port.orespawn;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -55,7 +57,7 @@ final class InstantBuilds {
         level.sendParticles(ParticleTypes.EXPLOSION, x, y, z, 6, 0.5, 0.5, 0.5, 0);
         level.sendParticles(DustParticleOptions.REDSTONE, x, y, z, 6, 0.5, 0.5, 0.5, 0);
     }
-    private static void use(UseOnContext context) {
+    private static void spend(UseOnContext context) {
         Player player = context.getPlayer();
         if (player == null || !player.getAbilities().instabuild) context.getItemInHand().shrink(1);
     }
@@ -87,7 +89,7 @@ final class InstantBuilds {
                     level.setBlock(step, cobble, 2);
                     if ((k - 1) % 8 == 0 && level.getBlockState(step.above()).isAir()) level.setBlock(step.above(), torch.defaultBlockState(), 2);
                 }
-                use(context);
+                spend(context);
             }
             return InteractionResult.SUCCESS;
         }
@@ -136,13 +138,13 @@ final class InstantBuilds {
             level.setBlock(chestPos, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, facing), 3);
             if (level.getBlockEntity(chestPos) instanceof ChestBlockEntity chest) {
                 ItemStack[] stuff = {new ItemStack(Items.COMPASS), new ItemStack(Items.MAP), new ItemStack(Items.PORKCHOP, 8),
-                    new ItemStack(Items.TORCH, 32), new ItemStack(Items.COAL, 16), new ItemStack(Items.RED_BED), new ItemStack(Items.RED_BED),
+                    new ItemStack(Items.TORCH, 32), new ItemStack(Items.COAL, 16), new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace("red_bed"))), new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace("red_bed"))),
                     new ItemStack(Items.OAK_DOOR), new ItemStack(Items.IRON_PICKAXE), new ItemStack(Items.IRON_SWORD),
                     new ItemStack(Items.IRON_AXE), new ItemStack(Items.BUCKET), new ItemStack(ClassicFood.item("salt_ore"), 4),
                     new ItemStack(Items.CHEST)};
                 for (int s = 0; s < stuff.length; s++) chest.setItem(s, stuff[s]);
             }
-            use(context);
+            spend(context);
             return InteractionResult.SUCCESS;
         }
     }
@@ -193,7 +195,7 @@ final class InstantBuilds {
                     }
                 }
             }
-            use(context);
+            spend(context);
             return InteractionResult.SUCCESS;
         }
     }
@@ -215,7 +217,7 @@ final class InstantBuilds {
                     : i == w || j == w || i == -w || j == -w ? Blocks.GLASS.defaultBlockState() : Blocks.AIR.defaultBlockState();
                 set(level, x + i, y + k, z + j, s, 3);
             }
-            use(context);
+            spend(context);
             return InteractionResult.SUCCESS;
         }
     }
