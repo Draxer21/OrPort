@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "orespawn:buttered_salted_popcorn",
+    "orespawn:buttered_salted_popcorn",
+    "orespawn:buttered_salted_popcorn",
+    "orespawn:buttered_salted_popcorn",
+    "orespawn:buttered_salted_popcorn",
+    "orespawn:buttered_salted_popcorn",
+    "minecraft:paper",
+    "minecraft:paper",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "orespawn:popcorn_bag",
+    "count": 1
+  }
+}

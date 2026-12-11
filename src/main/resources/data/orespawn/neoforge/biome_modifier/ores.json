@@ -125,7 +125,8 @@
     "orespawn:molenoid_ore",
     "orespawn:sea_monster_ore",
     "orespawn:sea_viper_ore",
-    "orespawn:hammerhead_ore"
+    "orespawn:hammerhead_ore",
+    "orespawn:salt_ore"
   ],
   "step": "underground_ores"
 }

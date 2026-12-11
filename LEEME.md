@@ -596,3 +596,20 @@ Primera tanda de lo que marcó la auditoría frente a la 1.7.10.
   10). La del dragón del End sigue fuera a propósito.
 - **Castillos de desafío:** los generadores de cada piso son ahora los clásicos (ver la sección de los castillos).
 
+
+## Comida y cultivos (0.25.0)
+Segunda tanda de la auditoría, copiada de la 1.7.10.
+- **Sal:** mena de sal en la piedra del mundo principal (altura 50–128). Da 8 de sal al fundirla. Las hormigas de viaje
+  y las hormigas rojas se hacen daño al pisarla, como en el clásico.
+- **Comidas nuevas:** mantequilla, queso, tocino (crudo y cocido; el cocido da regeneración y fuerza), perrito de maíz
+  (crudo y frito), carne de cangrejo cocida, Crabby Patty, ensalada, sándwich BLT, palomitas con mantequilla, con
+  mantequilla y sal, bolsa de palomitas y pizza. La pizza se pone en el suelo y se come en 6 porciones, como la tarta.
+  El caramelo de mantequilla ahora da velocidad y salto.
+- **Cultivos:** rábano, fresa y arroz se plantan en tierra trabajada (el arroz también en hierba de cristal). Tomate,
+  lechuga y quinoa crecen como en el clásico: el tomate y la quinoa suben como tallo y la lechuga crece en su sitio.
+- **Dónde aparecen:** rábanos y lechugas en la hierba del mundo principal, fresas en los bosques, tomates en llanuras,
+  Utopía y aldeas, arroz y quinoa en la hierba de cristal de la dimensión de cristal.
+- **Adaptado:** los cultivos salvajes aparecen ya maduros. Las recetas siguen las clásicas, con ingredientes de vanilla
+  donde el clásico usaba ids numéricos.
+- **Por probar jugando:** el crecimiento de los tallos y que las recetas salgan en el libro de recetas (no tienen logro
+  propio todavía).

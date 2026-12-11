@@ -639,6 +639,22 @@ def classic_fossils(rc):
     rc.cmd("kill @e[tag=fossil]")
 
 
+def classic_food(rc):
+    """Comida y cultivos clásicos (0.25.0)."""
+    ids = ['salt', 'salt_ore', 'butter', 'cheese', 'raw_bacon', 'bacon', 'raw_corn_dog', 'corn_dog', 'cooked_crab_meat', 'crabby_patty', 'salad', 'blt_sandwich', 'buttered_popcorn', 'buttered_salted_popcorn', 'popcorn_bag', 'strawberry', 'strawberry_seed', 'radish', 'rice', 'tomato', 'lettuce', 'quinoa', 'pizza']
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["food"]}}')]
+    check(f"{len(ids)} comidas y cultivos clásicos", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=food]")
+    rc.cmd(f"setblock 24 {Y-1} -24 minecraft:grass_block")
+    for block in ("tomato_0", "lettuce_0", "quinoa_0", "radish_plant", "strawberry_plant", "pizza"):
+        reply = rc.cmd(f"setblock 24 {Y} -24 orespawn:{block}")
+        check(f"se coloca orespawn:{block}", "changed" in reply.lower(), reply)
+        rc.cmd(f"setblock 24 {Y} -24 minecraft:air")
+    reply = rc.cmd(f"setblock 24 {Y} -24 orespawn:salt_ore")
+    check("se coloca la mena de sal", "changed" in reply.lower(), reply)
+    rc.cmd(f"setblock 24 {Y} -24 minecraft:air")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -1167,6 +1183,7 @@ def main():
     classic_robots(rc)
     classic_islands(rc)
     classic_fossils(rc)
+    classic_food(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)

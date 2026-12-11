@@ -33,8 +33,10 @@ final class ClassicItems {
             .nutrition(12).saturationModifier(1.4f).build()));
         OreSpawn.ITEMS.registerSimpleItem("peacock_feather");
         // "Butter Candy" (ItemSunFish 4, 0.5), dropped by bees.
-        OreSpawn.ITEMS.registerSimpleItem("butter_candy", p -> p.food(new net.minecraft.world.food.FoodProperties.Builder()
-            .nutrition(4).saturationModifier(0.5f).build()));
+        OreSpawn.ITEMS.registerItem("butter_candy", p -> new ClassicFood.EffectFood(p, () -> java.util.List.of(
+                new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SPEED, 2000, 0),
+                new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.JUMP_BOOST, 2000, 0))),
+            p -> p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(0.5f).alwaysEdible().build()));
         for (String id : new String[]{"nightmare_scale", "sea_monster_scale", "sea_viper_tongue", "molenoid_nose", "dead_irukandji",
                 "zookeeper_shard", "water_dragon_scale", "creeper_launcher", "experience_catcher", "experience_tree_seed"})
             OreSpawn.ITEMS.registerSimpleItem(id);

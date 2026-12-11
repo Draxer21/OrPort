@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "orespawn:raw_crab_meat",
+  "result": {
+    "id": "orespawn:cooked_crab_meat",
+    "count": 1
+  },
+  "experience": 0.2,
+  "cookingtime": 200
+}
