@@ -6,6 +6,7 @@ final class CreatureFrame extends LivingEntityRenderState {
     int ri1,ri2,ri3,ri4,royalPhase,activity;
     float rf2,rf3,rf4;
     boolean ridden;
+    float lspeed, yawDelta;
     /** Vertical speed (the classic frog model spreads its legs while airborne). */
     float motionY;
     /** Texture chosen by the entity (hat colours of the soldiers); -1 picks one per individual. */

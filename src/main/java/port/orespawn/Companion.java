@@ -100,6 +100,18 @@ class Companion extends BreedingCreature {
             }
             return InteractionResult.SUCCESS;
         }
+        if(species().equals("spyro") && stack.is(Items.DIAMOND) && player.getUUID().equals(owner)){
+            if(level() instanceof ServerLevel server){
+                stack.consume(1,player);
+                var dragon=Creatures.SPECIES.get("dragon").type().get().create(server,EntitySpawnReason.CONVERSION);
+                if(dragon instanceof Companion grown){
+                    grown.snapTo(getX(),getY(),getZ(),getYRot(),0);
+                    grown.owner=owner;grown.setPersistenceRequired();
+                    server.addFreshEntity(grown);discard();
+                }
+            }
+            return InteractionResult.SUCCESS;
+        }
         if(stack.isEmpty() && player.getUUID().equals(owner)){
             if(!level().isClientSide()){entityData.set(RESTING,!isResting());getNavigation().stop();setTarget(null);}
             return InteractionResult.SUCCESS;
@@ -150,6 +162,7 @@ class Companion extends BreedingCreature {
         if(hydrolisc()){spawnAtLocation(server,new ItemStack(Items.COD,2+random.nextInt(5)));return;}
         if(species().equals("stinky")){spawnAtLocation(server,new ItemStack(Items.BEEF,1+random.nextInt(4)));return;}
         if(species().equals("rubber_ducky"))return;
+        if(this instanceof ClassicMounts.Mount && !species().equals("ostrich"))return;
         boolean dragon=species().equals("spyro");
         spawnAtLocation(server,new ItemStack(dragon?Items.BEEF:Items.POPPY,dragon?random.nextInt(4)+1:random.nextInt(5)+2));
     }

@@ -155,6 +155,11 @@ public final class Creatures {
         add("hydrolisc", 0.5f, 0.5f, 100, 0.25, 1, false, "hydrolisc_egg");
         add("rubber_ducky", 0.33f, 0.5f, 5, 0.22, 6, false, "rubber_ducky_egg");
         add("stinky", 0.75f, 0.75f, 100, 0.3, 10, false, "stinky_egg");
+        // Classic mounts, tanda 3b (ClassicMounts). The Leonopteryx's 8.25-block-tall box is kept as tall as it is wide.
+        add("ostrich", 0.85f, 2.1f, 25, 0.38, 6, false, "ostrich_egg");
+        add("cephadrome", 2.5f, 2.25f, 300, 0.25, 70, false, "cephadrome_egg");
+        add("dragon", 1.5f, 1.25f, 200, 0.32, 35, false, "dragon_egg");
+        add("leonopteryx", 3.5f, 3.5f, 250, 0.25, 55, false, "leonopteryx_egg");
         ClassicItems.register();
         ClassicMobs.register(bus);
         MobConfig.build();
@@ -164,7 +169,7 @@ public final class Creatures {
         bus.addListener(Creatures::attributes);
     }
     private static void add(String id, float width, float height, double health, double speed, double damage, boolean hostile, String egg) {
-        var category = ClassicCritters.category(id) != null ? ClassicCritters.category(id) : ClassicFoes.category(id) != null ? ClassicFoes.category(id) : id.equals("rubber_ducky") ? MobCategory.WATER_CREATURE : id.equals("stinky") ? MobCategory.MONSTER : id.equals("attack_squid") || id.equals("water_dragon") || ClassicMobs.water(id) ? MobCategory.WATER_CREATURE : hostile ? MobCategory.MONSTER : MobCategory.CREATURE;
+        var category = ClassicCritters.category(id) != null ? ClassicCritters.category(id) : ClassicFoes.category(id) != null ? ClassicFoes.category(id) : id.equals("rubber_ducky") ? MobCategory.WATER_CREATURE : ClassicMounts.handles(id) ? MobCategory.AMBIENT : id.equals("stinky") ? MobCategory.MONSTER : id.equals("attack_squid") || id.equals("water_dragon") || ClassicMobs.water(id) ? MobCategory.WATER_CREATURE : hostile ? MobCategory.MONSTER : MobCategory.CREATURE;
         EntityType.EntityFactory<Creature> factory=switch(id){
             case "scorpion" -> Scorpion::new;
             case "emperor_scorpion" -> EmperorScorpion::new;
@@ -197,11 +202,13 @@ public final class Creatures {
             case "chipmunk", "lizard" -> CannonFodder::new;
             case "rubber_ducky" -> ClassicPets.RubberDucky::new;
             case "stinky" -> ClassicPets.Stinky::new;
+            case "ostrich", "cephadrome", "dragon", "leonopteryx" -> ClassicMounts.factory(id);
             default -> ClassicCritters.handles(id) ? ClassicCritters.factory(id) : ClassicFoes.handles(id) ? ClassicFoes.factory(id) : Companion.supports(id)?Companion::new:Creature::new;
         };
         var type = TYPES.register(id, key -> {
             var builder = EntityType.Builder.<Creature>of(factory, category).sized(width, height).clientTrackingRange(id.equals("jeffery") ? 16 : 10);
             if (ClassicMobs.fireImmune(id)) builder = builder.fireImmune();
+            if (ClassicMounts.handles(id)) builder = builder.passengerAttachments(ClassicMounts.seat(id));
             return builder.build(ResourceKey.create(Registries.ENTITY_TYPE, key));
         });
         SPECIES.put(id, new Species(type, health, speed, damage));
@@ -212,7 +219,7 @@ public final class Creatures {
         SPECIES.forEach((id, data) -> event.register(data.type.get(),
             switch (id) {
                 case "attack_squid", "water_dragon", "sea_monster", "sea_viper", "irukandji", "flounder", "whale", "skate", "rubber_ducky" -> SpawnPlacementTypes.IN_WATER;
-                case "cliff_racer", "goldfish", "ruby_bird", "bee", "cloud_shark", "rotator", "ghost", "ghost_skelly", "fairy" -> SpawnPlacementTypes.NO_RESTRICTIONS;
+                case "cliff_racer", "goldfish", "ruby_bird", "bee", "cloud_shark", "rotator", "ghost", "ghost_skelly", "fairy", "cephadrome", "dragon", "leonopteryx" -> SpawnPlacementTypes.NO_RESTRICTIONS;
                 case "dungeon_beast", "kraken", "the_king", "the_queen" -> SpawnPlacementTypes.NO_RESTRICTIONS;
                 default -> SpawnPlacementTypes.ON_GROUND;
             },
@@ -238,6 +245,7 @@ public final class Creatures {
                 case "chipmunk", "lizard" -> CannonFodder::canSpawn;
                 case "bee", "cloud_shark", "rotator", "skate", "ghost", "ghost_skelly", "fairy", "criminal", "easter_bunny" -> ClassicFoes::canSpawn;
                 case "stinky" -> ClassicPets::canSpawn;
+                case "ostrich", "cephadrome", "dragon", "leonopteryx" -> ClassicMounts::canSpawn;
                 case "the_king" -> TheKing::canSpawn;
                 case "the_queen" -> TheQueen::canSpawn;
                 default -> Mob::checkMobSpawnRules;
@@ -253,7 +261,7 @@ public final class Creatures {
     }
     /** Classic armour (MobStats.defense); the configurable default in orespawn-mobs.toml. */
     static double defaultArmor(String id) {
-        return ClassicMobs.armor(id) >= 0 ? ClassicMobs.armor(id) : ClassicFoes.armor(id) >= 0 ? ClassicFoes.armor(id) : switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "space_mobzilla" -> 24; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra", "water_dragon" -> 8; case "brutalfly", "dungeon_beast" -> 6; case "rat" -> 1; case "lizard" -> 5; case "hydrolisc" -> 10; case "rubber_ducky" -> 1; case "stinky" -> 6; default -> 0;};
+        return ClassicMobs.armor(id) >= 0 ? ClassicMobs.armor(id) : ClassicFoes.armor(id) >= 0 ? ClassicFoes.armor(id) : switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "space_mobzilla" -> 24; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra", "water_dragon" -> 8; case "brutalfly", "dungeon_beast" -> 6; case "rat" -> 1; case "lizard" -> 5; case "hydrolisc" -> 10; case "rubber_ducky" -> 1; case "stinky" -> 6; case "cephadrome", "leonopteryx" -> 16; case "dragon" -> 14; default -> 0;};
     }
     private static void attributes(EntityAttributeCreationEvent event) {
         SPECIES.forEach((id,data)->event.put(data.type.get(), Mob.createMobAttributes()

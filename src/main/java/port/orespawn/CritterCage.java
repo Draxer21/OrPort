@@ -98,6 +98,10 @@ public final class CritterCage extends Item {
         add("sea_viper_cage", "orespawn:sea_viper", .6f, "cageseaviper");
         add("hammerhead_cage", "orespawn:hammerhead", .3f, "cagehammerhead");
         add("water_dragon_cage", "orespawn:water_dragon", .4f, "cagewaterdragon");
+        add("ostrich_cage", "orespawn:ostrich", 1f, "cageostrich");
+        add("cephadrome_cage", "orespawn:cephadrome", 1f, "cagecephadrome");
+        add("dragon_cage", "orespawn:dragon", 1f, "cagedragon");
+        add("leonopteryx_cage", "orespawn:leonopteryx", 1f, "cageleon");
         add("hydrolisc_cage", "orespawn:hydrolisc", 1f, "cagehydrolisc");
         add("rubber_ducky_cage", "orespawn:rubber_ducky", 1f, "cagerubberducky");
         add("stinky_cage", "orespawn:stinky", 1f, "cagestinky");

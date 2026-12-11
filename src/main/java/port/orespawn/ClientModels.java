@@ -131,6 +131,11 @@ public final class ClientModels {
         bind(event,"hydrolisc",HydroliscModel::create, root -> new HydroliscModel.Pose(root,0.65F,0.65f),0.65f);
         bind(event,"rubber_ducky",RubberDuckyModel::create, root -> new RubberDuckyModel.Pose(root,1.0F,0.75f),0.75f);
         bind(event,"stinky",StinkyModel::create, root -> new StinkyModel.Pose(root,0.65F,1f),1f);
+        // Classic mounts, tanda 3b
+        bind(event,"ostrich",OstrichModel::create, root -> new OstrichModel.Pose(root,0.65F,1f),1f);
+        bind(event,"cephadrome",CephadromeModel::create, root -> new CephadromeModel.Pose(root,0.55F,1f),1f);
+        bind(event,"dragon",DragonModel::create, root -> new DragonModel.Pose(root,0.65F,1f),1f);
+        bind(event,"leonopteryx",LeonModel::create, root -> new LeonModel.Pose(root,0.22F,1.75f),1.75f);
     }
     private static void bind(EntityRenderersEvent.RegisterRenderers event,String id,Supplier<ModelPart> mesh,java.util.function.Function<ModelPart,EntityModel<LivingEntityRenderState>> model,float scale){
         String[] names=switch(id){
@@ -216,6 +221,10 @@ public final class ClientModels {
             case "criminal" -> new String[]{"bandptexture.png"};
             case "easter_bunny" -> new String[]{"easterbunnytexture.png"};
             case "hydrolisc" -> new String[]{"hydrolisc.png"};
+            case "ostrich" -> new String[]{"ostrichtexture.png"};
+            case "cephadrome" -> new String[]{"cephadrome.png"};
+            case "dragon" -> new String[]{"dragon.png", "whitedragon.png"};
+            case "leonopteryx" -> new String[]{"leon.png"};
             case "rubber_ducky" -> new String[]{"rubberduckytexture.png", "evilrubberduckytexture.png"};
             case "stinky" -> java.util.stream.IntStream.rangeClosed(1, 19).mapToObj(i -> "stinkytexture" + i + ".png").toArray(String[]::new);
             default -> throw new IllegalArgumentException(id);
@@ -249,6 +258,11 @@ public final class ClientModels {
             if(mob instanceof ClassicFoes.Fairy fairy)state.skin=fairy.kind();
             if(mob instanceof ClassicPets.RubberDucky ducky)state.skin=ducky.evil()?1:0;
             if(mob instanceof ClassicPets.Stinky stinky)state.skin=stinky.skin();
+            state.ridden=mob.isVehicle();
+            state.lspeed=(float)Math.hypot(mob.getX()-mob.xo,mob.getZ()-mob.zo);
+            state.yawDelta=mob.yRotO-mob.getYRot();
+            if(mob instanceof ClassicMounts.Mount mount)state.attacking=mount.attacking();
+            if(mob instanceof ClassicMounts.Dragon dragon)state.skin=dragon.kind();
             state.ghostly=mob instanceof ClassicFoes.Spook;
             if(mob instanceof DoomWorm worm){
                 if(state.trail==null)state.trail=new float[100][3];
@@ -262,7 +276,7 @@ public final class ClientModels {
             }
             state.scale*=modelScale;
             if ((mob instanceof CrystalCow || mob instanceof WaterDragon || mob instanceof ClassicCritters.Amphibian || mob instanceof ClassicCritters.Peacock
-                    || mob instanceof CannonFodder || mob.species().equals("gazelle") || mob.species().equals("gold_cow") || mob.species().equals("enchanted_cow") || mob instanceof ClassicFoes.EasterBunny || mob.species().equals("hydrolisc") || mob instanceof ClassicPets.RubberDucky) && mob.isBaby()) state.scale *= state.ageScale;
+                    || mob instanceof CannonFodder || mob.species().equals("gazelle") || mob.species().equals("gold_cow") || mob.species().equals("enchanted_cow") || mob instanceof ClassicFoes.EasterBunny || mob.species().equals("hydrolisc") || mob instanceof ClassicPets.RubberDucky || mob instanceof ClassicMounts.Ostrich) && mob.isBaby()) state.scale *= state.ageScale;
         }
         @Override public LivingEntityRenderState createRenderState(){return new CreatureFrame();}
         @Override protected int getModelTint(LivingEntityRenderState raw){

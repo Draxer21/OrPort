@@ -74,7 +74,11 @@
     "orespawn:easter_bunny_ore",
     "orespawn:hydrolisc_ore",
     "orespawn:rubber_ducky_ore",
-    "orespawn:stinky_ore"
+    "orespawn:stinky_ore",
+    "orespawn:ostrich_ore",
+    "orespawn:cephadrome_ore",
+    "orespawn:dragon_ore",
+    "orespawn:leonopteryx_ore"
   ],
   "step": "underground_ores"
 }

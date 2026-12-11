@@ -1031,5 +1031,72 @@
         "name": "orespawn:entity/classic/chain_rattles"
       }
     ]
+  },
+  "entity.classic.mothrawings": {
+    "subtitle": "subtitles.orespawn.entity.classic.mothrawings",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/mothrawings1"
+      },
+      {
+        "name": "orespawn:entity/classic/mothrawings2"
+      },
+      {
+        "name": "orespawn:entity/classic/mothrawings3"
+      }
+    ]
+  },
+  "entity.classic.roar": {
+    "subtitle": "subtitles.orespawn.entity.classic.roar",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/roar1"
+      },
+      {
+        "name": "orespawn:entity/classic/roar2"
+      },
+      {
+        "name": "orespawn:entity/classic/roar3"
+      },
+      {
+        "name": "orespawn:entity/classic/roar4"
+      },
+      {
+        "name": "orespawn:entity/classic/roar5"
+      },
+      {
+        "name": "orespawn:entity/classic/roar6"
+      }
+    ]
+  },
+  "entity.classic.leon_living": {
+    "subtitle": "subtitles.orespawn.entity.classic.leon_living",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/leon_living"
+      }
+    ]
+  },
+  "entity.classic.leon_hit": {
+    "subtitle": "subtitles.orespawn.entity.classic.leon_hit",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/leon_hit1"
+      },
+      {
+        "name": "orespawn:entity/classic/leon_hit2"
+      },
+      {
+        "name": "orespawn:entity/classic/leon_hit3"
+      }
+    ]
+  },
+  "entity.classic.leon_death": {
+    "subtitle": "subtitles.orespawn.entity.classic.leon_death",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/leon_death"
+      }
+    ]
   }
 }

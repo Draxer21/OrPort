@@ -483,3 +483,29 @@ se sientan con la mano vacía y siguen a su dueño como el resto de los compañe
   en el propio patito, no en una lista global. La casa de Stinky sigue pendiente.
 - **Falta probar jugando:** el vuelo de Stinky y su minería de carbón, la vuelta del patito al morir y su versión
   malvada, y la curación del Hydrolisc a su dueño.
+
+## Monturas, tanda 3b (0.20.0)
+Copiadas de sus clases del JAR 1.7.10 con los modelos traducidos caja por caja. Con la mano vacía uno se sube; la
+montura gira con el jinete. Las voladoras van hacia donde mira el jinete mientras avanza y se quedan flotando al
+soltar la tecla. Con agacharse uno se baja.
+- **Avestruz (Ostrich).** 25 de vida. Cualquiera la monta; corre rápido y salta sola los bloques que encuentra. Con
+  manzana se domestica la mitad de las veces y se cura; con un arbusto seco se libera; con otro objeto se sienta sobre
+  arena, grava, tierra o pasto. Desierto, costa pedregosa, sabanas y Utopía. Suelta plumas (domesticada, amapolas).
+- **Cephadrome.** 300 de vida, 70 de ataque, 16 de armadura. Llanuras y taigas nevadas. No se domestica: cualquiera la
+  monta y solo vuela con jinete. Carne de res, pollo o pescado la curan. Pelea con monstruos, Mothra, Leonopteryx,
+  Gamma Metroids y Water Dragons salvajes, el dragón del End y los jugadores que la hieren mucho. Suelta 4–9 pepitas
+  de uranio y de titanio y 1–5 premios de rubí (espada, herramientas, armadura encantadas) o diamante.
+- **Dragón (Dragon).** 200 de vida, 35 de ataque, 14 de armadura, no se quema. Carne de res lo domestica una de cada
+  cinco veces; solo lo monta su dueño. El mechero enciende sus bolas de fuego, la pólvora las potencia y el hielo las
+  apaga; con bola de nieve pasa a dragón de hielo (blanco, lanza bolas de agua) y con carbón vuelve al fuego. Volando
+  con jinete, **A** dispara la bola chica y **D** la grande. Un diamante lo devuelve a dragón bebé, y un diamante al
+  dragón bebé domesticado lo hace crecer. Se cura en lava y pelea con monstruos, Mothra y el Kraken. Utopía.
+- **Leonopteryx.** 250 de vida, 55 de ataque, 16 de armadura. Utopía, muy raro. Carne de res lo domestica una de cada
+  tres veces y un bloque de diamante al instante; solo lo monta su dueño. Salvaje caza monstruos, jugadores y
+  animales; domesticado, solo monstruos. Suelta pollo, 16–21 plumas, repelente de Kraken y a veces un hacha de batalla.
+- **Objetos.** Huevo, huevo fósil y jaula de las cuatro.
+- **Adaptado:** el control de vuelo usa la mirada en vez de la tecla de subir del clásico; la caja del Leonopteryx es
+  de 3,5 × 3,5 (en el clásico medía 8,25 de alto y no cabía en ningún lado); los sombreros de soldado del avestruz y el
+  bastón del trueno del botín del Cephadrome no se portaron.
+- **Falta probar jugando:** montar y volar las cuatro, los disparos del dragón, la caza de las monturas salvajes y el
+  crecimiento del dragón bebé con diamante.

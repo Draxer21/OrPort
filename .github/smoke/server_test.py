@@ -470,6 +470,48 @@ def classic_pets(rc):
     rc.cmd("kill @e[tag=probe]")
 
 
+def classic_mounts(rc):
+    """Tanda 3b de criaturas clásicas: monturas (Ostrich, Cephadrome, Dragon, Leonopteryx)."""
+    rc.cmd("kill @e[type=item]")
+    stats = {"ostrich": (25, 6, 0), "cephadrome": (300, 70, 16), "dragon": (200, 35, 14), "leonopteryx": (250, 55, 16)}
+    for i, (mob, expected) in enumerate(stats.items()):
+        reply = rc.cmd(f'summon orespawn:{mob} {20 + i * 8} {Y} -40 {{NoAI:1b,Tags:["mount"]}}')
+        check(f"/summon orespawn:{mob}", "Summoned" in reply, reply)
+        sel = f"@e[type=orespawn:{mob},tag=mount,limit=1]"
+        got = [number(rc.cmd(f"attribute {sel} minecraft:{a} get")) for a in ("max_health", "attack_damage", "armor")]
+        check(f"estadísticas clásicas de {mob}", got == list(expected), f"{got} esperado {list(expected)}")
+    rc.cmd("kill @e[tag=mount]")
+    time.sleep(1.5)
+    for drop in ("orespawn:uranium_nugget", "orespawn:kraken_repellent", "minecraft:beef", "minecraft:chicken"):
+        check(f"botín clásico de las monturas: {drop}", count(rc, f'@e[type=item,nbt={{Item:{{id:"{drop}"}}}}]') > 0)
+    rc.cmd("kill @e[type=item]")
+    rc.cmd("kill @e[type=experience_orb]")
+    # El dragón no se quema: sigue con toda su vida tras unos segundos en lava.
+    rc.cmd(f"fill 18 {Y - 1} -52 20 {Y} -50 minecraft:lava")
+    rc.cmd(f'summon orespawn:dragon 19 {Y} -51 {{NoAI:1b,DragonType:1,Tags:["lava_dragon"]}}')
+    time.sleep(3)
+    health = rc.cmd("data get entity @e[tag=lava_dragon,limit=1] Health")
+    check("el dragón no se quema en lava", number(health) == 200, health)
+    kind = rc.cmd("data get entity @e[tag=lava_dragon,limit=1] DragonType")
+    check("el dragón guarda si es de hielo", number(kind) == 1, kind)
+    rc.cmd("kill @e[tag=lava_dragon]")
+    rc.cmd(f"fill 18 {Y - 1} -52 20 {Y} -50 minecraft:air")
+    rc.cmd(f"fill 18 {Y - 1} -52 20 {Y - 1} -50 minecraft:grass_block")
+    rc.cmd("kill @e[type=item]")
+    # Un jinete se sienta en la montura (comando /ride con un zombi).
+    rc.cmd(f'summon orespawn:ostrich 30 {Y} -50 {{NoAI:1b,Tags:["seat"]}}')
+    rc.cmd(f'summon minecraft:zombie 30 {Y} -50 {{NoAI:1b,Tags:["rider"]}}')
+    ride = rc.cmd("ride @e[tag=rider,limit=1] mount @e[tag=seat,limit=1]")
+    check("se puede montar un avestruz", "mount" in ride.lower() or "started" in ride.lower(), ride)
+    rc.cmd("kill @e[tag=rider]")
+    rc.cmd("kill @e[tag=seat]")
+    items = []
+    for mob in stats: items += [f"{mob}_egg", f"{mob}_ore", f"{mob}_cage"]
+    missing = [item for item in items if "Summoned" not in rc.cmd(f'summon item 20 {Y} -40 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["probe"]}}')]
+    check(f"{len(items)} objetos nuevos de la tanda 3b", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=probe]")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -993,6 +1035,7 @@ def main():
     classic_critters(rc)
     classic_foes(rc)
     classic_pets(rc)
+    classic_mounts(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)
@@ -1016,6 +1059,10 @@ def main():
     for i, mob in enumerate(pets):
         rc.cmd(f'summon orespawn:{mob} {-2 + i * 2.5} {Y} 9 {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["pet_gallery"]}}')
     check("galería de mascotas de la tanda 3a", count(rc, "@e[tag=pet_gallery]") == len(pets))
+    mounts = ["ostrich", "dragon", "cephadrome"]
+    for i, mob in enumerate(mounts):
+        rc.cmd(f'summon orespawn:{mob} {6 + i * 4} {Y} 9 {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["mount_gallery"]}}')
+    check("galería de monturas de la tanda 3b", count(rc, "@e[tag=mount_gallery]") == len(mounts))
     rc.cmd("save-all flush")
     time.sleep(3)
     rc.cmd("stop")

@@ -1,23 +1,19 @@
-# Criaturas clásicas y del port (0.19.0)
+# Criaturas clásicas y del port (0.20.0)
 
 Comparación generada desde el JAR de OreSpawn 1.7.10 v20.3: se tomaron todas las clases registradas con
 `registerModEntity` o `registerGlobalEntityID` que son seres vivos (se excluyen proyectiles, cabezas de jefes, rocas,
 ascensores y efectos) y se emparejaron por su nombre clásico con los identificadores del port. Un emparejamiento
 indica que la criatura existe en el port, no que su IA o su botín sean idénticos; las diferencias están en el LEEME.
 
-**103 de 114** criaturas clásicas están portadas. Faltan 11. El port suma 4 propias.
+**107 de 114** criaturas clásicas están portadas. Faltan 7. El port suma 4 propias.
 
 ## Faltan
 
 - AntRobot — Robot Red Ant
 - Boyfriend — Boyfriend
-- Cephadrome — Cephadrome
-- Dragon — Dragon
 - Girlfriend — Girlfriend
 - Island — Island
 - IslandToo — IslandToo
-- Leon — Leonopteryx
-- Ostrich — Ostrich
 - SpiderDriver — Spider Driver
 - SpiderRobot — Robot Spider
 
@@ -36,6 +32,7 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - Cassowary (Cassowary) → orespawn:cassowary
 - CaterKiller (CaterKiller) → orespawn:caterkiller
 - CaveFisher (CaveFisher) → orespawn:cavefisher
+- Cephadrome (Cephadrome) → orespawn:cephadrome
 - Chipmunk (Chipmunk) → orespawn:chipmunk
 - CliffRacer (Cliff Racer) → orespawn:cliff_racer
 - CloudShark (Cloud Shark) → orespawn:cloud_shark
@@ -46,6 +43,7 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - Cricket (Cricket) → orespawn:cricket
 - Cryolophosaurus (Cryolophosaurus) → orespawn:cryolophosaurus
 - CrystalCow (Crystal Apple Cow) → orespawn:crystal_cow
+- Dragon (Dragon) → orespawn:dragon
 - Dragonfly (Dragonfly) → orespawn:dragonfly
 - DungeonBeast (Dungeon Beast) → orespawn:dungeon_beast
 - EasterBunny (Easter Bunny) → orespawn:easter_bunny
@@ -79,6 +77,7 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - Kraken (The Kraken) → orespawn:kraken
 - Kyuubi (Kyuubi) → orespawn:kyuubi
 - LeafMonster (Leaf Monster) → orespawn:leaf_monster
+- Leon (Leonopteryx) → orespawn:leonopteryx
 - Lizard (Lizard) → orespawn:lizard
 - LurkingTerror (Lurking Terror) → orespawn:lurking_terror
 - Mantis (Mantis) → orespawn:mantis
@@ -91,6 +90,7 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - orespawn:the_princess_adult — etapa adulta de la Princesa
 - orespawn:the_princess_teen — etapa adolescente de la Princesa
 - orespawn:thrown_critter_cage (jaula lanzada), orespawn:laser_ball, orespawn:acid_shot, orespawn:squid_shot, orespawn:water_ball,
+- Ostrich (Ostrich) → orespawn:ostrich
 - Peacock (Peacock) → orespawn:peacock
 - PitchBlack (Nightmare) → orespawn:nightmare
 - Pointysaurus (Pointysaurus) → orespawn:pointysaurus
