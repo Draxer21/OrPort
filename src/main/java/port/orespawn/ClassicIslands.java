@@ -61,7 +61,7 @@ final class ClassicIslands {
     private static void spawnIsland(ServerLevel level, String id, double x, double y, double z) {
         var island = Creatures.SPECIES.get(id).type().get().create(level, EntitySpawnReason.TRIGGERED);
         if (island == null) return;
-        island.snapTo(x, y, z, level.random.nextFloat() * 360, 0);
+        island.snapTo(x, y, z, level.getRandom().nextFloat() * 360, 0);
         level.addFreshEntity(island);
     }
 
@@ -84,16 +84,16 @@ final class ClassicIslands {
                 level.addParticle(ParticleTypes.HAPPY_VILLAGER, pos.getX() + random.nextFloat(), pos.getY() + random.nextFloat(), pos.getZ() + random.nextFloat(), 0, 0, 0);
         }
         @Override protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-            int n = 1 + level.random.nextInt(3);
+            int n = 1 + level.getRandom().nextInt(3);
             int m = SIZE_FACTOR == 1 ? 45 : SIZE_FACTOR == 2 ? 55 : 64;
             for (int i = 0; i < n; i++) {
-                int height = 12 + level.random.nextInt(m);
+                int height = 12 + level.getRandom().nextInt(m);
                 boolean ok = true;
                 for (int k = -10; k <= 10 && ok; k++)
                     for (int j = -10; j <= 10; j++)
                         if (!level.getBlockState(pos.offset(j, height, k)).isAir()) { ok = false; break; }
                 if (!ok) continue;
-                spawnIsland(level, level.random.nextInt(25) == 1 ? "island" : "island_too", pos.getX(), pos.getY() + height, pos.getZ());
+                spawnIsland(level, level.getRandom().nextInt(25) == 1 ? "island" : "island_too", pos.getX(), pos.getY() + height, pos.getZ());
             }
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
             if (level.getBlockState(pos.above()).is(this)) level.setBlock(pos.above(), Blocks.AIR.defaultBlockState(), 2);
@@ -112,8 +112,8 @@ final class ClassicIslands {
             super(type, level);
             this.timer = timer;
             setNoGravity(true);
-            ticker = level.random.nextInt(50);
-            dirchange = level.random.nextInt(firstDirchange);
+            ticker = level.getRandom().nextInt(50);
+            dirchange = level.getRandom().nextInt(firstDirchange);
         }
         @Override protected void registerGoals() {}
         @Override public boolean requiresCustomPersistence() { return true; }
@@ -137,7 +137,7 @@ final class ClassicIslands {
             if (--dirchange <= 0) { dirchange = random().nextInt(5000); newDirection(); }
             justSpawned = false;
         }
-        RandomSource random() { return level().random; }
+        RandomSource random() { return getRandom(); }
         int y() { return Mth.floor(getY()); }
         /** The classic snapped the core to the middle of its block after each step: (int)my ± 0.5. */
         void snapToBlockCentre() {
