@@ -438,7 +438,7 @@ def classic_pets(rc):
     rc.cmd("kill @e[type=item]")
     stats = {"hydrolisc": (100, 1, 10), "rubber_ducky": (5, 6, 1), "stinky": (100, 10, 6)}
     for i, (mob, expected) in enumerate(stats.items()):
-        reply = rc.cmd(f'summon orespawn:{mob} {40 + i * 6} {Y} -100 {{NoAI:1b,Tags:["pet"]}}')
+        reply = rc.cmd(f'summon orespawn:{mob} {40 + i * 6} {Y} -56 {{NoAI:1b,Tags:["pet"]}}')
         check(f"/summon orespawn:{mob}", "Summoned" in reply, reply)
         sel = f"@e[type=orespawn:{mob},tag=pet,limit=1]"
         got = [number(rc.cmd(f"attribute {sel} minecraft:{a} get")) for a in ("max_health", "attack_damage", "armor")]
@@ -447,17 +447,17 @@ def classic_pets(rc):
     rc.cmd("kill @e[type=item]")
     # Patitos: botín de plumas, y el recuento de muertes se guarda.
     for i in range(16):
-        rc.cmd(f'summon orespawn:rubber_ducky {40 + i % 8} {Y} {-106 - i // 8} {{NoAI:1b,Tags:["duck"]}}')
+        rc.cmd(f'summon orespawn:rubber_ducky {40 + i % 8} {Y} {-58 - i // 8} {{NoAI:1b,Tags:["duck"]}}')
     rc.cmd("kill @e[tag=duck]")
     time.sleep(1.5)
     check("botín clásico del patito: plumas", count(rc, '@e[type=item,nbt={Item:{id:"minecraft:feather"}}]') > 0)
     rc.cmd("kill @e[type=item]")
     rc.cmd("kill @e[type=experience_orb]")
-    rc.cmd(f'summon orespawn:rubber_ducky 40 {Y} -110 {{NoAI:1b,KillCount:6,Tags:["evil"]}}')
+    rc.cmd(f'summon orespawn:rubber_ducky 40 {Y} -60 {{NoAI:1b,KillCount:6,Tags:["evil"]}}')
     kills = rc.cmd("data get entity @e[tag=evil,limit=1] KillCount")
     check("el patito recuerda cuántas veces lo mataron", number(kills) == 6, kills)
     rc.cmd("kill @e[tag=evil]")
-    rc.cmd(f'summon orespawn:stinky 46 {Y} -110 {{NoAI:1b,StinkySkin:7,Tags:["stinky"]}}')
+    rc.cmd(f'summon orespawn:stinky 46 {Y} -60 {{NoAI:1b,StinkySkin:7,Tags:["stinky"]}}')
     skin = rc.cmd("data get entity @e[tag=stinky,limit=1] StinkySkin")
     check("Stinky guarda su color", number(skin) == 7, skin)
     rc.cmd("kill @e[tag=stinky]")
@@ -465,7 +465,7 @@ def classic_pets(rc):
     rc.cmd("kill @e[type=experience_orb]")
     items = []
     for mob in stats: items += [f"{mob}_egg", f"{mob}_ore", f"{mob}_cage"]
-    missing = [item for item in items if "Summoned" not in rc.cmd(f'summon item 40 {Y} -100 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["probe"]}}')]
+    missing = [item for item in items if "Summoned" not in rc.cmd(f'summon item 40 {Y} -56 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["probe"]}}')]
     check(f"{len(items)} objetos nuevos de la tanda 3a", not missing, f"faltan {missing}")
     rc.cmd("kill @e[tag=probe]")
 
