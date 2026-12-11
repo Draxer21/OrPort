@@ -989,5 +989,18 @@
   "block.orespawn.explosive_crystal": "Explosive Crystal",
   "item.orespawn.ice_ball": "Ice Ball",
   "entity.orespawn.thrown_rock": "Rock",
-  "entity.orespawn.ice_ball": "Ice Ball"
+  "entity.orespawn.ice_ball": "Ice Ball",
+  "item.orespawn.green_fish": "Green Fish",
+  "item.orespawn.blue_fish": "Blue Fish",
+  "item.orespawn.pink_fish": "Pink Fish",
+  "item.orespawn.rock_fish": "Rock Fish",
+  "item.orespawn.wood_fish": "Wood Fish",
+  "item.orespawn.grey_fish": "Grey Fish",
+  "item.orespawn.fire_fish": "Fire Fish",
+  "item.orespawn.sun_fish": "Sun Fish",
+  "item.orespawn.spark_fish": "Spark Fish",
+  "item.orespawn.sunspot_urchin": "Sunspot Urchin",
+  "item.orespawn.ultimate_fishing_rod": "The Ultimate Fishing Rod",
+  "entity.orespawn.lava_bobber": "Lava Bobber",
+  "entity.orespawn.sunspot_urchin": "Sunspot Urchin"
 }

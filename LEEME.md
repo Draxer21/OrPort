@@ -648,3 +648,17 @@ Cuarta tanda de la auditoría, copiada de ItemRock, EntityThrownRock y RockBase.
   cristales del modelo están inclinados en ángulos que los bloques no permiten; se usaron los más cercanos.
 - **También en Utopía:** los huevos fósiles nuevos, la mena de sal, los rábanos y las lechugas, como en el clásico.
 - **Por probar jugando:** lanzar piedras a mobs y ver el modelo de las piedras en el suelo.
+
+## Peces y caña de pescar definitiva (0.28.0)
+Quinta tanda de la auditoría, copiada de UltimateFishingRod y UltimateFishHook.
+- **Peces de agua:** verde, azul, rosado, roca, madera y gris. Se comen crudos (1 de cada 4 veces dan un segundo de
+  hambre) o se cocinan en bacalao cocido.
+- **Peces de lava:** pez de fuego, pez sol y pez chispa dan resistencia al fuego (60 s, 5 min y 5 s). El erizo de
+  mancha solar se lanza: pega 3 (6 a los creepers), quema y enciende fuego donde cae; a los jugadores no les hace daño.
+- **Caña de pescar definitiva:** 3000 usos, Irrompibilidad II, receta clásica (titanio, uranio, hierro e hilo). En
+  agua pesca como una caña normal, pero la mitad de los peces son de OreSpawn (azul, rosado, roca, madera y gris; el
+  verde no sale pescando, como en el clásico). Lanzada a la lava pesca erizos, anguilas de lava, peces sol, chispa y de
+  fuego con los pesos del clásico.
+- **Adaptado:** en el clásico el anzuelo flotaba en la lava. Aquí la caña deja un corcho a prueba de fuego sobre la
+  lava; cuando salta humo y lava es que pica, y se recoge usando la caña otra vez. El corcho no tiene hilo dibujado.
+- **Por probar jugando:** la pesca en lava y la mitad de peces de OreSpawn en agua.

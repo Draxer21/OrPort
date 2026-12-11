@@ -682,6 +682,18 @@ def classic_rocks(rc):
     rc.cmd("kill @e[tag=rocks]")
 
 
+def classic_fish(rc):
+    """Peces clásicos y la caña de pescar definitiva (0.28.0)."""
+    ids = ["green_fish", "blue_fish", "pink_fish", "rock_fish", "wood_fish", "grey_fish", "fire_fish", "sun_fish",
+           "spark_fish", "sunspot_urchin", "ultimate_fishing_rod"]
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["fish"]}}')]
+    check(f"{len(ids)} peces y la caña definitiva", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=fish]")
+    reply = rc.cmd(f"summon orespawn:sunspot_urchin 26 {Y+5} -26 {{Tags:[\"fish\"]}}")
+    check("/summon orespawn:sunspot_urchin", "Summoned" in reply, reply)
+    rc.cmd("kill @e[tag=fish]")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -1213,6 +1225,7 @@ def main():
     classic_food(rc)
     classic_gear(rc)
     classic_rocks(rc)
+    classic_fish(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)

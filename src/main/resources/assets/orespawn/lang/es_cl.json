@@ -989,5 +989,18 @@
   "block.orespawn.explosive_crystal": "Cristal explosivo",
   "item.orespawn.ice_ball": "Bola de hielo",
   "entity.orespawn.thrown_rock": "Piedra",
-  "entity.orespawn.ice_ball": "Bola de hielo"
+  "entity.orespawn.ice_ball": "Bola de hielo",
+  "item.orespawn.green_fish": "Pez verde",
+  "item.orespawn.blue_fish": "Pez azul",
+  "item.orespawn.pink_fish": "Pez rosado",
+  "item.orespawn.rock_fish": "Pez roca",
+  "item.orespawn.wood_fish": "Pez madera",
+  "item.orespawn.grey_fish": "Pez gris",
+  "item.orespawn.fire_fish": "Pez de fuego",
+  "item.orespawn.sun_fish": "Pez sol",
+  "item.orespawn.spark_fish": "Pez chispa",
+  "item.orespawn.sunspot_urchin": "Erizo de mancha solar",
+  "item.orespawn.ultimate_fishing_rod": "La caña de pescar definitiva",
+  "entity.orespawn.lava_bobber": "Corcho de lava",
+  "entity.orespawn.sunspot_urchin": "Erizo de mancha solar"
 }
