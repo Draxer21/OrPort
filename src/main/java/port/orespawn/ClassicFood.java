@@ -85,7 +85,7 @@ final class ClassicFood {
 
         // BlockReed-like plants: four blocks per plant, one for each stage of growth.
         for (String kind : new String[]{"tomato", "lettuce", "quinoa"}) {
-            DeferredBlock<Block> first = null;
+            DeferredBlock<Stalk> first = null;
             for (int stage = 0; stage < 4; stage++) {
                 int s = stage;
                 var b = blocks.registerBlock(kind + "_" + stage, p -> new Stalk(p, kind, s),
