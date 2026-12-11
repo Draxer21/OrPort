@@ -366,3 +366,51 @@ Copiado de `WaterDragon`, `ModelWaterDragon`, `WaterBall`, `OreSpawnWorld.addWat
   chorro se convirtió a la escala actual. El jefe Dragon, que las cargas no dañan en el clásico, aún no existe.
 - **Falta probar jugando:** la IA (buscar agua, morder, el chorro, seguir al dueño, cruzarse) y la guarida en un mundo
   nuevo. La prueba de servidor revisa estadísticas, botín, objetos y que la guarida se construya sobre agua.
+
+## Criaturas pequeñas, tanda 1 (0.17.0)
+Copiadas una por una de sus clases del JAR 1.7.10 (entidad, modelo y `ClientProxyOreSpawn`). Los modelos se tradujeron
+caja por caja con su animación original (`render()` del modelo clásico, línea a línea).
+- **Grillo.** 3 de vida, 0,1 bloques. Huye si lo golpean, salta cada tanto y canta (la mitad de sus llamadas, levantando
+  las patas traseras). Sin botín. Bosques, selvas, llanuras, abedules, bosque oscuro, taigas y meseta de sabana (y Utopía).
+- **Rana.** 8 de vida. Salta, croa y se come hormigas, mariposas, grillos, mosquitos, luciérnagas y gusanos pequeños
+  (3 de daño, se cura al matar). Al recibir un golpe salta lejos. Suelta 4 bolas de slime. Ríos, pantanos, selva,
+  Utopía y Cristal. *Pendiente:* besarla (agacharse con la mano vacía) la convierte en príncipe o princesa; llega con
+  Girlfriend y Boyfriend.
+- **Moneda y polera.** No se mueven (la moneda gira). Aparecen de día, a y 50 o más y solas en 20 bloques. La moneda
+  suelta una sola cosa al azar: diamante, esmeralda, pepita de uranio o titanio, una herramienta de esmeralda o su propio
+  huevo. La polera suelta 0–2 esmeraldas. Moneda en taigas, bosques y selvas; ambas en la dimensión de Aldeas.
+- **Cliff Racer y pez dorado.** Voladores del estilo murciélago: eligen un punto libre y visible a 5–15 bloques, van
+  hacia él y eligen otro al llegar. El pez dorado nada por el aire entre y 120 y 140 y se va de noche. Botín (0–2 del
+  objeto elegido): Cliff Racer, a veces carne, pepita de uranio o titanio; pez dorado, **bloque de oro**, pepita de uranio
+  o titanio. Peligro (islas) y Caos.
+- **Lenguado y ballena.** Caminan por el fondo y flotan en la superficie. En tierra buscan agua a 10 bloques; si no hay,
+  se secan (la ballena cuatro veces más rápido). En el agua se curan. Se cruzan con manzana de cristal; la ballena sigue
+  al pescado y cada tanto lanza un chorro de burbujas y agua. Botín: 1–2 bacalaos el lenguado, 20–44 la ballena. Ballena
+  en océanos profundos; ambos en Utopía y Cristal.
+- **Pavo real.** 15 de vida. Huye de jugadores y monstruos, caza termitas (6 de daño), pone huevos de pavo real (1 de
+  cada 5.000 ticks) y abre y cierra la cola. Suelta **pavo real crudo** (se cocina en horno, ahumador o fogata) y a veces
+  una **pluma de pavo real**. Badlands, Cristal y Caos.
+- **Rata.** 5 de vida, 3 de ataque, 1 de armadura. En la oscuridad, en grupos grandes. Muerde a todo lo vivo en 9
+  bloques salvo ratas, fantasmas, Dungeon Beast y criaturas marinas (no a jugadores en creativo); no se asfixia en
+  bloques. Suelta carne podrida. Bosque oscuro, taiga, Cristal y Caos.
+- **Vacas dorada y encantada.** Vacas rojas (se ordeñan y se cruzan con trigo) con la textura dorada. La dorada suelta
+  manzanas y una manzana dorada; la encantada, más manzanas, dos manzanas doradas y una **manzana dorada encantada**.
+  Llanuras, bosques, taigas, champiñones (la encantada), Utopía, Aldeas y Caos.
+- **Gacela.** 15 de vida, 1,8 de alto. Mascota como las demás: una manzana la domestica la mitad de las veces, clic del
+  dueño la sienta, un arbusto muerto la libera. Salvaje huye de jugadores y monstruos, pasta zanahorias, papas y pasto
+  (con `mobGriefing`) y busca a otras gacelas. Domesticada no recibe más de 10 de daño por golpe. Se cruza con manzana de
+  cristal. Suelta carne (domesticada, amapolas). Solo en Utopía.
+- **Ruby Bird.** La cacatúa de color rubí. Canta de día sin lluvia; matada por un jugador suelta rubí 1 de cada 3 veces
+  (si no, plumas). Sale de la **mazmorra del Ruby Bird**: bajo tierra, junto a lava entre y 50 y 6 (1 de cada 15
+  chunks), una sala de 10 × 5 × 10 de piedra y piedra musgosa con mineral de rubí, un generador de Ruby Bird y un cofre
+  (jaulas vacías, rubíes, herramientas y armadura de rubí).
+- **Objetos.** Huevo de cada una (salvo el Ruby Bird, que no tenía), huevo fósil (salvo la moneda) y jaula para las que
+  la tenían en el clásico (la ballena se escapa 2 de cada 10 veces, como en el original).
+- **Adaptado:** las criaturas que el clásico ponía como ambientales (grillo, moneda, polera, Cliff Racer, pez dorado,
+  pavo real y Ruby Bird) usan la categoría ambiental de hoy, la de los murciélagos; la rata usa la de monstruos para
+  respetar la oscuridad y el modo pacífico; la rana y la gacela aparecen como animales. Los biomas de 1.7.10 se pasaron a
+  sus equivalentes actuales (megataiga → taigas de abetos y pinos viejos, mesa → badlands). El pescado del clásico es
+  bacalao. La espada de ratas (que invoca ratas con dueño) aún no existe.
+- **Falta probar jugando:** los saltos del grillo y la rana, el vuelo del Cliff Racer y el pez dorado, que lenguado y
+  ballena vuelvan al agua, la caza del pavo real y la rata, y la mazmorra del Ruby Bird en un mundo nuevo. La prueba de
+  servidor revisa estadísticas, botín fijo, los 39 objetos nuevos y que la mazmorra se construya sobre lava.

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": "orespawn:raw_peacock",
+  "result": {
+    "id": "orespawn:cooked_peacock"
+  },
+  "experience": 0.4,
+  "cookingtime": 100
+}

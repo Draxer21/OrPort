@@ -50,7 +50,19 @@
     "orespawn:amethyst_ore_upper",
     "orespawn:uranium_ore_upper",
     "orespawn:titanium_ore_upper",
-    "orespawn:tigerseye_ore_upper"
+    "orespawn:tigerseye_ore_upper",
+    "orespawn:cricket_ore",
+    "orespawn:frog_ore",
+    "orespawn:tshirt_ore",
+    "orespawn:cliff_racer_ore",
+    "orespawn:goldfish_ore",
+    "orespawn:flounder_ore",
+    "orespawn:whale_ore",
+    "orespawn:peacock_ore",
+    "orespawn:rat_ore",
+    "orespawn:gold_cow_ore",
+    "orespawn:enchanted_cow_ore",
+    "orespawn:gazelle_ore"
   ],
   "step": "underground_ores"
 }

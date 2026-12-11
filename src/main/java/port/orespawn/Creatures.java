@@ -124,6 +124,21 @@ public final class Creatures {
         add("irukandji", 0.25f, 0.3f, 1, 0.15, 20, true, "irukandji_egg");
         add("leaf_monster", 2.5f, 2.95f, 6, 0.25, 2, true, "leaf_monster_egg");
         add("crab", 5.0f, 2.15f, 250, 0.55, 24, true, "crab_egg");
+        // Small classic creatures (ClassicCritters), sizes and stats from each 1.7.10 class.
+        add("cricket", 0.1f, 0.1f, 3, 0.15, 0, false, "cricket_egg");
+        add("frog", 0.75f, 0.75f, 8, 0.1, 0, false, "frog_egg");
+        add("coin", 1.5f, 1.5f, 1, 0, 0, false, "coin_egg");
+        add("tshirt", 4f, 4f, 1, 0, 0, false, "tshirt_egg");
+        add("cliff_racer", 0.75f, 0.5f, 5, 0.33, 1, false, "cliff_racer_egg");
+        add("goldfish", 0.75f, 0.5f, 6, 0.22, 1, false, "goldfish_egg");
+        add("flounder", 0.55f, 0.25f, 5, 0.25, 0, false, "flounder_egg");
+        add("whale", 1.5f, 2.5f, 100, 0.35, 0, false, "whale_egg");
+        add("peacock", 0.65f, 1.2f, 15, 0.38, 4, false, "peacock_egg");
+        add("rat", 0.25f, 0.5f, 5, 0.25, 3, true, "rat_egg");
+        add("gold_cow", 0.8f, 0.8f, 10, 0.25, 2, false, "gold_cow_egg");
+        add("enchanted_cow", 0.8f, 0.8f, 10, 0.25, 2, false, "enchanted_cow_egg");
+        add("gazelle", 0.6f, 1.8f, 15, 0.3, 0, false, "gazelle_egg");
+        add("ruby_bird", 0.4f, 0.4f, 2, 0.1, 2, false, null);
         ClassicItems.register();
         ClassicMobs.register(bus);
         MobConfig.build();
@@ -133,7 +148,7 @@ public final class Creatures {
         bus.addListener(Creatures::attributes);
     }
     private static void add(String id, float width, float height, double health, double speed, double damage, boolean hostile, String egg) {
-        var category = id.equals("attack_squid") || id.equals("water_dragon") || ClassicMobs.water(id) ? MobCategory.WATER_CREATURE : hostile ? MobCategory.MONSTER : MobCategory.CREATURE;
+        var category = ClassicCritters.category(id) != null ? ClassicCritters.category(id) : id.equals("attack_squid") || id.equals("water_dragon") || ClassicMobs.water(id) ? MobCategory.WATER_CREATURE : hostile ? MobCategory.MONSTER : MobCategory.CREATURE;
         EntityType.EntityFactory<Creature> factory=switch(id){
             case "scorpion" -> Scorpion::new;
             case "emperor_scorpion" -> EmperorScorpion::new;
@@ -162,8 +177,8 @@ public final class Creatures {
             case "hammerhead","molenoid","nightmare","sea_monster","sea_viper","bomb_omb","robo_pounder","robo_gunner","robo_warrior","robo_sniper","jeffery","ender_reaper","ender_knight","creeping_horror","terrible_terror","lurking_terror","crystal_urchin","irukandji","leaf_monster","crab" -> ClassicMobs.ClassicMob::new;
             case "dungeon_beast" -> DungeonBeast::new;
             case "crystal_cow" -> CrystalCow::new;
-            case "redcow","baryonyx" -> BreedingCreature::new;
-            default -> Companion.supports(id)?Companion::new:Creature::new;
+            case "redcow","baryonyx","gold_cow","enchanted_cow" -> BreedingCreature::new;
+            default -> ClassicCritters.handles(id) ? ClassicCritters.factory(id) : Companion.supports(id)?Companion::new:Creature::new;
         };
         var type = TYPES.register(id, key -> {
             var builder = EntityType.Builder.<Creature>of(factory, category).sized(width, height).clientTrackingRange(id.equals("jeffery") ? 16 : 10);
@@ -177,7 +192,8 @@ public final class Creatures {
     private static void placements(net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent event) {
         SPECIES.forEach((id, data) -> event.register(data.type.get(),
             switch (id) {
-                case "attack_squid", "water_dragon", "sea_monster", "sea_viper", "irukandji" -> SpawnPlacementTypes.IN_WATER;
+                case "attack_squid", "water_dragon", "sea_monster", "sea_viper", "irukandji", "flounder", "whale" -> SpawnPlacementTypes.IN_WATER;
+                case "cliff_racer", "goldfish", "ruby_bird" -> SpawnPlacementTypes.NO_RESTRICTIONS;
                 case "dungeon_beast", "kraken", "the_king", "the_queen" -> SpawnPlacementTypes.NO_RESTRICTIONS;
                 default -> SpawnPlacementTypes.ON_GROUND;
             },
@@ -198,6 +214,8 @@ public final class Creatures {
                     && world.getLevel().isRaining() && !world.getLevel().dimension().equals(Termite.CRYSTAL)
                     && Mob.checkMobSpawnRules(type, world, reason, pos, random));
                 case "mobzilla" -> Mobzilla::canSpawn;
+                case "cricket", "frog", "coin", "tshirt", "cliff_racer", "goldfish", "flounder", "whale", "peacock", "rat", "ruby_bird" -> ClassicCritters::canSpawn;
+                case "gazelle" -> Companion::canSpawnGazelle;
                 case "the_king" -> TheKing::canSpawn;
                 case "the_queen" -> TheQueen::canSpawn;
                 default -> Mob::checkMobSpawnRules;
@@ -213,7 +231,7 @@ public final class Creatures {
     }
     /** Classic armour (MobStats.defense); the configurable default in orespawn-mobs.toml. */
     static double defaultArmor(String id) {
-        return ClassicMobs.armor(id) >= 0 ? ClassicMobs.armor(id) : switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "space_mobzilla" -> 24; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra", "water_dragon" -> 8; case "brutalfly", "dungeon_beast" -> 6; default -> 0;};
+        return ClassicMobs.armor(id) >= 0 ? ClassicMobs.armor(id) : switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "space_mobzilla" -> 24; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra", "water_dragon" -> 8; case "brutalfly", "dungeon_beast" -> 6; case "rat" -> 1; default -> 0;};
     }
     private static void attributes(EntityAttributeCreationEvent event) {
         SPECIES.forEach((id,data)->event.put(data.type.get(), Mob.createMobAttributes()
@@ -229,7 +247,7 @@ public final class Creatures {
         public Creature(EntityType<? extends PathfinderMob> type, Level level) { super(type, level);
             // Classic experienceValue (OreSpawn 1.7.10); subclasses with their own value overwrite it.
             MobConfig.apply(this, true);
-            xpReward = switch (speciesKey(type)) { case "red_ant", "termite" -> 1; case "crystal_cow", "redcow", "stinkbug" -> 2; case "baryonyx", "camarasaurus", "dragonfly", "mosquito", "velocityraptor", "beaver", "cassowary" -> 5; case "cryolophosaurus", "cavefisher", "scorpion" -> 10; case "gammametroid" -> 20; case "kyuubi" -> 30; case "spyro" -> 35; case "alosaurus", "pointysaurus", "nastysaurus" -> 40; case "triffid", "the_prince", "the_princess" -> 50; case "alien", "mantis", "mothra", "brutalfly" -> 100; case "trex", "basilisk" -> 150; case "hercules_beetle", "emperor_scorpion" -> 200; case "the_prince_teen" -> 300; case "large_worm" -> 2050; case "the_prince_adult" -> 3000; default -> 0; };
+            xpReward = switch (speciesKey(type)) { case "red_ant", "termite" -> 1; case "crystal_cow", "redcow", "stinkbug", "gold_cow", "enchanted_cow" -> 2; case "gazelle" -> 5; case "baryonyx", "camarasaurus", "dragonfly", "mosquito", "velocityraptor", "beaver", "cassowary" -> 5; case "cryolophosaurus", "cavefisher", "scorpion" -> 10; case "gammametroid" -> 20; case "kyuubi" -> 30; case "spyro" -> 35; case "alosaurus", "pointysaurus", "nastysaurus" -> 40; case "triffid", "the_prince", "the_princess" -> 50; case "alien", "mantis", "mothra", "brutalfly" -> 100; case "trex", "basilisk" -> 150; case "hercules_beetle", "emperor_scorpion" -> 200; case "the_prince_teen" -> 300; case "large_worm" -> 2050; case "the_prince_adult" -> 3000; default -> 0; };
             if (flies()) {
                 moveControl = new net.minecraft.world.entity.ai.control.FlyingMoveControl<>(this, 18, true);
                 setNoGravity(true);
@@ -394,7 +412,7 @@ public final class Creatures {
         private boolean flies() {
             String id = species();
             return switch (id) {
-                case "nightmare", "terrible_terror", "lurking_terror", "mantis", "bird", "butterfly", "firefly", "mosquito", "dragonfly", "moth", "mothra", "brutalfly", "vortex", "spyro", "gammametroid", "the_prince", "the_prince_teen", "the_prince_adult", "the_princess", "the_princess_teen", "the_princess_adult" -> true;
+                case "nightmare", "terrible_terror", "lurking_terror", "mantis", "bird", "ruby_bird", "butterfly", "firefly", "mosquito", "dragonfly", "moth", "mothra", "brutalfly", "vortex", "spyro", "gammametroid", "the_prince", "the_prince_teen", "the_prince_adult", "the_princess", "the_princess_teen", "the_princess_adult" -> true;
                 default -> false;
             };
         }
@@ -417,10 +435,10 @@ public final class Creatures {
                 case "beaver","cassowary","stinkbug" -> goalSelector.addGoal(4,new AvoidEntityGoal<>(this,Player.class,species().equals("stinkbug")?4:8,1,1.4));
             }
             switch(species()){
-                case "baryonyx","beaver","cassowary","camarasaurus","spyro" -> goalSelector.addGoal(3,new AvoidEntityGoal<>(this,net.minecraft.world.entity.monster.Monster.class,8,1,1.4));
+                case "baryonyx","beaver","cassowary","camarasaurus","spyro","gazelle" -> goalSelector.addGoal(3,new AvoidEntityGoal<>(this,net.minecraft.world.entity.monster.Monster.class,8,1,1.4));
             }
             switch(species()){
-                case "baryonyx","beaver","cassowary","termite","stinkbug","cryolophosaurus","velocityraptor","spyro","camarasaurus","kyuubi" -> goalSelector.addGoal(3,new PanicGoal(this,1.4));
+                case "baryonyx","beaver","cassowary","termite","stinkbug","cryolophosaurus","velocityraptor","spyro","camarasaurus","kyuubi","gazelle" -> goalSelector.addGoal(3,new PanicGoal(this,1.4));
             }
             if (getType().getCategory() == MobCategory.MONSTER) {
                 targetSelector.addGoal(1, new HurtByTargetGoal(this));

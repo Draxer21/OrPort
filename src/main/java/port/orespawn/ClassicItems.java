@@ -26,6 +26,12 @@ final class ClassicItems {
         // "Raw Crab Meat" (ItemPopcorn 4, 0.25).
         OreSpawn.ITEMS.registerSimpleItem("raw_crab_meat", p -> p.food(new net.minecraft.world.food.FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.25f).build()));
+        // Peacock meat (ItemPopcorn 6, 0.7 raw; 12, 1.4 cooked) and its feather.
+        OreSpawn.ITEMS.registerSimpleItem("raw_peacock", p -> p.food(new net.minecraft.world.food.FoodProperties.Builder()
+            .nutrition(6).saturationModifier(0.7f).build()));
+        OreSpawn.ITEMS.registerSimpleItem("cooked_peacock", p -> p.food(new net.minecraft.world.food.FoodProperties.Builder()
+            .nutrition(12).saturationModifier(1.4f).build()));
+        OreSpawn.ITEMS.registerSimpleItem("peacock_feather");
         for (String id : new String[]{"nightmare_scale", "sea_monster_scale", "sea_viper_tongue", "molenoid_nose", "dead_irukandji",
                 "zookeeper_shard", "water_dragon_scale", "creeper_launcher", "experience_catcher", "experience_tree_seed", "ant_robot_kit", "spider_robot_kit"})
             OreSpawn.ITEMS.registerSimpleItem(id);

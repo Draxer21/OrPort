@@ -356,6 +356,46 @@ def water_dragon(rc):
     rc.cmd("forceload remove 80 80 127 127")
 
 
+def classic_critters(rc):
+    """Tanda 1 de criaturas clásicas: invocación, estadísticas, botín fijo, objetos nuevos y la mazmorra del Ruby Bird."""
+    rc.cmd("kill @e[type=item]")
+    stats = {"cricket": (3, 0, 0), "frog": (8, 0, 0), "coin": (1, 0, 0), "tshirt": (1, 0, 0), "cliff_racer": (5, 1, 0),
+             "goldfish": (6, 1, 0), "flounder": (5, 0, 0), "whale": (100, 0, 0), "peacock": (15, 4, 0), "rat": (5, 3, 1),
+             "gold_cow": (10, 2, 0), "enchanted_cow": (10, 2, 0), "gazelle": (15, 0, 0), "ruby_bird": (2, 2, 0)}
+    for i, (mob, expected) in enumerate(stats.items()):
+        reply = rc.cmd(f'summon orespawn:{mob} {40 + (i % 5) * 6} {Y} {-40 - (i // 5) * 6} {{NoAI:1b,Tags:["critter"]}}')
+        check(f"/summon orespawn:{mob}", "Summoned" in reply, reply)
+        sel = f"@e[type=orespawn:{mob},tag=critter,limit=1]"
+        got = [number(rc.cmd(f"attribute {sel} minecraft:{a} get")) for a in ("max_health", "attack_damage", "armor")]
+        check(f"estadísticas clásicas de {mob}", got == list(expected), f"{got} esperado {list(expected)}")
+    rc.cmd("kill @e[tag=critter]")
+    time.sleep(1.5)
+    for drop in ("minecraft:cod", "minecraft:slime_ball", "orespawn:raw_peacock", "minecraft:golden_apple", "minecraft:enchanted_golden_apple"):
+        check(f"botín clásico: {drop}", count(rc, f'@e[type=item,nbt={{Item:{{id:"{drop}"}}}}]') > 0)
+    rc.cmd("kill @e[type=item]")
+    rc.cmd("kill @e[type=experience_orb]")
+    items = ["raw_peacock", "cooked_peacock", "peacock_feather"]
+    for mob in stats:
+        if mob != "ruby_bird": items.append(f"{mob}_egg")
+        if mob not in ("coin", "ruby_bird"): items.append(f"{mob}_ore")
+        if mob not in ("coin", "tshirt", "ruby_bird"): items.append(f"{mob}_cage")
+    missing = [item for item in items if "Summoned" not in rc.cmd(f'summon item 40 {Y} -40 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["probe"]}}')]
+    check(f"{len(items)} objetos nuevos de la tanda 1", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=probe]")
+    #    Mazmorra del Ruby Bird: busca lava entre y 50 y 6 en la esquina del chunk y talla la sala de 10x5x10 ahí.
+    rc.cmd("forceload add 160 160 191 191")
+    time.sleep(2)
+    rc.cmd("fill 160 20 160 167 20 167 minecraft:lava")
+    placed = rc.cmd("place feature orespawn:ruby_bird_dungeon 160 30 160")
+    check("mazmorra del Ruby Bird colocada", "placed" in placed.lower() and "fail" not in placed.lower(), placed)
+    spawners = rc.cmd("fill 160 21 160 177 21 177 minecraft:stone replace minecraft:spawner")
+    check("mazmorra: un generador de Ruby Bird", re.search(r"\b1\b", spawners) is not None, spawners)
+    floor = rc.cmd("fill 160 20 160 177 20 177 minecraft:stone replace minecraft:mossy_cobblestone")
+    check("mazmorra: piso de piedra musgosa", re.search(r"\b\d{2,3}\b", floor) is not None, floor)
+    rc.cmd("fill 156 15 156 181 30 181 minecraft:air")
+    rc.cmd("forceload remove 160 160 191 191")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -873,6 +913,7 @@ def main():
     space_mobzilla(rc)
     classic_progression(rc)
     water_dragon(rc)
+    classic_critters(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)
@@ -881,6 +922,13 @@ def main():
     check("galería del Mobzilla Espacial", count(rc, "@e[tag=space_gallery]") == 1)
     rc.cmd(f'summon orespawn:water_dragon 12 {Y} 24 {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["wd_gallery"]}}')
     check("galería del Water Dragon", count(rc, "@e[tag=wd_gallery]") == 1)
+    # Galería de la tanda 1 de criaturas clásicas, más cerca de la cámara que los jefes.
+    critters = ["cricket", "frog", "coin", "tshirt", "cliff_racer", "goldfish", "flounder", "whale", "peacock", "rat",
+                "gold_cow", "enchanted_cow", "gazelle", "ruby_bird"]
+    for i, mob in enumerate(critters):
+        x, z = -7 + (i % 7) * 2.5, 12 + (i // 7) * 4
+        rc.cmd(f'summon orespawn:{mob} {x} {Y} {z} {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["critter_gallery"]}}')
+    check("galería de criaturas de la tanda 1", count(rc, "@e[tag=critter_gallery]") == len(critters))
     rc.cmd("save-all flush")
     time.sleep(3)
     rc.cmd("stop")

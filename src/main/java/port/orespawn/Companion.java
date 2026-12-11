@@ -20,7 +20,43 @@ final class Companion extends BreedingCreature {
     private static final EntityDataAccessor<Boolean> RESTING = SynchedEntityData.defineId(Companion.class,EntityDataSerializers.BOOLEAN);
     private UUID owner;
     Companion(EntityType<? extends PathfinderMob> type,Level level) {super(type,level);}
-    static boolean supports(String name) {return switch(name){case "camarasaurus","velocityraptor","gammametroid","spyro" -> true;default -> false;};}
+    static boolean supports(String name) {return switch(name){case "camarasaurus","velocityraptor","gammametroid","spyro","gazelle" -> true;default -> false;};}
+    private boolean gazelle(){return species().equals("gazelle");}
+    /** Gazelle.getCanSpawnHere: between y 50 and 100, standing on dirt, grass or tall grass. */
+    static boolean canSpawnGazelle(EntityType<Creatures.Creature> type,net.minecraft.world.level.ServerLevelAccessor level,EntitySpawnReason reason,net.minecraft.core.BlockPos pos,net.minecraft.util.RandomSource random){
+        if(reason==EntitySpawnReason.SPAWNER || reason==EntitySpawnReason.COMMAND)return true;
+        var ground=level.getBlockState(pos.below());
+        return pos.getY()>=50 && pos.getY()<=100 && (ground.is(net.minecraft.world.level.block.Blocks.DIRT) || ground.is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK) || ground.is(net.minecraft.world.level.block.Blocks.SHORT_GRASS));
+    }
+    /** Tamed gazelles never take more than 10 damage at once. */
+    @Override public boolean hurtServer(ServerLevel level,net.minecraft.world.damagesource.DamageSource source,float damage){
+        if(gazelle() && owner!=null && damage>10)damage=10;
+        return super.hurtServer(level,source,damage);
+    }
+    /** Wild gazelles graze: hurt (or now and then anyway) they walk to carrots, potatoes or grass and eat them. */
+    @Override protected void customServerAiStep(ServerLevel level){
+        super.customServerAiStep(level);
+        if(!gazelle() || isResting())return;
+        if(random.nextInt(30)==0 && getHealth()<getMaxHealth() || random.nextInt(750)==1){
+            var food=ClassicCritters.nearest(this,blockPosition().above(),10,2,6,p->{
+                var b=level.getBlockState(p);
+                return b.is(net.minecraft.world.level.block.Blocks.CARROTS) || b.is(net.minecraft.world.level.block.Blocks.POTATOES)
+                    || b.is(net.minecraft.world.level.block.Blocks.SHORT_GRASS) || b.is(net.minecraft.world.level.block.Blocks.TALL_GRASS);
+            });
+            if(food!=null){
+                getNavigation().moveTo(food.getX(),food.getY(),food.getZ(),1);
+                if(food.distSqr(blockPosition().above())<12){
+                    if(level.getGameRules().get(net.minecraft.world.level.gamerules.GameRules.MOB_GRIEFING))level.destroyBlock(food,false);
+                    heal(1);
+                    playSound(net.minecraft.sounds.SoundEvents.PLAYER_BURP,1,random.nextFloat()*.2f+.9f);
+                }
+            }
+        }
+        if(random.nextInt(250)==1){
+            var buddy=level.getEntitiesOfClass(Companion.class,getBoundingBox().inflate(16,6,16),e->e!=this && e.gazelle()).stream().min(java.util.Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
+            if(buddy!=null)getNavigation().moveTo(buddy,0.5);
+        }
+    }
     private Item food(){return switch(species()){case "gammametroid" -> Items.IRON_INGOT;case "spyro" -> Items.BEEF;default -> Items.APPLE;};}
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder){super.defineSynchedData(builder);builder.define(RESTING,false);}
     @Override public boolean isResting(){return entityData.get(RESTING);}
@@ -65,6 +101,7 @@ final class Companion extends BreedingCreature {
             public void stop(){leader=null;getNavigation().stop();}
         });
         goalSelector.addGoal(4,new TemptGoal(this,1.15,Ingredient.of(food()),false));
+        if(gazelle())goalSelector.addGoal(4,new AvoidEntityGoal<>(this,Player.class,12,1,2){@Override public boolean canUse(){return owner==null && super.canUse();}});
     }
     @Override protected void addAdditionalSaveData(ValueOutput out){super.addAdditionalSaveData(out);if(owner!=null)out.putString("PetOwner",owner.toString());out.putBoolean("Waiting",isResting());}
     private void restore(String id,boolean sitting){
@@ -83,6 +120,7 @@ final class Companion extends BreedingCreature {
     }
     @Override protected void dropCustomDeathLoot(ServerLevel server,net.minecraft.world.damagesource.DamageSource cause,boolean recent){
         super.dropCustomDeathLoot(server,cause,recent);
+        if(gazelle() && owner==null){int beef=random.nextInt(3);if(beef>0)spawnAtLocation(server,new ItemStack(Items.BEEF,beef));}
         if(owner==null || species().equals("gammametroid"))return;
         boolean dragon=species().equals("spyro");
         spawnAtLocation(server,new ItemStack(dragon?Items.BEEF:Items.POPPY,dragon?random.nextInt(4)+1:random.nextInt(5)+2));

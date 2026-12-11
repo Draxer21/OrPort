@@ -98,6 +98,17 @@ public final class CritterCage extends Item {
         add("sea_viper_cage", "orespawn:sea_viper", .6f, "cageseaviper");
         add("hammerhead_cage", "orespawn:hammerhead", .3f, "cagehammerhead");
         add("water_dragon_cage", "orespawn:water_dragon", .4f, "cagewaterdragon");
+        add("cricket_cage", "orespawn:cricket", 1f, "cagecricket");
+        add("frog_cage", "orespawn:frog", 1f, "cagefrog");
+        add("cliff_racer_cage", "orespawn:cliff_racer", 1f, "cagecliffracer");
+        add("goldfish_cage", "orespawn:goldfish", 1f, "cagegoldfish");
+        add("flounder_cage", "orespawn:flounder", 1f, "cageflounder");
+        add("whale_cage", "orespawn:whale", 0.8f, "cagewhale");
+        add("peacock_cage", "orespawn:peacock", 1f, "cagepeacock");
+        add("rat_cage", "orespawn:rat", 1f, "cagerat");
+        add("gold_cow_cage", "orespawn:gold_cow", 1f, "cagegoldcow");
+        add("enchanted_cow_cage", "orespawn:enchanted_cow", 1f, "cageenchantedcow");
+        add("gazelle_cage", "orespawn:gazelle", 1f, "cagegazelle");
         // Vanilla creatures of the classic list (the Ender Dragon is left out: caging it would break the End fight)
         add("spider_cage", "minecraft:spider", 1, "cagespider");
         add("cave_spider_cage", "minecraft:cave_spider", 1, "cagecavespider");

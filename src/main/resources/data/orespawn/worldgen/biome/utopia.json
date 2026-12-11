@@ -103,7 +103,19 @@
       "orespawn:amethyst_ore_upper",
       "orespawn:uranium_ore_upper",
       "orespawn:titanium_ore_upper",
-      "orespawn:tigerseye_ore_upper"
+      "orespawn:tigerseye_ore_upper",
+      "orespawn:cricket_ore",
+      "orespawn:frog_ore",
+      "orespawn:tshirt_ore",
+      "orespawn:cliff_racer_ore",
+      "orespawn:goldfish_ore",
+      "orespawn:flounder_ore",
+      "orespawn:whale_ore",
+      "orespawn:peacock_ore",
+      "orespawn:rat_ore",
+      "orespawn:gold_cow_ore",
+      "orespawn:enchanted_cow_ore",
+      "orespawn:gazelle_ore"
     ],
     [],
     [
@@ -132,7 +144,26 @@
   "has_precipitation": true,
   "spawn_costs": {},
   "spawners": {
-    "ambient": [],
+    "ambient": [
+      {
+        "type": "orespawn:goldfish",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "orespawn:coin",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "orespawn:cricket",
+        "weight": 5,
+        "minCount": 4,
+        "maxCount": 6
+      }
+    ],
     "axolotls": [],
     "creature": [
       {
@@ -176,13 +207,50 @@
         "weight": 4,
         "minCount": 2,
         "maxCount": 3
+      },
+      {
+        "type": "orespawn:gazelle",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "orespawn:frog",
+        "weight": 5,
+        "minCount": 4,
+        "maxCount": 6
+      },
+      {
+        "type": "orespawn:gold_cow",
+        "weight": 8,
+        "minCount": 2,
+        "maxCount": 6
+      },
+      {
+        "type": "orespawn:enchanted_cow",
+        "weight": 5,
+        "minCount": 2,
+        "maxCount": 4
       }
     ],
     "misc": [],
     "monster": [],
     "underground_water_creature": [],
     "water_ambient": [],
-    "water_creature": []
+    "water_creature": [
+      {
+        "type": "orespawn:whale",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "orespawn:flounder",
+        "weight": 2,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ]
   },
   "temperature": 0.7
 }

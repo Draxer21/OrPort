@@ -75,7 +75,7 @@ final class ClassicMobs {
         "seaviper_living", "seaviper_hit", "seaviper_death", "kyuubi_living", "robot1_death", "robot_living", "robot_hurt",
         "robot_death", "creepinghorror_living", "creepinghorror_hit", "creepinghorror_dead", "terribleterror_living",
         "terribleterror_hit", "terribleterror_dead", "lurkinghorror_living", "lurkinghorror_hit", "lurkinghorror_dead",
-        "glasshit", "glassdead", "ratdead", "leaves_hit", "leaves_death", "alo_hurt", "scorpion_hit", "little_splat", "chainsawshort"};
+        "glasshit", "glassdead", "ratdead", "leaves_hit", "leaves_death", "alo_hurt", "scorpion_hit", "little_splat", "chainsawshort", "cricket", "cliffracer", "peacocklive", "peacockhit", "peacockdead", "frog", "ratlive", "rathit", "rubybird"};
 
     static boolean water(String id) { return id.equals("sea_monster") || id.equals("sea_viper") || id.equals("irukandji"); }
     static boolean fireImmune(String id) {

@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:taiga"
+  ],
+  "spawners": [
+    {
+      "type": "orespawn:cricket",
+      "weight": 2,
+      "minCount": 1,
+      "maxCount": 6
+    }
+  ]
+}

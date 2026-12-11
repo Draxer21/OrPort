@@ -924,5 +924,80 @@
         "name": "orespawn:entity/water_dragon/death"
       }
     ]
+  },
+  "entity.classic.cricket": {
+    "subtitle": "subtitles.orespawn.entity.classic.cricket",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/cricket"
+      }
+    ]
+  },
+  "entity.classic.cliffracer": {
+    "subtitle": "subtitles.orespawn.entity.classic.cliffracer",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/cliffracer"
+      }
+    ]
+  },
+  "entity.classic.peacocklive": {
+    "subtitle": "subtitles.orespawn.entity.classic.peacocklive",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/peacocklive"
+      }
+    ]
+  },
+  "entity.classic.peacockhit": {
+    "subtitle": "subtitles.orespawn.entity.classic.peacockhit",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/peacockhit"
+      }
+    ]
+  },
+  "entity.classic.peacockdead": {
+    "subtitle": "subtitles.orespawn.entity.classic.peacockdead",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/peacockdead"
+      }
+    ]
+  },
+  "entity.classic.frog": {
+    "subtitle": "subtitles.orespawn.entity.classic.frog",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/frog1"
+      },
+      {
+        "name": "orespawn:entity/classic/frog2"
+      }
+    ]
+  },
+  "entity.classic.ratlive": {
+    "subtitle": "subtitles.orespawn.entity.classic.ratlive",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/ratlive"
+      }
+    ]
+  },
+  "entity.classic.rathit": {
+    "subtitle": "subtitles.orespawn.entity.classic.rathit",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/rathit"
+      }
+    ]
+  },
+  "entity.classic.rubybird": {
+    "subtitle": "subtitles.orespawn.entity.classic.rubybird",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/rubybird"
+      }
+    ]
   }
 }

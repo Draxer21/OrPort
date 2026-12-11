@@ -17,10 +17,10 @@ class BreedingCreature extends Creatures.Creature {
     private int age,love;
     BreedingCreature(EntityType<? extends PathfinderMob> type,Level level){super(type,level);}
     private Item breedingFood(){return switch(species()){
-        case "redcow","crystal_cow" -> Items.WHEAT; case "baryonyx","camarasaurus" -> Items.GOLDEN_APPLE;
+        case "redcow","crystal_cow","gold_cow","enchanted_cow" -> Items.WHEAT; case "baryonyx","camarasaurus" -> Items.GOLDEN_APPLE;
         case "velocityraptor" -> Items.APPLE;
         case "gammametroid" -> Items.IRON_INGOT;
-        case "water_dragon" -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("orespawn","crystal_apple"));
+        case "water_dragon", "flounder", "whale", "peacock", "gazelle" -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("orespawn","crystal_apple"));
         default -> Items.AIR;
     };}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(BABY,false);}
@@ -29,7 +29,7 @@ class BreedingCreature extends Creatures.Creature {
     @Override protected void registerGoals(){super.registerGoals();if(!Companion.supports(species()) && !species().equals("water_dragon"))goalSelector.addGoal(3,new TemptGoal(this,1.15,Ingredient.of(breedingFood()),false));}
     @Override protected InteractionResult mobInteract(Player player,InteractionHand hand){
         var stack=player.getItemInHand(hand);
-        if((species().equals("redcow") || species().equals("crystal_cow")) && !isBaby() && stack.is(Items.BUCKET)){
+        if((species().equals("redcow") || species().equals("crystal_cow") || species().equals("gold_cow") || species().equals("enchanted_cow")) && !isBaby() && stack.is(Items.BUCKET)){
             if(!level().isClientSide()){player.setItemInHand(hand,ItemUtils.createFilledResult(stack,player,new ItemStack(Items.MILK_BUCKET)));playSound(net.minecraft.sounds.SoundEvents.COW_MILK,1,1);}
             return InteractionResult.SUCCESS;
         }

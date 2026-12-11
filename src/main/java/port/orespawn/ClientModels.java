@@ -100,6 +100,21 @@ public final class ClientModels {
         bind(event,"irukandji",ClassicMeshes::ClassicIrukandji, root -> new ClassicIrukandjiPose(root,1.0F,1f),0.25f);
         bind(event,"leaf_monster",ClassicMeshes::ClassicLeafMonster, root -> new ClassicLeafMonsterPose(root,1.0F,1f),1.0f);
         bind(event,"crab",ClassicMeshes::ClassicCrab, root -> new ClassicCrabPose(root,1.0F,1f),1.0f);
+        // ClassicCritters: model wingspeed and render scale from each classic ClientProxy line.
+        bind(event,"cricket",CricketModel::create, root -> new CricketModel.Pose(root,2.5F,0.5f),0.5f);
+        bind(event,"frog",FrogModel::create, root -> new FrogModel.Pose(root,1.0F,1f),1f);
+        bind(event,"coin",CoinModel::create, root -> new CoinModel.Pose(root,0.22F,0.125f),0.125f);
+        bind(event,"tshirt",TshirtModel::create, root -> new TshirtModel.Pose(root,0.22F,0.33f),0.33f);
+        bind(event,"cliff_racer",CliffRacerModel::create, root -> new CliffRacerModel.Pose(root,1.0F,1f),1f);
+        bind(event,"goldfish",GoldFishModel::create, root -> new GoldFishModel.Pose(root,0.7F,1f),1f);
+        bind(event,"flounder",FlounderModel::create, root -> new FlounderModel.Pose(root,1.0F,1f),1f);
+        bind(event,"whale",WhaleModel::create, root -> new WhaleModel.Pose(root,1.0F,1f),1f);
+        bind(event,"peacock",PeacockModel::create, root -> new PeacockModel.Pose(root,0.75F,1f),1f);
+        bind(event,"rat",RatModel::create, root -> new RatModel.Pose(root,1.0F,0.75f),0.75f);
+        bind(event,"gazelle",GazelleModel::create, root -> new GazelleModel.Pose(root,0.65F,1f),1f);
+        bind(event,"gold_cow",Shapes::ModelCow, root -> new CowPose(root),1f);
+        bind(event,"enchanted_cow",Shapes::ModelCow, root -> new CowPose(root),1f);
+        bind(event,"ruby_bird",Shapes::ModelBird, root -> new BirdPose(root,0.6F,1f),1f);
     }
     private static void bind(EntityRenderersEvent.RegisterRenderers event,String id,Supplier<ModelPart> mesh,java.util.function.Function<ModelPart,EntityModel<LivingEntityRenderState>> model,float scale){
         String[] names=switch(id){
@@ -160,6 +175,19 @@ public final class ClientModels {
             case "the_princess" -> new String[]{"the_princess.png"};
             case "the_princess_teen", "the_princess_adult" -> new String[]{"the_princess.png"};
             case "hammerhead", "molenoid", "nightmare", "sea_monster", "sea_viper", "bomb_omb", "robo_pounder", "robo_gunner", "robo_warrior", "robo_sniper", "jeffery", "ender_reaper", "ender_knight", "creeping_horror", "terrible_terror", "lurking_terror", "crystal_urchin", "irukandji", "leaf_monster", "crab" -> new String[]{id + ".png"};
+            case "cricket" -> new String[]{"crickettexture.png"};
+            case "frog" -> new String[]{"frogtexture.png"};
+            case "coin" -> new String[]{"cointexture.png"};
+            case "tshirt" -> new String[]{"tshirttexture.png"};
+            case "cliff_racer" -> new String[]{"cliffracertexture.png"};
+            case "goldfish" -> new String[]{"goldfish.png"};
+            case "flounder" -> new String[]{"floundertexture.png"};
+            case "whale" -> new String[]{"whaletexture.png"};
+            case "peacock" -> new String[]{"peacocktexture.png"};
+            case "rat" -> new String[]{"rattexture.png"};
+            case "gazelle" -> new String[]{"gazelletexture.png"};
+            case "gold_cow", "enchanted_cow" -> new String[]{"gold_cow.png"};
+            case "ruby_bird" -> new String[]{"bird6.png"};
             default -> throw new IllegalArgumentException(id);
         };
         Identifier[] skins=java.util.Arrays.stream(names).map(n -> Identifier.fromNamespaceAndPath("orespawn","textures/entity/"+n)).toArray(Identifier[]::new);
@@ -184,6 +212,8 @@ public final class ClientModels {
                 : mob.species().equals("the_princess_adult") ? 6 : 0;
             state.sitting=mob.isResting();
             if(mob instanceof WaterDragon dragon)state.activity=dragon.attackMode();
+            if(mob instanceof ClassicCritters.Animated animated)state.activity=animated.activity();
+            state.motionY=(float)mob.getDeltaMovement().y;
             if(mob instanceof DoomWorm worm){
                 if(state.trail==null)state.trail=new float[100][3];
                 double yaw=Math.toRadians(mob.yBodyRot),cs=Math.cos(yaw),sn=Math.sin(yaw);
@@ -195,7 +225,8 @@ public final class ClientModels {
                 }
             }
             state.scale*=modelScale;
-            if ((mob instanceof CrystalCow || mob instanceof WaterDragon) && mob.isBaby()) state.scale *= state.ageScale;
+            if ((mob instanceof CrystalCow || mob instanceof WaterDragon || mob instanceof ClassicCritters.Amphibian || mob instanceof ClassicCritters.Peacock
+                    || mob.species().equals("gazelle") || mob.species().equals("gold_cow") || mob.species().equals("enchanted_cow")) && mob.isBaby()) state.scale *= state.ageScale;
         }
         @Override public LivingEntityRenderState createRenderState(){return new CreatureFrame();}
         @Override protected int getModelTint(LivingEntityRenderState raw){

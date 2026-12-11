@@ -25,7 +25,20 @@
   "has_precipitation": true,
   "spawn_costs": {},
   "spawners": {
-    "ambient": [],
+    "ambient": [
+      {
+        "type": "orespawn:cliff_racer",
+        "weight": 20,
+        "minCount": 3,
+        "maxCount": 6
+      },
+      {
+        "type": "orespawn:goldfish",
+        "weight": 5,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
     "axolotls": [],
     "creature": [
       {

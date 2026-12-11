@@ -58,6 +58,18 @@
     "orespawn:deepslate_tigerseye_ore",
     "orespawn:deepslate_uranium_ore",
     "orespawn:deepslate_titanium_ore",
-    "orespawn:random_teleporter"
+    "orespawn:random_teleporter",
+    "orespawn:cricket_ore",
+    "orespawn:frog_ore",
+    "orespawn:tshirt_ore",
+    "orespawn:cliff_racer_ore",
+    "orespawn:goldfish_ore",
+    "orespawn:flounder_ore",
+    "orespawn:whale_ore",
+    "orespawn:peacock_ore",
+    "orespawn:rat_ore",
+    "orespawn:gold_cow_ore",
+    "orespawn:enchanted_cow_ore",
+    "orespawn:gazelle_ore"
   ]
 }
