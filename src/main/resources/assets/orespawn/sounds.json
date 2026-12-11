@@ -902,5 +902,27 @@
         "name": "orespawn:entity/classic/chainsawshort"
       }
     ]
+  },
+  "entity.water_dragon.hurt": {
+    "subtitle": "subtitles.orespawn.entity.water_dragon.hurt",
+    "sounds": [
+      {
+        "name": "orespawn:entity/water_dragon/hurt1"
+      },
+      {
+        "name": "orespawn:entity/water_dragon/hurt2"
+      },
+      {
+        "name": "orespawn:entity/water_dragon/hurt3"
+      }
+    ]
+  },
+  "entity.water_dragon.death": {
+    "subtitle": "subtitles.orespawn.entity.water_dragon.death",
+    "sounds": [
+      {
+        "name": "orespawn:entity/water_dragon/death"
+      }
+    ]
   }
 }

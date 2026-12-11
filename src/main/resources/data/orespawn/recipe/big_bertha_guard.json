@@ -1,11 +1,13 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "#c:ingots/titanium",
+    "orespawn:molenoid_nose",
+    "orespawn:sea_monster_scale",
     "orespawn:moth_scale",
-    "orespawn:jumpy_bug_scale",
     "orespawn:basilisk_scale",
-    "orespawn:emperor_scorpion_scale"
+    "orespawn:nightmare_scale",
+    "orespawn:emperor_scorpion_scale",
+    "orespawn:jumpy_bug_scale"
   ],
   "result": {
     "id": "orespawn:big_bertha_guard"

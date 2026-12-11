@@ -17,6 +17,8 @@ final class ClassicItems {
 
     /** "Robot Laser Charge" (ItemLaserBall): thrown by hand, or fired by the Ray Gun. */
     static final DeferredItem<Item> LASER_BALL = OreSpawn.ITEMS.registerItem("laser_ball", LaserCharge::new);
+    /** "WaterDragon Charge" (ItemWaterBall): spat by the Water Dragon, thrown by hand. */
+    static final DeferredItem<Item> WATER_BALL = OreSpawn.ITEMS.registerItem("water_ball", WaterCharge::new);
 
     static void register() {
         // "A Freakin' Ray Gun!" (ItemRayGun): fires Robot Laser Charges from the inventory.
@@ -25,7 +27,7 @@ final class ClassicItems {
         OreSpawn.ITEMS.registerSimpleItem("raw_crab_meat", p -> p.food(new net.minecraft.world.food.FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.25f).build()));
         for (String id : new String[]{"nightmare_scale", "sea_monster_scale", "sea_viper_tongue", "molenoid_nose", "dead_irukandji",
-                "zookeeper_shard", "creeper_launcher", "experience_catcher", "experience_tree_seed", "ant_robot_kit", "spider_robot_kit"})
+                "zookeeper_shard", "water_dragon_scale", "creeper_launcher", "experience_catcher", "experience_tree_seed", "ant_robot_kit", "spider_robot_kit"})
             OreSpawn.ITEMS.registerSimpleItem(id);
         // "Miner's Dream" (ItemMinersDream): blasts a 64-long, 11-wide, 5-tall tunnel and lights it.
         OreSpawn.ITEMS.registerItem("miners_dream", MinersDream::new, p -> p.stacksTo(16));
@@ -45,6 +47,22 @@ final class ClassicItems {
         @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
             var stack = player.getItemInHand(hand);
             if (level instanceof ServerLevel) fire(player, level, 1.5f);
+            stack.consume(1, player);
+            return InteractionResult.SUCCESS;
+        }
+    }
+
+    static final class WaterCharge extends Item {
+        WaterCharge(Properties properties) { super(properties); }
+        @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            var stack = player.getItemInHand(hand);
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS,
+                0.5f, 0.4f / (level.getRandom().nextFloat() * 0.4f + 0.8f));
+            if (level instanceof ServerLevel) {
+                var shot = new WaterBall(player, level);
+                shot.shootFromRotation(player, player.getXRot(), player.getYRot(), 0, 1.5f, 1);
+                level.addFreshEntity(shot);
+            }
             stack.consume(1, player);
             return InteractionResult.SUCCESS;
         }

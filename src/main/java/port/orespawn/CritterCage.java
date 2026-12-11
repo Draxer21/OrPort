@@ -97,6 +97,7 @@ public final class CritterCage extends Item {
         add("sea_monster_cage", "orespawn:sea_monster", .7f, "cageseamonster");
         add("sea_viper_cage", "orespawn:sea_viper", .6f, "cageseaviper");
         add("hammerhead_cage", "orespawn:hammerhead", .3f, "cagehammerhead");
+        add("water_dragon_cage", "orespawn:water_dragon", .4f, "cagewaterdragon");
         // Vanilla creatures of the classic list (the Ender Dragon is left out: caging it would break the End fight)
         add("spider_cage", "minecraft:spider", 1, "cagespider");
         add("cave_spider_cage", "minecraft:cave_spider", 1, "cagecavespider");
@@ -161,6 +162,7 @@ public final class CritterCage extends Item {
             var mob = type.spawn(server, context.getItemInHand(), player, pos, EntitySpawnReason.BUCKET, true, false);
             if (mob == null) return InteractionResult.FAIL;
             if (mob instanceof Companion pet) pet.unpack(context.getItemInHand());
+            if (mob instanceof WaterDragon dragon) dragon.unpack(context.getItemInHand());
             if (mob instanceof Mob living) living.setPersistenceRequired();
             puff(server, mob.getX(), mob.getY() + 0.5, mob.getZ());
             player.setItemInHand(context.getHand(), ItemUtils.createFilledResult(context.getItemInHand(), player, new ItemStack(empty.get())));

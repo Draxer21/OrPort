@@ -23,6 +23,7 @@ final class CageProjectile extends ThrowableItemProjectile {
             var released = type == null ? null : type.spawn(server, pos, EntitySpawnReason.BUCKET);
             if (released != null) {
                 if (released instanceof Companion pet) pet.unpack(getItem());
+                if (released instanceof WaterDragon dragon) dragon.unpack(getItem());
                 if (getItem().has(DataComponents.CUSTOM_NAME)) released.setCustomName(getItem().get(DataComponents.CUSTOM_NAME));
                 if (released instanceof Mob mob) mob.setPersistenceRequired();
                 CritterCage.puff(server, released.getX(), released.getY() + 0.5, released.getZ());
@@ -38,6 +39,7 @@ final class CageProjectile extends ThrowableItemProjectile {
                 if (filled != null && server.getRandom().nextFloat() < chance / CritterCage.BASE_CHANCE) {
                     result = new ItemStack(filled.get());
                     if (mob instanceof Companion pet) pet.pack(result);
+                    if (mob instanceof WaterDragon dragon) dragon.pack(result);
                     if (mob.hasCustomName()) result.set(DataComponents.CUSTOM_NAME,mob.getCustomName());
                     mob.discard();
                 }

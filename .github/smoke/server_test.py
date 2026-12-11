@@ -322,6 +322,40 @@ def classic_progression(rc):
     rc.cmd(f"{danger} forceload remove all")
 
 
+def water_dragon(rc):
+    """Water Dragon: estadísticas y botín clásicos, objetos nuevos y su guarida en el océano."""
+    rc.cmd("kill @e[type=item]")
+    reply = rc.cmd(f'summon orespawn:water_dragon 30 {Y} -30 {{NoAI:1b,Tags:["wd_stat"]}}')
+    check("/summon orespawn:water_dragon", "Summoned" in reply, reply)
+    sel = "@e[type=orespawn:water_dragon,tag=wd_stat,limit=1]"
+    got = [number(rc.cmd(f"attribute {sel} minecraft:{a} get")) for a in ("max_health", "attack_damage", "armor")]
+    check("estadísticas clásicas de water_dragon", got == [150, 20, 8], f"{got} esperado [150, 20, 8]")
+    rc.cmd(f"kill {sel}")
+    time.sleep(1.5)
+    for drop in ("orespawn:water_dragon_scale", "minecraft:item_frame", "minecraft:cod"):
+        check(f"botín de water_dragon: {drop}", count(rc, f'@e[type=item,nbt={{Item:{{id:"{drop}"}}}}]') > 0)
+    rc.cmd("kill @e[type=item]")
+    rc.cmd("kill @e[type=experience_orb]")
+    for item in ("water_dragon_egg", "water_dragon_cage", "water_ball", "water_dragon_ore"):
+        reply = rc.cmd(f'summon item 30 {Y} -30 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["probe"]}}')
+        check(f"objeto orespawn:{item}", "Summoned" in reply, reply)
+    rc.cmd("kill @e[tag=probe]")
+    #    Guarida: una pileta de agua a nivel del mar; la guarida busca aire sobre agua quieta entre y 100 y 41.
+    rc.cmd("forceload add 80 80 127 127")
+    time.sleep(2)
+    rc.cmd("fill 94 61 94 113 62 113 minecraft:glass")
+    rc.cmd("fill 95 62 95 112 62 112 minecraft:water")
+    placed = rc.cmd("place feature orespawn:water_dragon_lair 100 63 100")
+    check("guarida del Water Dragon colocada", "placed" in placed.lower() and "fail" not in placed.lower(), placed)
+    sand = rc.cmd("fill 86 62 86 121 62 121 minecraft:sandstone replace minecraft:sand")
+    check("guarida: islote de arena de 7x7", "49" in sand, sand)
+    spawners = rc.cmd("fill 86 65 86 121 65 121 minecraft:stone replace minecraft:spawner")
+    check("guarida: cuatro generadores", re.search(r"\b4\b", spawners) is not None, spawners)
+    rc.cmd("fill 80 55 80 127 64 127 minecraft:air")
+    rc.cmd("fill 80 65 80 127 75 127 minecraft:air")
+    rc.cmd("forceload remove 80 80 127 127")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -838,12 +872,15 @@ def main():
     royal_drama(rc)
     space_mobzilla(rc)
     classic_progression(rc)
+    water_dragon(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)
     # Galería del Mobzilla Espacial (después de las pruebas que limpian el mundo): modelo y cristales en la captura.
     rc.cmd(f'summon orespawn:space_mobzilla 16 {Y} 40 {{NoAI:1b,Silent:1b,Rotation:[160f,0f],Tags:["space_gallery"]}}')
     check("galería del Mobzilla Espacial", count(rc, "@e[tag=space_gallery]") == 1)
+    rc.cmd(f'summon orespawn:water_dragon 12 {Y} 24 {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["wd_gallery"]}}')
+    check("galería del Water Dragon", count(rc, "@e[tag=wd_gallery]") == 1)
     rc.cmd("save-all flush")
     time.sleep(3)
     rc.cmd("stop")

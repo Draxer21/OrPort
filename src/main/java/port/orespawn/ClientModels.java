@@ -18,6 +18,7 @@ public final class ClientModels {
         event.registerEntityRenderer(Creatures.CATER_WEB.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(Creatures.ACID_SHOT.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(Creatures.LASER_BALL.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(Creatures.WATER_BALL.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(Creatures.ASTEROID.get(), context -> new ThrownItemRenderer<>(context, 4.0F, true));
         bind(event,"alosaurus",Shapes::ModelAlosaurus, root -> new AlosaurusPose(root,1.5F,1f),1f);
         bind(event,"trex",Shapes::ModelTRex, root -> new TRexPose(root,1.5F,1f),1f);
@@ -62,6 +63,8 @@ public final class ClientModels {
         bind(event,"termite",Shapes::ModelAnt, root -> new AntModel(root),0.4f);
         bind(event,"kraken",KrakenMesh::create,KrakenPose::new,1f);
         bind(event,"attack_squid",AttackSquidMesh::create,AttackSquidPose::new,0.9f);
+        // RenderWaterDragon(new ModelWaterDragon(0.5f), 0.85f, 1.1f): drawn 1.1 times bigger, babies at half that.
+        bind(event,"water_dragon",WaterDragonModel::create,WaterDragonModel.Pose::new,1.1f);
         bind(event,"dungeon_beast",DungeonBeastMesh::create,DungeonBeastPose::new,1f);
         bind(event,"crystal_cow",Shapes::ModelCow, root -> new CowPose(root),1f);
         bind(event,"redcow",Shapes::ModelCow, root -> new CowPose(root),1f);
@@ -141,7 +144,7 @@ public final class ClientModels {
             case "beaver" -> new String[]{"beaver.png"};
             case "cassowary" -> new String[]{"cassowary.png"};
             case "termite" -> new String[]{"termite.png"};
-            case "kraken", "attack_squid" -> new String[]{id + ".png"};
+            case "kraken", "attack_squid", "water_dragon" -> new String[]{id + ".png"};
             case "dungeon_beast" -> new String[]{"dungeon_beast.png"};
             case "crystal_cow" -> new String[]{"crystal_cow.png"};
             case "redcow" -> new String[]{"red_cow.png"};
@@ -180,6 +183,7 @@ public final class ClientModels {
                 : mob.species().equals("the_princess_teen") ? 5
                 : mob.species().equals("the_princess_adult") ? 6 : 0;
             state.sitting=mob.isResting();
+            if(mob instanceof WaterDragon dragon)state.activity=dragon.attackMode();
             if(mob instanceof DoomWorm worm){
                 if(state.trail==null)state.trail=new float[100][3];
                 double yaw=Math.toRadians(mob.yBodyRot),cs=Math.cos(yaw),sn=Math.sin(yaw);
@@ -191,7 +195,7 @@ public final class ClientModels {
                 }
             }
             state.scale*=modelScale;
-            if (mob instanceof CrystalCow && mob.isBaby()) state.scale *= state.ageScale;
+            if ((mob instanceof CrystalCow || mob instanceof WaterDragon) && mob.isBaby()) state.scale *= state.ageScale;
         }
         @Override public LivingEntityRenderState createRenderState(){return new CreatureFrame();}
         @Override protected int getModelTint(LivingEntityRenderState raw){

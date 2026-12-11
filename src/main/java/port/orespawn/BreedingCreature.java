@@ -20,12 +20,13 @@ class BreedingCreature extends Creatures.Creature {
         case "redcow","crystal_cow" -> Items.WHEAT; case "baryonyx","camarasaurus" -> Items.GOLDEN_APPLE;
         case "velocityraptor" -> Items.APPLE;
         case "gammametroid" -> Items.IRON_INGOT;
+        case "water_dragon" -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("orespawn","crystal_apple"));
         default -> Items.AIR;
     };}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(BABY,false);}
     @Override public boolean isBaby(){return entityData.get(BABY);}
     @Override public void setBaby(boolean baby){age=baby?-24000:0;entityData.set(BABY,baby);}
-    @Override protected void registerGoals(){super.registerGoals();if(!Companion.supports(species()))goalSelector.addGoal(3,new TemptGoal(this,1.15,Ingredient.of(breedingFood()),false));}
+    @Override protected void registerGoals(){super.registerGoals();if(!Companion.supports(species()) && !species().equals("water_dragon"))goalSelector.addGoal(3,new TemptGoal(this,1.15,Ingredient.of(breedingFood()),false));}
     @Override protected InteractionResult mobInteract(Player player,InteractionHand hand){
         var stack=player.getItemInHand(hand);
         if((species().equals("redcow") || species().equals("crystal_cow")) && !isBaby() && stack.is(Items.BUCKET)){
@@ -53,9 +54,11 @@ class BreedingCreature extends Creatures.Creature {
         if(distanceToSqr(mate)>9){getNavigation().moveTo(mate,1);return;}
         var baby=(BreedingCreature)getType().create(server,EntitySpawnReason.BREEDING);
         if(baby==null)return;
-        baby.setBaby(true);baby.snapTo(position());baby.setPersistenceRequired();
+        baby.setBaby(true);baby.snapTo(position());baby.setPersistenceRequired();baby.bornFrom(this);
         if(server.addFreshEntity(baby)){age=mate.age=6000;love=mate.love=0;server.sendParticles(ParticleTypes.HEART,getX(),getEyeY(),getZ(),7,.3,.3,.3,.02);}
     }
+    /** Called on a new baby before it enters the world, with the parent that bred it. */
+    protected void bornFrom(BreedingCreature parent){}
     @Override protected void addAdditionalSaveData(ValueOutput out){super.addAdditionalSaveData(out);out.putInt("Age",age);out.putInt("InLove",love);}
     @Override protected void readAdditionalSaveData(ValueInput in){super.readAdditionalSaveData(in);age=in.getIntOr("Age",0);love=in.getIntOr("InLove",0);entityData.set(BABY,age<0);}
 }

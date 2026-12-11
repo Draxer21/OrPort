@@ -35,6 +35,9 @@ public final class Creatures {
     static final DeferredHolder<EntityType<?>,EntityType<ClassicMobs.LaserBall>> LASER_BALL = TYPES.register("laser_ball", key ->
         EntityType.Builder.<ClassicMobs.LaserBall>of(ClassicMobs.LaserBall::new, MobCategory.MISC).sized(0.25f,0.25f)
             .clientTrackingRange(8).build(ResourceKey.create(Registries.ENTITY_TYPE,key)));
+    static final DeferredHolder<EntityType<?>,EntityType<WaterBall>> WATER_BALL = TYPES.register("water_ball", key ->
+        EntityType.Builder.<WaterBall>of(WaterBall::new, MobCategory.MISC).sized(0.25f,0.25f)
+            .clientTrackingRange(5).build(ResourceKey.create(Registries.ENTITY_TYPE,key)));
     /** Space Mobzilla's shield rocks and meteors. */
     static final DeferredHolder<EntityType<?>,EntityType<CosmicAsteroid>> ASTEROID = TYPES.register("cosmic_asteroid", key ->
         EntityType.Builder.<CosmicAsteroid>of(CosmicAsteroid::new, MobCategory.MISC).sized(1.5f,1.5f)
@@ -84,6 +87,7 @@ public final class Creatures {
         add("termite", 0.2f, 0.2f, 5, 0.2, 2.0, false, "termite_egg");
         add("kraken", 4f, 15f, 1000, 0.37, 40, true, "kraken_egg");
         add("attack_squid", 1f, 1.25f, 10, 0.25, 8, true, "attack_squid_egg");
+        add("water_dragon", 1.25f, 1.9f, 150, 0.25, 20, true, "water_dragon_egg");
         add("dungeon_beast", 1.15f, 1.1f, 65, 0.29, 12, true, "dungeon_beast_egg");
         add("crystal_cow", 0.9f, 1.4f, 10, 0.2, 0, false, "crystal_cow_egg");
         add("redcow", 0.8f, 0.8f, 10, 0.25, 2, false, "redcow_egg");
@@ -129,7 +133,7 @@ public final class Creatures {
         bus.addListener(Creatures::attributes);
     }
     private static void add(String id, float width, float height, double health, double speed, double damage, boolean hostile, String egg) {
-        var category = id.equals("attack_squid") || ClassicMobs.water(id) ? MobCategory.WATER_CREATURE : hostile ? MobCategory.MONSTER : MobCategory.CREATURE;
+        var category = id.equals("attack_squid") || id.equals("water_dragon") || ClassicMobs.water(id) ? MobCategory.WATER_CREATURE : hostile ? MobCategory.MONSTER : MobCategory.CREATURE;
         EntityType.EntityFactory<Creature> factory=switch(id){
             case "scorpion" -> Scorpion::new;
             case "emperor_scorpion" -> EmperorScorpion::new;
@@ -154,6 +158,7 @@ public final class Creatures {
             case "the_queen" -> TheQueen::new;
             case "the_prince", "the_prince_teen", "the_prince_adult", "the_princess", "the_princess_teen", "the_princess_adult" -> RoyalChild::new;
             case "attack_squid" -> AttackSquid::new;
+            case "water_dragon" -> WaterDragon::new;
             case "hammerhead","molenoid","nightmare","sea_monster","sea_viper","bomb_omb","robo_pounder","robo_gunner","robo_warrior","robo_sniper","jeffery","ender_reaper","ender_knight","creeping_horror","terrible_terror","lurking_terror","crystal_urchin","irukandji","leaf_monster","crab" -> ClassicMobs.ClassicMob::new;
             case "dungeon_beast" -> DungeonBeast::new;
             case "crystal_cow" -> CrystalCow::new;
@@ -172,7 +177,7 @@ public final class Creatures {
     private static void placements(net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent event) {
         SPECIES.forEach((id, data) -> event.register(data.type.get(),
             switch (id) {
-                case "attack_squid", "sea_monster", "sea_viper", "irukandji" -> SpawnPlacementTypes.IN_WATER;
+                case "attack_squid", "water_dragon", "sea_monster", "sea_viper", "irukandji" -> SpawnPlacementTypes.IN_WATER;
                 case "dungeon_beast", "kraken", "the_king", "the_queen" -> SpawnPlacementTypes.NO_RESTRICTIONS;
                 default -> SpawnPlacementTypes.ON_GROUND;
             },
@@ -181,6 +186,7 @@ public final class Creatures {
                 case "scorpion" -> Scorpion::canSpawn;
                 case "emperor_scorpion" -> Scorpion::canSpawnEmperor;
                 case "attack_squid" -> AttackSquid::canSpawn;
+                case "water_dragon" -> WaterDragon::canSpawn;
                 case "sea_monster", "sea_viper", "irukandji" -> ClassicMobs::canSpawnInWater;
                 case "dungeon_beast" -> DungeonBeast::canSpawn;
                 case "mantis" -> Creatures::canSpawnMantis;
@@ -207,7 +213,7 @@ public final class Creatures {
     }
     /** Classic armour (MobStats.defense); the configurable default in orespawn-mobs.toml. */
     static double defaultArmor(String id) {
-        return ClassicMobs.armor(id) >= 0 ? ClassicMobs.armor(id) : switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "space_mobzilla" -> 24; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra" -> 8; case "brutalfly", "dungeon_beast" -> 6; default -> 0;};
+        return ClassicMobs.armor(id) >= 0 ? ClassicMobs.armor(id) : switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "space_mobzilla" -> 24; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra", "water_dragon" -> 8; case "brutalfly", "dungeon_beast" -> 6; default -> 0;};
     }
     private static void attributes(EntityAttributeCreationEvent event) {
         SPECIES.forEach((id,data)->event.put(data.type.get(), Mob.createMobAttributes()
@@ -266,6 +272,7 @@ public final class Creatures {
                 case "the_king", "the_queen" -> "entity.the_king.hurt";
                 case "basilisk" -> "entity.basilisk.hurt";
                 case "attack_squid" -> "entity.attack_squid.hurt";
+                case "water_dragon" -> "entity.water_dragon.hurt";
                 case "dungeon_beast" -> "entity.dungeon_beast.hurt";
                 case "scorpion" -> "entity.scorpion.hit";
                 case "emperor_scorpion" -> "entity.basilisk.hurt";
@@ -298,6 +305,7 @@ public final class Creatures {
                 case "scorpion" -> "entity.cryo.death";
                 case "emperor_scorpion" -> "entity.basilisk.death";
                 case "attack_squid" -> "entity.attack_squid.death";
+                case "water_dragon" -> "entity.water_dragon.death";
                 case "alosaurus", "kraken" -> "entity.alosaurus.death";
                 case "trex" -> "entity.trex.death";
                 case "baryonyx" -> "entity.duck.hurt";

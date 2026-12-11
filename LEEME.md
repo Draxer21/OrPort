@@ -26,10 +26,8 @@ El emperador regenera dos puntos ocasionalmente, puede invocar escorpiones y su 
 - **Doom Worm.** Atraviesa el terreno y sus cien segmentos siguen el recorrido de la cabeza. El atributo de salud del motor llega a 1024. El daño normal se ajusta para que 300 puntos consuman una décima parte de su vida efectiva. La orden de muerte directa conserva su efecto.
 
 ## Contenido adaptado a partir de texturas del JAR antiguo (0.3.x)
-> Big Bertha: la tabla de abajo es la receta adaptada que sigue vigente. La clásica vuelve cuando se porte el Water
-> Dragon: empuñadura con Ray Gun, gran martillo, garra de mantis, escama de Water Dragon y baba verde; guarda con nariz
-> de Molenoid y escamas de Sea Monster, polilla, basilisco, Nightmare, escorpión emperador y Jumpy Bug; hoja con dientes
-> de Kraken, gusano y T-Rex, espada Ultimate, mandíbula de Caterkiller, lengua de Sea Viper y ojo de Vortex.
+> Big Bertha: la tabla de abajo fue la receta adaptada hasta 0.15.0. Desde 0.16.0 rige la clásica (ver la sección
+> del Water Dragon al final).
 
 El archivo 1.12.2 contiene imágenes de objetos que esa compilación nunca registró. Para esta edición se añadieron recetas y valores propios para Big Bertha, el arco Ultimate, los equipos de rubí y ojo de tigre y las palomitas. Los materiales se pueden obtener en supervivencia. El libro de recetas desbloquea las fórmulas al encontrar un ingrediente.
  
@@ -331,3 +329,40 @@ segunda probabilidad clásica (p. ej. Mothra 6/10, Caterkiller 3/10, Kraken 5/10
 Una jaula llena se abre usándola sobre un bloque o lanzándola, y deja una jaula vacía.
 Hay 78 jaulas: las 32 anteriores, 24 criaturas de OreSpawn ya portadas y 22 de vanilla de la lista clásica. Se dejó fuera
 al dragón del End (capturarlo rompería la pelea del End). Las mascotas domesticadas no se pueden enjaular.
+
+## Water Dragon, su guarida y Big Bertha clásica (0.16.0)
+Copiado de `WaterDragon`, `ModelWaterDragon`, `WaterBall`, `OreSpawnWorld.addWaterDragonLair` y
+`GenericDungeon.makeWaterDragonLair` del JAR 1.7.10.
+- **Water Dragon.** 150 de vida, 20 de ataque, 8 de armadura y 100 de experiencia; 1,25 × 1,9 bloques. Camina en tierra
+  (velocidad 0,25) y nada en la superficie (0,55). Aparece de día, solo, a y 50 o más, en ríos (peso 5), pantanos (3),
+  océanos (2) y costas pedregosas (2). Si sale del agua busca agua a unos 11 bloques; si no la encuentra, se va secando
+  (1 de vida de vez en cuando) y desaparece al llegar a 0. En el agua recupera vida poco a poco. Modelo de 24 piezas con
+  su animación clásica: la cola ondula por tramos, las patas reman, las aletas y orejas se mecen, la mandíbula muerde o
+  queda abierta mientras escupe.
+- **Ataque.** Los salvajes atacan a jugadores (no en creativo), monstruos, aldeanos y a Mothra, Spyro, Gammametroid y la
+  realeza en 14 bloques. De cerca muerde y empuja fuerte (el doble de alto a los jugadores); de lejos lanza un chorro de
+  8 **cargas de agua** (2 de daño, 5 a los creepers, apagan el fuego, 1 de cada 10 deja una carga) y a veces una bola de
+  fuego pequeña. No le hacen daño los cactus, otros Water Dragon, los calamares atacantes ni las cargas de agua.
+- **Domesticar.** Pescado crudo (bacalao, salmón, pez tropical o globo): 1 de cada 3 lo domestica y lo cura entero; al
+  dueño le cura con pescado. Clic derecho del dueño lo sienta o lo levanta; un arbusto muerto lo libera. Domesticado solo
+  ataca monstruos, sigue al dueño y no desaparece. Dos Water Dragon se cruzan con **manzana de cristal**; la cría es del
+  mismo dueño y crece hasta adulto.
+- **Botín.** Siempre una **escama de Water Dragon**, un marco y 9–14 bacalaos; además, 14 de cada 20 veces, uno de
+  estos: hacha, pico o pala Ultimate, lingote o bloque de hierro, o una herramienta o armadura de hierro con los
+  encantamientos clásicos.
+- **Objetos.** Huevo, jaula (se atrapa 32 de cada 100 veces y guarda al dueño), carga de agua (se lanza a mano) y huevo
+  fósil (mineral entre y 50 y 128, como los demás fósiles; con un balde de agua da el huevo).
+- **Guarida.** En océanos abiertos, muy rara (1 de cada 2.100 chunks, como el clásico: 1 de 6 en la tirada de mazmorras
+  por 1 de 350). Sobre el agua quieta construye un islote de arena de 7 × 7 con un árbol cuya copa esconde **4
+  generadores** de Water Dragon y un cofre al pie (pescado, herramientas Ultimate, atrapaorbes, bloques de hierro y carne
+  podrida). A 10 bloques, un muro circular de piedra luminosa, lapislázuli y huevos fósiles de Water Dragon, y encima un
+  techo de lecho de roca con un anillo y una cruz de hierro, abierto en el centro.
+- **Big Bertha clásica.** Empuñadura: Ray Gun, gran martillo, garra de mantis, escama de Water Dragon y baba verde. Guarda:
+  nariz de Molenoid y escamas de Sea Monster, polilla, basilisco, Nightmare, escorpión emperador y Jumpy Bug. Hoja: dientes
+  de Kraken, gusano y T-Rex, espada Ultimate, mandíbula de Caterkiller, lengua de Sea Viper y ojo de Vortex. Big Bertha:
+  empuñadura, guarda y hoja. Las cuatro son sin forma, como en el original; los lingotes de titanio y uranio ya no se piden.
+- **Adaptado:** el pescado del clásico (un solo objeto) son los cuatro peces crudos de hoy; los pantanos incluyen el de
+  manglar; la guarida también sale en océanos cálidos, templados y fríos (en 1.7.10 había un solo océano); la puntería del
+  chorro se convirtió a la escala actual. El jefe Dragon, que las cargas no dañan en el clásico, aún no existe.
+- **Falta probar jugando:** la IA (buscar agua, morder, el chorro, seguir al dueño, cruzarse) y la guarida en un mundo
+  nuevo. La prueba de servidor revisa estadísticas, botín, objetos y que la guarida se construya sobre agua.
