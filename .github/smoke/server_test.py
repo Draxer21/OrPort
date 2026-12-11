@@ -796,14 +796,14 @@ def classic_structures(rc):
     """Estructuras clásicas generadas desde GenericDungeon (paso 6): cada una se puede colocar con /place structure."""
     bad = []
     for i, name in enumerate(CLASSIC_STRUCTURES):
-        x = 2000 + (i % 6) * 96
-        z = 2000 + (i // 6) * 96
-        rc.cmd(f"forceload add {x - 16} {z - 16} {x + 80} {z + 80}")
+        x = 2000 + (i % 6) * 256
+        z = 2000 + (i // 6) * 256
+        rc.cmd(f"forceload add {x - 96} {z - 96} {x + 96} {z + 96}")
         time.sleep(0.5)
         reply = rc.cmd(f"place structure orespawn:{name} {x} {Y} {z}")
         if "generated" not in reply.lower():
             bad.append(f"{name}: {reply}")
-        rc.cmd(f"forceload remove {x - 16} {z - 16} {x + 80} {z + 80}")
+        rc.cmd(f"forceload remove {x - 96} {z - 96} {x + 96} {z + 96}")
     check(f"{len(CLASSIC_STRUCTURES)} estructuras clásicas se colocan", not bad, "; ".join(bad)[:600])
 
 
