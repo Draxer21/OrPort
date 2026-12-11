@@ -753,5 +753,17 @@
   "subtitles.orespawn.entity.classic.beebuzz": "Bee buzzes",
   "subtitles.orespawn.entity.classic.dragonfly_hurt": "Insect hurts",
   "subtitles.orespawn.entity.classic.ghost_sound": "Ghost moans",
-  "subtitles.orespawn.entity.classic.chain_rattles": "Chains rattle"
+  "subtitles.orespawn.entity.classic.chain_rattles": "Chains rattle",
+  "entity.orespawn.hydrolisc": "Hydrolisc",
+  "item.orespawn.hydrolisc_egg": "Hydrolisc Spawn Egg",
+  "block.orespawn.hydrolisc_ore": "Ancient Dried Hydrolisc Spawn Egg",
+  "item.orespawn.hydrolisc_cage": "Caged Hydrolisc",
+  "entity.orespawn.rubber_ducky": "Rubber Ducky",
+  "item.orespawn.rubber_ducky_egg": "Rubber Ducky Spawn Egg",
+  "block.orespawn.rubber_ducky_ore": "Ancient Dried Rubber Ducky Spawn Egg",
+  "item.orespawn.rubber_ducky_cage": "Caged Rubber Ducky",
+  "entity.orespawn.stinky": "Stinky",
+  "item.orespawn.stinky_egg": "Stinky Spawn Egg",
+  "block.orespawn.stinky_ore": "Ancient Dried Stinky Spawn Egg",
+  "item.orespawn.stinky_cage": "Caged Stinky"
 }

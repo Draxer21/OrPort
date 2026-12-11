@@ -1,11 +1,11 @@
-# Criaturas clásicas y del port (0.18.0)
+# Criaturas clásicas y del port (0.19.0)
 
 Comparación generada desde el JAR de OreSpawn 1.7.10 v20.3: se tomaron todas las clases registradas con
 `registerModEntity` o `registerGlobalEntityID` que son seres vivos (se excluyen proyectiles, cabezas de jefes, rocas,
 ascensores y efectos) y se emparejaron por su nombre clásico con los identificadores del port. Un emparejamiento
 indica que la criatura existe en el port, no que su IA o su botín sean idénticos; las diferencias están en el LEEME.
 
-**100 de 114** criaturas clásicas están portadas. Faltan 14. El port suma 4 propias.
+**103 de 114** criaturas clásicas están portadas. Faltan 11. El port suma 4 propias.
 
 ## Faltan
 
@@ -14,15 +14,12 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - Cephadrome — Cephadrome
 - Dragon — Dragon
 - Girlfriend — Girlfriend
-- Hydrolisc — Hydrolisc
 - Island — Island
 - IslandToo — IslandToo
 - Leon — Leonopteryx
 - Ostrich — Ostrich
-- RubberDucky — Rubber Ducky
 - SpiderDriver — Spider Driver
 - SpiderRobot — Robot Spider
-- Stinky — Stinky
 
 ## Portadas
 
@@ -77,6 +74,7 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - GoldFish (Gold Fish) → orespawn:goldfish
 - Hammerhead (Hammerhead) → orespawn:hammerhead
 - HerculesBeetle (Hercules Beetle) → orespawn:hercules_beetle
+- Hydrolisc (Hydrolisc) → orespawn:hydrolisc
 - Irukandji (Irukandji) → orespawn:irukandji
 - Kraken (The Kraken) → orespawn:kraken
 - Kyuubi (Kyuubi) → orespawn:kyuubi
@@ -104,6 +102,7 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - Robot4 (Robo-Warrior) → orespawn:robo_warrior
 - Robot5 (Robo-Sniper) → orespawn:robo_sniper
 - Rotator (Rotator) → orespawn:rotator
+- RubberDucky (Rubber Ducky) → orespawn:rubber_ducky
 - RubyBird (Ruby Bird) → orespawn:ruby_bird
 - Scorpion (Scorpion) → orespawn:scorpion
 - SeaMonster (Sea Monster) → orespawn:sea_monster
@@ -112,6 +111,7 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - SpitBug (Spit Bug) → orespawn:spit_bug
 - Spyro (Baby Dragon) → orespawn:spyro
 - StinkBug (Stink Bug) → orespawn:stinkbug
+- Stinky (Stinky) → orespawn:stinky
 - Termite (Termite) → orespawn:termite
 - TerribleTerror (Terrible Terror) → orespawn:terrible_terror
 - TheKing (The King) → orespawn:the_king

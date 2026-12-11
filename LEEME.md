@@ -461,3 +461,25 @@ Copiados de sus clases del JAR 1.7.10 como la tanda 1, con sus modelos traducido
   octubre en todos los biomas) no se portaron. El Spider Driver pasa a la tanda 3 junto al Spider Robot que conduce.
 - **Falta probar jugando:** el vuelo y los ataques de abeja, tiburón y Rotator, el robo del delincuente, el paso de
   los fantasmas por las paredes, el brillo del hada y los huevos del conejo.
+
+## Mascotas, tanda 3a (0.19.0)
+Copiadas de sus clases del JAR 1.7.10 con los modelos traducidos caja por caja. Las tres se domestican con su comida,
+se sientan con la mano vacía y siguen a su dueño como el resto de los compañeros del port.
+- **Hydrolisc.** 100 de vida, 10 de armadura, nunca recibe más de 10 de daño de un golpe. Vive en pantanos, selvas y
+  costas pedregosas. Respira bajo el agua y flota; herido (o cada tanto) busca agua a 10 bloques y se cura en ella. Con
+  dueño, le pasa vida mientras tenga más de 20. Se domestica y se cura con bacalao; se cruza con manzana de cristal. No
+  desaparece por distancia. Domesticado suelta 2–6 bacalaos.
+- **Patito de goma (Rubber Ducky).** 5 de vida. Ríos y costas pedregosas, en bandadas. Flota, busca agua y picotea
+  calamares y Attack Squids. Si lo mata un jugador, **vuelve** al lado recordando cuántas veces murió (hasta 10); con 5
+  o más es un patito malvado (otra textura), picotea a los jugadores y no se sienta. El recuerdo se borra con el tiempo.
+  Bacalao para domesticar, trigo para cruzar. Suelta plumas o su propio huevo.
+- **Stinky.** 100 de vida, 6 de armadura, no se quema y los cactus no le hacen daño. 19 colores que cambian cada tanto.
+  Camina (y se come el mineral de carbón cercano si mobGriefing está activo) o vuela: herido, cuando su dueño vuela o
+  está lejos. Pelea con monstruos a 12 bloques (10 de daño, salvo Mothra) y huye si está casi muerto. Eructa carbón y
+  se tira pedos que dejan un objeto según su color (polvo de blaze, semillas, esmeralda, diamante, retoños...).
+  Aparece de día en el Nether, las badlands y las islas de Peligro. Se domestica con carne de res.
+- **Objetos.** Huevo, huevo fósil y jaula de las tres.
+- **Adaptado:** las semillas de árboles frutales del clásico son retoños de vainilla; el recuerdo del patito se guarda
+  en el propio patito, no en una lista global. La casa de Stinky sigue pendiente.
+- **Falta probar jugando:** el vuelo de Stinky y su minería de carbón, la vuelta del patito al morir y su versión
+  malvada, y la curación del Hydrolisc a su dueño.

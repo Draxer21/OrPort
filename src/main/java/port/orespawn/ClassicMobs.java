@@ -79,7 +79,7 @@ final class ClassicMobs {
 
     static boolean water(String id) { return id.equals("sea_monster") || id.equals("sea_viper") || id.equals("irukandji"); }
     static boolean fireImmune(String id) {
-        return switch (id) { case "bomb_omb", "robo_pounder", "robo_gunner", "robo_warrior", "robo_sniper", "jeffery", "crystal_urchin", "rotator" -> true; default -> false; };
+        return switch (id) { case "bomb_omb", "robo_pounder", "robo_gunner", "robo_warrior", "robo_sniper", "jeffery", "crystal_urchin", "rotator", "stinky" -> true; default -> false; };
     }
     /** Classic armour (MobStats.defense) for the new species. */
     static int armor(String id) {

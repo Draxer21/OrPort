@@ -16,11 +16,12 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.*;
 
-final class Companion extends BreedingCreature {
+class Companion extends BreedingCreature {
     private static final EntityDataAccessor<Boolean> RESTING = SynchedEntityData.defineId(Companion.class,EntityDataSerializers.BOOLEAN);
-    private UUID owner;
+    UUID owner;
     Companion(EntityType<? extends PathfinderMob> type,Level level) {super(type,level);}
-    static boolean supports(String name) {return switch(name){case "camarasaurus","velocityraptor","gammametroid","spyro","gazelle" -> true;default -> false;};}
+    static boolean supports(String name) {return switch(name){case "camarasaurus","velocityraptor","gammametroid","spyro","gazelle","hydrolisc","rubber_ducky","stinky" -> true;default -> false;};}
+    private boolean hydrolisc(){return species().equals("hydrolisc");}
     private boolean gazelle(){return species().equals("gazelle");}
     /** Gazelle.getCanSpawnHere: between y 50 and 100, standing on dirt, grass or tall grass. */
     static boolean canSpawnGazelle(EntityType<Creatures.Creature> type,net.minecraft.world.level.ServerLevelAccessor level,EntitySpawnReason reason,net.minecraft.core.BlockPos pos,net.minecraft.util.RandomSource random){
@@ -30,12 +31,13 @@ final class Companion extends BreedingCreature {
     }
     /** Tamed gazelles never take more than 10 damage at once. */
     @Override public boolean hurtServer(ServerLevel level,net.minecraft.world.damagesource.DamageSource source,float damage){
-        if(gazelle() && owner!=null && damage>10)damage=10;
+        if((gazelle() && owner!=null || hydrolisc()) && damage>10)damage=10;
         return super.hurtServer(level,source,damage);
     }
     /** Wild gazelles graze: hurt (or now and then anyway) they walk to carrots, potatoes or grass and eat them. */
     @Override protected void customServerAiStep(ServerLevel level){
         super.customServerAiStep(level);
+        if(hydrolisc()){hydroliscStep(level);return;}
         if(!gazelle() || isResting())return;
         if(random.nextInt(30)==0 && getHealth()<getMaxHealth() || random.nextInt(750)==1){
             var food=ClassicCritters.nearest(this,blockPosition().above(),10,2,6,p->{
@@ -57,9 +59,32 @@ final class Companion extends BreedingCreature {
             if(buddy!=null)getNavigation().moveTo(buddy,0.5);
         }
     }
-    private Item food(){return switch(species()){case "gammametroid" -> Items.IRON_INGOT;case "spyro" -> Items.BEEF;default -> Items.APPLE;};}
+    Item food(){return switch(species()){case "gammametroid" -> Items.IRON_INGOT;case "spyro", "stinky" -> Items.BEEF;case "hydrolisc", "rubber_ducky" -> Items.COD;default -> Items.APPLE;};}
+    /**
+     * Hydrolisc: when hurt (or now and then) and not sitting it heads for water up to ten blocks away and heals in it;
+     * tamed, it gives its own health to a hurt owner while it has more than 20.
+     */
+    private void hydroliscStep(ServerLevel level){
+        if(random.nextInt(200)==1)setLastHurtByMob(null);
+        if(!isResting() && (random.nextInt(20)==0 && getHealth()<getMaxHealth() || random.nextInt(100)==0)){
+            var water=ClassicCritters.nearest(this,blockPosition().below(),10,4,5,p->level.getFluidState(p).is(net.minecraft.tags.FluidTags.WATER));
+            if(water!=null){
+                getNavigation().moveTo(water.getX(),water.getY()-1,water.getZ(),1);
+                if(isInWater()){heal(1);playSound(net.minecraft.sounds.SoundEvents.GENERIC_SPLASH,1,random.nextFloat()*.2f+.9f);}
+            }
+        }
+        var leader=owner==null?null:level.getPlayerByUUID(owner);
+        if(leader!=null && random.nextInt(10)==0 && leader.getHealth()<leader.getMaxHealth() && getHealth()>20){leader.heal(1);setHealth(getHealth()-1);}
+    }
+    @Override public boolean canBreatheUnderwater(){return hydrolisc() || super.canBreatheUnderwater();}
+    @Override public void aiStep(){
+        super.aiStep();
+        if(hydrolisc() && isInWater()){var m=getDeltaMovement();setDeltaMovement(m.x,m.y+.04,m.z);}
+    }
+    @Override public boolean removeWhenFarAway(double distance){return !hydrolisc() && super.removeWhenFarAway(distance);}
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder){super.defineSynchedData(builder);builder.define(RESTING,false);}
     @Override public boolean isResting(){return entityData.get(RESTING);}
+    void setResting(boolean resting){entityData.set(RESTING,resting);}
     @Override protected InteractionResult mobInteract(Player player,InteractionHand hand){
         ItemStack stack=player.getItemInHand(hand);
         if(player.getUUID().equals(owner) && stack.is(food()) && getHealth()<getMaxHealth()){
@@ -122,6 +147,9 @@ final class Companion extends BreedingCreature {
         super.dropCustomDeathLoot(server,cause,recent);
         if(gazelle() && owner==null){int beef=random.nextInt(3);if(beef>0)spawnAtLocation(server,new ItemStack(Items.BEEF,beef));}
         if(owner==null || species().equals("gammametroid"))return;
+        if(hydrolisc()){spawnAtLocation(server,new ItemStack(Items.COD,2+random.nextInt(5)));return;}
+        if(species().equals("stinky")){spawnAtLocation(server,new ItemStack(Items.BEEF,1+random.nextInt(4)));return;}
+        if(species().equals("rubber_ducky"))return;
         boolean dragon=species().equals("spyro");
         spawnAtLocation(server,new ItemStack(dragon?Items.BEEF:Items.POPPY,dragon?random.nextInt(4)+1:random.nextInt(5)+2));
     }

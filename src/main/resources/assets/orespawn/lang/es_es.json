@@ -753,5 +753,17 @@
   "subtitles.orespawn.entity.classic.beebuzz": "Zumba una abeja",
   "subtitles.orespawn.entity.classic.dragonfly_hurt": "Insecto herido",
   "subtitles.orespawn.entity.classic.ghost_sound": "Gime un fantasma",
-  "subtitles.orespawn.entity.classic.chain_rattles": "Suenan cadenas"
+  "subtitles.orespawn.entity.classic.chain_rattles": "Suenan cadenas",
+  "entity.orespawn.hydrolisc": "Hidrolisco",
+  "item.orespawn.hydrolisc_egg": "Huevo de Hidrolisco",
+  "block.orespawn.hydrolisc_ore": "Huevo fósil de Hidrolisco",
+  "item.orespawn.hydrolisc_cage": "Jaula de Hidrolisco",
+  "entity.orespawn.rubber_ducky": "Patito de goma",
+  "item.orespawn.rubber_ducky_egg": "Huevo de Patito de goma",
+  "block.orespawn.rubber_ducky_ore": "Huevo fósil de Patito de goma",
+  "item.orespawn.rubber_ducky_cage": "Jaula de Patito de goma",
+  "entity.orespawn.stinky": "Stinky",
+  "item.orespawn.stinky_egg": "Huevo de Stinky",
+  "block.orespawn.stinky_ore": "Huevo fósil de Stinky",
+  "item.orespawn.stinky_cage": "Jaula de Stinky"
 }

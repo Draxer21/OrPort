@@ -79,6 +79,9 @@
     "orespawn:skate_ore",
     "orespawn:fairy_ore",
     "orespawn:criminal_ore",
-    "orespawn:easter_bunny_ore"
+    "orespawn:easter_bunny_ore",
+    "orespawn:hydrolisc_ore",
+    "orespawn:rubber_ducky_ore",
+    "orespawn:stinky_ore"
   ]
 }

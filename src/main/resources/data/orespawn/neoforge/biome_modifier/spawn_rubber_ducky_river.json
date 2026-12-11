@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:river"
+  ],
+  "spawners": [
+    {
+      "type": "orespawn:rubber_ducky",
+      "weight": 10,
+      "minCount": 10,
+      "maxCount": 20
+    }
+  ]
+}
