@@ -839,7 +839,9 @@ def main():
     check("Caterkiller deja su mandíbula",
           count(rc, '@e[type=item,nbt={Item:{id:"orespawn:caterkiller_jaw"}}]') >= 1)
     rc.cmd("kill @e[type=item]")
-    rc.cmd(f'setblock 12 {Y} 28 minecraft:oak_log')
+    # Troncos a los cuatro lados: si el Caterkiller camina un poco, alguno sigue a menos de 4 bloques.
+    for lx, lz in ((12, 28), (4, 28), (8, 24), (8, 32)):
+        rc.cmd(f'setblock {lx} {Y} {lz} minecraft:oak_log')
     rc.cmd(f'summon orespawn:caterkiller 8 {Y} 28 '
            '{Health:200.0f,Tags:["cater_heal"],CaterkillerWebCooldown:200}')
     cater = "@e[type=orespawn:caterkiller,tag=cater_heal,limit=1]"
@@ -849,7 +851,8 @@ def main():
     check("Caterkiller se cura cerca de troncos", before is not None and after is not None and after > before,
           f"antes={before}, después={after}")
     rc.cmd("kill @e[tag=cater_heal]")
-    rc.cmd(f'setblock 12 {Y} 28 air')
+    for lx, lz in ((12, 28), (4, 28), (8, 24), (8, 32)):
+        rc.cmd(f'setblock {lx} {Y} {lz} air')
     rc.cmd("kill @e[type=item]")
     rc.cmd(f'summon orespawn:caterkiller 0 {Y} 28 '
            '{Health:400.0f,CaterkillerWoundedTicks:2399,Tags:["cater_morph"]}')
