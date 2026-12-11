@@ -64,7 +64,7 @@ final class ClassicPartners {
         return id.equals("girlfriend") ? Girlfriend::new : Boyfriend::new;
     }
 
-    static boolean is(ItemStack stack, String id) {
+    static boolean item(ItemStack stack, String id) {
         var key = BuiltInRegistries.ITEM.getKey(stack.getItem());
         return key.getNamespace().equals("orespawn") && key.getPath().equals(id);
     }
@@ -216,7 +216,7 @@ final class ClassicPartners {
             var victim = getTarget();
             if (victim != null && victim.isAlive()) {
                 double d = distanceTo(victim);
-                if (d < 4 || is(held, "big_bertha") && d < 10) {
+                if (d < 4 || item(held, "big_bertha") && d < 10) {
                     if (--attackCooldown <= 0) {
                         attackCooldown = 25;
                         swing(InteractionHand.MAIN_HAND);
@@ -224,7 +224,7 @@ final class ClassicPartners {
                         if (--fightSound <= 0) { voice("fight", 0.5f); fightSound = 3; }
                         hadTarget = true;
                     }
-                } else if (d < 7 && !is(held, "ultimate_bow")) {
+                } else if (d < 7 && !item(held, "ultimate_bow")) {
                     if (--tauntSound <= 0) { voice("taunt", 0.5f); tauntSound = 300; }
                     getNavigation().moveTo(victim, 1.25);
                 }
@@ -241,7 +241,7 @@ final class ClassicPartners {
             var held = getMainHandItem();
             double dx = target.getX() - getX(), dz = target.getZ() - getZ();
             double lift = Math.sqrt(dx * dx + dz * dz) * 0.2;
-            if (is(held, "ultimate_bow")) {
+            if (item(held, "ultimate_bow")) {
                 var arrow = new Arrow(server, this, new ItemStack(Items.ARROW), held.copy());
                 arrow.setBaseDamage(10);
                 if (random.nextInt(4) == 1) arrow.setCritArrow(true);
@@ -296,8 +296,8 @@ final class ClassicPartners {
                 if (!level().isClientSide()) { owner = null; setResting(false); happy(false); stack.consume(1, player); }
                 return InteractionResult.SUCCESS;
             }
-            if (is(stack, "ruby") || is(stack, "amethyst")) {
-                if (!level().isClientSide()) { flag(2, is(stack, "ruby")); happy(true); stack.consume(1, player); }
+            if (item(stack, "ruby") || item(stack, "amethyst")) {
+                if (!level().isClientSide()) { flag(2, item(stack, "ruby")); happy(true); stack.consume(1, player); }
                 return InteractionResult.SUCCESS;
             }
             if (recolors(stack)) {
@@ -490,8 +490,8 @@ final class ClassicPartners {
         @Override int skins() { return 28; }
         @Override int wetSkins() { return 18; }
         @Override String prefix() { return "b_"; }
-        @Override boolean tames(ItemStack stack) { return stack.is(Items.COOKED_BEEF) || is(stack, "cooked_peacock"); }
-        @Override boolean recolors(ItemStack stack) { return stack.is(Items.LEATHER) || is(stack, "peacock_feather"); }
+        @Override boolean tames(ItemStack stack) { return stack.is(Items.COOKED_BEEF) || item(stack, "cooked_peacock"); }
+        @Override boolean recolors(ItemStack stack) { return stack.is(Items.LEATHER) || item(stack, "peacock_feather"); }
         @Override Item food() { return Items.COOKED_BEEF; }
         @Override Item shoe() { return GAME_CONTROLLER.get(); }
         @Override String deathSound() { return "death_boyfriend"; }
