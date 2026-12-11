@@ -731,3 +731,23 @@ Novena tanda de la auditoría.
 - **Adaptado:** las hojas del árbol gigante son persistentes (no se caen), como pasaba en la práctica en el original.
   El raíz baja hasta 20 bloques atravesando todo menos piedra y roca madre, igual que antes.
 - **Por probar jugando:** los cuatro tipos de árbol (son enormes; mejor en un mundo de prueba).
+
+## Bloques varios (0.33.0)
+Décima tanda de la auditoría.
+- **Espuma de lava:** aparece en vetas en el Nether (y 10 a 117). Dura como piedra, resbalosa como hielo, echa
+  chispas rojas y humo, y empuja hacia afuera a lo que quede metido en ella.
+- **Bloques de perlas de ender y de ojos de ender:** 9 de cada uno, y se deshacen en 9.
+- **Tierra de molenoide:** cuando su presa está fuera del alcance de la mordida, el molenoide levanta montones de
+  esta tierra a su alrededor. Frena al 30 % lo que pasa por ella y se desmorona sola al rato.
+- **Mesa de trabajo de cristal** (4 tablas de cristal) y **horno de cristal** (8 de piedra de cristal). En el horno
+  de cristal los troncos de cristal duran 800 y las tablas 400. La "energía de cristal" (mena de carbón de cristal)
+  sirve de combustible por 20 000 ticks.
+- **¡Cinta adhesiva!:** 3 bolas de slime sobre 3 hilos. Se pone en el suelo; usarla con una herramienta o armadura
+  gastada le repara un sexto de su durabilidad por tira (seis tiras).
+- **Madera de árbol del cielo:** al romper un bloque se cae todo el tronco conectado. **Madera de árbol duplicador:**
+  aparece muy rara vez en Utopía, Caos, ríos y pantanos; crece en un arbolito con hojas de manzano y luego copia los
+  bloques que tiene al lado en los huecos de su alrededor. Ambas dan 4 tablas de roble.
+- **Adaptado:** el horno de cristal cuece a la velocidad normal (el original tardaba 150 ticks en vez de 200) y la
+  energía de cristal también sirve en hornos normales. El duplicador no copia bloques con inventario (cofres, hornos)
+  para no duplicar su contenido. Los árboles del cielo y del viento de Utopía llegan con las estructuras.
+- **Por probar jugando:** el horno, la cinta y el duplicador.

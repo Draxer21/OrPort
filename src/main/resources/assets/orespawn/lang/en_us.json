@@ -1045,5 +1045,14 @@
   "item.orespawn.cherries": "Cherries",
   "item.orespawn.peach": "Peach",
   "item.orespawn.heart": "Love",
-  "item.orespawn.magic_apple": "Magic Apple"
+  "item.orespawn.magic_apple": "Magic Apple",
+  "block.orespawn.lava_foam": "Lava Foam",
+  "block.orespawn.ender_pearl_block": "Ender-Pearl Block",
+  "block.orespawn.eye_of_ender_block": "Eye-of-Ender Block",
+  "block.orespawn.molenoid_dirt": "Molenoid Dirt",
+  "block.orespawn.sky_tree_log": "Sky Tree Wood",
+  "block.orespawn.duplicator_log": "Duplicator Tree Wood",
+  "block.orespawn.crystal_workbench": "Crystal Workbench",
+  "block.orespawn.crystal_furnace": "Crystal Furnace",
+  "block.orespawn.duct_tape": "Duct Tape!"
 }

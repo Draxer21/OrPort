@@ -742,6 +742,23 @@ def classic_trees(rc):
         check(f"rasgo orespawn:{f} registrado", "Unknown" not in reply and "unknown" not in reply and "Invalid" not in reply, reply)
 
 
+def classic_blocks(rc):
+    """Espuma de lava, bloques de perlas y ojos de ender, tierra de molenoide, mesa y horno de cristal, cinta adhesiva
+    y maderas del árbol del cielo y duplicador (0.33.0)."""
+    ids = ["lava_foam", "ender_pearl_block", "eye_of_ender_block", "molenoid_dirt", "crystal_workbench", "crystal_furnace",
+           "duct_tape", "sky_tree_log", "duplicator_log"]
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["blocks33"]}}')]
+    check(f"{len(ids)} bloques clásicos nuevos", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=blocks33]")
+    rc.cmd(f"setblock 34 {Y} 34 orespawn:crystal_furnace")
+    reply = rc.cmd(f"data get block 34 {Y} 34")
+    check("el horno de cristal tiene su entidad de bloque", "has the following block data" in reply, reply)
+    rc.cmd(f"setblock 34 {Y} 34 minecraft:air")
+    rc.cmd(f"setblock 36 {Y} 34 orespawn:duct_tape[used=3]")
+    check("la cinta adhesiva guarda las tiras usadas", "passed" in rc.cmd(f"execute if block 36 {Y} 34 orespawn:duct_tape[used=3]"))
+    rc.cmd(f"setblock 36 {Y} 34 minecraft:air")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -1277,6 +1294,7 @@ def main():
     classic_weapons(rc)
     classic_gadgets(rc)
     classic_trees(rc)
+    classic_blocks(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)

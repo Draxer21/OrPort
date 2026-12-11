@@ -138,6 +138,8 @@
     "orespawn:pink_tourmaline_block",
     "orespawn:crystal_rat",
     "orespawn:crystal_fairy",
-    "orespawn:termite_troll"
+    "orespawn:termite_troll",
+    "orespawn:lava_foam",
+    "orespawn:crystal_furnace"
   ]
 }

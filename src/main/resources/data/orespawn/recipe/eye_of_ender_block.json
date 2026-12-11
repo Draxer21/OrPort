@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TTT",
+    "TTT"
+  ],
+  "key": {
+    "T": "minecraft:ender_eye"
+  },
+  "result": {
+    "id": "orespawn:eye_of_ender_block"
+  }
+}

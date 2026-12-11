@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "orespawn:crystal_grass",
-    "orespawn:termite_nest"
+    "orespawn:termite_nest",
+    "orespawn:ender_pearl_block",
+    "orespawn:eye_of_ender_block",
+    "orespawn:molenoid_dirt"
   ]
 }

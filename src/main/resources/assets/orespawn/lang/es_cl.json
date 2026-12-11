@@ -1045,5 +1045,14 @@
   "item.orespawn.cherries": "Cerezas",
   "item.orespawn.peach": "Durazno",
   "item.orespawn.heart": "Amor",
-  "item.orespawn.magic_apple": "Manzana mágica"
+  "item.orespawn.magic_apple": "Manzana mágica",
+  "block.orespawn.lava_foam": "Espuma de lava",
+  "block.orespawn.ender_pearl_block": "Bloque de perlas de ender",
+  "block.orespawn.eye_of_ender_block": "Bloque de ojos de ender",
+  "block.orespawn.molenoid_dirt": "Tierra de molenoide",
+  "block.orespawn.sky_tree_log": "Madera de árbol del cielo",
+  "block.orespawn.duplicator_log": "Madera de árbol duplicador",
+  "block.orespawn.crystal_workbench": "Mesa de trabajo de cristal",
+  "block.orespawn.crystal_furnace": "Horno de cristal",
+  "block.orespawn.duct_tape": "¡Cinta adhesiva!"
 }

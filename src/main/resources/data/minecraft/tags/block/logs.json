@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "orespawn:crystal_log"
+    "orespawn:crystal_log",
+    "orespawn:sky_tree_log",
+    "orespawn:duplicator_log"
   ]
 }

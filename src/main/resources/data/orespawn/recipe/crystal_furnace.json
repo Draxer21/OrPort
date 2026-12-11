@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FFF",
+    "F F",
+    "FFF"
+  ],
+  "key": {
+    "F": "orespawn:crystal_stone"
+  },
+  "result": {
+    "id": "orespawn:crystal_furnace"
+  }
+}

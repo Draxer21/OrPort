@@ -232,7 +232,14 @@ final class ClassicMobs {
                 case "robo_warrior" -> laser(server, target, 16, 50, 3.0);
                 case "robo_sniper" -> laser(server, target, 32, 40, 1.5);
                 case "jeffery" -> laser(server, target, 24, 25, 8.0);
-                case "molenoid" -> dig(server, target);
+                case "molenoid" -> {
+                    dig(server, target);
+                    // Out of biting range it heaves up piles of Molenoid dirt around its prey (1 to 4 at a time).
+                    double reach = 6 + (target == null ? 0 : target.getBbWidth() / 2);
+                    if (target != null && distanceToSqr(target) < reach * reach && distanceToSqr(target) >= 16 && random.nextInt(4) == 0
+                            && server.getGameRules().get(net.minecraft.world.level.gamerules.GameRules.MOB_GRIEFING))
+                        ClassicBlocks.moleDirtAround(server, target, random);
+                }
                 case "ender_reaper", "ender_knight" -> ender(server, target);
                 default -> {}
             }
