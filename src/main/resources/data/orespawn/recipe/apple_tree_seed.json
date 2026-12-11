@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:apple"
+  ],
+  "result": {
+    "id": "orespawn:apple_tree_seed",
+    "count": 6
+  }
+}

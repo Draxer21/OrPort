@@ -693,3 +693,29 @@ Séptima tanda de la auditoría.
   también se guarda si es tuyo o si le queda menos de la mitad de la vida (y pasa a ser tuyo).
 - **Adaptado:** la flecha de irukandji se ve como una flecha normal. El kit no guarda la vida que le faltaba al robot.
 - **Por probar jugando:** el arco, la bazuca y el bastón.
+
+## Árboles frutales, árbol de experiencia, flores y árboles de cristal (0.31.0)
+Octava tanda de la auditoría.
+- **Manzanos, cerezos y durazneros:** una manzana da 6 semillas de manzano; las cerezas y el durazno dan su cuesco.
+  Usada sobre césped, tierra o tierra de cultivo, la semilla hace crecer el árbol al tiro, con las mismas medidas del
+  original. En el mundo normal (y en Villages) aparecen grupos de árboles en el césped entre y 50 y 100, más raros
+  lejos del origen: 80 % manzanos, 10 % cerezos y 10 % durazneros.
+- **Hojas con fruta:** las hojas de manzano dejan caer manzanas (1 en 25), manzanas doradas (1 en 500) y encantadas
+  (1 en 1000) bajo ellas cuando hay aire; las de cerezo y duraznero, cerezas y duraznos. En la dimensión peligrosa
+  las de manzano se vuelven "hojas aterradoras" de noche y vuelven de día.
+- **Árbol de experiencia:** semilla de manzano rodeada de 8 frascos de experiencia (o del botín del tiburón martillo).
+  Planta un brote que crece en un árbol enorme de tronco 2x2. De noche sus hojas sueltan frascos de experiencia y
+  experiencia hacia abajo, con chispas.
+- **Flores:** rosada y azul (en las islas flotantes oscuras); de noche se vuelven negra y muerta, y vuelven de día.
+  Cuatro flores de cristal (roja, verde, azul, amarilla) aparecen en grupos de un color en la dimensión de cristal.
+- **Árboles de cristal:** los árboles de la dimensión de cristal ahora son los del original (altos con hojas rosadas o
+  desordenados con hojas verdes). Sus hojas dejan manzanas de cristal (1 en 100) y brotes (1 en 50). Los tres brotes
+  de cristal crecen en su árbol (el tercero, de hojas azules).
+- **Manzana de cristal:** ahora da regeneración y fuerza por 2:30, como en el original.
+- **"Love":** una novia golpeada con la espada de rosa el 14 de febrero suelta corazones (1 en 4: de 10 a 19). Comerlo
+  da regeneración IV, fuerza III, visión nocturna III, resistencia II, velocidad y salto.
+- **Adaptado:** las hojas se caen con el sistema de distancia normal (6 bloques de un tronco), no con el radio de 3 del
+  original, así que las esquinas de los manzanos grandes se pueden caer al cortar el árbol. Las hojas solo se
+  obtienen con tijeras. El verde de las hojas va pintado en la textura (no cambia con el bioma). "De noche" es cuando
+  el cielo está oscuro. La manzana mágica (1 en 10 000) llega en la próxima tanda.
+- **Por probar jugando:** crecimiento de los brotes, caída de fruta y el árbol de experiencia.

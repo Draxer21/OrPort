@@ -36,7 +36,11 @@ public final class OreSpawn {
         for (String part : new String[]{"big_bertha_blade","big_bertha_guard","big_bertha_handle"}) ITEMS.registerSimpleItem(part);
         GiantWeapons.register();
         RoyalDrama.register();
-        ITEMS.registerSimpleItem("crystal_apple", p -> p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(5).saturationModifier(0.85f).build()));
+        // Crystal Apple (ItemSunFish 5, 0.85): regeneration and strength for 3000 ticks.
+        ITEMS.registerItem("crystal_apple", p -> new ClassicFood.EffectFood(p, () -> java.util.List.of(
+                new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 3000, 0),
+                new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.STRENGTH, 3000, 0))),
+            p -> p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(5).saturationModifier(0.85f).alwaysEdible().build()));
         ITEMS.registerSimpleItem("popcorn", p -> p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(0.4f).build()));
         ITEMS.registerItem("ultimate_bow",BowItem::new,p->p.durability(3000).enchantable(25));
         ITEMS.registerSimpleItem("emperor_scorpion_scale");
@@ -96,6 +100,7 @@ public final class OreSpawn {
         ClassicFish.register(bus);
         ClassicWeapons.register(bus);
         ClassicGadgets.register(bus);
+        ClassicTrees.register(bus);
         Landscape.register(bus);
         CritterCage.register();
         Creatures.register(bus);

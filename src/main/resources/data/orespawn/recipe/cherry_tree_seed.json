@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "orespawn:cherries"
+  ],
+  "result": {
+    "id": "orespawn:cherry_tree_seed"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "orespawn:crystal_leaves",
+    "orespawn:leaves_apple",
+    "orespawn:leaves_cherry",
+    "orespawn:leaves_peach",
+    "orespawn:leaves_scary",
+    "orespawn:leaves_experience",
+    "orespawn:crystal_leaves_2",
+    "orespawn:crystal_leaves_3"
+  ]
+}

@@ -38,7 +38,7 @@ final class ClassicItems {
                 new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.JUMP_BOOST, 2000, 0))),
             p -> p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(0.5f).alwaysEdible().build()));
         for (String id : new String[]{"nightmare_scale", "sea_monster_scale", "sea_viper_tongue", "molenoid_nose", "dead_irukandji",
-                "zookeeper_shard", "water_dragon_scale", "creeper_launcher", "experience_catcher", "experience_tree_seed"})
+                "zookeeper_shard", "water_dragon_scale", "creeper_launcher", "experience_catcher"})
             OreSpawn.ITEMS.registerSimpleItem(id);
         // ItemSpiderRobotKit: "Spider Robot Kit" and "Red Ant Robot Kit" build the robot on the block they are used on.
         OreSpawn.ITEMS.registerItem("spider_robot_kit", p -> new ClassicRobots.RobotKit(p, "spider_robot"), p -> p.stacksTo(1));

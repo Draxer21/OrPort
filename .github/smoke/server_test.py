@@ -717,6 +717,31 @@ def classic_gadgets(rc):
     rc.cmd("kill @e[tag=gadgets]")
 
 
+def classic_trees(rc):
+    """Árboles frutales, árbol de experiencia, flores, brotes y hojas de cristal y "Love" (0.31.0)."""
+    ids = ["apple_tree_seed", "cherry_tree_seed", "peach_tree_seed", "cherries", "peach", "heart", "experience_tree_seed",
+           "leaves_apple", "leaves_cherry", "leaves_peach", "leaves_scary", "leaves_experience", "crystal_leaves_2",
+           "crystal_leaves_3", "crystal_sapling", "crystal_sapling_2", "crystal_sapling_3", "flower_pink", "flower_blue",
+           "flower_black", "flower_scary", "crystal_flower_red", "crystal_flower_green", "crystal_flower_blue",
+           "crystal_flower_yellow"]
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["trees"]}}')]
+    check(f"{len(ids)} objetos de árboles y flores", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=trees]")
+    bad = []
+    for n, b in enumerate(["flower_pink", "crystal_flower_red", "crystal_sapling", "experience_sapling"]):
+        x = 30 + 2 * n
+        rc.cmd(f"setblock {x} {Y - 1} 30 minecraft:grass_block")
+        rc.cmd(f"setblock {x} {Y} 30 orespawn:{b}")
+        if "passed" not in rc.cmd(f"execute if block {x} {Y} 30 orespawn:{b}"):
+            bad.append(b)
+    check("flores y brotes se plantan sobre césped", not bad, f"no quedaron: {bad}")
+    for n in range(4):
+        rc.cmd(f"setblock {30 + 2 * n} {Y} 30 minecraft:air")
+    for f in ("fruit_trees", "crystal_flowers", "crystal_tree"):
+        reply = rc.cmd(f"place feature orespawn:{f} 40 {Y} 40")
+        check(f"rasgo orespawn:{f} registrado", "Unknown" not in reply and "unknown" not in reply and "Invalid" not in reply, reply)
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -1251,6 +1276,7 @@ def main():
     classic_fish(rc)
     classic_weapons(rc)
     classic_gadgets(rc)
+    classic_trees(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)

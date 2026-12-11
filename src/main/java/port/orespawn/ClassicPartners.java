@@ -192,6 +192,14 @@ final class ClassicPartners {
         @Override public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
             if (source.is(DamageTypes.CACTUS)) return false;
             if (source.is(DamageTypes.GENERIC_KILL) || source.is(DamageTypes.FELL_OUT_OF_WORLD)) return super.hurtServer(level, source, amount);
+            // On Valentine's Day a girlfriend hit with the rose sword drops "Love" (1 in 4: 10 to 19 of them).
+            var today = java.time.LocalDate.now();
+            if (today.getMonthValue() == 2 && today.getDayOfMonth() == 14 && source.getEntity() instanceof Player hitter
+                    && hitter.getMainHandItem().is(ClassicFood.item("rose_sword"))
+                    && net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath().equals("girlfriend")) {
+                int n = getRandom().nextInt(4) == 1 ? 10 + getRandom().nextInt(10) : 1;
+                for (int i = 0; i < n; i++) spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ClassicFood.item("heart")));
+            }
             return super.hurtServer(level, source, Math.min(amount, 10));
         }
 
