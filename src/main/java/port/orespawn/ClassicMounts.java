@@ -431,7 +431,7 @@ final class ClassicMounts {
             if (e instanceof Cephadrome) return false;
             if (e instanceof Player) return hitByPlayer || badMood;
             if (ClassicCritters.isSpecies(e, "leonopteryx", "gammametroid", "water_dragon")) return !tamedPet(e);
-            return monster(e) || ClassicCritters.isSpecies(e, "mothra") || e.getType() == EntityType.ENDER_DRAGON;
+            return monster(e) || ClassicCritters.isSpecies(e, "mothra") || BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().equals("ender_dragon");
         }
         @Override InteractionResult interactWith(Player player, ItemStack stack) {
             if (stack.is(Items.BEEF) || stack.is(Items.CHICKEN) || stack.is(Items.COD) || stack.is(Items.SALMON)) {
@@ -538,7 +538,7 @@ final class ClassicMounts {
             if (stack != null) stack.consume(1, player);
             entityData.set(FIRE, fire);
             effect((ServerLevel)level(), fire > 0);
-            player.displayClientMessage(Component.literal(message), false);
+            player.sendSystemMessage(Component.literal(message));
         }
         /** A diamond turns the Dragon back into a Baby Dragon (and a diamond fed to a tamed Baby Dragon grows it up). */
         private void shrink(ServerLevel server, Player player) {
