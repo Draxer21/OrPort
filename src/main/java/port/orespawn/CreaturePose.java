@@ -7,7 +7,7 @@ abstract class CreaturePose extends EntityModel<LivingEntityRenderState> {
     CreaturePose(ModelPart root,float wingspeed,float scale){super(root);this.wingspeed=wingspeed;this.scale=scale;}
     /** Translucent models: the classic ghosts drew themselves with blending on and a quarter alpha (see the renderer's tint). */
     CreaturePose(ModelPart root,float wingspeed,float scale,boolean translucent){
-        super(root,translucent ? net.minecraft.client.renderer.rendertype.RenderTypes::entityTranslucent : net.minecraft.client.renderer.rendertype.RenderTypes::entityCutoutNoCull);
+        super(root,net.minecraft.client.renderer.rendertype.RenderTypes::entityTranslucent); // only called with true
         this.wingspeed=wingspeed;this.scale=scale;
     }
     static float cos(float x){return (float)Math.cos(x);}
