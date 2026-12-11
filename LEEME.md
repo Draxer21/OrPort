@@ -719,3 +719,15 @@ Octava tanda de la auditoría.
   obtienen con tijeras. El verde de las hojas va pintado en la textura (no cambia con el bioma). "De noche" es cuando
   el cielo está oscuro. La manzana mágica (1 en 10 000) llega en la próxima tanda.
 - **Por probar jugando:** crecimiento de los brotes, caída de fruta y el árbol de experiencia.
+
+## Manzana mágica (0.32.0)
+Novena tanda de la auditoría.
+- **Manzana mágica:** 8 bloques de redstone alrededor de una manzana, o 1 en 10 000 desde las hojas de manzano. Usada
+  sobre césped, tierra o tierra de cultivo explota y hace crecer un árbol gigante, con los generadores del original:
+  60 % cuadrado con escalera en espiral de piedra musgosa, pisos con cofres y golems de hierro en las ramas; 20 %
+  redondo; el resto circular con escalera y cofres; y 1 % "descomunal" de oro y esmeralda custodiado por El Rey o de
+  obsidiana y rubí custodiado por La Reina. La madera es de roble, abeto, abedul o jungla (la de jungla trae
+  enredaderas); uno de cada diez no-jungla lleva hojas de manzano.
+- **Adaptado:** las hojas del árbol gigante son persistentes (no se caen), como pasaba en la práctica en el original.
+  El raíz baja hasta 20 bloques atravesando todo menos piedra y roca madre, igual que antes.
+- **Por probar jugando:** los cuatro tipos de árbol (son enormes; mejor en un mundo de prueba).

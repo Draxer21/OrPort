@@ -101,6 +101,7 @@ public final class OreSpawn {
         ClassicWeapons.register(bus);
         ClassicGadgets.register(bus);
         ClassicTrees.register(bus);
+        MagicApple.register();
         Landscape.register(bus);
         CritterCage.register();
         Creatures.register(bus);

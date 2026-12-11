@@ -723,7 +723,7 @@ def classic_trees(rc):
            "leaves_apple", "leaves_cherry", "leaves_peach", "leaves_scary", "leaves_experience", "crystal_leaves_2",
            "crystal_leaves_3", "crystal_sapling", "crystal_sapling_2", "crystal_sapling_3", "flower_pink", "flower_blue",
            "flower_black", "flower_scary", "crystal_flower_red", "crystal_flower_green", "crystal_flower_blue",
-           "crystal_flower_yellow"]
+           "crystal_flower_yellow", "magic_apple"]
     missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["trees"]}}')]
     check(f"{len(ids)} objetos de árboles y flores", not missing, f"faltan {missing}")
     rc.cmd("kill @e[tag=trees]")

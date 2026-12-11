@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RRR",
+    "RAR",
+    "RRR"
+  ],
+  "key": {
+    "R": "minecraft:redstone_block",
+    "A": "minecraft:apple"
+  },
+  "result": {
+    "id": "orespawn:magic_apple"
+  }
+}
