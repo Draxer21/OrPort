@@ -62,7 +62,9 @@
     "orespawn:rat_ore",
     "orespawn:gold_cow_ore",
     "orespawn:enchanted_cow_ore",
-    "orespawn:gazelle_ore"
+    "orespawn:gazelle_ore",
+    "orespawn:chipmunk_ore",
+    "orespawn:lizard_ore"
   ],
   "step": "underground_ores"
 }

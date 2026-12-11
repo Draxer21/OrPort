@@ -114,6 +114,8 @@ public final class ClientModels {
         bind(event,"gazelle",GazelleModel::create, root -> new GazelleModel.Pose(root,0.65F,1f),1f);
         bind(event,"gold_cow",Shapes::ModelCow, root -> new CowPose(root),1f);
         bind(event,"enchanted_cow",Shapes::ModelCow, root -> new CowPose(root),1f);
+        bind(event,"chipmunk",ChipmunkModel::create, root -> new ChipmunkModel.Pose(root,1.0F,0.9f),0.9f);
+        bind(event,"lizard",LizardModel::create, root -> new LizardModel.Pose(root,0.65F,1f),1f);
         bind(event,"ruby_bird",Shapes::ModelBird, root -> new BirdPose(root,0.6F,1f),1f);
     }
     private static void bind(EntityRenderersEvent.RegisterRenderers event,String id,Supplier<ModelPart> mesh,java.util.function.Function<ModelPart,EntityModel<LivingEntityRenderState>> model,float scale){
@@ -188,6 +190,8 @@ public final class ClientModels {
             case "gazelle" -> new String[]{"gazelletexture.png"};
             case "gold_cow", "enchanted_cow" -> new String[]{"gold_cow.png"};
             case "ruby_bird" -> new String[]{"bird6.png"};
+            case "chipmunk" -> new String[]{"chipmunktexture.png", "chipmunktexture2.png", "chipmunktexture3.png"};
+            case "lizard" -> new String[]{"lizard.png", "lizard2.png", "lizard3.png"};
             default -> throw new IllegalArgumentException(id);
         };
         Identifier[] skins=java.util.Arrays.stream(names).map(n -> Identifier.fromNamespaceAndPath("orespawn","textures/entity/"+n)).toArray(Identifier[]::new);
@@ -214,6 +218,8 @@ public final class ClientModels {
             if(mob instanceof WaterDragon dragon)state.activity=dragon.attackMode();
             if(mob instanceof ClassicCritters.Animated animated)state.activity=animated.activity();
             state.motionY=(float)mob.getDeltaMovement().y;
+            state.skin=-1;
+            if(mob instanceof CannonFodder fodder){state.skin=fodder.skin();state.ri1=fodder.activated();}
             if(mob instanceof DoomWorm worm){
                 if(state.trail==null)state.trail=new float[100][3];
                 double yaw=Math.toRadians(mob.yBodyRot),cs=Math.cos(yaw),sn=Math.sin(yaw);
@@ -226,7 +232,7 @@ public final class ClientModels {
             }
             state.scale*=modelScale;
             if ((mob instanceof CrystalCow || mob instanceof WaterDragon || mob instanceof ClassicCritters.Amphibian || mob instanceof ClassicCritters.Peacock
-                    || mob.species().equals("gazelle") || mob.species().equals("gold_cow") || mob.species().equals("enchanted_cow")) && mob.isBaby()) state.scale *= state.ageScale;
+                    || mob instanceof CannonFodder || mob.species().equals("gazelle") || mob.species().equals("gold_cow") || mob.species().equals("enchanted_cow")) && mob.isBaby()) state.scale *= state.ageScale;
         }
         @Override public LivingEntityRenderState createRenderState(){return new CreatureFrame();}
         @Override protected int getModelTint(LivingEntityRenderState raw){
@@ -249,6 +255,6 @@ public final class ClientModels {
             if(mob instanceof DoomWorm worm)for(int i=0;i<100;i+=2)bounds=bounds.minmax(new net.minecraft.world.phys.AABB(worm.segment(i),worm.segment(i)).inflate(3));
             return bounds;
         }
-        @Override public Identifier getTextureLocation(LivingEntityRenderState raw){return skins[Math.floorMod(((CreatureFrame)raw).individual,skins.length)];}
+        @Override public Identifier getTextureLocation(LivingEntityRenderState raw){if(((CreatureFrame)raw).skin>=0)return skins[Math.min(((CreatureFrame)raw).skin,skins.length-1)];return skins[Math.floorMod(((CreatureFrame)raw).individual,skins.length)];}
     }
 }

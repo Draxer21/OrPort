@@ -14,12 +14,12 @@ Java 25. El JAR va en la carpeta `mods`.
 ## Qué hay hoy
 | Área | Estado |
 |---|---|
-| Criaturas | 93 registradas: 89 de las 114 criaturas clásicas, más 4 propias (Doom Worm, Mobzilla Espacial, Princesa adolescente y adulta). Lista completa en [ENTIDADES.md](ENTIDADES.md). |
+| Criaturas | 95 registradas: 91 de las 114 criaturas clásicas, más 4 propias (Doom Worm, Mobzilla Espacial, Princesa adolescente y adulta). Lista completa en [ENTIDADES.md](ENTIDADES.md). |
 | Jefes | Mobzilla, Mobzilla Espacial, Kraken, Vortex, Caterkiller → Brutalfly, Mantis, Jumpy Bug, el Rey y la Reina (con su forma definitiva, diálogos, arena y música). El Rey Definitivo es el más difícil del mod. |
 | Dimensiones | 6: **Minera** (hormiga roja), **Aldeas** (hormiga arcoíris), **Peligro** (hormiga inestable), **Utopía** (hormiga negra), **Cristal** (termita, con inventario vacío) y **Caos** (mariposa). |
 | Estructuras | Laberinto del basilisco, mazmorra minera, aldeas, **altares del Rey y la Reina** en Utopía **castillos de desafío** del Rey y la Reina en Peligro la **guarida del Water Dragon** en el océano y la **mazmorra del Ruby Bird** bajo tierra. Las cinco últimas salen del código original de 1.7.10. |
 | Equipo | Herramientas y armaduras de esmeralda, amatista, rubí, ojo de tigre, Ultimate, polilla, Mobzilla, Real, de la Reina y cósmica. Armas gigantes (Big Bertha, Slice, Royal Guardian, Battle Axe, Chainsaw, Attitude Adjuster…), Ray Gun, arco Ultimate y Sueño del Minero. |
-| Jaulas | 90 jaulas que se lanzan y capturan con las probabilidades clásicas. |
+| Jaulas | 92 jaulas que se lanzan y capturan con las probabilidades clásicas. |
 | Compatibilidad | Etiquetas `c:` (gemas, lingotes, minerales) y archivo de materiales para mods de forja. Límite de armadura ampliado (hasta 100) para que las armaduras de jefe cuenten. |
 | Configuración | Vida, armadura y ataque de cada criatura en `config/orespawn-mobs.toml`. |
 
@@ -28,10 +28,10 @@ Detalle de cada versión, valores y qué se adaptó: [LEEME.md](LEEME.md). Trasf
 ## Qué falta (hoja de ruta)
 Se trabaja en la rama `faltantes-clasicos`. En 0.16.0 llegaron el **Water Dragon**, su escama y su guarida, y Big Bertha
 recuperó sus cuatro recetas clásicas. En 0.17.0, la primera tanda de criaturas pequeñas (grillo, rana, moneda, polera,
-Cliff Racer, pez dorado, lenguado, ballena, pavo real, rata, vacas dorada y encantada, gacela y Ruby Bird).
-- **Criaturas (25 sin portar).** Monturas y compañeros: Cephadrome, Leonopteryx, Dragon, Hydrolisc,
+Cliff Racer, pez dorado, lenguado, ballena, pavo real, rata, vacas dorada y encantada, gacela, Ruby Bird, ardilla listada y lagartija, con sus soldados de sombrero).
+- **Criaturas (23 sin portar).** Monturas y compañeros: Cephadrome, Leonopteryx, Dragon, Hydrolisc,
   Ostrich, Girlfriend y Boyfriend, Spider Robot y Robot Red Ant. Otras: Stinky, Cloud Shark, Fairy, Skate,
-  Rotator, Bee, Ghost, Ghost Pumpkin Skelly, Chipmunk, Lizard, Criminal, Easter Bunny, Rubber Ducky,
+  Rotator, Bee, Ghost, Ghost Pumpkin Skelly, Criminal, Easter Bunny, Rubber Ducky,
   Spider Driver e Island.
 - **Mazmorras y encuentros.** Torre de batalla de Cristal, laboratorios de robots, puestos de Ender Knight, colmenas,
   pirámide inca, casa de Stinky, criadero de Nightmare y los demás encuentros de Peligro y Utopía. Árbol gigante y

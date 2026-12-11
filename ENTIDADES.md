@@ -5,7 +5,7 @@ Comparación generada desde el JAR de OreSpawn 1.7.10 v20.3: se tomaron todas la
 ascensores y efectos) y se emparejaron por su nombre clásico con los identificadores del port. Un emparejamiento
 indica que la criatura existe en el port, no que su IA o su botín sean idénticos; las diferencias están en el LEEME.
 
-**89 de 114** criaturas clásicas están portadas. Faltan 25. El port suma 4 propias.
+**91 de 114** criaturas clásicas están portadas. Faltan 23. El port suma 4 propias.
 
 ## Faltan
 
@@ -14,7 +14,6 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - Bee — Bee
 - Boyfriend — Boyfriend
 - Cephadrome — Cephadrome
-- Chipmunk — Chipmunk
 - CloudShark — Cloud Shark
 - Dragon — Dragon
 - EasterBunny — Easter Bunny
@@ -26,7 +25,6 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - Island — Island
 - IslandToo — IslandToo
 - Leon — Leonopteryx
-- Lizard — Lizard
 - Ostrich — Ostrich
 - Rotator — Rotator
 - RubberDucky — Rubber Ducky
@@ -48,6 +46,7 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - Cassowary (Cassowary) → orespawn:cassowary
 - CaterKiller (CaterKiller) → orespawn:caterkiller
 - CaveFisher (CaveFisher) → orespawn:cavefisher
+- Chipmunk (Chipmunk) → orespawn:chipmunk
 - CliffRacer (Cliff Racer) → orespawn:cliff_racer
 - Cockateil (Bird) → orespawn:bird
 - Coin (Coin) → orespawn:coin
@@ -84,6 +83,7 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - Kraken (The Kraken) → orespawn:kraken
 - Kyuubi (Kyuubi) → orespawn:kyuubi
 - LeafMonster (Leaf Monster) → orespawn:leaf_monster
+- Lizard (Lizard) → orespawn:lizard
 - LurkingTerror (Lurking Terror) → orespawn:lurking_terror
 - Mantis (Mantis) → orespawn:mantis
 - Molenoid (Molenoid) → orespawn:molenoid

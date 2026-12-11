@@ -70,7 +70,7 @@ final class ClassicCritters {
     /** The classic registered most of them as ambient creatures (bats' category), whales and flounders in the water. */
     static MobCategory category(String id) {
         return switch (id) {
-            case "cricket", "coin", "tshirt", "cliff_racer", "goldfish", "peacock", "ruby_bird" -> MobCategory.AMBIENT;
+            case "cricket", "coin", "tshirt", "cliff_racer", "goldfish", "peacock", "ruby_bird", "chipmunk" -> MobCategory.AMBIENT;
             case "flounder", "whale" -> MobCategory.WATER_CREATURE;
             case "rat" -> MobCategory.MONSTER;
             default -> null;
@@ -176,7 +176,7 @@ final class ClassicCritters {
             .stream().min(Comparator.comparingDouble(mob::distanceToSqr)).orElse(null);
     }
 
-    static boolean species(Entity e, String... ids) {
+    static boolean isSpecies(Entity e, String... ids) {
         if (!(e instanceof Creatures.Creature c)) return false;
         for (String id : ids) if (c.species().equals(id)) return true;
         return false;
@@ -245,7 +245,7 @@ final class ClassicCritters {
             super.customServerAiStep(level);
             if (random.nextInt(12) != 0 || level.getDifficulty() == Difficulty.PEACEFUL) return;
             var prey = closest(this, getBoundingBox().inflate(8, 3, 8),
-                e -> species(e, "ant", "red_ant", "rainbow_ant", "unstable_ant", "butterfly", "cricket", "mosquito", "firefly", "small_worm"));
+                e -> isSpecies(e, "ant", "red_ant", "rainbow_ant", "unstable_ant", "butterfly", "cricket", "mosquito", "firefly", "small_worm"));
             if (prey == null) return;
             getNavigation().moveTo(prey, 1.25);
             if (distanceToSqr(prey) < 6) {
@@ -411,7 +411,7 @@ final class ClassicCritters {
             if (random.nextInt(200) == 1) setLastHurtByMob(null);
             if (level.getDifficulty() == Difficulty.PEACEFUL) return;
             if (random.nextInt(10) == 1) {
-                var termite = closest(this, getBoundingBox().inflate(10, 2, 10), e -> species(e, "termite"));
+                var termite = closest(this, getBoundingBox().inflate(10, 2, 10), e -> isSpecies(e, "termite"));
                 if (termite != null) {
                     if (distanceToSqr(termite) < 4) termite.hurtServer(level, damageSources().mobAttack(this), 6);
                     else getNavigation().moveTo(termite, 1.2);
@@ -454,7 +454,7 @@ final class ClassicCritters {
         private boolean prey(LivingEntity e) {
             if (e instanceof Player p) return !p.isCreative() && !p.isSpectator();
             if (!(e instanceof Mob)) return false;
-            return !species(e, "irukandji", "skate", "whale", "flounder", "rat", "ghost", "ghost_skelly", "dungeon_beast");
+            return !isSpecies(e, "irukandji", "skate", "whale", "flounder", "rat", "ghost", "ghost_skelly", "dungeon_beast");
         }
         @Override protected void customServerAiStep(ServerLevel level) {
             super.customServerAiStep(level);

@@ -139,6 +139,8 @@ public final class Creatures {
         add("enchanted_cow", 0.8f, 0.8f, 10, 0.25, 2, false, "enchanted_cow_egg");
         add("gazelle", 0.6f, 1.8f, 15, 0.3, 0, false, "gazelle_egg");
         add("ruby_bird", 0.4f, 0.4f, 2, 0.1, 2, false, null);
+        add("chipmunk", 0.35f, 0.35f, 5, 0.38, 1, false, "chipmunk_egg");
+        add("lizard", 1.5f, 1.25f, 30, 0.3, 6, false, "lizard_egg");
         ClassicItems.register();
         ClassicMobs.register(bus);
         MobConfig.build();
@@ -178,6 +180,7 @@ public final class Creatures {
             case "dungeon_beast" -> DungeonBeast::new;
             case "crystal_cow" -> CrystalCow::new;
             case "redcow","baryonyx","gold_cow","enchanted_cow" -> BreedingCreature::new;
+            case "chipmunk", "lizard" -> CannonFodder::new;
             default -> ClassicCritters.handles(id) ? ClassicCritters.factory(id) : Companion.supports(id)?Companion::new:Creature::new;
         };
         var type = TYPES.register(id, key -> {
@@ -216,6 +219,7 @@ public final class Creatures {
                 case "mobzilla" -> Mobzilla::canSpawn;
                 case "cricket", "frog", "coin", "tshirt", "cliff_racer", "goldfish", "flounder", "whale", "peacock", "rat", "ruby_bird" -> ClassicCritters::canSpawn;
                 case "gazelle" -> Companion::canSpawnGazelle;
+                case "chipmunk", "lizard" -> CannonFodder::canSpawn;
                 case "the_king" -> TheKing::canSpawn;
                 case "the_queen" -> TheQueen::canSpawn;
                 default -> Mob::checkMobSpawnRules;
@@ -231,7 +235,7 @@ public final class Creatures {
     }
     /** Classic armour (MobStats.defense); the configurable default in orespawn-mobs.toml. */
     static double defaultArmor(String id) {
-        return ClassicMobs.armor(id) >= 0 ? ClassicMobs.armor(id) : switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "space_mobzilla" -> 24; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra", "water_dragon" -> 8; case "brutalfly", "dungeon_beast" -> 6; case "rat" -> 1; default -> 0;};
+        return ClassicMobs.armor(id) >= 0 ? ClassicMobs.armor(id) : switch(id){case "mobzilla", "the_king", "the_queen" -> 21; case "space_mobzilla" -> 24; case "trex" -> 14; case "hercules_beetle" -> 19; case "caterkiller" -> 18; case "jumpy_bug" -> 15; case "scorpion", "kraken", "vortex" -> 10; case "emperor_scorpion" -> 20; case "basilisk" -> 15; case "triffid" -> 12; case "mantis" -> 10; case "mothra", "water_dragon" -> 8; case "brutalfly", "dungeon_beast" -> 6; case "rat" -> 1; case "lizard" -> 5; default -> 0;};
     }
     private static void attributes(EntityAttributeCreationEvent event) {
         SPECIES.forEach((id,data)->event.put(data.type.get(), Mob.createMobAttributes()

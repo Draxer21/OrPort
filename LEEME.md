@@ -404,13 +404,23 @@ caja por caja con su animación original (`render()` del modelo clásico, línea
   (si no, plumas). Sale de la **mazmorra del Ruby Bird**: bajo tierra, junto a lava entre y 50 y 6 (1 de cada 15
   chunks), una sala de 10 × 5 × 10 de piedra y piedra musgosa con mineral de rubí, un generador de Ruby Bird y un cofre
   (jaulas vacías, rubíes, herramientas y armadura de rubí).
+- **Ardilla listada y lagartija (los "soldados").** Una zanahoria, betarraga o papa le pone un sombrero rojo, azul o
+  verde (quien se la da pasa a ser su dueño y la cura); el siguiente clic del dueño la enrola: armadura 3, pluma en el
+  sombrero, y cada pocos ticks pelea contra monstruos, soldados de otro color y jugadores que no sean sus dueños (3 de
+  daño la ardilla, 6 la lagartija). Un clic la deja vigilando un punto (12 bloques a la redonda) o la suelta; el choclo
+  la clona. La **ardilla** (5 de vida) además se domestica con manzana la mitad de las veces, se libera con un arbusto
+  muerto, huye de jugadores y monstruos y a veces excava un bloque de tierra; suelta trigo (domesticada, amapolas). La
+  **lagartija** (30 de vida, 6 de ataque, 5 de armadura) sigue unos minutos a quien le da tinte, busca agua, caza
+  calamares atacantes, arañas y gallinas, y no le hacen daño los cactus. Ardilla en bosques, selvas, llanuras, taigas,
+  Utopía, Aldeas y Caos; lagartija en ríos, pantanos y océanos. Ambas se cruzan con manzana de cristal.
 - **Objetos.** Huevo de cada una (salvo el Ruby Bird, que no tenía), huevo fósil (salvo la moneda) y jaula para las que
   la tenían en el clásico (la ballena se escapa 2 de cada 10 veces, como en el original).
 - **Adaptado:** las criaturas que el clásico ponía como ambientales (grillo, moneda, polera, Cliff Racer, pez dorado,
   pavo real y Ruby Bird) usan la categoría ambiental de hoy, la de los murciélagos; la rata usa la de monstruos para
   respetar la oscuridad y el modo pacífico; la rana y la gacela aparecen como animales. Los biomas de 1.7.10 se pasaron a
-  sus equivalentes actuales (megataiga → taigas de abetos y pinos viejos, mesa → badlands). El pescado del clásico es
+  sus equivalentes actuales (megataiga → taigas de abetos y pinos viejos, mesa → badlands). La quinoa del sombrero azul,
+  que aún no existe en el port, se cambió por betarraga. El pescado del clásico es
   bacalao. La espada de ratas (que invoca ratas con dueño) aún no existe.
 - **Falta probar jugando:** los saltos del grillo y la rana, el vuelo del Cliff Racer y el pez dorado, que lenguado y
   ballena vuelvan al agua, la caza del pavo real y la rata, y la mazmorra del Ruby Bird en un mundo nuevo. La prueba de
-  servidor revisa estadísticas, botín fijo, los 39 objetos nuevos y que la mazmorra se construya sobre lava.
+  servidor revisa estadísticas, botín fijo, los 45 objetos nuevos y que la mazmorra se construya sobre lava.

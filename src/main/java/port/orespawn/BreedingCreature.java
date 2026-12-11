@@ -20,7 +20,7 @@ class BreedingCreature extends Creatures.Creature {
         case "redcow","crystal_cow","gold_cow","enchanted_cow" -> Items.WHEAT; case "baryonyx","camarasaurus" -> Items.GOLDEN_APPLE;
         case "velocityraptor" -> Items.APPLE;
         case "gammametroid" -> Items.IRON_INGOT;
-        case "water_dragon", "flounder", "whale", "peacock", "gazelle" -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("orespawn","crystal_apple"));
+        case "water_dragon", "flounder", "whale", "peacock", "gazelle", "chipmunk", "lizard" -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("orespawn","crystal_apple"));
         default -> Items.AIR;
     };}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(BABY,false);}

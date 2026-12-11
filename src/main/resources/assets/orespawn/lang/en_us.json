@@ -707,5 +707,13 @@
   "subtitles.orespawn.entity.classic.frog": "Frog croaks",
   "subtitles.orespawn.entity.classic.ratlive": "Rat squeaks",
   "subtitles.orespawn.entity.classic.rathit": "Rat hurts",
-  "subtitles.orespawn.entity.classic.rubybird": "Ruby Bird sings"
+  "subtitles.orespawn.entity.classic.rubybird": "Ruby Bird sings",
+  "entity.orespawn.chipmunk": "Chipmunk",
+  "item.orespawn.chipmunk_egg": "Chipmunk Spawn Egg",
+  "block.orespawn.chipmunk_ore": "Ancient Dried Chipmunk Spawn Egg",
+  "item.orespawn.chipmunk_cage": "Caged Chipmunk",
+  "entity.orespawn.lizard": "Lizard",
+  "item.orespawn.lizard_egg": "Lizard Spawn Egg",
+  "block.orespawn.lizard_ore": "Ancient Dried Lizard Spawn Egg",
+  "item.orespawn.lizard_cage": "Caged Lizard"
 }

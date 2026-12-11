@@ -707,5 +707,13 @@
   "subtitles.orespawn.entity.classic.frog": "Croa una rana",
   "subtitles.orespawn.entity.classic.ratlive": "Chilla una rata",
   "subtitles.orespawn.entity.classic.rathit": "Rata herida",
-  "subtitles.orespawn.entity.classic.rubybird": "Canta un pájaro rubí"
+  "subtitles.orespawn.entity.classic.rubybird": "Canta un pájaro rubí",
+  "entity.orespawn.chipmunk": "Ardilla listada",
+  "item.orespawn.chipmunk_egg": "Huevo de Ardilla listada",
+  "block.orespawn.chipmunk_ore": "Huevo fósil de Ardilla listada",
+  "item.orespawn.chipmunk_cage": "Jaula de Ardilla listada",
+  "entity.orespawn.lizard": "Lagartija",
+  "item.orespawn.lizard_egg": "Huevo de Lagartija",
+  "block.orespawn.lizard_ore": "Huevo fósil de Lagartija",
+  "item.orespawn.lizard_cage": "Jaula de Lagartija"
 }

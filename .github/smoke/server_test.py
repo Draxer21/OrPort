@@ -361,7 +361,8 @@ def classic_critters(rc):
     rc.cmd("kill @e[type=item]")
     stats = {"cricket": (3, 0, 0), "frog": (8, 0, 0), "coin": (1, 0, 0), "tshirt": (1, 0, 0), "cliff_racer": (5, 1, 0),
              "goldfish": (6, 1, 0), "flounder": (5, 0, 0), "whale": (100, 0, 0), "peacock": (15, 4, 0), "rat": (5, 3, 1),
-             "gold_cow": (10, 2, 0), "enchanted_cow": (10, 2, 0), "gazelle": (15, 0, 0), "ruby_bird": (2, 2, 0)}
+             "gold_cow": (10, 2, 0), "enchanted_cow": (10, 2, 0), "gazelle": (15, 0, 0), "ruby_bird": (2, 2, 0),
+             "chipmunk": (5, 1, 0), "lizard": (30, 6, 5)}
     for i, (mob, expected) in enumerate(stats.items()):
         reply = rc.cmd(f'summon orespawn:{mob} {40 + (i % 5) * 6} {Y} {-40 - (i // 5) * 6} {{NoAI:1b,Tags:["critter"]}}')
         check(f"/summon orespawn:{mob}", "Summoned" in reply, reply)
@@ -924,7 +925,7 @@ def main():
     check("galería del Water Dragon", count(rc, "@e[tag=wd_gallery]") == 1)
     # Galería de la tanda 1 de criaturas clásicas, más cerca de la cámara que los jefes.
     critters = ["cricket", "frog", "coin", "tshirt", "cliff_racer", "goldfish", "flounder", "whale", "peacock", "rat",
-                "gold_cow", "enchanted_cow", "gazelle", "ruby_bird"]
+                "gold_cow", "enchanted_cow", "gazelle", "ruby_bird", "chipmunk", "lizard"]
     for i, mob in enumerate(critters):
         x, z = -7 + (i % 7) * 2.5, 12 + (i // 7) * 4
         rc.cmd(f'summon orespawn:{mob} {x} {Y} {z} {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["critter_gallery"]}}')
