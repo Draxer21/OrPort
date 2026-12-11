@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PPP",
+    "PPP"
+  ],
+  "key": {
+    "P": "orespawn:mobzilla_part_ore"
+  },
+  "result": {
+    "id": "orespawn:mobzilla_ore"
+  }
+}

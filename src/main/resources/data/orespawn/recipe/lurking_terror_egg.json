@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "orespawn:lurking_terror_ore",
+    "minecraft:water_bucket"
+  ],
+  "result": {
+    "id": "orespawn:lurking_terror_egg",
+    "count": 1
+  }
+}

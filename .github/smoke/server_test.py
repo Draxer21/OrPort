@@ -624,6 +624,21 @@ def classic_islands(rc):
     rc.cmd("kill @e[type=item]")
 
 
+def classic_fossils(rc):
+    """Huevos fósiles clásicos que faltaban (0.24.0): 44 bloques nuevos."""
+    ids = ['spider_ore', 'bat_ore', 'squid_ore', 'chicken_ore', 'skeleton_ore', 'slime_ore', 'zombified_piglin_ore', 'enderman_ore', 'cave_spider_ore', 'silverfish_ore', 'magma_cube_ore', 'witch_ore', 'sheep_ore', 'wolf_ore', 'mooshroom_ore', 'ocelot_ore', 'blaze_ore', 'wither_skeleton_ore', 'ender_dragon_ore', 'snow_golem_ore', 'iron_golem_ore', 'wither_ore', 'villager_ore', 'jumpy_bug_ore', 'spit_bug_ore', 'creeping_horror_ore', 'terrible_terror_ore', 'triffid_ore', 'nightmare_ore', 'lurking_terror_ore', 'ender_knight_ore', 'ender_reaper_ore', 'mobzilla_part_ore', 'leaf_monster_ore', 'crystal_urchin_ore', 'vortex_ore', 'irukandji_ore', 'hercules_beetle_ore', 'crab_ore', 'caterkiller_ore', 'molenoid_ore', 'sea_monster_ore', 'sea_viper_ore', 'hammerhead_ore']
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["fossil"]}}')]
+    check(f"{len(ids)} huevos fósiles clásicos nuevos", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=fossil]")
+    reply = rc.cmd(f"setblock 22 {Y} -22 orespawn:triffid_ore")
+    check("el fósil de Triffid se coloca", "changed" in reply.lower(), reply)
+    rc.cmd(f"setblock 22 {Y} -22 minecraft:air")
+    cages = ["bird_cage", "jumpy_bug_cage", "nightmare_cage"]
+    missing = [i for i in cages if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["fossil"]}}')]
+    check("3 jaulas clásicas nuevas", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=fossil]")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -1151,6 +1166,7 @@ def main():
     classic_partners(rc)
     classic_robots(rc)
     classic_islands(rc)
+    classic_fossils(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)

@@ -581,3 +581,18 @@ Copiadas de Island, IslandToo e IslandBlock del JAR 1.7.10. Con ellas ya están 
   en su valor por defecto (2).
 - **Falta probar jugando:** que las islas avancen sin dejar restos, los choques entre islas, el bloque de isla en la
   Danger Dimension y el aspecto de los núcleos.
+
+## Huevos fósiles, jaulas y castillos (0.24.0)
+Primera tanda de lo que marcó la auditoría frente a la 1.7.10.
+- **44 huevos fósiles nuevos** (Ancient Dried ... Spawn Egg), con su textura clásica. Aparecen en la piedra del mundo
+  principal como los demás (altura 50–128). Con un cubo de agua dan el huevo de la criatura. Los de mobs vanilla
+  (araña, murciélago, calamar, gallina, esqueleto, slime, piglin zombificado, enderman, araña de cueva, lepisma, cubo de
+  magma, bruja, oveja, lobo, champiñaca, ocelote, blaze, esqueleto wither, dragón, gólems, Wither y aldeano) dan el
+  huevo de vanilla. Los del mod: Jumpy Bug, Spit Bug, Creeping Horror, Terrible Terror, Triffid, Nightmare, Lurking
+  Terror, Ender Knight, Ender Reaper, Leaf Monster, Crystal Urchin, Vortex, Irukandji, Hercules Beetle, Crab,
+  CaterKiller, Molenoid, Sea Monster, Sea Viper y Hammerhead. Nueve piezas de huevo fósil de Mobzilla hacen el huevo
+  fósil de Mobzilla.
+- **Jaulas nuevas:** pájaro, Jumpy Bug (falla 6 de cada 10 veces, como en el clásico) y Nightmare (falla 7 de cada
+  10). La del dragón del End sigue fuera a propósito.
+- **Castillos de desafío:** los generadores de cada piso son ahora los clásicos (ver la sección de los castillos).
+

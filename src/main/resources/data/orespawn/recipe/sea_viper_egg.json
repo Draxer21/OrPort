@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "orespawn:sea_viper_ore",
+    "minecraft:water_bucket"
+  ],
+  "result": {
+    "id": "orespawn:sea_viper_egg",
+    "count": 1
+  }
+}

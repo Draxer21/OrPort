@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "orespawn:molenoid_ore",
+    "minecraft:water_bucket"
+  ],
+  "result": {
+    "id": "orespawn:molenoid_egg",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "orespawn:nightmare_ore",
+    "minecraft:water_bucket"
+  ],
+  "result": {
+    "id": "orespawn:nightmare_egg",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "orespawn:caterkiller_ore",
+    "minecraft:water_bucket"
+  ],
+  "result": {
+    "id": "orespawn:caterkiller_egg",
+    "count": 1
+  }
+}
