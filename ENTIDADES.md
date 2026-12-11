@@ -1,16 +1,11 @@
-# Criaturas clásicas y del port (0.22.0)
+# Criaturas clásicas y del port (0.23.0)
 
 Comparación generada desde el JAR de OreSpawn 1.7.10 v20.3: se tomaron todas las clases registradas con
 `registerModEntity` o `registerGlobalEntityID` que son seres vivos (se excluyen proyectiles, cabezas de jefes, rocas,
 ascensores y efectos) y se emparejaron por su nombre clásico con los identificadores del port. Un emparejamiento
 indica que la criatura existe en el port, no que su IA o su botín sean idénticos; las diferencias están en el LEEME.
 
-**112 de 114** criaturas clásicas están portadas. Faltan 2. El port suma 4 propias.
-
-## Faltan
-
-- Island — Island
-- IslandToo — IslandToo
+**114 de 114** criaturas clásicas están portadas. El port suma 4 propias.
 
 ## Portadas
 
@@ -72,6 +67,8 @@ indica que la criatura existe en el port, no que su IA o su botín sean idéntic
 - HerculesBeetle (Hercules Beetle) → orespawn:hercules_beetle
 - Hydrolisc (Hydrolisc) → orespawn:hydrolisc
 - Irukandji (Irukandji) → orespawn:irukandji
+- Island (Light Floating Island) → orespawn:island
+- IslandToo (Dark Floating Island) → orespawn:island_too
 - Kraken (The Kraken) → orespawn:kraken
 - Kyuubi (Kyuubi) → orespawn:kyuubi
 - LeafMonster (Leaf Monster) → orespawn:leaf_monster

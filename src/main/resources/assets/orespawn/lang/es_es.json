@@ -834,5 +834,8 @@
   "block.orespawn.spider_driver_ore": "Huevo fósil de Araña piloto",
   "item.orespawn.spider_driver_cage": "Jaula de Araña piloto",
   "subtitles.orespawn.entity.classic.robotspider": "Traquetea un robot",
-  "subtitles.orespawn.entity.classic.robotspidermount": "Arranca un robot"
+  "subtitles.orespawn.entity.classic.robotspidermount": "Arranca un robot",
+  "block.orespawn.island_block": "Bloque de isla",
+  "entity.orespawn.island": "Isla flotante clara",
+  "entity.orespawn.island_too": "Isla flotante oscura"
 }

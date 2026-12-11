@@ -557,3 +557,25 @@ pie se agarra de un bloque hasta que el cuerpo se aleja demasiado y entonces bus
   pantalla del jugador); el refugio de arañas y el de hormigas rojas (mazmorras) siguen pendientes.
 - **Falta probar jugando:** montar y manejar los dos robots, que las patas se vean bien al caminar y subir cuestas, y
   la araña piloto manejando un robot.
+
+## Islas flotantes (0.23.0)
+Copiadas de Island, IslandToo e IslandBlock del JAR 1.7.10. Con ellas ya están portadas las 114 criaturas clásicas.
+- **Bloque de isla.** Planta brillante (luz 13) que se pone sobre un bloque sólido. Al primer tick aleatorio lanza de 1
+  a 3 islas entre 12 y 66 bloques más arriba (solo donde hay 21×21 de aire libre) y desaparece: 1 de cada 25 es clara
+  y el resto oscuras. Aparece sobre el césped de la Danger Dimension (1 de cada 10 chunks), que es la dimensión de
+  las islas del clásico, y lo sueltan los núcleos de isla al morir (0 a 2).
+- **Isla flotante clara (Island).** Isla redonda de 3 a 6 bloques de radio (1 de cada 40, de 6 a 10): micelio con
+  hongos encima, piedra del End con mena de diamante debajo y, muy rara vez, lava. Cada 73 ticks avanza en una
+  dirección cualquiera, que cambia de vez en cuando, y a veces le crece un Triffid. Si su borde choca con piedra, la
+  piedra explota.
+- **Isla flotante oscura (IslandToo).** Isla cuadrada y escalonada de césped con flores y árboles pequeños, sobre
+  piedra con un solo tipo de mena por isla (carbón, hierro, esmeralda, oro, titanio, uranio, rubí o amatista) y muy rara
+  vez un bloque de tesoro. Avanza en línea recta por un eje cada 42 ticks. Si choca con piedra del End (una isla
+  clara), explota. Los golpes la recentran en su bloque y no la empujan.
+- Los núcleos son tres cubos que giran dentro de la isla, no despawnean y no tienen huevo (tampoco en el clásico).
+- **Adaptado:** las flores rosa y azul del clásico son tulipanes rosados y acianos; el tronco y las hojas de los
+  árboles pequeños son de roble; los bloques de perla de Ender y de ojo de Ender todavía no existen en el port y esas
+  tiradas quedan en piedra. Las explosiones respetan `mobGriefing`. IslandSpeedFactor e IslandSizeFactor quedan fijos
+  en su valor por defecto (2).
+- **Falta probar jugando:** que las islas avancen sin dejar restos, los choques entre islas, el bloque de isla en la
+  Danger Dimension y el aspecto de los núcleos.

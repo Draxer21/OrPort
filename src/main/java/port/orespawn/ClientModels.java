@@ -144,6 +144,9 @@ public final class ClientModels {
         bind(event,"spider_robot",SpiderRobotModel::create, root -> new SpiderRobotModel.Pose(root,1F,1f),1f);
         bind(event,"ant_robot",AntRobotModel::create, root -> new AntRobotModel.Pose(root,1F,1f),1f);
         bind(event,"spider_driver",SpiderDriverModel::create,SpiderDriverModel.Pose::new,1f);
+        // Classic floating islands: RenderIsland/RenderIslandToo, three spinning cubes with ModelIsland.
+        bind(event,"island",IslandModel::create, root -> new IslandModel.Pose(root,1F,1f),1f);
+        bind(event,"island_too",IslandModel::create, root -> new IslandModel.Pose(root,1F,1f),1f);
     }
     private static void bind(EntityRenderersEvent.RegisterRenderers event,String id,Supplier<ModelPart> mesh,java.util.function.Function<ModelPart,EntityModel<LivingEntityRenderState>> model,float scale){
         String[] names=switch(id){
@@ -238,6 +241,7 @@ public final class ClientModels {
             case "spider_robot" -> new String[]{"spiderrobottexture.png"};
             case "ant_robot" -> new String[]{"antrobottexture.png"};
             case "spider_driver" -> new String[]{"spiderdriver.png"};
+            case "island", "island_too" -> new String[]{id + ".png"};
             case "girlfriend" -> skins("girlfriend",41,"bikini",18,"frogprincess");
             case "boyfriend" -> skins("boyfriend",28,"swimshorts",18,"frogprince");
             default -> throw new IllegalArgumentException(id);

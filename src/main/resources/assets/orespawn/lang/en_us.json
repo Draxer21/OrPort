@@ -834,5 +834,8 @@
   "block.orespawn.spider_driver_ore": "Ancient Dried Spider Driver Spawn Egg",
   "item.orespawn.spider_driver_cage": "Caged Spider Driver",
   "subtitles.orespawn.entity.classic.robotspider": "Robot clanks",
-  "subtitles.orespawn.entity.classic.robotspidermount": "Robot powers up"
+  "subtitles.orespawn.entity.classic.robotspidermount": "Robot powers up",
+  "block.orespawn.island_block": "Island Block",
+  "entity.orespawn.island": "Light Floating Island",
+  "entity.orespawn.island_too": "Dark Floating Island"
 }

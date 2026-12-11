@@ -589,6 +589,38 @@ def classic_robots(rc):
     rc.cmd("kill @e[tag=probe]")
 
 
+def classic_islands(rc):
+    """Islas flotantes clásicas: Island (clara) e IslandToo (oscura) construyen su isla al aparecer."""
+    def blocks(cells, block, negate=False):
+        word = "unless" if negate else "if"
+        return sum("passed" in rc.cmd(f"execute {word} block {x} {y} {z} {block}") for x, y, z in cells)
+    top = Y + 30
+    rc.cmd(f'summon orespawn:island -39.5 {top} 40.5 {{Tags:["isle"]}}')
+    rc.cmd(f'summon orespawn:island_too 40.5 {top} -39.5 {{Tags:["isle"]}}')
+    time.sleep(2)
+    check("las dos islas siguen vivas", count(rc, "@e[tag=isle]") == 2)
+    light = [(x, top + 1, z) for x in range(-42, -37) for z in range(38, 43)]
+    got = blocks(light, "minecraft:mycelium")
+    check("la isla clara se cubre de micelio", got >= 10, f"{got}/25")
+    under = [(x, top, z) for x in range(-41, -38) for z in range(39, 42)]
+    got = blocks(under, "minecraft:end_stone") + blocks(under, "minecraft:diamond_ore")
+    check("la isla clara tiene piedra del End debajo", got >= 4, f"{got}/9")
+    grass = [(x, y, z) for x in range(39, 42) for z in range(-41, -38) for y in range(top + 1, top + 9)]
+    got = blocks(grass, "minecraft:grass_block")
+    check("la isla oscura tiene césped encima", got >= 5, f"{got}")
+    rock = [(x, top, z) for x in range(39, 42) for z in range(-41, -38)]
+    got = blocks(rock, "minecraft:air", negate=True)
+    check("la isla oscura tiene roca en la base", got >= 4, f"{got}/9")
+    reply = rc.cmd(f"setblock 50 {Y} 50 orespawn:island_block")
+    check("el bloque de isla se coloca sobre césped", "changed" in reply.lower(), reply)
+    rc.cmd(f"setblock 50 {Y} 50 minecraft:air")
+    rc.cmd("kill @e[tag=isle]")
+    rc.cmd(f"fill -51 {top - 6} 29 -28 {top + 3} 52 minecraft:air")
+    rc.cmd(f"fill 18 {top - 1} -62 63 {top + 10} -17 minecraft:air")
+    rc.cmd("kill @e[type=orespawn:triffid]")
+    rc.cmd("kill @e[type=item]")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -1115,6 +1147,7 @@ def main():
     classic_mounts(rc)
     classic_partners(rc)
     classic_robots(rc)
+    classic_islands(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)

@@ -171,8 +171,12 @@ public final class Creatures {
         add("spider_robot", 3.25f, 2.25f, 1500, 0.35, 100, false, "spider_robot_egg");
         add("ant_robot", 2.75f, 1.25f, 300, 0.3, 30, false, "ant_robot_egg");
         add("spider_driver", 1.4f, 0.9f, 16, 0.3, 2, true, "spider_driver_egg");
+        // Classic floating islands (ClassicIslands): cores with no spawn egg, as in the classic.
+        add("island", 0.5f, 0.5f, 20, 0.1, 0, false, null);
+        add("island_too", 0.5f, 0.5f, 20, 0.1, 0, false, null);
         ClassicItems.register();
         ClassicPartners.register();
+        ClassicIslands.register();
         ClassicMobs.register(bus);
         MobConfig.build();
         TYPES.register(bus);
@@ -217,10 +221,11 @@ public final class Creatures {
             case "ostrich", "cephadrome", "dragon", "leonopteryx" -> ClassicMounts.factory(id);
             case "girlfriend", "boyfriend" -> ClassicPartners.factory(id);
             case "spider_robot", "ant_robot", "spider_driver" -> ClassicRobots.factory(id);
+            case "island", "island_too" -> ClassicIslands.factory(id);
             default -> ClassicCritters.handles(id) ? ClassicCritters.factory(id) : ClassicFoes.handles(id) ? ClassicFoes.factory(id) : Companion.supports(id)?Companion::new:Creature::new;
         };
         var type = TYPES.register(id, key -> {
-            var builder = EntityType.Builder.<Creature>of(factory, category).sized(width, height).clientTrackingRange(id.equals("jeffery") ? 16 : 10);
+            var builder = EntityType.Builder.<Creature>of(factory, ClassicIslands.handles(id) ? MobCategory.MISC : category).sized(width, height).clientTrackingRange(id.equals("jeffery") || ClassicIslands.handles(id) ? 16 : 10);
             if (ClassicMobs.fireImmune(id)) builder = builder.fireImmune();
             if (ClassicMounts.handles(id)) builder = builder.passengerAttachments(ClassicMounts.seat(id));
             if (id.equals("spider_robot") || id.equals("ant_robot")) builder = builder.passengerAttachments(ClassicRobots.seat(id));
