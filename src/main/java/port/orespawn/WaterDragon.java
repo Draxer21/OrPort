@@ -255,7 +255,7 @@ final class WaterDragon extends BreedingCreature {
 
     /** MyUtils.isAttackableNonMob, limited to what the port has. */
     private static boolean attackableNonMob(LivingEntity e) {
-        if (e.getType() == EntityType.VILLAGER) return true;
+        if (BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString().equals("minecraft:villager")) return true;
         if (e instanceof Creatures.Creature c) return switch (c.species()) {
             case "mothra", "spyro", "gammametroid", "the_king", "the_queen", "the_prince", "the_prince_teen", "the_prince_adult",
                  "the_princess", "the_princess_teen", "the_princess_adult" -> true;
