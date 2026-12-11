@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "orespawn:peacock_feather"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "orespawn:peacock_feather"
+      }
+    ]
+  }
+}

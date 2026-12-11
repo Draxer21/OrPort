@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "orespawn:lava_eel"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "orespawn:lava_eel"
+      }
+    ]
+  }
+}

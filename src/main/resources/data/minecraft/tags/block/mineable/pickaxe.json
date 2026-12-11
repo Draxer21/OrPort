@@ -134,6 +134,7 @@
     "orespawn:sea_monster_ore",
     "orespawn:sea_viper_ore",
     "orespawn:hammerhead_ore",
-    "orespawn:salt_ore"
+    "orespawn:salt_ore",
+    "orespawn:pink_tourmaline_block"
   ]
 }

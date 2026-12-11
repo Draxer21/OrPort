@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "orespawn:experience"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "orespawn:experience"
+      }
+    ]
+  }
+}

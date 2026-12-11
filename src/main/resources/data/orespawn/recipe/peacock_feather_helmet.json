@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "***",
+    "* *"
+  ],
+  "key": {
+    "*": "orespawn:peacock_feather"
+  },
+  "result": {
+    "id": "orespawn:peacock_feather_helmet"
+  }
+}

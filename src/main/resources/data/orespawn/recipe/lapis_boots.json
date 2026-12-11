@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "* *",
+    "* *"
+  ],
+  "key": {
+    "*": "minecraft:lapis_block"
+  },
+  "result": {
+    "id": "orespawn:lapis_boots",
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 1,
+        "minecraft:projectile_protection": 1
+      }
+    }
+  }
+}

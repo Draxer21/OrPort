@@ -613,3 +613,22 @@ Segunda tanda de la auditoría, copiada de la 1.7.10.
   donde el clásico usaba ids numéricos.
 - **Por probar jugando:** el crecimiento de los tallos y que las recetas salgan en el libro de recetas (no tienen logro
   propio todavía).
+
+## Herramientas y armaduras (0.26.0)
+Tercera tanda de la auditoría, con los valores clásicos de WeaponStats y ArmorStats.
+- **Herramientas nuevas:** madera de cristal (300 usos, nivel hierro), cianita (piedra de cristal, 800 usos, nivel
+  diamante) y turmalina rosa (1100 usos, nivel netherita). Todas llevan astillas de cristal como mango: 2 tablones de
+  cristal dan 6 astillas.
+- **Armaduras nuevas:** anguila de lava, experiencia, turmalina rosa, plumas de pavo real y lapislázuli, con sus
+  encantamientos clásicos de serie. La de polilla ya existía. Las botas de plumas de pavo real hacen planear: no se cae
+  a más de 0,1 bloques por tick y no hay daño por caída.
+- **Espada de experiencia:** espada de esmeralda rodeada de 8 frascos de experiencia. Trae Filo II e Irrompibilidad III
+  y los recupera si se pierden. Mientras se lleva en el inventario, cada pieza de armadura de experiencia puesta da
+  de vez en cuando 1 punto de experiencia, como en el clásico.
+- **Otros:** bloque de turmalina rosa (9 lingotes), cubo hecho con turmalina rosa, anguila de lava como comida
+  (resistencia al fuego 30 s).
+- **Dónde salen:** la armadura de experiencia no tiene receta, como en el clásico. Sale en las mazmorras genéricas
+  (junto con la de polilla, la de anguila de lava y la anguila) y en el botín del Kraken, que ahora tiene los 53
+  premios clásicos.
+- **Adaptado:** dureza y resistencia al empuje no existían en 1.7.10; se dieron según el rango del material.
+- **Por probar jugando:** el planeo de las botas de pavo real y la experiencia de la armadura de experiencia.

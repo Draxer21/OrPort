@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "EIE",
+    "EEE"
+  ],
+  "key": {
+    "E": "minecraft:experience_bottle",
+    "I": "orespawn:emerald_sword"
+  },
+  "result": {
+    "id": "orespawn:experience_sword",
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:sharpness": 2,
+        "minecraft:unbreaking": 3
+      }
+    }
+  }
+}

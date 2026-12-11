@@ -70,6 +70,9 @@ public final class OreSpawn {
         tools("ultimate", ToolMaterial.NETHERITE, 3000, 15, 36, 100);
         tools("ruby", ToolMaterial.NETHERITE, 1500, 11, 16, 85);
         tools("tigerseye", ToolMaterial.NETHERITE, 1600, 12, 8, 75);
+        tools("crystal_wood", ToolMaterial.IRON, 300, 3, 2, 15);
+        tools("kyanite", ToolMaterial.DIAMOND, 800, 6, 5, 45);
+        tools("pink_tourmaline", ToolMaterial.NETHERITE, 1100, 10, 7, 65);
         // Classic ArmorStats (durability factor, helmet, chestplate, leggings, boots, enchantability) plus modern
         // toughness and knockback resistance by rank (netherite is 3 / 0.1).
         armor("ruby", 90, 40, 4, 9, 8, 4, 3, 0.05f);
@@ -78,11 +81,17 @@ public final class OreSpawn {
         armor("emerald", 60, 40, 3, 8, 6, 3, 2, 0);
         armor("moth", 50, 50, 2, 7, 5, 2, 1, 0);
         armor("amethyst", 100, 40, 4, 8, 7, 3, 2.5f, 0);
+        armor("lava_eel", 40, 35, 2, 7, 5, 2, 1, 0);
+        armor("experience", 70, 50, 5, 9, 7, 4, 2, 0);
+        armor("pink_tourmaline", 50, 40, 3, 7, 5, 2, 1.5f, 0);
+        armor("peacock_feather", 40, 30, 2, 5, 4, 2, 0, 0);
+        armor("lapis", 60, 60, 2, 7, 5, 2, 1, 0);
         // 1.7.10: AntBlock releases black ants (to Utopia) and RedAntBlock red ants (to the Mining dimension).
         for (String[] nest : new String[][]{{"ant_block", "ant"}, {"red_ant_block", "red_ant"}, {"rainbow_ant_block", "rainbow_ant"}, {"unstable_ant_block", "unstable_ant"}})
             ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock(nest[0], p -> new AntNest(p, nest[1]), p -> p.strength(0.6f).randomTicks()));
         CrystalBlocks.register();
         ClassicFood.register();
+        ClassicGear.register();
         Landscape.register(bus);
         CritterCage.register();
         Creatures.register(bus);

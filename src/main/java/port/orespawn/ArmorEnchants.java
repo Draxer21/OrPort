@@ -27,6 +27,15 @@ final class ArmorEnchants {
         ALL.put("cosmic", Map.of("protection", 10, "fire_protection", 10, "blast_protection", 10, "projectile_protection", 10, "unbreaking", 5));
         ALL.put("mobzilla", Map.of("protection", 10, "fire_protection", 10, "blast_protection", 10, "projectile_protection", 10, "unbreaking", 5));
         ALL.put("royal", Map.of("protection", 10, "fire_protection", 10, "blast_protection", 10, "projectile_protection", 10, "unbreaking", 5));
+        ALL.put("experience", Map.of("protection", 2, "blast_protection", 1));
+        ALL.put("lava_eel", Map.of("protection", 3, "fire_protection", 2, "blast_protection", 10));
+        ALL.put("lapis", Map.of("protection", 1, "projectile_protection", 1));
+        ALL.put("peacock_feather", Map.of());
+        HEAD.put("lava_eel", Map.of("respiration", 1, "aqua_affinity", 2));
+        HEAD.put("lapis", Map.of("respiration", 1, "aqua_affinity", 1));
+        FEET.put("experience", Map.of("feather_falling", 1));
+        FEET.put("lava_eel", Map.of("feather_falling", 2));
+        FEET.put("peacock_feather", Map.of("feather_falling", 10));
         HEAD.put("ultimate", Map.of("respiration", 3, "aqua_affinity", 1));
         HEAD.put("royal", Map.of("respiration", 1, "aqua_affinity", 1));
         FEET.put("moth", Map.of("feather_falling", 5));
