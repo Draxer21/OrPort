@@ -79,8 +79,12 @@ final class ClassicPets {
             if (player.getItemInHand(hand).isEmpty() && player.getUUID().equals(owner) && evil() && !isResting()) return InteractionResult.PASS;
             return super.mobInteract(player, hand);
         }
+        private static boolean isVanillaSquid(Entity e) {
+            var id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
+            return id.getNamespace().equals("minecraft") && (id.getPath().equals("squid") || id.getPath().equals("glow_squid"));
+        }
         private boolean prey(LivingEntity e) {
-            if (ClassicCritters.isSpecies(e, "attack_squid") || e.getType() == EntityType.SQUID || e.getType() == EntityType.GLOW_SQUID) return true;
+            if (ClassicCritters.isSpecies(e, "attack_squid") || isVanillaSquid(e)) return true;
             if (e instanceof RubberDucky) { if (random.nextInt(10) == 1) buddy = e; return false; }
             return evil() && e instanceof Player p && !p.isCreative() && !p.isSpectator();
         }
