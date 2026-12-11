@@ -1,0 +1,213 @@
+package port.orespawn;
+
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.*;
+
+/** ModelSpiderRobot of OreSpawn 1.7.10 (texture 256x512): constructor boxes and render() animation, translated line by line. */
+final class SpiderRobotModel {
+    private SpiderRobotModel() {}
+    static ModelPart create() {
+        var mesh = new MeshDefinition();
+        var root = mesh.getRoot();
+        for (int i = 0; i < 8; i++) root.addOrReplaceChild("Leg1p1" + i, CubeListBuilder.create().texOffs(0, 149).addBox(-2.0F, -2.0F, 0.0F, 4F, 4F, 100F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.7853982F, 0.0F, 0.0F));
+        for (int i = 0; i < 8; i++) root.addOrReplaceChild("Leg1p2" + i, CubeListBuilder.create().texOffs(0, 149).addBox(-1.5F, -1.5F, 0.0F, 3F, 3F, 100F), PartPose.offsetAndRotation(0.0F, -70.0F, 70.0F, 0.0F, 0.0F, 0.0F));
+        for (int i = 0; i < 8; i++) root.addOrReplaceChild("Leg1p3" + i, CubeListBuilder.create().texOffs(0, 149).addBox(-1.0F, -1.0F, 0.0F, 2F, 2F, 100F), PartPose.offsetAndRotation(0.0F, -70.0F, 169.0F, -0.7853982F, 0.0F, 0.0F));
+        for (int i = 0; i < 8; i++) root.addOrReplaceChild("Foot" + i, CubeListBuilder.create().texOffs(0, 28).addBox(-3.0F, -3.0F, 93.0F, 6F, 6F, 6F), PartPose.offsetAndRotation(0.0F, -70.0F, 169.0F, -0.7853982F, 0.0F, 0.0F));
+        for (int i = 0; i < 8; i++) root.addOrReplaceChild("FootSpike1" + i, CubeListBuilder.create().texOffs(29, 27).addBox(2.0F, 2.0F, 99.0F, 1F, 1F, 5F), PartPose.offsetAndRotation(0.0F, -70.0F, 169.0F, -0.7853982F, 0.0F, 0.0F));
+        for (int i = 0; i < 8; i++) root.addOrReplaceChild("FootSpike2" + i, CubeListBuilder.create().texOffs(29, 34).addBox(-3.0F, 2.0F, 99.0F, 1F, 1F, 5F), PartPose.offsetAndRotation(0.0F, -70.0F, 169.0F, -0.7853982F, 0.0F, 0.0F));
+        for (int i = 0; i < 8; i++) root.addOrReplaceChild("FootSpike3" + i, CubeListBuilder.create().texOffs(43, 27).addBox(2.0F, -3.0F, 99.0F, 1F, 1F, 5F), PartPose.offsetAndRotation(0.0F, -70.0F, 169.0F, -0.7853982F, 0.0F, 0.0F));
+        for (int i = 0; i < 8; i++) root.addOrReplaceChild("FootSpike4" + i, CubeListBuilder.create().texOffs(43, 34).addBox(-3.0F, -3.0F, 99.0F, 1F, 1F, 5F), PartPose.offsetAndRotation(0.0F, -70.0F, 169.0F, -0.7853982F, 0.0F, 0.0F));
+        for (int i = 0; i < 8; i++) root.addOrReplaceChild("AnkleSpike1" + i, CubeListBuilder.create().texOffs(1, 42).addBox(3.0F, -10.0F, 92.0F, 1F, 20F, 1F), PartPose.offsetAndRotation(0.0F, -70.0F, 169.0F, -0.7853982F, 0.0F, 0.0F));
+        for (int i = 0; i < 8; i++) root.addOrReplaceChild("AnkleSpike2" + i, CubeListBuilder.create().texOffs(7, 42).addBox(-4.0F, -10.0F, 92.0F, 1F, 20F, 1F), PartPose.offsetAndRotation(0.0F, -70.0F, 169.0F, -0.7853982F, 0.0F, 0.0F));
+        for (int i = 0; i < 8; i++) root.addOrReplaceChild("AnkleSpike3" + i, CubeListBuilder.create().texOffs(14, 42).addBox(-10.0F, 3.0F, 92.0F, 20F, 1F, 1F), PartPose.offsetAndRotation(0.0F, -70.0F, 169.0F, -0.7853982F, 0.0F, 0.0F));
+        for (int i = 0; i < 8; i++) root.addOrReplaceChild("AnkleSpike4" + i, CubeListBuilder.create().texOffs(14, 46).addBox(-10.0F, -4.0F, 92.0F, 20F, 1F, 1F), PartPose.offsetAndRotation(0.0F, -70.0F, 169.0F, -0.7853982F, 0.0F, 0.0F));
+        for (int i = 0; i < 8; i++) root.addOrReplaceChild("LowerKnee" + i, CubeListBuilder.create().texOffs(14, 49).addBox(-1.5F, -1.5F, -1.0F, 3F, 3F, 15F), PartPose.offsetAndRotation(0.0F, -70.0F, 169.0F, -0.7853982F, 0.0F, 0.0F));
+        for (int i = 0; i < 8; i++) root.addOrReplaceChild("UpperKnee" + i, CubeListBuilder.create().texOffs(0, 69).addBox(-2.5F, -2.5F, 81.0F, 5F, 5F, 20F), PartPose.offsetAndRotation(0.0F, -70.0F, 70.0F, 0.0F, 0.0F, 0.0F));
+        for (int i = 0; i < 8; i++) root.addOrReplaceChild("LegBump1" + i, CubeListBuilder.create().texOffs(52, 50).addBox(-0.5F, -2.0F, 80.0F, 1F, 1F, 1F), PartPose.offsetAndRotation(0.0F, -70.0F, 169.0F, -0.7853982F, 0.0F, 0.0F));
+        for (int i = 0; i < 8; i++) root.addOrReplaceChild("LegBump2" + i, CubeListBuilder.create().texOffs(52, 54).addBox(-0.5F, -2.0F, 70.0F, 1F, 1F, 1F), PartPose.offsetAndRotation(0.0F, -70.0F, 169.0F, -0.7853982F, 0.0F, 0.0F));
+        for (int i = 0; i < 8; i++) root.addOrReplaceChild("LowerKnee2" + i, CubeListBuilder.create().texOffs(0, 96).addBox(-2.5F, -2.5F, -1.0F, 5F, 5F, 15F), PartPose.offsetAndRotation(0.0F, -70.0F, 70.0F, 0.0F, 0.0F, 0.0F));
+        for (int i = 0; i < 8; i++) root.addOrReplaceChild("UpperKnee2" + i, CubeListBuilder.create().texOffs(0, 119).addBox(-3.0F, -3.0F, 81.0F, 6F, 6F, 20F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.7853982F, 0.0F, 0.0F));
+        for (int i = 0; i < 8; i++) root.addOrReplaceChild("HipJoint" + i, CubeListBuilder.create().texOffs(0, 149).addBox(-4.0F, -4.0F, 0.0F, 8F, 8F, 16F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.7853982F, 0.0F, 0.0F));
+        var p_BodyCenter = root.addOrReplaceChild("BodyCenter", CubeListBuilder.create().texOffs(0, 321).addBox(-18.0F, -12.0F, -21.0F, 36F, 24F, 51F), PartPose.offsetAndRotation(0.0F, -4.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Abdomen = root.addOrReplaceChild("Abdomen", CubeListBuilder.create().texOffs(0, 398).addBox(-24.0F, -30.0F, 29.0F, 48F, 40F, 73F), PartPose.offsetAndRotation(0.0F, -4.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Head = root.addOrReplaceChild("Head", CubeListBuilder.create().texOffs(0, 256).addBox(-15.0F, -16.0F, -57.0F, 30F, 26F, 36F), PartPose.offsetAndRotation(0.0F, -4.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+        var p_Ljaw1 = root.addOrReplaceChild("Ljaw1", CubeListBuilder.create().texOffs(75, 26).addBox(-4.0F, 0.0F, -4.0F, 8F, 3F, 8F), PartPose.offsetAndRotation(14.0F, -3.0F, -56.0F, 0.0F, 0.0F, 0.0F));
+        var p_Rjaw1 = root.addOrReplaceChild("Rjaw1", CubeListBuilder.create().texOffs(75, 26).addBox(-4.0F, 0.0F, -4.0F, 8F, 3F, 8F), PartPose.offsetAndRotation(-14.0F, -3.0F, -56.0F, 0.0F, 0.0F, 0.0F));
+        var p_Ljaw2 = root.addOrReplaceChild("Ljaw2", CubeListBuilder.create().texOffs(63, 40).addBox(0.0F, 1.0F, -3.0F, 21F, 2F, 6F), PartPose.offsetAndRotation(14.0F, -3.0F, -56.0F, 0.0F, 0.7504916F, 0.0F));
+        var p_Rjaw2 = root.addOrReplaceChild("Rjaw2", CubeListBuilder.create().texOffs(63, 40).addBox(0.0F, 1.0F, -3.0F, 21F, 2F, 6F), PartPose.offsetAndRotation(-14.0F, -3.0F, -56.0F, 0.0F, 2.303835F, 0.0F));
+        var p_Ljaw3 = root.addOrReplaceChild("Ljaw3", CubeListBuilder.create().texOffs(0, 18).addBox(11.0F, 2.0F, 14.0F, 23F, 1F, 4F), PartPose.offsetAndRotation(14.0F, -3.0F, -56.0F, 0.0F, 1.710423F, 0.0F));
+        var p_Rjaw3 = root.addOrReplaceChild("Rjaw3", CubeListBuilder.create().texOffs(0, 18).addBox(11.0F, 2.0F, -17.0F, 23F, 1F, 4F), PartPose.offsetAndRotation(-14.0F, -3.0F, -56.0F, 0.0F, 1.413717F, 0.0F));
+        var p_Tail = root.addOrReplaceChild("Tail", CubeListBuilder.create().texOffs(130, 0).addBox(-5.0F, -5.0F, -5.0F, 10F, 10F, 49F), PartPose.offsetAndRotation(0.0F, -32.0F, 69.0F, 0.0F, 0.0F, 0.0F));
+        var p_HeadSpike1 = root.addOrReplaceChild("HeadSpike1", CubeListBuilder.create().texOffs(74, 0).addBox(-1.0F, -1.0F, -10.0F, 2F, 2F, 21F), PartPose.offsetAndRotation(6.0F, -20.0F, -60.0F, 0.0F, 0.0F, 0.0F));
+        var p_HeadSpike2 = root.addOrReplaceChild("HeadSpike2", CubeListBuilder.create().texOffs(74, 0).addBox(-1.0F, -1.0F, -10.0F, 2F, 2F, 21F), PartPose.offsetAndRotation(-6.0F, -20.0F, -60.0F, 0.0F, 0.0F, 0.0F));
+        var p_Hip1 = root.addOrReplaceChild("Hip1", CubeListBuilder.create().texOffs(70, 60).addBox(0.0F, 0.0F, 0.0F, 10F, 10F, 10F), PartPose.offsetAndRotation(22.0F, -3.0F, 44.0F, 0.0F, 0.0F, 0.0F));
+        var p_Hip2 = root.addOrReplaceChild("Hip2", CubeListBuilder.create().texOffs(70, 60).addBox(0.0F, 0.0F, 0.0F, 10F, 10F, 10F), PartPose.offsetAndRotation(-32.0F, -3.0F, 44.0F, 0.0F, 0.0F, 0.0F));
+        var p_Hip3 = root.addOrReplaceChild("Hip3", CubeListBuilder.create().texOffs(70, 60).addBox(0.0F, 0.0F, 0.0F, 10F, 10F, 10F), PartPose.offsetAndRotation(16.0F, -1.0F, 12.0F, 0.0F, 0.0F, 0.0F));
+        var p_Hip4 = root.addOrReplaceChild("Hip4", CubeListBuilder.create().texOffs(70, 60).addBox(0.0F, 0.0F, 0.0F, 10F, 10F, 10F), PartPose.offsetAndRotation(-26.0F, -1.0F, 12.0F, 0.0F, 0.0F, 0.0F));
+        var p_Hip5 = root.addOrReplaceChild("Hip5", CubeListBuilder.create().texOffs(70, 60).addBox(0.0F, 0.0F, 0.0F, 10F, 10F, 10F), PartPose.offsetAndRotation(16.0F, -1.0F, -11.0F, 0.0F, 0.0F, 0.0F));
+        var p_Hip6 = root.addOrReplaceChild("Hip6", CubeListBuilder.create().texOffs(70, 60).addBox(0.0F, 0.0F, 0.0F, 10F, 10F, 10F), PartPose.offsetAndRotation(-26.0F, -1.0F, -11.0F, 0.0F, 0.0F, 0.0F));
+        var p_Hip7 = root.addOrReplaceChild("Hip7", CubeListBuilder.create().texOffs(70, 60).addBox(0.0F, 0.0F, 0.0F, 10F, 10F, 10F), PartPose.offsetAndRotation(13.0F, -3.0F, -33.0F, 0.0F, 0.0F, 0.0F));
+        var p_Hip8 = root.addOrReplaceChild("Hip8", CubeListBuilder.create().texOffs(70, 60).addBox(0.0F, 0.0F, 0.0F, 10F, 10F, 10F), PartPose.offsetAndRotation(-23.0F, -3.0F, -33.0F, 0.0F, 0.0F, 0.0F));
+        return LayerDefinition.create(mesh, 256, 512).bakeRoot();
+    }
+
+    static final class Pose extends CreaturePose {
+        private final ModelPart BodyCenter, Abdomen, Head, Ljaw1, Rjaw1, Ljaw2, Rjaw2, Ljaw3, Rjaw3, Tail, HeadSpike1, HeadSpike2, Hip1, Hip2, Hip3, Hip4, Hip5, Hip6, Hip7, Hip8;
+        private final ModelPart[] AnkleSpike1 = new ModelPart[8], AnkleSpike2 = new ModelPart[8], AnkleSpike3 = new ModelPart[8], AnkleSpike4 = new ModelPart[8], Foot = new ModelPart[8], FootSpike1 = new ModelPart[8], FootSpike2 = new ModelPart[8], FootSpike3 = new ModelPart[8], FootSpike4 = new ModelPart[8], HipJoint = new ModelPart[8], Leg1p1 = new ModelPart[8], Leg1p2 = new ModelPart[8], Leg1p3 = new ModelPart[8], LegBump1 = new ModelPart[8], LegBump2 = new ModelPart[8], LowerKnee = new ModelPart[8], LowerKnee2 = new ModelPart[8], UpperKnee = new ModelPart[8], UpperKnee2 = new ModelPart[8];
+        Pose(ModelPart root, float wingspeed, float scale) {
+            super(root, wingspeed, scale);
+            for (int i = 0; i < 8; i++) Leg1p1[i] = root.getChild("Leg1p1" + i);
+            for (int i = 0; i < 8; i++) Leg1p2[i] = root.getChild("Leg1p2" + i);
+            for (int i = 0; i < 8; i++) Leg1p3[i] = root.getChild("Leg1p3" + i);
+            for (int i = 0; i < 8; i++) Foot[i] = root.getChild("Foot" + i);
+            for (int i = 0; i < 8; i++) FootSpike1[i] = root.getChild("FootSpike1" + i);
+            for (int i = 0; i < 8; i++) FootSpike2[i] = root.getChild("FootSpike2" + i);
+            for (int i = 0; i < 8; i++) FootSpike3[i] = root.getChild("FootSpike3" + i);
+            for (int i = 0; i < 8; i++) FootSpike4[i] = root.getChild("FootSpike4" + i);
+            for (int i = 0; i < 8; i++) AnkleSpike1[i] = root.getChild("AnkleSpike1" + i);
+            for (int i = 0; i < 8; i++) AnkleSpike2[i] = root.getChild("AnkleSpike2" + i);
+            for (int i = 0; i < 8; i++) AnkleSpike3[i] = root.getChild("AnkleSpike3" + i);
+            for (int i = 0; i < 8; i++) AnkleSpike4[i] = root.getChild("AnkleSpike4" + i);
+            for (int i = 0; i < 8; i++) LowerKnee[i] = root.getChild("LowerKnee" + i);
+            for (int i = 0; i < 8; i++) UpperKnee[i] = root.getChild("UpperKnee" + i);
+            for (int i = 0; i < 8; i++) LegBump1[i] = root.getChild("LegBump1" + i);
+            for (int i = 0; i < 8; i++) LegBump2[i] = root.getChild("LegBump2" + i);
+            for (int i = 0; i < 8; i++) LowerKnee2[i] = root.getChild("LowerKnee2" + i);
+            for (int i = 0; i < 8; i++) UpperKnee2[i] = root.getChild("UpperKnee2" + i);
+            for (int i = 0; i < 8; i++) HipJoint[i] = root.getChild("HipJoint" + i);
+            BodyCenter = root.getChild("BodyCenter");
+            Abdomen = root.getChild("Abdomen");
+            Head = root.getChild("Head");
+            Ljaw1 = root.getChild("Ljaw1");
+            Rjaw1 = root.getChild("Rjaw1");
+            Ljaw2 = root.getChild("Ljaw2");
+            Rjaw2 = root.getChild("Rjaw2");
+            Ljaw3 = root.getChild("Ljaw3");
+            Rjaw3 = root.getChild("Rjaw3");
+            Tail = root.getChild("Tail");
+            HeadSpike1 = root.getChild("HeadSpike1");
+            HeadSpike2 = root.getChild("HeadSpike2");
+            Hip1 = root.getChild("Hip1");
+            Hip2 = root.getChild("Hip2");
+            Hip3 = root.getChild("Hip3");
+            Hip4 = root.getChild("Hip4");
+            Hip5 = root.getChild("Hip5");
+            Hip6 = root.getChild("Hip6");
+            Hip7 = root.getChild("Hip7");
+            Hip8 = root.getChild("Hip8");
+        }
+        @Override void animate(CreatureFrame state, float f, float f1, float f2, float f3, float f4) {
+            float f5 = 0.0625F;
+            var r = state.legs;
+            if (r == null) return;
+            for (int i = 0; i < 8; ++i) {
+                Leg1p2[i].yRot = Leg1p3[i].yRot = r.ydisplayangle[i];
+                Leg1p1[i].yRot = Leg1p3[i].yRot;
+                Foot[i].yRot = r.ydisplayangle[i];
+                FootSpike1[i].yRot = r.ydisplayangle[i];
+                FootSpike2[i].yRot = r.ydisplayangle[i];
+                FootSpike3[i].yRot = r.ydisplayangle[i];
+                FootSpike4[i].yRot = r.ydisplayangle[i];
+                AnkleSpike1[i].yRot = r.ydisplayangle[i];
+                AnkleSpike2[i].yRot = r.ydisplayangle[i];
+                AnkleSpike3[i].yRot = r.ydisplayangle[i];
+                AnkleSpike4[i].yRot = r.ydisplayangle[i];
+                LowerKnee[i].yRot = r.ydisplayangle[i];
+                UpperKnee[i].yRot = r.ydisplayangle[i];
+                LegBump1[i].yRot = r.ydisplayangle[i];
+                LegBump2[i].yRot = r.ydisplayangle[i];
+                LowerKnee2[i].yRot = r.ydisplayangle[i];
+                UpperKnee2[i].yRot = r.ydisplayangle[i];
+                HipJoint[i].yRot = r.ydisplayangle[i];
+                UpperKnee2[i].xRot = Leg1p1[i].xRot = (float)r.p1[i] + r.uddisplayangle[i];
+                HipJoint[i].xRot = Leg1p1[i].xRot;
+                UpperKnee[i].xRot = Leg1p2[i].xRot = (float)r.p2[i] + r.uddisplayangle[i];
+                LowerKnee2[i].xRot = Leg1p2[i].xRot;
+                Foot[i].xRot = Leg1p3[i].xRot = (float)r.p3[i] + r.uddisplayangle[i];
+                FootSpike1[i].xRot = Leg1p3[i].xRot;
+                FootSpike2[i].xRot = Leg1p3[i].xRot;
+                FootSpike3[i].xRot = Leg1p3[i].xRot;
+                FootSpike4[i].xRot = Leg1p3[i].xRot;
+                AnkleSpike1[i].xRot = Leg1p3[i].xRot;
+                AnkleSpike2[i].xRot = Leg1p3[i].xRot;
+                AnkleSpike3[i].xRot = Leg1p3[i].xRot;
+                AnkleSpike4[i].xRot = Leg1p3[i].xRot;
+                LegBump1[i].xRot = Leg1p3[i].xRot;
+                LegBump2[i].xRot = Leg1p3[i].xRot;
+                LowerKnee[i].xRot = Leg1p3[i].xRot;
+                Leg1p1[i].x = -((float)Math.cos(r.ymid[i])) * r.legoff[i] * 16.0f;
+                Leg1p1[i].z = (float)Math.sin(r.ymid[i]) * r.legoff[i] * 16.0f;
+                Leg1p1[i].y = r.yoff[i] * -16.0f;
+                UpperKnee2[i].x = Leg1p1[i].x;
+                UpperKnee2[i].y = Leg1p1[i].y;
+                UpperKnee2[i].z = Leg1p1[i].z;
+                HipJoint[i].x = Leg1p1[i].x;
+                HipJoint[i].y = Leg1p1[i].y;
+                HipJoint[i].z = Leg1p1[i].z;
+                Leg1p2[i].y = Leg1p1[i].y - (float)Math.sin(Leg1p1[i].xRot) * 99.0f;
+                Leg1p2[i].z = Leg1p1[i].z + (float)Math.cos(Leg1p1[i].xRot) * (float)Math.cos(Leg1p1[i].yRot) * 99.0f;
+                UpperKnee[i].x = Leg1p2[i].x = Leg1p1[i].x + (float)Math.cos(Leg1p1[i].xRot) * (float)Math.sin(Leg1p1[i].yRot) * 99.0f;
+                UpperKnee[i].y = Leg1p2[i].y;
+                UpperKnee[i].z = Leg1p2[i].z;
+                LowerKnee2[i].x = Leg1p2[i].x;
+                LowerKnee2[i].y = Leg1p2[i].y;
+                LowerKnee2[i].z = Leg1p2[i].z;
+                Leg1p3[i].y = Leg1p2[i].y - (float)Math.sin(Leg1p2[i].xRot) * 99.0f;
+                Leg1p3[i].z = Leg1p2[i].z + (float)Math.cos(Leg1p2[i].xRot) * (float)Math.cos(Leg1p2[i].yRot) * 99.0f;
+                Foot[i].x = Leg1p3[i].x = Leg1p2[i].x + (float)Math.cos(Leg1p2[i].xRot) * (float)Math.sin(Leg1p2[i].yRot) * 99.0f;
+                Foot[i].y = Leg1p3[i].y;
+                Foot[i].z = Leg1p3[i].z;
+                FootSpike1[i].x = Leg1p3[i].x;
+                FootSpike1[i].y = Leg1p3[i].y;
+                FootSpike1[i].z = Leg1p3[i].z;
+                FootSpike2[i].x = Leg1p3[i].x;
+                FootSpike2[i].y = Leg1p3[i].y;
+                FootSpike2[i].z = Leg1p3[i].z;
+                FootSpike3[i].x = Leg1p3[i].x;
+                FootSpike3[i].y = Leg1p3[i].y;
+                FootSpike3[i].z = Leg1p3[i].z;
+                FootSpike4[i].x = Leg1p3[i].x;
+                FootSpike4[i].y = Leg1p3[i].y;
+                FootSpike4[i].z = Leg1p3[i].z;
+                AnkleSpike1[i].x = Leg1p3[i].x;
+                AnkleSpike1[i].y = Leg1p3[i].y;
+                AnkleSpike1[i].z = Leg1p3[i].z;
+                AnkleSpike2[i].x = Leg1p3[i].x;
+                AnkleSpike2[i].y = Leg1p3[i].y;
+                AnkleSpike2[i].z = Leg1p3[i].z;
+                AnkleSpike3[i].x = Leg1p3[i].x;
+                AnkleSpike3[i].y = Leg1p3[i].y;
+                AnkleSpike3[i].z = Leg1p3[i].z;
+                AnkleSpike4[i].x = Leg1p3[i].x;
+                AnkleSpike4[i].y = Leg1p3[i].y;
+                AnkleSpike4[i].z = Leg1p3[i].z;
+                LegBump1[i].x = Leg1p3[i].x;
+                LegBump1[i].y = Leg1p3[i].y;
+                LegBump1[i].z = Leg1p3[i].z;
+                LegBump2[i].x = Leg1p3[i].x;
+                LegBump2[i].y = Leg1p3[i].y;
+                LegBump2[i].z = Leg1p3[i].z;
+                LowerKnee[i].x = Leg1p3[i].x;
+                LowerKnee[i].y = Leg1p3[i].y;
+                LowerKnee[i].z = Leg1p3[i].z;
+            }
+            if (!state.attacking) {
+                Ljaw1.yRot = 0.0f;
+                Ljaw2.yRot = 0.75f;
+                Ljaw3.yRot = 1.71f;
+                Rjaw1.yRot = 0.0f;
+                Rjaw2.yRot = 2.3f;
+                Rjaw3.yRot = 1.41f;
+            } else {
+                float newangle;
+                Ljaw1.yRot = newangle = cos((float)((float)state.ageInTicks * 0.25f)) * (float)Math.PI * 0.22f;
+                Ljaw2.yRot = newangle + 0.75f;
+                Ljaw3.yRot = newangle + 1.71f;
+                Rjaw1.yRot = -newangle;
+                Rjaw2.yRot = 2.3f - newangle;
+                Rjaw3.yRot = 1.41f - newangle;
+            }
+        }
+    }
+}

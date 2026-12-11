@@ -1,0 +1,12 @@
+{
+  "feature": "orespawn:ruby_bird_dungeon",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 15
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

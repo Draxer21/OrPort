@@ -26,10 +26,8 @@ El emperador regenera dos puntos ocasionalmente, puede invocar escorpiones y su 
 - **Doom Worm.** Atraviesa el terreno y sus cien segmentos siguen el recorrido de la cabeza. El atributo de salud del motor llega a 1024. El daño normal se ajusta para que 300 puntos consuman una décima parte de su vida efectiva. La orden de muerte directa conserva su efecto.
 
 ## Contenido adaptado a partir de texturas del JAR antiguo (0.3.x)
-> Big Bertha: la tabla de abajo es la receta adaptada que sigue vigente. La clásica vuelve cuando se porte el Water
-> Dragon: empuñadura con Ray Gun, gran martillo, garra de mantis, escama de Water Dragon y baba verde; guarda con nariz
-> de Molenoid y escamas de Sea Monster, polilla, basilisco, Nightmare, escorpión emperador y Jumpy Bug; hoja con dientes
-> de Kraken, gusano y T-Rex, espada Ultimate, mandíbula de Caterkiller, lengua de Sea Viper y ojo de Vortex.
+> Big Bertha: la tabla de abajo fue la receta adaptada hasta 0.15.0. Desde 0.16.0 rige la clásica (ver la sección
+> del Water Dragon al final).
 
 El archivo 1.12.2 contiene imágenes de objetos que esa compilación nunca registró. Para esta edición se añadieron recetas y valores propios para Big Bertha, el arco Ultimate, los equipos de rubí y ojo de tigre y las palomitas. Los materiales se pueden obtener en supervivencia. El libro de recetas desbloquea las fórmulas al encontrar un ingrediente.
  
@@ -331,3 +329,253 @@ segunda probabilidad clásica (p. ej. Mothra 6/10, Caterkiller 3/10, Kraken 5/10
 Una jaula llena se abre usándola sobre un bloque o lanzándola, y deja una jaula vacía.
 Hay 78 jaulas: las 32 anteriores, 24 criaturas de OreSpawn ya portadas y 22 de vanilla de la lista clásica. Se dejó fuera
 al dragón del End (capturarlo rompería la pelea del End). Las mascotas domesticadas no se pueden enjaular.
+
+## Water Dragon, su guarida y Big Bertha clásica (0.16.0)
+Copiado de `WaterDragon`, `ModelWaterDragon`, `WaterBall`, `OreSpawnWorld.addWaterDragonLair` y
+`GenericDungeon.makeWaterDragonLair` del JAR 1.7.10.
+- **Water Dragon.** 150 de vida, 20 de ataque, 8 de armadura y 100 de experiencia; 1,25 × 1,9 bloques. Camina en tierra
+  (velocidad 0,25) y nada en la superficie (0,55). Aparece de día, solo, a y 50 o más, en ríos (peso 5), pantanos (3),
+  océanos (2) y costas pedregosas (2). Si sale del agua busca agua a unos 11 bloques; si no la encuentra, se va secando
+  (1 de vida de vez en cuando) y desaparece al llegar a 0. En el agua recupera vida poco a poco. Modelo de 24 piezas con
+  su animación clásica: la cola ondula por tramos, las patas reman, las aletas y orejas se mecen, la mandíbula muerde o
+  queda abierta mientras escupe.
+- **Ataque.** Los salvajes atacan a jugadores (no en creativo), monstruos, aldeanos y a Mothra, Spyro, Gammametroid y la
+  realeza en 14 bloques. De cerca muerde y empuja fuerte (el doble de alto a los jugadores); de lejos lanza un chorro de
+  8 **cargas de agua** (2 de daño, 5 a los creepers, apagan el fuego, 1 de cada 10 deja una carga) y a veces una bola de
+  fuego pequeña. No le hacen daño los cactus, otros Water Dragon, los calamares atacantes ni las cargas de agua.
+- **Domesticar.** Pescado crudo (bacalao, salmón, pez tropical o globo): 1 de cada 3 lo domestica y lo cura entero; al
+  dueño le cura con pescado. Clic derecho del dueño lo sienta o lo levanta; un arbusto muerto lo libera. Domesticado solo
+  ataca monstruos, sigue al dueño y no desaparece. Dos Water Dragon se cruzan con **manzana de cristal**; la cría es del
+  mismo dueño y crece hasta adulto.
+- **Botín.** Siempre una **escama de Water Dragon**, un marco y 9–14 bacalaos; además, 14 de cada 20 veces, uno de
+  estos: hacha, pico o pala Ultimate, lingote o bloque de hierro, o una herramienta o armadura de hierro con los
+  encantamientos clásicos.
+- **Objetos.** Huevo, jaula (se atrapa 32 de cada 100 veces y guarda al dueño), carga de agua (se lanza a mano) y huevo
+  fósil (mineral entre y 50 y 128, como los demás fósiles; con un balde de agua da el huevo).
+- **Guarida.** En océanos abiertos, muy rara (1 de cada 2.100 chunks, como el clásico: 1 de 6 en la tirada de mazmorras
+  por 1 de 350). Sobre el agua quieta construye un islote de arena de 7 × 7 con un árbol cuya copa esconde **4
+  generadores** de Water Dragon y un cofre al pie (pescado, herramientas Ultimate, atrapaorbes, bloques de hierro y carne
+  podrida). A 10 bloques, un muro circular de piedra luminosa, lapislázuli y huevos fósiles de Water Dragon, y encima un
+  techo de lecho de roca con un anillo y una cruz de hierro, abierto en el centro.
+- **Big Bertha clásica.** Empuñadura: Ray Gun, gran martillo, garra de mantis, escama de Water Dragon y baba verde. Guarda:
+  nariz de Molenoid y escamas de Sea Monster, polilla, basilisco, Nightmare, escorpión emperador y Jumpy Bug. Hoja: dientes
+  de Kraken, gusano y T-Rex, espada Ultimate, mandíbula de Caterkiller, lengua de Sea Viper y ojo de Vortex. Big Bertha:
+  empuñadura, guarda y hoja. Las cuatro son sin forma, como en el original; los lingotes de titanio y uranio ya no se piden.
+- **Adaptado:** el pescado del clásico (un solo objeto) son los cuatro peces crudos de hoy; los pantanos incluyen el de
+  manglar; la guarida también sale en océanos cálidos, templados y fríos (en 1.7.10 había un solo océano); la puntería del
+  chorro se convirtió a la escala actual. El jefe Dragon, que las cargas no dañan en el clásico, aún no existe.
+- **Falta probar jugando:** la IA (buscar agua, morder, el chorro, seguir al dueño, cruzarse) y la guarida en un mundo
+  nuevo. La prueba de servidor revisa estadísticas, botín, objetos y que la guarida se construya sobre agua.
+
+## Criaturas pequeñas, tanda 1 (0.17.0)
+Copiadas una por una de sus clases del JAR 1.7.10 (entidad, modelo y `ClientProxyOreSpawn`). Los modelos se tradujeron
+caja por caja con su animación original (`render()` del modelo clásico, línea a línea).
+- **Grillo.** 3 de vida, 0,1 bloques. Huye si lo golpean, salta cada tanto y canta (la mitad de sus llamadas, levantando
+  las patas traseras). Sin botín. Bosques, selvas, llanuras, abedules, bosque oscuro, taigas y meseta de sabana (y Utopía).
+- **Rana.** 8 de vida. Salta, croa y se come hormigas, mariposas, grillos, mosquitos, luciérnagas y gusanos pequeños
+  (3 de daño, se cura al matar). Al recibir un golpe salta lejos. Suelta 4 bolas de slime. Ríos, pantanos, selva,
+  Utopía y Cristal. *Pendiente:* besarla (agacharse con la mano vacía) la convierte en príncipe o princesa; llega con
+  Girlfriend y Boyfriend.
+- **Moneda y polera.** No se mueven (la moneda gira). Aparecen de día, a y 50 o más y solas en 20 bloques. La moneda
+  suelta una sola cosa al azar: diamante, esmeralda, pepita de uranio o titanio, una herramienta de esmeralda o su propio
+  huevo. La polera suelta 0–2 esmeraldas. Moneda en taigas, bosques y selvas; ambas en la dimensión de Aldeas.
+- **Cliff Racer y pez dorado.** Voladores del estilo murciélago: eligen un punto libre y visible a 5–15 bloques, van
+  hacia él y eligen otro al llegar. El pez dorado nada por el aire entre y 120 y 140 y se va de noche. Botín (0–2 del
+  objeto elegido): Cliff Racer, a veces carne, pepita de uranio o titanio; pez dorado, **bloque de oro**, pepita de uranio
+  o titanio. Peligro (islas) y Caos.
+- **Lenguado y ballena.** Caminan por el fondo y flotan en la superficie. En tierra buscan agua a 10 bloques; si no hay,
+  se secan (la ballena cuatro veces más rápido). En el agua se curan. Se cruzan con manzana de cristal; la ballena sigue
+  al pescado y cada tanto lanza un chorro de burbujas y agua. Botín: 1–2 bacalaos el lenguado, 20–44 la ballena. Ballena
+  en océanos profundos; ambos en Utopía y Cristal.
+- **Pavo real.** 15 de vida. Huye de jugadores y monstruos, caza termitas (6 de daño), pone huevos de pavo real (1 de
+  cada 5.000 ticks) y abre y cierra la cola. Suelta **pavo real crudo** (se cocina en horno, ahumador o fogata) y a veces
+  una **pluma de pavo real**. Badlands, Cristal y Caos.
+- **Rata.** 5 de vida, 3 de ataque, 1 de armadura. En la oscuridad, en grupos grandes. Muerde a todo lo vivo en 9
+  bloques salvo ratas, fantasmas, Dungeon Beast y criaturas marinas (no a jugadores en creativo); no se asfixia en
+  bloques. Suelta carne podrida. Bosque oscuro, taiga, Cristal y Caos.
+- **Vacas dorada y encantada.** Vacas rojas (se ordeñan y se cruzan con trigo) con la textura dorada. La dorada suelta
+  manzanas y una manzana dorada; la encantada, más manzanas, dos manzanas doradas y una **manzana dorada encantada**.
+  Llanuras, bosques, taigas, champiñones (la encantada), Utopía, Aldeas y Caos.
+- **Gacela.** 15 de vida, 1,8 de alto. Mascota como las demás: una manzana la domestica la mitad de las veces, clic del
+  dueño la sienta, un arbusto muerto la libera. Salvaje huye de jugadores y monstruos, pasta zanahorias, papas y pasto
+  (con `mobGriefing`) y busca a otras gacelas. Domesticada no recibe más de 10 de daño por golpe. Se cruza con manzana de
+  cristal. Suelta carne (domesticada, amapolas). Solo en Utopía.
+- **Ruby Bird.** La cacatúa de color rubí. Canta de día sin lluvia; matada por un jugador suelta rubí 1 de cada 3 veces
+  (si no, plumas). Sale de la **mazmorra del Ruby Bird**: bajo tierra, junto a lava entre y 50 y 6 (1 de cada 15
+  chunks), una sala de 10 × 5 × 10 de piedra y piedra musgosa con mineral de rubí, un generador de Ruby Bird y un cofre
+  (jaulas vacías, rubíes, herramientas y armadura de rubí).
+- **Ardilla listada y lagartija (los "soldados").** Una zanahoria, betarraga o papa le pone un sombrero rojo, azul o
+  verde (quien se la da pasa a ser su dueño y la cura); el siguiente clic del dueño la enrola: armadura 3, pluma en el
+  sombrero, y cada pocos ticks pelea contra monstruos, soldados de otro color y jugadores que no sean sus dueños (3 de
+  daño la ardilla, 6 la lagartija). Un clic la deja vigilando un punto (12 bloques a la redonda) o la suelta; el choclo
+  la clona. La **ardilla** (5 de vida) además se domestica con manzana la mitad de las veces, se libera con un arbusto
+  muerto, huye de jugadores y monstruos y a veces excava un bloque de tierra; suelta trigo (domesticada, amapolas). La
+  **lagartija** (30 de vida, 6 de ataque, 5 de armadura) sigue unos minutos a quien le da tinte, busca agua, caza
+  calamares atacantes, arañas y gallinas, y no le hacen daño los cactus. Ardilla en bosques, selvas, llanuras, taigas,
+  Utopía, Aldeas y Caos; lagartija en ríos, pantanos y océanos. Ambas se cruzan con manzana de cristal.
+- **Objetos.** Huevo de cada una (salvo el Ruby Bird, que no tenía), huevo fósil (salvo la moneda) y jaula para las que
+  la tenían en el clásico (la ballena se escapa 2 de cada 10 veces, como en el original).
+- **Adaptado:** las criaturas que el clásico ponía como ambientales (grillo, moneda, polera, Cliff Racer, pez dorado,
+  pavo real y Ruby Bird) usan la categoría ambiental de hoy, la de los murciélagos; la rata usa la de monstruos para
+  respetar la oscuridad y el modo pacífico; la rana y la gacela aparecen como animales. Los biomas de 1.7.10 se pasaron a
+  sus equivalentes actuales (megataiga → taigas de abetos y pinos viejos, mesa → badlands). La quinoa del sombrero azul,
+  que aún no existe en el port, se cambió por betarraga. El pescado del clásico es
+  bacalao. La espada de ratas (que invoca ratas con dueño) aún no existe.
+- **Falta probar jugando:** los saltos del grillo y la rana, el vuelo del Cliff Racer y el pez dorado, que lenguado y
+  ballena vuelvan al agua, la caza del pavo real y la rata, y la mazmorra del Ruby Bird en un mundo nuevo. La prueba de
+  servidor revisa estadísticas, botín fijo, los 45 objetos nuevos y que la mazmorra se construya sobre lava.
+
+## Hostiles y voladores, tanda 2 (0.18.0)
+Copiados de sus clases del JAR 1.7.10 como la tanda 1, con sus modelos traducidos caja por caja.
+- **Abeja (Bee).** 80 de vida, 12 de ataque, 5 de armadura, 1,5 × 2,5 bloques. Vuela de a 4–12 bloques (si se atasca,
+  cambia de rumbo) y cada tanto persigue a quien la golpeó o al jugador, aldeano o novio/novia más cercano que no esté en
+  el agua; pica a 4 bloques y envenena 1 de cada 3 veces. En el agua se pica a sí misma. De día, sobre y 50. Suelta 2–11
+  de cada uno: pepitas de oro, **caramelo de mantequilla** (nuevo, 4 de comida), dientes de león y azúcar. Bosques, selvas,
+  abedules, taigas, sabanas y Caos. La jaula falla 3 de cada 10 veces.
+- **Tiburón de las nubes (Cloud Shark).** 15 de vida, 6 de ataque. Nada en el cielo de las islas entre y 120 y 140 y
+  muerde a jugadores, mariposas, pájaros, mosquitos, luciérnagas, peces dorados y Cliff Racers. Se va de noche. Suelta
+  papel, hilo o hueso. Peligro (islas) y Caos.
+- **Rotator.** 35 de vida, 10 de ataque, 8 de armadura. Tres anillos de cristal que giran. Sale de noche en Cristal y
+  Caos, rodea a su presa a 2,5 bloques, ataca a 3, lanza chispas, no se quema y las flechas no le hacen nada. De día se
+  desvanece si no está peleando (salvo los de generador). Suelta turmalina rosa, ojo de tigre, mineral de carbón de
+  cristal o hierro.
+- **Raya (Skate).** 8 de vida, 8 de ataque, 4 de armadura. Vive en los mares de Cristal y muerde a jugadores a 2 bloques;
+  fuera del agua busca agua y si no hay se seca. Suelta hilo.
+- **Fantasma y esqueleto fantasma de calabaza.** 2 y 5 de vida, inofensivos, translúcidos. De noche atraviesan paredes
+  hacia el jugador más cercano, gimen o hacen sonar cadenas; al esqueleto a veces le gira la cabeza. Con nombre dejan de
+  atravesar bloques. Taiga nevada, taiga, río helado, selva y bosque oscuro. Sin botín ni jaula, como en el clásico.
+- **Hada (Fairy).** 40 de vida, 4 de armadura, nueve colores. Revolotea, ataca a monstruos a 8 bloques (2 de daño), brilla
+  al parpadear y suelta chispas de noche. Suelta **antorchas de cristal** (nuevo bloque: 6 con mineral de carbón de
+  cristal y un palo). Bosque oscuro, Cristal y Caos. El hada con dueño (la que invoca la Fairy Sword, pendiente) lo sigue.
+- **Delincuente (Criminal).** 100 de vida, 18 de armadura, 1.000 de experiencia. Abre puertas y persigue a jugadores,
+  aldeanos y novios/novias a 20 bloques; cada golpe a un jugador le **roba** la pieza de armadura de más arriba (o, sin
+  armadura, el último objeto del inventario). Al morir devuelve lo robado y suelta 10–14 esmeraldas; uno de cada dos
+  además pepitas de uranio y titanio. Con botín no desaparece.
+- **Conejo de Pascua (Easter Bunny).** 10 de vida. Huye de jugadores y monstruos y cada tanto pone 1–3 **huevos de
+  aparición al azar** del mod. Se cruza con manzana de cristal y suelta pollo crudo. Solo aparece el **20 de abril**, la
+  fecha que el clásico usaba como Pascua.
+- **Objetos.** Huevo de cada una, huevo fósil y jaula (salvo los fantasmas, que no tenían).
+- **Adaptado:** la categoría de aparición es la de la lista clásica (ambiental para casi todas, monstruo para el Rotator,
+  acuática para la raya). El delincuente conserva la condición clásica (y 100 o más con un aldeano a 36 bloques), así que
+  en el mundo normal es muy raro; en la dimensión de Aldeas aparece por su lista. Los fantasmas de Halloween (31 de
+  octubre en todos los biomas) no se portaron. El Spider Driver pasa a la tanda 3 junto al Spider Robot que conduce.
+- **Falta probar jugando:** el vuelo y los ataques de abeja, tiburón y Rotator, el robo del delincuente, el paso de
+  los fantasmas por las paredes, el brillo del hada y los huevos del conejo.
+
+## Mascotas, tanda 3a (0.19.0)
+Copiadas de sus clases del JAR 1.7.10 con los modelos traducidos caja por caja. Las tres se domestican con su comida,
+se sientan con la mano vacía y siguen a su dueño como el resto de los compañeros del port.
+- **Hydrolisc.** 100 de vida, 10 de armadura, nunca recibe más de 10 de daño de un golpe. Vive en pantanos, selvas y
+  costas pedregosas. Respira bajo el agua y flota; herido (o cada tanto) busca agua a 10 bloques y se cura en ella. Con
+  dueño, le pasa vida mientras tenga más de 20. Se domestica y se cura con bacalao; se cruza con manzana de cristal. No
+  desaparece por distancia. Domesticado suelta 2–6 bacalaos.
+- **Patito de goma (Rubber Ducky).** 5 de vida. Ríos y costas pedregosas, en bandadas. Flota, busca agua y picotea
+  calamares y Attack Squids. Si lo mata un jugador, **vuelve** al lado recordando cuántas veces murió (hasta 10); con 5
+  o más es un patito malvado (otra textura), picotea a los jugadores y no se sienta. El recuerdo se borra con el tiempo.
+  Bacalao para domesticar, trigo para cruzar. Suelta plumas o su propio huevo.
+- **Stinky.** 100 de vida, 6 de armadura, no se quema y los cactus no le hacen daño. 19 colores que cambian cada tanto.
+  Camina (y se come el mineral de carbón cercano si mobGriefing está activo) o vuela: herido, cuando su dueño vuela o
+  está lejos. Pelea con monstruos a 12 bloques (10 de daño, salvo Mothra) y huye si está casi muerto. Eructa carbón y
+  se tira pedos que dejan un objeto según su color (polvo de blaze, semillas, esmeralda, diamante, retoños...).
+  Aparece de día en el Nether, las badlands y las islas de Peligro. Se domestica con carne de res.
+- **Objetos.** Huevo, huevo fósil y jaula de las tres.
+- **Adaptado:** las semillas de árboles frutales del clásico son retoños de vainilla; el recuerdo del patito se guarda
+  en el propio patito, no en una lista global. La casa de Stinky sigue pendiente.
+- **Falta probar jugando:** el vuelo de Stinky y su minería de carbón, la vuelta del patito al morir y su versión
+  malvada, y la curación del Hydrolisc a su dueño.
+
+## Monturas, tanda 3b (0.20.0)
+Copiadas de sus clases del JAR 1.7.10 con los modelos traducidos caja por caja. Con la mano vacía uno se sube; la
+montura gira con el jinete. Las voladoras van hacia donde mira el jinete mientras avanza y se quedan flotando al
+soltar la tecla. Con agacharse uno se baja.
+- **Avestruz (Ostrich).** 25 de vida. Cualquiera la monta; corre rápido y salta sola los bloques que encuentra. Con
+  manzana se domestica la mitad de las veces y se cura; con un arbusto seco se libera; con otro objeto se sienta sobre
+  arena, grava, tierra o pasto. Desierto, costa pedregosa, sabanas y Utopía. Suelta plumas (domesticada, amapolas).
+- **Cephadrome.** 300 de vida, 70 de ataque, 16 de armadura. Llanuras y taigas nevadas. No se domestica: cualquiera la
+  monta y solo vuela con jinete. Carne de res, pollo o pescado la curan. Pelea con monstruos, Mothra, Leonopteryx,
+  Gamma Metroids y Water Dragons salvajes, el dragón del End y los jugadores que la hieren mucho. Suelta 4–9 pepitas
+  de uranio y de titanio y 1–5 premios de rubí (espada, herramientas, armadura encantadas) o diamante.
+- **Dragón (Dragon).** 200 de vida, 35 de ataque, 14 de armadura, no se quema. Carne de res lo domestica una de cada
+  cinco veces; solo lo monta su dueño. El mechero enciende sus bolas de fuego, la pólvora las potencia y el hielo las
+  apaga; con bola de nieve pasa a dragón de hielo (blanco, lanza bolas de agua) y con carbón vuelve al fuego. Volando
+  con jinete, **A** dispara la bola chica y **D** la grande. Un diamante lo devuelve a dragón bebé, y un diamante al
+  dragón bebé domesticado lo hace crecer. Se cura en lava y pelea con monstruos, Mothra y el Kraken. Utopía.
+- **Leonopteryx.** 250 de vida, 55 de ataque, 16 de armadura. Utopía, muy raro. Carne de res lo domestica una de cada
+  tres veces y un bloque de diamante al instante; solo lo monta su dueño. Salvaje caza monstruos, jugadores y
+  animales; domesticado, solo monstruos. Suelta pollo, 16–21 plumas, repelente de Kraken y a veces un hacha de batalla.
+- **Objetos.** Huevo, huevo fósil y jaula de las cuatro.
+- **Adaptado:** el control de vuelo usa la mirada en vez de la tecla de subir del clásico; la caja del Leonopteryx es
+  de 3,5 × 3,5 (en el clásico medía 8,25 de alto y no cabía en ningún lado); los sombreros de soldado del avestruz y el
+  bastón del trueno del botín del Cephadrome no se portaron.
+- **Falta probar jugando:** montar y volar las cuatro, los disparos del dragón, la caza de las monturas salvajes y el
+  crecimiento del dragón bebé con diamante.
+
+## Novia y novio, tanda 3c (0.21.0)
+Copiados de Girlfriend y Boyfriend del JAR 1.7.10, con el modelo bípedo clásico (64 × 32) y todas sus texturas.
+- **Comunes.** 80 de vida, 8 de ataque, 8 de armadura (más la que lleven puesta), no se queman, nunca reciben más de 10
+  de daño por golpe, el cactus no les hace nada, se curan 1 cada 5 segundos y no desaparecen. Siguen a su dueño, pelean
+  con creepers y monstruos cercanos y les tiran zapatos (ellas) o controles de videojuego (ellos); con un Ultimate Bow
+  en la mano disparan flechas. Con un objeto en la mano también golpean de cerca (Big Bertha llega a 10 bloques). Un
+  domesticado ataca a los salvajes de su mismo tipo que se le acercan (celos).
+- **Dueño.** Comida los cura (nutrición × 5); cualquier otro objeto pasa a su mano y devuelven lo que tenían (con un
+  diamante se sientan); una pieza de armadura se la ponen si tenían la mano vacía. Con la mano vacía devuelven lo que
+  llevan o dicen cuánta vida tienen. Rubí los calla, amatista les devuelve la voz, arbusto seco los libera, etiqueta
+  los nombra. Un bloque de diamante se los queda (a cualquiera que lo use).
+- **Novia.** Una amapola la domestica una de cada tres veces; el diente de león le cambia la ropa (41 tenidas y 18
+  bikinis cuando está mojada). Suelta 4–19 tacones rojos, tacones negros, pantuflas y botas (domesticada, también
+  amapolas y lo que llevaba).
+- **Novio.** Carne de res cocida o pavo real cocido lo domestica una de cada tres veces; cuero o pluma de pavo real le
+  cambia la ropa (28 tenidas y 18 trajes de baño). Suelta 10–35 controles de videojuego.
+- **Baile.** De noche, sobre o junto a bloques de oro, diamante, esmeralda, rubí, amatista, titanio o uranio, se juntan
+  al centro y bailan; los que están cerca copian el paso del más antiguo.
+- **Rana.** Agachado y con la mano vacía, besar una rana la convierte en una princesa o un príncipe rana.
+- **Aparición.** Playas (mucho), bosques, ríos, costas pedregosas, llanuras, bosques de abedules, taigas, sabanas y
+  Utopía. Huevo, huevo fósil y jaula de ambos; la jaula solo atrapa a los salvajes. Los zapatos se pueden lanzar.
+- **Adaptado:** no muestran en el cuerpo lo que tienen en la mano ni la armadura puesta (sí la usan); aceptan cualquier
+  armadura (el clásico solo la de cristal rosa y la de ojo de tigre); el modo San Valentín, el modo "bro" y el viaje en
+  ascensor no se portaron; el tope de armadura de 23 no se aplica.
+- **Falta probar jugando:** domesticar, dar objetos y armadura, el baile, el beso de la rana, los celos y que las
+  voces suenen con su tono.
+
+## Robots, tanda 3d (0.22.0)
+Copiados de SpiderRobot, AntRobot y SpiderDriver del JAR 1.7.10. Las patas de los robots se portaron tal cual: cada
+pie se agarra de un bloque hasta que el cuerpo se aleja demasiado y entonces busca apoyo más adelante.
+- **Araña robot (Robot Spider).** 1500 de vida, 100 de ataque, 16 de armadura, no se quema. Flota sobre ocho patas
+  enormes. Con la mano vacía cualquiera se sube (queda más alta al montarla); avanza hasta 0,45 por tick y gira con el
+  jinete. Montada, muerde lo que tiene delante a 12 bloques y pisotea lo que está entre 12 y 18 (un décimo del daño).
+  No ataca arañas ni robots araña. Lingotes de hierro la reparan (hasta 100). Suelta 14–27 piezas de redstone
+  (polvo, repetidores, comparadores, bloques, dispensadores, pistones, palancas y placas de presión).
+- **Robot hormiga roja (Robot Red Ant).** 300 de vida, 30 de ataque, 16 de armadura, seis patas. Hecho con su kit es
+  tuyo y se monta igual (muerde a 6 y pisotea entre 6 y 9); encontrado sin dueño, persigue y ataca lo que ve en 24
+  bloques y no deja que lo monten. Suelta 7–13 piezas de redstone o hierro.
+- **Araña piloto (Spider Driver).** Araña de 16 de vida y 20 de armadura (8 manejando). Busca una araña robot vacía a
+  25 bloques, se sube y la lleva hacia lo que ve a 35 bloques; mientras la maneja, el robot ataca. Su mordida envenena
+  la mitad de las veces. Huevo, huevo fósil y jaula.
+- **Kits.** El kit de araña robot y el de robot hormiga roja (ya estaban en el botín de castillos y de Jeffery) ahora
+  construyen el robot sobre el bloque donde se usan.
+- **Adaptado:** la araña piloto no trepa paredes; los robots no pisan el pasto (en el clásico solo pasaba en la
+  pantalla del jugador); el refugio de arañas y el de hormigas rojas (mazmorras) siguen pendientes.
+- **Falta probar jugando:** montar y manejar los dos robots, que las patas se vean bien al caminar y subir cuestas, y
+  la araña piloto manejando un robot.
+
+## Islas flotantes (0.23.0)
+Copiadas de Island, IslandToo e IslandBlock del JAR 1.7.10. Con ellas ya están portadas las 114 criaturas clásicas.
+- **Bloque de isla.** Planta brillante (luz 13) que se pone sobre un bloque sólido. Al primer tick aleatorio lanza de 1
+  a 3 islas entre 12 y 66 bloques más arriba (solo donde hay 21×21 de aire libre) y desaparece: 1 de cada 25 es clara
+  y el resto oscuras. Aparece sobre el césped de la Danger Dimension (1 de cada 10 chunks), que es la dimensión de
+  las islas del clásico, y lo sueltan los núcleos de isla al morir (0 a 2).
+- **Isla flotante clara (Island).** Isla redonda de 3 a 6 bloques de radio (1 de cada 40, de 6 a 10): micelio con
+  hongos encima, piedra del End con mena de diamante debajo y, muy rara vez, lava. Cada 73 ticks avanza en una
+  dirección cualquiera, que cambia de vez en cuando, y a veces le crece un Triffid. Si su borde choca con piedra, la
+  piedra explota.
+- **Isla flotante oscura (IslandToo).** Isla cuadrada y escalonada de césped con flores y árboles pequeños, sobre
+  piedra con un solo tipo de mena por isla (carbón, hierro, esmeralda, oro, titanio, uranio, rubí o amatista) y muy rara
+  vez un bloque de tesoro. Avanza en línea recta por un eje cada 42 ticks. Si choca con piedra del End (una isla
+  clara), explota. Los golpes la recentran en su bloque y no la empujan.
+- Los núcleos son tres cubos que giran dentro de la isla, no despawnean y no tienen huevo (tampoco en el clásico).
+- **Adaptado:** las flores rosa y azul del clásico son tulipanes rosados y acianos; el tronco y las hojas de los
+  árboles pequeños son de roble; los bloques de perla de Ender y de ojo de Ender todavía no existen en el port y esas
+  tiradas quedan en piedra. Las explosiones respetan `mobGriefing`. IslandSpeedFactor e IslandSizeFactor quedan fijos
+  en su valor por defecto (2).
+- **Falta probar jugando:** que las islas avancen sin dejar restos, los choques entre islas, el bloque de isla en la
+  Danger Dimension y el aspecto de los núcleos.

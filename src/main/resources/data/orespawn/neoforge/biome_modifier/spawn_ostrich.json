@@ -1,0 +1,17 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:desert",
+    "minecraft:stony_shore",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau"
+  ],
+  "spawners": [
+    {
+      "type": "orespawn:ostrich",
+      "weight": 1,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

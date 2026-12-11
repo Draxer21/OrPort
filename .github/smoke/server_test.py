@@ -322,6 +322,305 @@ def classic_progression(rc):
     rc.cmd(f"{danger} forceload remove all")
 
 
+def water_dragon(rc):
+    """Water Dragon: estadísticas y botín clásicos, objetos nuevos y su guarida en el océano."""
+    rc.cmd("kill @e[type=item]")
+    reply = rc.cmd(f'summon orespawn:water_dragon 30 {Y} -30 {{NoAI:1b,Tags:["wd_stat"]}}')
+    check("/summon orespawn:water_dragon", "Summoned" in reply, reply)
+    sel = "@e[type=orespawn:water_dragon,tag=wd_stat,limit=1]"
+    got = [number(rc.cmd(f"attribute {sel} minecraft:{a} get")) for a in ("max_health", "attack_damage", "armor")]
+    check("estadísticas clásicas de water_dragon", got == [150, 20, 8], f"{got} esperado [150, 20, 8]")
+    rc.cmd(f"kill {sel}")
+    time.sleep(1.5)
+    for drop in ("orespawn:water_dragon_scale", "minecraft:item_frame", "minecraft:cod"):
+        check(f"botín de water_dragon: {drop}", count(rc, f'@e[type=item,nbt={{Item:{{id:"{drop}"}}}}]') > 0)
+    rc.cmd("kill @e[type=item]")
+    rc.cmd("kill @e[type=experience_orb]")
+    for item in ("water_dragon_egg", "water_dragon_cage", "water_ball", "water_dragon_ore"):
+        reply = rc.cmd(f'summon item 30 {Y} -30 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["probe"]}}')
+        check(f"objeto orespawn:{item}", "Summoned" in reply, reply)
+    rc.cmd("kill @e[tag=probe]")
+    #    Guarida: una pileta de agua a nivel del mar; la guarida busca aire sobre agua quieta entre y 100 y 41.
+    rc.cmd("forceload add 80 80 127 127")
+    time.sleep(2)
+    rc.cmd("fill 94 61 94 113 62 113 minecraft:glass")
+    rc.cmd("fill 95 62 95 112 62 112 minecraft:water")
+    placed = rc.cmd("place feature orespawn:water_dragon_lair 100 63 100")
+    check("guarida del Water Dragon colocada", "placed" in placed.lower() and "fail" not in placed.lower(), placed)
+    sand = rc.cmd("fill 86 62 86 121 62 121 minecraft:sandstone replace minecraft:sand")
+    check("guarida: islote de arena de 7x7", "49" in sand, sand)
+    spawners = rc.cmd("fill 86 65 86 121 65 121 minecraft:stone replace minecraft:spawner")
+    check("guarida: cuatro generadores", re.search(r"\b4\b", spawners) is not None, spawners)
+    rc.cmd("fill 80 55 80 127 64 127 minecraft:air")
+    rc.cmd("fill 80 65 80 127 75 127 minecraft:air")
+    rc.cmd("forceload remove 80 80 127 127")
+
+
+def classic_critters(rc):
+    """Tanda 1 de criaturas clásicas: invocación, estadísticas, botín fijo, objetos nuevos y la mazmorra del Ruby Bird."""
+    rc.cmd("kill @e[type=item]")
+    stats = {"cricket": (3, 0, 0), "frog": (8, 0, 0), "coin": (1, 0, 0), "tshirt": (1, 0, 0), "cliff_racer": (5, 1, 0),
+             "goldfish": (6, 1, 0), "flounder": (5, 0, 0), "whale": (100, 0, 0), "peacock": (15, 4, 0), "rat": (5, 3, 1),
+             "gold_cow": (10, 2, 0), "enchanted_cow": (10, 2, 0), "gazelle": (15, 0, 0), "ruby_bird": (2, 2, 0),
+             "chipmunk": (5, 1, 0), "lizard": (30, 6, 5)}
+    for i, (mob, expected) in enumerate(stats.items()):
+        reply = rc.cmd(f'summon orespawn:{mob} {40 + (i % 5) * 6} {Y} {-40 - (i // 5) * 6} {{NoAI:1b,Tags:["critter"]}}')
+        check(f"/summon orespawn:{mob}", "Summoned" in reply, reply)
+        sel = f"@e[type=orespawn:{mob},tag=critter,limit=1]"
+        got = [number(rc.cmd(f"attribute {sel} minecraft:{a} get")) for a in ("max_health", "attack_damage", "armor")]
+        check(f"estadísticas clásicas de {mob}", got == list(expected), f"{got} esperado {list(expected)}")
+    rc.cmd("kill @e[tag=critter]")
+    time.sleep(1.5)
+    for drop in ("minecraft:cod", "minecraft:slime_ball", "orespawn:raw_peacock", "minecraft:golden_apple", "minecraft:enchanted_golden_apple"):
+        check(f"botín clásico: {drop}", count(rc, f'@e[type=item,nbt={{Item:{{id:"{drop}"}}}}]') > 0)
+    rc.cmd("kill @e[type=item]")
+    rc.cmd("kill @e[type=experience_orb]")
+    items = ["raw_peacock", "cooked_peacock", "peacock_feather"]
+    for mob in stats:
+        if mob != "ruby_bird": items.append(f"{mob}_egg")
+        if mob not in ("coin", "ruby_bird"): items.append(f"{mob}_ore")
+        if mob not in ("coin", "tshirt", "ruby_bird"): items.append(f"{mob}_cage")
+    missing = [item for item in items if "Summoned" not in rc.cmd(f'summon item 40 {Y} -40 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["probe"]}}')]
+    check(f"{len(items)} objetos nuevos de la tanda 1", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=probe]")
+    #    Mazmorra del Ruby Bird: busca lava entre y 50 y 6 en la esquina del chunk y talla la sala de 10x5x10 ahí.
+    rc.cmd("forceload add 160 160 191 191")
+    time.sleep(2)
+    rc.cmd("fill 160 20 160 167 20 167 minecraft:lava")
+    placed = rc.cmd("place feature orespawn:ruby_bird_dungeon 160 30 160")
+    check("mazmorra del Ruby Bird colocada", "placed" in placed.lower() and "fail" not in placed.lower(), placed)
+    spawners = rc.cmd("fill 160 21 160 177 21 177 minecraft:stone replace minecraft:spawner")
+    check("mazmorra: un generador de Ruby Bird", re.search(r"\b1\b", spawners) is not None, spawners)
+    floor = rc.cmd("fill 160 20 160 177 20 177 minecraft:stone replace minecraft:mossy_cobblestone")
+    check("mazmorra: piso de piedra musgosa", re.search(r"\b\d{2,3}\b", floor) is not None, floor)
+    rc.cmd("fill 156 15 156 181 30 181 minecraft:air")
+    rc.cmd("forceload remove 160 160 191 191")
+
+
+def classic_foes(rc):
+    """Tanda 2 de criaturas clásicas: hostiles y voladores (Bee, Cloud Shark, Rotator, Skate, fantasmas, Fairy, Criminal, Easter Bunny)."""
+    rc.cmd("kill @e[type=item]")
+    stats = {"bee": (80, 12, 5), "cloud_shark": (15, 6, 5), "rotator": (35, 10, 8), "skate": (8, 8, 4), "ghost": (2, 0, 0),
+             "ghost_skelly": (5, 0, 0), "fairy": (40, 3, 4), "criminal": (100, 1, 18), "easter_bunny": (10, 8, 0)}
+    for i, (mob, expected) in enumerate(stats.items()):
+        reply = rc.cmd(f'summon orespawn:{mob} {40 + (i % 5) * 6} {Y} {-70 - (i // 5) * 6} {{NoAI:1b,Tags:["foe"]}}')
+        check(f"/summon orespawn:{mob}", "Summoned" in reply, reply)
+        sel = f"@e[type=orespawn:{mob},tag=foe,limit=1]"
+        got = [number(rc.cmd(f"attribute {sel} minecraft:{a} get")) for a in ("max_health", "attack_damage", "armor")]
+        check(f"estadísticas clásicas de {mob}", got == list(expected), f"{got} esperado {list(expected)}")
+    rc.cmd("kill @e[tag=foe]")
+    time.sleep(1.5)
+    for drop in ("orespawn:butter_candy", "minecraft:sugar", "minecraft:emerald", "minecraft:chicken"):
+        check(f"botín clásico: {drop}", count(rc, f'@e[type=item,nbt={{Item:{{id:"{drop}"}}}}]') > 0)
+    rc.cmd("kill @e[type=item]")
+    rc.cmd("kill @e[type=experience_orb]")
+    items = ["butter_candy", "crystal_torch"]
+    for mob in stats:
+        items.append(f"{mob}_egg")
+        if not mob.startswith("ghost"): items += [f"{mob}_ore", f"{mob}_cage"]
+    missing = [item for item in items if "Summoned" not in rc.cmd(f'summon item 40 {Y} -70 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["probe"]}}')]
+    check(f"{len(items)} objetos nuevos de la tanda 2", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=probe]")
+    placed = rc.cmd(f"setblock 40 {Y} -70 orespawn:crystal_torch")
+    check("antorcha de cristal colocable", "changed" in placed.lower(), placed)
+    rc.cmd(f"setblock 40 {Y} -70 minecraft:air")
+    # Los fantasmas atraviesan paredes: uno encerrado en piedra sigue vivo tras unos segundos (inmune a la asfixia).
+    rc.cmd(f"fill 58 {Y} -82 60 {Y + 2} -80 minecraft:stone")
+    rc.cmd(f'summon orespawn:ghost 59 {Y + 1} -81 {{PersistenceRequired:0b,Tags:["walled"]}}')
+    time.sleep(3)
+    check("el fantasma no se asfixia en un muro", count(rc, "@e[tag=walled]") == 1)
+    rc.cmd("kill @e[tag=walled]")
+    rc.cmd(f"fill 58 {Y} -82 60 {Y + 2} -80 minecraft:air")
+
+
+def classic_pets(rc):
+    """Tanda 3a de criaturas clásicas: mascotas (Hydrolisc, Rubber Ducky, Stinky)."""
+    rc.cmd("kill @e[type=item]")
+    stats = {"hydrolisc": (100, 1, 10), "rubber_ducky": (5, 6, 1), "stinky": (100, 10, 6)}
+    for i, (mob, expected) in enumerate(stats.items()):
+        reply = rc.cmd(f'summon orespawn:{mob} {40 + i * 6} {Y} -56 {{NoAI:1b,Tags:["pet"]}}')
+        check(f"/summon orespawn:{mob}", "Summoned" in reply, reply)
+        sel = f"@e[type=orespawn:{mob},tag=pet,limit=1]"
+        got = [number(rc.cmd(f"attribute {sel} minecraft:{a} get")) for a in ("max_health", "attack_damage", "armor")]
+        check(f"estadísticas clásicas de {mob}", got == list(expected), f"{got} esperado {list(expected)}")
+    rc.cmd("kill @e[tag=pet]")
+    rc.cmd("kill @e[type=item]")
+    # Patitos: botín de plumas, y el recuento de muertes se guarda.
+    for i in range(16):
+        rc.cmd(f'summon orespawn:rubber_ducky {40 + i % 8} {Y} {-58 - i // 8} {{NoAI:1b,Tags:["duck"]}}')
+    rc.cmd("kill @e[tag=duck]")
+    time.sleep(1.5)
+    check("botín clásico del patito: plumas", count(rc, '@e[type=item,nbt={Item:{id:"minecraft:feather"}}]') > 0)
+    rc.cmd("kill @e[type=item]")
+    rc.cmd("kill @e[type=experience_orb]")
+    rc.cmd(f'summon orespawn:rubber_ducky 40 {Y} -60 {{NoAI:1b,KillCount:6,Tags:["evil"]}}')
+    kills = rc.cmd("data get entity @e[tag=evil,limit=1] KillCount")
+    check("el patito recuerda cuántas veces lo mataron", number(kills) == 6, kills)
+    rc.cmd("kill @e[tag=evil]")
+    rc.cmd(f'summon orespawn:stinky 46 {Y} -60 {{NoAI:1b,StinkySkin:7,Tags:["stinky"]}}')
+    skin = rc.cmd("data get entity @e[tag=stinky,limit=1] StinkySkin")
+    check("Stinky guarda su color", number(skin) == 7, skin)
+    rc.cmd("kill @e[tag=stinky]")
+    rc.cmd("kill @e[type=item]")
+    rc.cmd("kill @e[type=experience_orb]")
+    items = []
+    for mob in stats: items += [f"{mob}_egg", f"{mob}_ore", f"{mob}_cage"]
+    missing = [item for item in items if "Summoned" not in rc.cmd(f'summon item 40 {Y} -56 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["probe"]}}')]
+    check(f"{len(items)} objetos nuevos de la tanda 3a", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=probe]")
+
+
+def classic_mounts(rc):
+    """Tanda 3b de criaturas clásicas: monturas (Ostrich, Cephadrome, Dragon, Leonopteryx)."""
+    rc.cmd("kill @e[type=item]")
+    stats = {"ostrich": (25, 6, 0), "cephadrome": (300, 70, 16), "dragon": (200, 35, 14), "leonopteryx": (250, 55, 16)}
+    for i, (mob, expected) in enumerate(stats.items()):
+        reply = rc.cmd(f'summon orespawn:{mob} {20 + i * 8} {Y} -40 {{NoAI:1b,Tags:["mount"]}}')
+        check(f"/summon orespawn:{mob}", "Summoned" in reply, reply)
+        sel = f"@e[type=orespawn:{mob},tag=mount,limit=1]"
+        got = [number(rc.cmd(f"attribute {sel} minecraft:{a} get")) for a in ("max_health", "attack_damage", "armor")]
+        check(f"estadísticas clásicas de {mob}", got == list(expected), f"{got} esperado {list(expected)}")
+    rc.cmd("kill @e[tag=mount]")
+    time.sleep(1.5)
+    for drop in ("orespawn:uranium_nugget", "orespawn:kraken_repellent", "minecraft:beef", "minecraft:chicken"):
+        check(f"botín clásico de las monturas: {drop}", count(rc, f'@e[type=item,nbt={{Item:{{id:"{drop}"}}}}]') > 0)
+    rc.cmd("kill @e[type=item]")
+    rc.cmd("kill @e[type=experience_orb]")
+    # El dragón no se quema: sigue con toda su vida tras unos segundos en lava.
+    rc.cmd(f"fill 18 {Y - 1} -52 20 {Y} -50 minecraft:lava")
+    rc.cmd(f'summon orespawn:dragon 19 {Y} -51 {{NoAI:1b,DragonType:1,Tags:["lava_dragon"]}}')
+    time.sleep(3)
+    health = rc.cmd("data get entity @e[tag=lava_dragon,limit=1] Health")
+    check("el dragón no se quema en lava", number(health) == 200, health)
+    kind = rc.cmd("data get entity @e[tag=lava_dragon,limit=1] DragonType")
+    check("el dragón guarda si es de hielo", number(kind) == 1, kind)
+    rc.cmd("kill @e[tag=lava_dragon]")
+    rc.cmd(f"fill 18 {Y - 1} -52 20 {Y} -50 minecraft:air")
+    rc.cmd(f"fill 18 {Y - 1} -52 20 {Y - 1} -50 minecraft:grass_block")
+    rc.cmd("kill @e[type=item]")
+    # Un jinete se sienta en la montura (comando /ride con un zombi).
+    rc.cmd(f'summon orespawn:ostrich 30 {Y} -50 {{NoAI:1b,Tags:["seat"]}}')
+    rc.cmd(f'summon minecraft:zombie 30 {Y} -50 {{NoAI:1b,Tags:["rider"]}}')
+    ride = rc.cmd("ride @e[tag=rider,limit=1] mount @e[tag=seat,limit=1]")
+    check("se puede montar un avestruz", "mount" in ride.lower() or "started" in ride.lower(), ride)
+    rc.cmd("kill @e[tag=rider]")
+    rc.cmd("kill @e[tag=seat]")
+    items = []
+    for mob in stats: items += [f"{mob}_egg", f"{mob}_ore", f"{mob}_cage"]
+    missing = [item for item in items if "Summoned" not in rc.cmd(f'summon item 20 {Y} -40 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["probe"]}}')]
+    check(f"{len(items)} objetos nuevos de la tanda 3b", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=probe]")
+
+
+def classic_partners(rc):
+    """Tanda 3c de criaturas clásicas: Girlfriend y Boyfriend."""
+    rc.cmd("kill @e[type=item]")
+    for i, mob in enumerate(("girlfriend", "boyfriend")):
+        reply = rc.cmd(f'summon orespawn:{mob} {20 + i * 4} {Y} -30 {{NoAI:1b,Tags:["partner"]}}')
+        check(f"/summon orespawn:{mob}", "Summoned" in reply, reply)
+        sel = f"@e[type=orespawn:{mob},tag=partner,limit=1]"
+        got = [number(rc.cmd(f"attribute {sel} minecraft:{a} get")) for a in ("max_health", "attack_damage", "armor")]
+        check(f"estadísticas clásicas de {mob}", got == [80, 8, 8], f"{got} esperado [80, 8, 8]")
+    rc.cmd("kill @e[tag=partner]")
+    time.sleep(1.5)
+    for drop in ("orespawn:red_heels", "orespawn:black_heels", "orespawn:slippers", "orespawn:boots", "orespawn:game_controller"):
+        check(f"botín clásico de novia y novio: {drop}", count(rc, f'@e[type=item,nbt={{Item:{{id:"{drop}"}}}}]') > 0)
+    rc.cmd("kill @e[type=item]")
+    rc.cmd("kill @e[type=experience_orb]")
+    # La ropa elegida y la princesa rana se guardan; no se queman en lava.
+    rc.cmd(f"fill 18 {Y - 1} -34 20 {Y} -32 minecraft:lava")
+    rc.cmd(f'summon orespawn:girlfriend 19 {Y} -33 {{NoAI:1b,PartnerSkin:7,PartnerRoyal:2,Tags:["lava_girl"]}}')
+    time.sleep(3)
+    health = rc.cmd("data get entity @e[tag=lava_girl,limit=1] Health")
+    check("la novia no se quema en lava", number(health) == 80, health)
+    skin = rc.cmd("data get entity @e[tag=lava_girl,limit=1] PartnerSkin")
+    check("la novia guarda su ropa", number(skin) == 7, skin)
+    royal = rc.cmd("data get entity @e[tag=lava_girl,limit=1] PartnerRoyal")
+    check("la novia guarda si es princesa rana", number(royal) == 2, royal)
+    rc.cmd("kill @e[tag=lava_girl]")
+    rc.cmd(f"fill 18 {Y - 1} -34 20 {Y} -32 minecraft:air")
+    rc.cmd(f"fill 18 {Y - 1} -34 20 {Y - 1} -32 minecraft:grass_block")
+    rc.cmd("kill @e[type=item]")
+    # Un zapato lanzado existe como entidad.
+    reply = rc.cmd(f"summon orespawn:thrown_shoe 24 {Y + 3} -34")
+    check("/summon orespawn:thrown_shoe", "Summoned" in reply, reply)
+    rc.cmd("kill @e[type=orespawn:thrown_shoe]")
+    items = ["red_heels", "black_heels", "slippers", "boots", "game_controller"]
+    for mob in ("girlfriend", "boyfriend"): items += [f"{mob}_egg", f"{mob}_ore", f"{mob}_cage"]
+    missing = [item for item in items if "Summoned" not in rc.cmd(f'summon item 20 {Y} -30 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["probe"]}}')]
+    check(f"{len(items)} objetos nuevos de la tanda 3c", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=probe]")
+
+
+def classic_robots(rc):
+    """Tanda 3d de criaturas clásicas: Spider Robot, Red Ant Robot y Spider Driver."""
+    rc.cmd("kill @e[type=item]")
+    stats = {"spider_robot": (1024, 100, 16), "ant_robot": (300, 30, 16), "spider_driver": (16, 2, 0)}
+    for i, (mob, expected) in enumerate(stats.items()):
+        reply = rc.cmd(f'summon orespawn:{mob} {20 + i * 8} {Y} -20 {{NoAI:1b,Tags:["robot"]}}')
+        check(f"/summon orespawn:{mob}", "Summoned" in reply, reply)
+        sel = f"@e[type=orespawn:{mob},tag=robot,limit=1]"
+        got = [number(rc.cmd(f"attribute {sel} minecraft:{a} get")) for a in ("max_health", "attack_damage", "armor")]
+        check(f"estadísticas clásicas de {mob}", got == list(expected), f"{got} esperado {list(expected)}")
+    rc.cmd("kill @e[tag=robot]")
+    time.sleep(1.5)
+    drops = sum(count(rc, f'@e[type=item,nbt={{Item:{{id:"minecraft:{d}"}}}}]') for d in ("redstone", "repeater", "comparator", "redstone_block", "dispenser", "sticky_piston", "piston", "lever"))
+    check("botín clásico de los robots (redstone y mecanismos)", drops > 0, f"{drops}")
+    rc.cmd("kill @e[type=item]")
+    rc.cmd("kill @e[type=experience_orb]")
+    # Un jinete se sube a la araña robot, y la araña piloto se mete sola en una vacía.
+    rc.cmd(f'summon orespawn:spider_robot 24 {Y} -10 {{NoAI:1b,Tags:["seat_robot"]}}')
+    rc.cmd(f'summon minecraft:zombie 24 {Y} -10 {{NoAI:1b,Tags:["robot_rider"]}}')
+    ride = rc.cmd("ride @e[tag=robot_rider,limit=1] mount @e[tag=seat_robot,limit=1]")
+    check("se puede montar la araña robot", "mount" in ride.lower() or "started" in ride.lower(), ride)
+    rc.cmd("kill @e[tag=robot_rider]")
+    rc.cmd("kill @e[tag=seat_robot]")
+    rc.cmd(f'summon orespawn:spider_robot 36 {Y} -10 {{NoAI:1b,Tags:["driver_robot"]}}')
+    rc.cmd(f'summon orespawn:spider_driver 38 {Y} -10 {{Tags:["driver"]}}')
+    time.sleep(4)
+    passengers = rc.cmd("data get entity @e[tag=driver_robot,limit=1] Passengers")
+    check("la araña piloto se sube a la araña robot", "spider_driver" in passengers, passengers)
+    rc.cmd("kill @e[tag=driver]")
+    rc.cmd("kill @e[tag=driver_robot]")
+    rc.cmd("kill @e[type=item]")
+    items = ["spider_robot_egg", "ant_robot_egg", "spider_driver_egg", "spider_driver_ore", "spider_driver_cage", "spider_robot_kit", "ant_robot_kit"]
+    missing = [item for item in items if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["probe"]}}')]
+    check(f"{len(items)} objetos de la tanda 3d", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=probe]")
+
+
+def classic_islands(rc):
+    """Islas flotantes clásicas: Island (clara) e IslandToo (oscura) construyen su isla al aparecer."""
+    def blocks(cells, block, negate=False):
+        word = "unless" if negate else "if"
+        return sum("passed" in rc.cmd(f"execute {word} block {x} {y} {z} {block}") for x, y, z in cells)
+    top = Y + 30
+    rc.cmd(f'summon orespawn:island -39.5 {top} 40.5 {{Tags:["isle"]}}')
+    rc.cmd(f'summon orespawn:island_too 40.5 {top} -39.5 {{Tags:["isle"]}}')
+    time.sleep(2)
+    check("las dos islas siguen vivas", count(rc, "@e[tag=isle]") == 2)
+    light = [(x, top + 1, z) for x in range(-42, -37) for z in range(38, 43)]
+    got = blocks(light, "minecraft:mycelium")
+    check("la isla clara se cubre de micelio", got >= 10, f"{got}/25")
+    under = [(x, top, z) for x in range(-41, -38) for z in range(39, 42)]
+    got = blocks(under, "minecraft:end_stone") + blocks(under, "minecraft:diamond_ore")
+    check("la isla clara tiene piedra del End debajo", got >= 4, f"{got}/9")
+    grass = [(x, y, z) for x in range(39, 42) for z in range(-41, -38) for y in range(top + 1, top + 9)]
+    got = blocks(grass, "minecraft:grass_block")
+    check("la isla oscura tiene césped encima", got >= 5, f"{got}")
+    rock = [(x, top, z) for x in range(39, 42) for z in range(-41, -38)]
+    got = blocks(rock, "minecraft:air", negate=True)
+    check("la isla oscura tiene roca en la base", got >= 4, f"{got}/9")
+    reply = rc.cmd(f"setblock 50 {Y} 50 orespawn:island_block")
+    check("el bloque de isla se coloca sobre césped", "changed" in reply.lower(), reply)
+    rc.cmd(f"setblock 50 {Y} 50 minecraft:air")
+    rc.cmd("kill @e[tag=isle]")
+    rc.cmd(f"fill -51 {top - 6} 29 -28 {top + 3} 52 minecraft:air")
+    rc.cmd(f"fill 18 {top - 1} -62 63 {top + 10} -17 minecraft:air")
+    rc.cmd("kill @e[type=orespawn:triffid]")
+    rc.cmd("kill @e[type=item]")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -728,7 +1027,9 @@ def main():
     check("Caterkiller deja su mandíbula",
           count(rc, '@e[type=item,nbt={Item:{id:"orespawn:caterkiller_jaw"}}]') >= 1)
     rc.cmd("kill @e[type=item]")
-    rc.cmd(f'setblock 12 {Y} 28 minecraft:oak_log')
+    # Troncos a los cuatro lados: si el Caterkiller camina un poco, alguno sigue a menos de 4 bloques.
+    for lx, lz in ((12, 28), (4, 28), (8, 24), (8, 32)):
+        rc.cmd(f'setblock {lx} {Y} {lz} minecraft:oak_log')
     rc.cmd(f'summon orespawn:caterkiller 8 {Y} 28 '
            '{Health:200.0f,Tags:["cater_heal"],CaterkillerWebCooldown:200}')
     cater = "@e[type=orespawn:caterkiller,tag=cater_heal,limit=1]"
@@ -738,7 +1039,8 @@ def main():
     check("Caterkiller se cura cerca de troncos", before is not None and after is not None and after > before,
           f"antes={before}, después={after}")
     rc.cmd("kill @e[tag=cater_heal]")
-    rc.cmd(f'setblock 12 {Y} 28 air')
+    for lx, lz in ((12, 28), (4, 28), (8, 24), (8, 32)):
+        rc.cmd(f'setblock {lx} {Y} {lz} air')
     rc.cmd("kill @e[type=item]")
     rc.cmd(f'summon orespawn:caterkiller 0 {Y} 28 '
            '{Health:400.0f,CaterkillerWoundedTicks:2399,Tags:["cater_morph"]}')
@@ -838,12 +1140,47 @@ def main():
     royal_drama(rc)
     space_mobzilla(rc)
     classic_progression(rc)
+    water_dragon(rc)
+    classic_critters(rc)
+    classic_foes(rc)
+    classic_pets(rc)
+    classic_mounts(rc)
+    classic_partners(rc)
+    classic_robots(rc)
+    classic_islands(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)
     # Galería del Mobzilla Espacial (después de las pruebas que limpian el mundo): modelo y cristales en la captura.
     rc.cmd(f'summon orespawn:space_mobzilla 16 {Y} 40 {{NoAI:1b,Silent:1b,Rotation:[160f,0f],Tags:["space_gallery"]}}')
     check("galería del Mobzilla Espacial", count(rc, "@e[tag=space_gallery]") == 1)
+    rc.cmd(f'summon orespawn:water_dragon 12 {Y} 24 {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["wd_gallery"]}}')
+    check("galería del Water Dragon", count(rc, "@e[tag=wd_gallery]") == 1)
+    # Galería de la tanda 1 de criaturas clásicas, más cerca de la cámara que los jefes.
+    critters = ["cricket", "frog", "coin", "tshirt", "cliff_racer", "goldfish", "flounder", "whale", "peacock", "rat",
+                "gold_cow", "enchanted_cow", "gazelle", "ruby_bird", "chipmunk", "lizard"]
+    for i, mob in enumerate(critters):
+        x, z = -7 + (i % 7) * 2.5, 12 + (i // 7) * 4
+        rc.cmd(f'summon orespawn:{mob} {x} {Y} {z} {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["critter_gallery"]}}')
+    check("galería de criaturas de la tanda 1", count(rc, "@e[tag=critter_gallery]") == len(critters))
+    foes = ["bee", "cloud_shark", "rotator", "skate", "ghost", "ghost_skelly", "fairy", "criminal", "easter_bunny"]
+    for i, mob in enumerate(foes):
+        rc.cmd(f'summon orespawn:{mob} {-9 + i * 2.2} {Y} 24 {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["foe_gallery"]}}')
+    check("galería de criaturas de la tanda 2", count(rc, "@e[tag=foe_gallery]") == len(foes))
+    pets = ["hydrolisc", "rubber_ducky", "stinky"]
+    for i, mob in enumerate(pets):
+        rc.cmd(f'summon orespawn:{mob} {-2 + i * 2.5} {Y} 9 {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["pet_gallery"]}}')
+    check("galería de mascotas de la tanda 3a", count(rc, "@e[tag=pet_gallery]") == len(pets))
+    mounts = ["ostrich", "dragon", "cephadrome"]
+    for i, mob in enumerate(mounts):
+        rc.cmd(f'summon orespawn:{mob} {6 + i * 4} {Y} 9 {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["mount_gallery"]}}')
+    check("galería de monturas de la tanda 3b", count(rc, "@e[tag=mount_gallery]") == len(mounts))
+    for i, mob in enumerate(("girlfriend", "boyfriend")):
+        rc.cmd(f'summon orespawn:{mob} {-8 + i * 1.5} {Y} 6 {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["partner_gallery"]}}')
+    check("galería de novia y novio de la tanda 3c", count(rc, "@e[tag=partner_gallery]") == 2)
+    for mob, x in (("ant_robot", -14), ("spider_driver", -11)):
+        rc.cmd(f'summon orespawn:{mob} {x} {Y} 8 {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f],Tags:["robot_gallery"]}}')
+    check("galería de robots de la tanda 3d", count(rc, "@e[tag=robot_gallery]") == 2)
     rc.cmd("save-all flush")
     time.sleep(3)
     rc.cmd("stop")

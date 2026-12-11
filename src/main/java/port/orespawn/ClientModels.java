@@ -18,6 +18,8 @@ public final class ClientModels {
         event.registerEntityRenderer(Creatures.CATER_WEB.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(Creatures.ACID_SHOT.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(Creatures.LASER_BALL.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(Creatures.WATER_BALL.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(Creatures.SHOE.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(Creatures.ASTEROID.get(), context -> new ThrownItemRenderer<>(context, 4.0F, true));
         bind(event,"alosaurus",Shapes::ModelAlosaurus, root -> new AlosaurusPose(root,1.5F,1f),1f);
         bind(event,"trex",Shapes::ModelTRex, root -> new TRexPose(root,1.5F,1f),1f);
@@ -62,6 +64,8 @@ public final class ClientModels {
         bind(event,"termite",Shapes::ModelAnt, root -> new AntModel(root),0.4f);
         bind(event,"kraken",KrakenMesh::create,KrakenPose::new,1f);
         bind(event,"attack_squid",AttackSquidMesh::create,AttackSquidPose::new,0.9f);
+        // RenderWaterDragon(new ModelWaterDragon(0.5f), 0.85f, 1.1f): drawn 1.1 times bigger, babies at half that.
+        bind(event,"water_dragon",WaterDragonModel::create,WaterDragonModel.Pose::new,1.1f);
         bind(event,"dungeon_beast",DungeonBeastMesh::create,DungeonBeastPose::new,1f);
         bind(event,"crystal_cow",Shapes::ModelCow, root -> new CowPose(root),1f);
         bind(event,"redcow",Shapes::ModelCow, root -> new CowPose(root),1f);
@@ -97,6 +101,52 @@ public final class ClientModels {
         bind(event,"irukandji",ClassicMeshes::ClassicIrukandji, root -> new ClassicIrukandjiPose(root,1.0F,1f),0.25f);
         bind(event,"leaf_monster",ClassicMeshes::ClassicLeafMonster, root -> new ClassicLeafMonsterPose(root,1.0F,1f),1.0f);
         bind(event,"crab",ClassicMeshes::ClassicCrab, root -> new ClassicCrabPose(root,1.0F,1f),1.0f);
+        // ClassicCritters: model wingspeed and render scale from each classic ClientProxy line.
+        bind(event,"cricket",CricketModel::create, root -> new CricketModel.Pose(root,2.5F,0.5f),0.5f);
+        bind(event,"frog",FrogModel::create, root -> new FrogModel.Pose(root,1.0F,1f),1f);
+        bind(event,"coin",CoinModel::create, root -> new CoinModel.Pose(root,0.22F,0.125f),0.125f);
+        bind(event,"tshirt",TshirtModel::create, root -> new TshirtModel.Pose(root,0.22F,0.33f),0.33f);
+        bind(event,"cliff_racer",CliffRacerModel::create, root -> new CliffRacerModel.Pose(root,1.0F,1f),1f);
+        bind(event,"goldfish",GoldFishModel::create, root -> new GoldFishModel.Pose(root,0.7F,1f),1f);
+        bind(event,"flounder",FlounderModel::create, root -> new FlounderModel.Pose(root,1.0F,1f),1f);
+        bind(event,"whale",WhaleModel::create, root -> new WhaleModel.Pose(root,1.0F,1f),1f);
+        bind(event,"peacock",PeacockModel::create, root -> new PeacockModel.Pose(root,0.75F,1f),1f);
+        bind(event,"rat",RatModel::create, root -> new RatModel.Pose(root,1.0F,0.75f),0.75f);
+        bind(event,"gazelle",GazelleModel::create, root -> new GazelleModel.Pose(root,0.65F,1f),1f);
+        bind(event,"gold_cow",Shapes::ModelCow, root -> new CowPose(root),1f);
+        bind(event,"enchanted_cow",Shapes::ModelCow, root -> new CowPose(root),1f);
+        bind(event,"chipmunk",ChipmunkModel::create, root -> new ChipmunkModel.Pose(root,1.0F,0.9f),0.9f);
+        bind(event,"lizard",LizardModel::create, root -> new LizardModel.Pose(root,0.65F,1f),1f);
+        bind(event,"ruby_bird",Shapes::ModelBird, root -> new BirdPose(root,0.6F,1f),1f);
+        // ClassicFoes
+        bind(event,"bee",BeeModel::create, root -> new BeeModel.Pose(root,2.0F,1.1f),1.1f);
+        bind(event,"cloud_shark",CloudSharkModel::create, root -> new CloudSharkModel.Pose(root,1.0F,1f),1f);
+        bind(event,"rotator",RotatorModel::create, root -> new RotatorModel.Pose(root,0.25F,1f),1f);
+        bind(event,"skate",SkateModel::create, root -> new SkateModel.Pose(root,1.0F,0.75f),0.75f);
+        bind(event,"ghost",GhostModel::create, root -> new GhostModel.Pose(root,1.0F,0.65f),0.65f);
+        bind(event,"ghost_skelly",GhostSkellyModel::create, root -> new GhostSkellyModel.Pose(root,1.0F,1.05f),1.05f);
+        bind(event,"fairy",FairyModel::create, root -> new FairyModel.Pose(root,1.5F,0.35f),0.35f);
+        bind(event,"criminal",BandPModel::create, root -> new BandPModel.Pose(root,0.4F,1f),1f);
+        bind(event,"easter_bunny",EasterBunnyModel::create, root -> new EasterBunnyModel.Pose(root,0.55F,1f),1f);
+        // Classic pets, tanda 3
+        bind(event,"hydrolisc",HydroliscModel::create, root -> new HydroliscModel.Pose(root,0.65F,0.65f),0.65f);
+        bind(event,"rubber_ducky",RubberDuckyModel::create, root -> new RubberDuckyModel.Pose(root,1.0F,0.75f),0.75f);
+        bind(event,"stinky",StinkyModel::create, root -> new StinkyModel.Pose(root,0.65F,1f),1f);
+        // Classic mounts, tanda 3b
+        bind(event,"ostrich",OstrichModel::create, root -> new OstrichModel.Pose(root,0.65F,1f),1f);
+        bind(event,"cephadrome",CephadromeModel::create, root -> new CephadromeModel.Pose(root,0.55F,1f),1f);
+        bind(event,"dragon",DragonModel::create, root -> new DragonModel.Pose(root,0.65F,1f),1f);
+        bind(event,"leonopteryx",LeonModel::create, root -> new LeonModel.Pose(root,0.22F,1.75f),1.75f);
+        // Classic partners, tanda 3c: ModelBiped, RenderGirlfriend/RenderBoyfriend at normal size.
+        bind(event,"girlfriend",PartnerModel::create,PartnerModel.Pose::new,1f);
+        bind(event,"boyfriend",PartnerModel::create,PartnerModel.Pose::new,1f);
+        // Classic robots, tanda 3d: RenderSpiderRobot/RenderAntRobot at full size, RenderSpiderDriver with ModelSpider.
+        bind(event,"spider_robot",SpiderRobotModel::create, root -> new SpiderRobotModel.Pose(root,1F,1f),1f);
+        bind(event,"ant_robot",AntRobotModel::create, root -> new AntRobotModel.Pose(root,1F,1f),1f);
+        bind(event,"spider_driver",SpiderDriverModel::create,SpiderDriverModel.Pose::new,1f);
+        // Classic floating islands: RenderIsland/RenderIslandToo, three spinning cubes with ModelIsland.
+        bind(event,"island",IslandModel::create, root -> new IslandModel.Pose(root,1F,1f),1f);
+        bind(event,"island_too",IslandModel::create, root -> new IslandModel.Pose(root,1F,1f),1f);
     }
     private static void bind(EntityRenderersEvent.RegisterRenderers event,String id,Supplier<ModelPart> mesh,java.util.function.Function<ModelPart,EntityModel<LivingEntityRenderState>> model,float scale){
         String[] names=switch(id){
@@ -141,7 +191,7 @@ public final class ClientModels {
             case "beaver" -> new String[]{"beaver.png"};
             case "cassowary" -> new String[]{"cassowary.png"};
             case "termite" -> new String[]{"termite.png"};
-            case "kraken", "attack_squid" -> new String[]{id + ".png"};
+            case "kraken", "attack_squid", "water_dragon" -> new String[]{id + ".png"};
             case "dungeon_beast" -> new String[]{"dungeon_beast.png"};
             case "crystal_cow" -> new String[]{"crystal_cow.png"};
             case "redcow" -> new String[]{"red_cow.png"};
@@ -157,10 +207,55 @@ public final class ClientModels {
             case "the_princess" -> new String[]{"the_princess.png"};
             case "the_princess_teen", "the_princess_adult" -> new String[]{"the_princess.png"};
             case "hammerhead", "molenoid", "nightmare", "sea_monster", "sea_viper", "bomb_omb", "robo_pounder", "robo_gunner", "robo_warrior", "robo_sniper", "jeffery", "ender_reaper", "ender_knight", "creeping_horror", "terrible_terror", "lurking_terror", "crystal_urchin", "irukandji", "leaf_monster", "crab" -> new String[]{id + ".png"};
+            case "cricket" -> new String[]{"crickettexture.png"};
+            case "frog" -> new String[]{"frogtexture.png"};
+            case "coin" -> new String[]{"cointexture.png"};
+            case "tshirt" -> new String[]{"tshirttexture.png"};
+            case "cliff_racer" -> new String[]{"cliffracertexture.png"};
+            case "goldfish" -> new String[]{"goldfish.png"};
+            case "flounder" -> new String[]{"floundertexture.png"};
+            case "whale" -> new String[]{"whaletexture.png"};
+            case "peacock" -> new String[]{"peacocktexture.png"};
+            case "rat" -> new String[]{"rattexture.png"};
+            case "gazelle" -> new String[]{"gazelletexture.png"};
+            case "gold_cow", "enchanted_cow" -> new String[]{"gold_cow.png"};
+            case "ruby_bird" -> new String[]{"bird6.png"};
+            case "chipmunk" -> new String[]{"chipmunktexture.png", "chipmunktexture2.png", "chipmunktexture3.png"};
+            case "lizard" -> new String[]{"lizard.png", "lizard2.png", "lizard3.png"};
+            case "bee" -> new String[]{"beetexture.png"};
+            case "cloud_shark" -> new String[]{"cloudshark.png"};
+            case "rotator" -> new String[]{"rotatortexture.png"};
+            case "skate" -> new String[]{"skatetexture.png"};
+            case "ghost" -> new String[]{"ghosttexture.png"};
+            case "ghost_skelly" -> new String[]{"ghostskellytexture.png"};
+            case "fairy" -> new String[]{"fairytexture.png", "fairytexture2.png", "fairytexture3.png", "fairytexture4.png", "fairytexture5.png", "fairytexture6.png", "fairytexture7.png", "fairytexture8.png", "fairytexture9.png"};
+            case "criminal" -> new String[]{"bandptexture.png"};
+            case "easter_bunny" -> new String[]{"easterbunnytexture.png"};
+            case "hydrolisc" -> new String[]{"hydrolisc.png"};
+            case "ostrich" -> new String[]{"ostrichtexture.png"};
+            case "cephadrome" -> new String[]{"cephadrome.png"};
+            case "dragon" -> new String[]{"dragon.png", "whitedragon.png"};
+            case "leonopteryx" -> new String[]{"leon.png"};
+            case "rubber_ducky" -> new String[]{"rubberduckytexture.png", "evilrubberduckytexture.png"};
+            case "stinky" -> java.util.stream.IntStream.rangeClosed(1, 19).mapToObj(i -> "stinkytexture" + i + ".png").toArray(String[]::new);
+            case "spider_robot" -> new String[]{"spiderrobottexture.png"};
+            case "ant_robot" -> new String[]{"antrobottexture.png"};
+            case "spider_driver" -> new String[]{"spiderdriver.png"};
+            case "island", "island_too" -> new String[]{id + ".png"};
+            case "girlfriend" -> skins("girlfriend",41,"bikini",18,"frogprincess");
+            case "boyfriend" -> skins("boyfriend",28,"swimshorts",18,"frogprince");
             default -> throw new IllegalArgumentException(id);
         };
         Identifier[] skins=java.util.Arrays.stream(names).map(n -> Identifier.fromNamespaceAndPath("orespawn","textures/entity/"+n)).toArray(Identifier[]::new);
         event.registerEntityRenderer(Creatures.SPECIES.get(id).type().get(), context -> new Renderer(context,model.apply(mesh.get()),skins,scale));
+    }
+    /** Dry outfits, then swimwear, then the two frog royals (ClassicPartners.Partner.textureIndex). */
+    private static String[] skins(String dry,int dryCount,String wet,int wetCount,String royal){
+        var list=new java.util.ArrayList<String>();
+        for(int i=0;i<dryCount;i++)list.add(dry+i+".png");
+        for(int i=0;i<wetCount;i++)list.add(wet+i+".png");
+        list.add(royal+".png");list.add(royal+"2.png");
+        return list.toArray(String[]::new);
     }
     private static final class Renderer extends MobRenderer<Creatures.Creature,LivingEntityRenderState,EntityModel<LivingEntityRenderState>> {
         private final Identifier[] skins;
@@ -180,6 +275,27 @@ public final class ClientModels {
                 : mob.species().equals("the_princess_teen") ? 5
                 : mob.species().equals("the_princess_adult") ? 6 : 0;
             state.sitting=mob.isResting();
+            if(mob instanceof WaterDragon dragon)state.activity=dragon.attackMode();
+            if(mob instanceof ClassicCritters.Animated animated)state.activity=animated.activity();
+            state.motionY=(float)mob.getDeltaMovement().y;
+            state.skin=-1;
+            if(mob instanceof CannonFodder fodder){state.skin=fodder.skin();state.ri1=fodder.activated();}
+            if(mob instanceof ClassicFoes.Fairy fairy)state.skin=fairy.kind();
+            if(mob instanceof ClassicPets.RubberDucky ducky)state.skin=ducky.evil()?1:0;
+            if(mob instanceof ClassicPets.Stinky stinky)state.skin=stinky.skin();
+            state.ridden=mob.isVehicle();
+            state.lspeed=(float)Math.hypot(mob.getX()-mob.xo,mob.getZ()-mob.zo);
+            state.yawDelta=mob.yRotO-mob.getYRot();
+            if(mob instanceof ClassicMounts.Mount mount)state.attacking=mount.attacking();
+            if(mob instanceof ClassicMounts.Dragon dragon)state.skin=dragon.kind();
+            if(mob instanceof ClassicRobots.Robot robot){state.legs=robot.legs;state.attacking=robot.attacking();}
+            if(mob instanceof ClassicPartners.Partner partner){
+                state.skin=partner.textureIndex();
+                state.sitting=mob.isResting() || partner.danceSquat();
+                state.rf1=mob.getAttackAnim(tick);
+                state.ri1=mob.getMainHandItem().isEmpty()?0:1;
+            }
+            state.ghostly=mob instanceof ClassicFoes.Spook;
             if(mob instanceof DoomWorm worm){
                 if(state.trail==null)state.trail=new float[100][3];
                 double yaw=Math.toRadians(mob.yBodyRot),cs=Math.cos(yaw),sn=Math.sin(yaw);
@@ -191,10 +307,12 @@ public final class ClientModels {
                 }
             }
             state.scale*=modelScale;
-            if (mob instanceof CrystalCow && mob.isBaby()) state.scale *= state.ageScale;
+            if ((mob instanceof CrystalCow || mob instanceof WaterDragon || mob instanceof ClassicCritters.Amphibian || mob instanceof ClassicCritters.Peacock
+                    || mob instanceof CannonFodder || mob.species().equals("gazelle") || mob.species().equals("gold_cow") || mob.species().equals("enchanted_cow") || mob instanceof ClassicFoes.EasterBunny || mob.species().equals("hydrolisc") || mob instanceof ClassicPets.RubberDucky || mob instanceof ClassicMounts.Ostrich) && mob.isBaby()) state.scale *= state.ageScale;
         }
         @Override public LivingEntityRenderState createRenderState(){return new CreatureFrame();}
         @Override protected int getModelTint(LivingEntityRenderState raw){
+            if(((CreatureFrame)raw).ghostly)return 0x40bfbfbf; // the classic ghosts: colour 0.75, alpha 0.25
             return switch (((CreatureFrame)raw).royalPhase) {
                 case 2 -> 0xffb9c8d4; // metallic plates
                 case 3 -> 0xff70dfff; // crystalline shell
@@ -206,14 +324,16 @@ public final class ClientModels {
             };
         }
         @Override protected int getBlockLightLevel(Creatures.Creature mob,net.minecraft.core.BlockPos pos){
+            if(mob instanceof ClassicFoes.Fairy fairy && fairy.glowing())return 15; // the classic lit the body full bright while blinking
             return mob.species().equals("firefly") ? 15 : super.getBlockLightLevel(mob,pos);
         }
         @Override protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(Creatures.Creature mob){
             var bounds=super.getBoundingBoxForCulling(mob);
             if(mob instanceof CaterKiller) bounds=bounds.inflate(4,2,4);
+            if(mob instanceof ClassicRobots.Robot robot) bounds=bounds.inflate(robot instanceof ClassicRobots.AntRobot?6:16,robot instanceof ClassicRobots.AntRobot?4:8,robot instanceof ClassicRobots.AntRobot?6:16);
             if(mob instanceof DoomWorm worm)for(int i=0;i<100;i+=2)bounds=bounds.minmax(new net.minecraft.world.phys.AABB(worm.segment(i),worm.segment(i)).inflate(3));
             return bounds;
         }
-        @Override public Identifier getTextureLocation(LivingEntityRenderState raw){return skins[Math.floorMod(((CreatureFrame)raw).individual,skins.length)];}
+        @Override public Identifier getTextureLocation(LivingEntityRenderState raw){if(((CreatureFrame)raw).skin>=0)return skins[Math.min(((CreatureFrame)raw).skin,skins.length-1)];return skins[Math.floorMod(((CreatureFrame)raw).individual,skins.length)];}
     }
 }

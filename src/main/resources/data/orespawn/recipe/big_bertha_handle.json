@@ -1,10 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
+    "orespawn:ray_gun",
     "orespawn:big_hammer",
     "orespawn:mantis_claw",
-    "orespawn:green_goo",
-    "#c:ingots/uranium"
+    "orespawn:water_dragon_scale",
+    "orespawn:green_goo"
   ],
   "result": {
     "id": "orespawn:big_bertha_handle"

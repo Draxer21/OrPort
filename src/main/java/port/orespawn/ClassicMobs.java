@@ -75,11 +75,11 @@ final class ClassicMobs {
         "seaviper_living", "seaviper_hit", "seaviper_death", "kyuubi_living", "robot1_death", "robot_living", "robot_hurt",
         "robot_death", "creepinghorror_living", "creepinghorror_hit", "creepinghorror_dead", "terribleterror_living",
         "terribleterror_hit", "terribleterror_dead", "lurkinghorror_living", "lurkinghorror_hit", "lurkinghorror_dead",
-        "glasshit", "glassdead", "ratdead", "leaves_hit", "leaves_death", "alo_hurt", "scorpion_hit", "little_splat", "chainsawshort"};
+        "glasshit", "glassdead", "ratdead", "leaves_hit", "leaves_death", "alo_hurt", "scorpion_hit", "little_splat", "chainsawshort", "cricket", "cliffracer", "peacocklive", "peacockhit", "peacockdead", "frog", "ratlive", "rathit", "rubybird", "beebuzz", "dragonfly_hurt", "ghost_sound", "chain_rattles", "mothrawings", "roar", "leon_living", "leon_hit", "leon_death", "b_dark", "b_death_boyfriend", "b_death_single", "b_fight", "b_happy", "b_hurt", "b_ow", "b_rain", "b_taunt", "b_thunder", "b_water", "b_woohoo", "o_dark", "o_death_girlfriend", "o_death_single", "o_fight", "o_happy", "o_hurt", "o_ow", "o_rain", "o_taunt", "o_thunder", "o_water", "o_woohoo", "robotspider", "robotspidermount"};
 
     static boolean water(String id) { return id.equals("sea_monster") || id.equals("sea_viper") || id.equals("irukandji"); }
     static boolean fireImmune(String id) {
-        return switch (id) { case "bomb_omb", "robo_pounder", "robo_gunner", "robo_warrior", "robo_sniper", "jeffery", "crystal_urchin" -> true; default -> false; };
+        return switch (id) { case "bomb_omb", "robo_pounder", "robo_gunner", "robo_warrior", "robo_sniper", "jeffery", "crystal_urchin", "rotator", "stinky", "dragon", "girlfriend", "boyfriend", "spider_robot", "ant_robot" -> true; default -> false; };
     }
     /** Classic armour (MobStats.defense) for the new species. */
     static int armor(String id) {

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "orespawn:danger",
+  "features": "orespawn:island_block",
+  "step": "vegetal_decoration"
+}

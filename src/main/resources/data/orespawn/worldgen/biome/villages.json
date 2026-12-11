@@ -85,7 +85,32 @@
   "has_precipitation": true,
   "spawn_costs": {},
   "spawners": {
-    "ambient": [],
+    "ambient": [
+      {
+        "type": "orespawn:tshirt",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "orespawn:coin",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "orespawn:chipmunk",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "orespawn:criminal",
+        "weight": 15,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
     "axolotls": [],
     "creature": [
       {
@@ -111,6 +136,18 @@
         "weight": 20,
         "minCount": 1,
         "maxCount": 5
+      },
+      {
+        "type": "orespawn:gold_cow",
+        "weight": 6,
+        "minCount": 2,
+        "maxCount": 6
+      },
+      {
+        "type": "orespawn:enchanted_cow",
+        "weight": 4,
+        "minCount": 2,
+        "maxCount": 4
       }
     ],
     "misc": [],
