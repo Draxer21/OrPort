@@ -797,7 +797,8 @@ def sifter_hoverboard(rc):
     rc.cmd("kill @e[type=item]")
 
 
-CLASSIC_STRUCTURES = ["play_pool", "goldfish_bowl", "frog_pond", "leaf_monster_dungeon", "rubber_ducky_pond", "haunted_house", "small_bee_hive", "mantis_hive", "spit_bug_lair", "igloo_classic", "bouncy_castle", "girlfriend_island", "monster_island", "kyuubi_dungeon", "bee_hive", "shadow_dungeon", "alien_wtf_dungeon", "ender_knight_dungeon", "leon_nest", "cephadrome_altar", "greenhouse_dungeon", "nightmare_rookery", "stinky_house", "white_house", "ender_castle", "inca_pyramid", "robot_lab", "mini_dungeon", "pumpkin", "cloud_shark_dungeon", "rainbow", "danger_dungeon", "rotator_station", "round_rotator", "urchin_spawner", "crystal_haunted_house", "crystal_battle_tower", "damsel_in_distress", "spider_hangout", "red_ant_hangout"]
+CLASSIC_STRUCTURES = ["play_pool", "goldfish_bowl", "frog_pond", "leaf_monster_dungeon", "rubber_ducky_pond", "haunted_house", "small_bee_hive", "mantis_hive", "spit_bug_lair", "igloo_classic", "bouncy_castle", "girlfriend_island", "monster_island", "kyuubi_dungeon", "bee_hive", "shadow_dungeon", "alien_wtf_dungeon", "ender_knight_dungeon", "leon_nest", "cephadrome_altar", "greenhouse_dungeon", "nightmare_rookery", "stinky_house", "white_house", "ender_castle", "inca_pyramid", "robot_lab", "mini_dungeon", "pumpkin", "cloud_shark_dungeon", "rainbow", "danger_dungeon", "rotator_station", "round_rotator", "urchin_spawner", "crystal_haunted_house", "crystal_battle_tower", "damsel_in_distress", "spider_hangout", "red_ant_hangout",
+                      "ender_reaper_graveyard", "ender_dragon_hospital", "end_ender_knight_dungeon", "end_ender_castle"]
 
 
 def classic_structures(rc):
@@ -813,6 +814,9 @@ def classic_structures(rc):
             bad.append(f"{name}: {reply}")
         rc.cmd(f"forceload remove {x - 96} {z - 96} {x + 96} {z + 96}")
     check(f"{len(CLASSIC_STRUCTURES)} estructuras clásicas se colocan", not bad, "; ".join(bad)[:600])
+    #    0.40.0: el End vuelve a tener sus estructuras clásicas en las islas exteriores.
+    found = rc.cmd("execute in minecraft:the_end run locate structure orespawn:ender_reaper_graveyard")
+    check("End: cementerio del Ender Reaper en las islas exteriores", "nearest" in found.lower(), found, required=False)
 
 
 def classic_loot(rc):
