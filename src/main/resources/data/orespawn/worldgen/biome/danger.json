@@ -11,14 +11,17 @@
     [],
     [],
     [],
-    [],
+    [
+      "orespawn:danger_ruby_bird_dungeon"
+    ],
     [],
     [],
     [],
     [],
     [],
     [
-      "orespawn:scraggly_tree"
+      "orespawn:scraggly_tree",
+      "orespawn:danger_unstable_ant_nests"
     ],
     []
   ],

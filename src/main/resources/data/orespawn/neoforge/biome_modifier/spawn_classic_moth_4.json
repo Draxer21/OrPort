@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:birch_forest"
+  ],
+  "spawners": [
+    {
+      "type": "orespawn:moth",
+      "weight": 15,
+      "minCount": 2,
+      "maxCount": 4
+    }
+  ]
+}

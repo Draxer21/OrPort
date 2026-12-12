@@ -847,6 +847,27 @@ def classic_loot(rc):
         check(f"receta orespawn:{recipe}", "Unknown recipe" not in reply and "nknown" not in reply, reply)
 
 
+
+def classic_worldgen(rc):
+    """0.40.0 (tanda 4): rasgos clásicos del Nether, Cristal, Danger, Minería y Utopia, y el cofre de cristal."""
+    for f in ("nether_red_ant_nests", "nether_mosquito_plants", "nether_ruby_ore", "crystal_chests_and_spawners",
+              "crystal_irukandji_spawner", "crystal_whale_fossil", "danger_ruby_bird_dungeon", "mining_lapis", "utopia_trees"):
+        reply = rc.cmd(f"place feature orespawn:{f} 40 {Y} -40")
+        check(f"rasgo orespawn:{f} registrado", "Unknown" not in reply and "unknown" not in reply and "Invalid" not in reply, reply)
+    rc.cmd("kill @e[type=item]")
+    for _ in range(5):
+        rc.cmd(f"loot spawn 30 {Y} 30 loot orespawn:chests/crystal_chest")
+    check("cofre de cristal suelta objetos", count(rc, "@e[type=item]") >= 1)
+    rc.cmd("kill @e[type=item]")
+    rc.cmd(f"setblock 34 {Y - 1} 34 minecraft:netherrack")
+    rc.cmd(f"setblock 34 {Y} 34 orespawn:mosquito_plant[age=7]")
+    rc.cmd(f"setblock 35 {Y} 34 minecraft:stone")
+    rc.cmd(f"setblock 35 {Y} 34 minecraft:air")
+    check("planta de mosquito aguanta sobre netherrack", "passed" in rc.cmd(f"execute if block 34 {Y} 34 orespawn:mosquito_plant"))
+    rc.cmd(f"setblock 34 {Y} 34 minecraft:air")
+    rc.cmd("kill @e[type=item]")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -1387,6 +1408,7 @@ def main():
     sifter_hoverboard(rc)
     classic_structures(rc)
     classic_loot(rc)
+    classic_worldgen(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)

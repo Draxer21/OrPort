@@ -198,7 +198,8 @@
       "minecraft:patch_sugar_cane",
       "minecraft:patch_firefly_bush_near_water",
       "orespawn:ant_nest",
-      "orespawn:red_ant_nest"
+      "orespawn:red_ant_nest",
+      "orespawn:utopia_trees"
     ],
     [
       "minecraft:freeze_top_layer"
