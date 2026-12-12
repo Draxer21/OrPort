@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": [
+    "orespawn:raw_titanium",
+    "orespawn:titanium_ore",
+    "orespawn:deepslate_titanium_ore"
+  ],
+  "result": {
+    "id": "orespawn:titanium_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

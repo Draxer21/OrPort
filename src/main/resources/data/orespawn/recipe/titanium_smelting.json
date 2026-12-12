@@ -1,9 +1,13 @@
 {
   "type": "minecraft:smelting",
-  "ingredient": "orespawn:titanium_ore",
+  "ingredient": [
+    "orespawn:raw_titanium",
+    "orespawn:titanium_ore",
+    "orespawn:deepslate_titanium_ore"
+  ],
   "result": {
-    "id": "orespawn:titanium_nugget"
+    "id": "orespawn:titanium_ingot"
   },
-  "experience": 0.4,
+  "experience": 0.7,
   "cookingtime": 200
 }

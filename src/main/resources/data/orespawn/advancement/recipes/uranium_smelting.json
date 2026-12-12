@@ -6,7 +6,7 @@
       "conditions": {
         "items": [
           {
-            "items": "orespawn:uranium_ore"
+            "items": "orespawn:raw_uranium"
           }
         ]
       }

@@ -20,7 +20,7 @@ public final class OreSpawn {
 
     public OreSpawn(IEventBus bus, net.neoforged.fml.ModContainer container) {
         ArmorLimits.raise();
-        for (String id : new String[]{"uranium_nugget", "titanium_nugget", "uranium_ingot", "titanium_ingot", "trextooth", "worm_tooth", "worm_food", "moth_scale", "amethyst","ruby","tigerseye"}) ITEMS.registerSimpleItem(id);
+        for (String id : new String[]{"uranium_nugget", "titanium_nugget", "raw_uranium", "raw_titanium", "uranium_ingot", "titanium_ingot", "trextooth", "worm_tooth", "worm_food", "moth_scale", "amethyst","ruby","tigerseye"}) ITEMS.registerSimpleItem(id);
         for (String id : new String[]{"uranium_ore", "uranium_block", "titanium_ore", "titanium_block", "amethyst_ore", "amethyst_block","ruby_ore","ruby_block","tigerseye_ore","tigerseye_block"}) {
             ITEMS.registerSimpleBlockItem(BLOCKS.registerSimpleBlock(id,
                 p -> p.strength(5, 5).requiresCorrectToolForDrops().lightLevel(s -> 3)));

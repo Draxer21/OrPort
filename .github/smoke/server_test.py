@@ -339,7 +339,7 @@ def water_dragon(rc):
         check(f"botín de water_dragon: {drop}", count(rc, f'@e[type=item,nbt={{Item:{{id:"{drop}"}}}}]') > 0)
     rc.cmd("kill @e[type=item]")
     rc.cmd("kill @e[type=experience_orb]")
-    for item in ("water_dragon_egg", "water_dragon_cage", "water_ball", "water_dragon_ore"):
+    for item in ("water_dragon_egg", "water_dragon_cage", "water_ball", "water_dragon_ore", "raw_uranium", "raw_titanium"):
         reply = rc.cmd(f'summon item 30 {Y} -30 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["probe"]}}')
         check(f"objeto orespawn:{item}", "Summoned" in reply, reply)
     rc.cmd("kill @e[tag=probe]")

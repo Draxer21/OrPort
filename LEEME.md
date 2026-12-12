@@ -815,3 +815,10 @@ bloque a bloque).
 - **Pendiente:** árboles enormes y del cielo de Utopía, mazmorra del Rubí en Peligro, cofres de cristal sueltos y el
   hospital del dragón del End.
 - **Por probar jugando:** todas (altura sobre el terreno, botín y generadores).
+
+## Uranio y titanio en bruto, Fortuna en gemas (0.38.0)
+
+- Los minerales de uranio y titanio (normal y de pizarra profunda) ya no sueltan el bloque: sueltan **uranio en bruto** o **titanio en bruto**, igual que el hierro moderno. Fortuna aumenta la cantidad y Toque de seda sigue dando el mineral.
+- El material en bruto (y también el mineral, si se sacó con Toque de seda) se funde en el horno a **un lingote** (antes daba una pepita, o sea 9 minerales por lingote) o en el alto horno en la mitad del tiempo.
+- Etiquetas `c:raw_materials/uranium` y `c:raw_materials/titanium` para que otros mods (trituradoras, etc.) los reconozcan.
+- Fortuna ahora aumenta las gemas de rubí, amatista y ojo de tigre como los minerales vanilla (en el clásico siempre daban 1–2).
