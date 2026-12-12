@@ -1,6 +1,8 @@
 {
   "values": [
     "orespawn:titanium_ingot",
-    "orespawn:uranium_ingot"
+    "orespawn:uranium_ingot",
+    "#c:ingots/titanium",
+    "#c:ingots/uranium"
   ]
 }
