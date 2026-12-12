@@ -22,15 +22,15 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * Royal and Queen armor against royalty (not in the classic mod). The Ultimate King and Queen hit for 400-700, which
  * vanilla armor barely dents, so each piece worn (Royal or Queen, mixed is fine):
  * <ul>
- * <li>cuts damage from the King and Queen (and their projectiles) by 15% before armor: 60% with four pieces;</li>
+ * <li>cuts damage from the King and Queen (and their projectiles) by 20% before armor: 80% with four pieces;</li>
  * <li>adds 10 max health (5 hearts): +40 with four pieces;</li>
- * <li>with all four pieces, Regeneration I while worn.</li>
+ * <li>with all four pieces, Regeneration III while worn.</li>
  * </ul>
  */
 @EventBusSubscriber(modid = "orespawn")
 final class RoyalArmor {
     private RoyalArmor() {}
-    static final float CUT_PER_PIECE = 0.15f;
+    static final float CUT_PER_PIECE = 0.20f;
     static final double HEALTH_PER_PIECE = 10;
     private static final Identifier HEALTH_ID = Identifier.fromNamespaceAndPath("orespawn", "royal_armor_health");
     private static final EquipmentSlot[] SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
@@ -63,7 +63,7 @@ final class RoyalArmor {
             if (player.getHealth() > player.getMaxHealth()) player.setHealth(player.getMaxHealth());
         }
         if (n == 4 && player.tickCount % 40 == 0)
-            player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0, true, false, true));
+            player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 2, true, false, true));
     }
 
     @SubscribeEvent static void incoming(LivingIncomingDamageEvent event) {
