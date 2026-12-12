@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "orespawn:crystal",
+  "features": [
+    "orespawn:rice",
+    "orespawn:quinoa"
+  ],
+  "step": "vegetal_decoration"
+}

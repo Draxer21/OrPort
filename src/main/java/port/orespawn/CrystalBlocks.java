@@ -21,7 +21,7 @@ final class CrystalBlocks {
         items.registerSimpleBlockItem(blocks.registerSimpleBlock("crystal_planks",
             p -> p.strength(2, 3).sound(SoundType.WOOD)));
         items.registerSimpleBlockItem(blocks.registerBlock("crystal_leaves",
-            p -> new TintedParticleLeavesBlock(0.01f, p),
+            p -> new ClassicTrees.FruitLeaves(p, "crystal_leaves"),
             p -> p.strength(0.2f).sound(SoundType.GRASS).randomTicks().noOcclusion()));
         items.registerSimpleBlockItem(blocks.registerBlock("termite_nest", p -> new AntNest(p, "termite"),
             p -> p.strength(0.6f).sound(SoundType.GRASS).randomTicks()));

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "orespawn:damsel_in_distress",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 16,
+    "separation": 5,
+    "salt": 1987110406
+  }
+}

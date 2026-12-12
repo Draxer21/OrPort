@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "DRD"
+  ],
+  "key": {
+    "W": "#minecraft:planks",
+    "R": "minecraft:redstone",
+    "D": "minecraft:diamond"
+  },
+  "result": {
+    "id": "orespawn:hoverboard"
+  }
+}

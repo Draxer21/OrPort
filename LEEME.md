@@ -112,7 +112,7 @@ Comandos para probar:
 - `/execute in orespawn:danger run tp @s 0 -56 0`
 
 Adaptaciones provisionales:
-- **Criaturas pendientes.** Las criaturas propias de estas dimensiones aún no están portadas: robots, Godzilla y vacas doradas en Villages; Creeping Horror, Terrible Terror, Ender Reaper, Cliff Racer y otras en la Danger Dimension. Por eso Villages no tiene monstruos y la Danger Dimension todavía no es peligrosa.
+- **Criaturas de estas dimensiones.** Desde 0.23.0 todas las criaturas clásicas están portadas y aparecen en sus dimensiones.
 - **Hojas de manzano.** Los árboles retorcidos usan hojas de roble persistentes en lugar de las hojas de manzano.
 - **Mascotas.** El clásico llevaba consigo las mascotas que no estaban sentadas; el port todavía no lo hace.
 - **Vaca roja.** Se dibuja con el modelo de vaca de 1.7.10 que usaba el clásico. El modelo de vaca actual tiene otra disposición de textura y deformaba `red_cow.png`.
@@ -316,8 +316,10 @@ aleatorios de Java: cada bloque, cofre y generador sale de ahí y se guardó com
   Adaptado: también quita granito, diorita, andesita, toba y pizarra profunda, que no existían en 1.7.10, y usa la
   antorcha extrema donde el clásico ponía la de cristal.
 - **Bloque teletransportador (RTPBlock).** Al pisarlo, lanza al jugador a 8–24 bloques a un lugar seguro.
-- **Adaptado:** Cloud Shark, Rotator y Bee aún no existen; sus generadores usan Gammametroid, Gammametroid y Mantis.
-  La antorcha de cristal se reemplazó por la antorcha extrema. Los objetos de cofre que no existen en el port
+- **Generadores de los pisos:** desde 0.24.0 son los del clásico. Rey: Cloud Shark, Lurking Terror, Rotator, Bee,
+  Mantis y Mothra. Reina: Rotator, Bee, Mantis, Mothra, Brutalfly y Vortex, con el CaterKiller como guardián del primer
+  piso del castillo más difícil (antes eran Gammametroid, Mantis y cerdos).
+- **Adaptado:** la antorcha de cristal se reemplazó por la antorcha extrema. Los objetos de cofre que no existen en el port
   (armaduras de cristal rosa y de experiencia, Magic Apple, espadas de rata, hada, veneno, pesadilla,
   Thunder Staff, Squid Zooka, Zoo Keeper y huevos de criaturas faltantes) se omiten del botín.
 
@@ -579,3 +581,237 @@ Copiadas de Island, IslandToo e IslandBlock del JAR 1.7.10. Con ellas ya están 
   en su valor por defecto (2).
 - **Falta probar jugando:** que las islas avancen sin dejar restos, los choques entre islas, el bloque de isla en la
   Danger Dimension y el aspecto de los núcleos.
+
+## Huevos fósiles, jaulas y castillos (0.24.0)
+Primera tanda de lo que marcó la auditoría frente a la 1.7.10.
+- **44 huevos fósiles nuevos** (Ancient Dried ... Spawn Egg), con su textura clásica. Aparecen en la piedra del mundo
+  principal como los demás (altura 50–128). Con un cubo de agua dan el huevo de la criatura. Los de mobs vanilla
+  (araña, murciélago, calamar, gallina, esqueleto, slime, piglin zombificado, enderman, araña de cueva, lepisma, cubo de
+  magma, bruja, oveja, lobo, champiñaca, ocelote, blaze, esqueleto wither, dragón, gólems, Wither y aldeano) dan el
+  huevo de vanilla. Los del mod: Jumpy Bug, Spit Bug, Creeping Horror, Terrible Terror, Triffid, Nightmare, Lurking
+  Terror, Ender Knight, Ender Reaper, Leaf Monster, Crystal Urchin, Vortex, Irukandji, Hercules Beetle, Crab,
+  CaterKiller, Molenoid, Sea Monster, Sea Viper y Hammerhead. Nueve piezas de huevo fósil de Mobzilla hacen el huevo
+  fósil de Mobzilla.
+- **Jaulas nuevas:** pájaro, Jumpy Bug (falla 6 de cada 10 veces, como en el clásico) y Nightmare (falla 7 de cada
+  10). La del dragón del End sigue fuera a propósito.
+- **Castillos de desafío:** los generadores de cada piso son ahora los clásicos (ver la sección de los castillos).
+
+
+## Comida y cultivos (0.25.0)
+Segunda tanda de la auditoría, copiada de la 1.7.10.
+- **Sal:** mena de sal en la piedra del mundo principal (altura 50–128). Da 8 de sal al fundirla. Las hormigas de viaje
+  y las hormigas rojas se hacen daño al pisarla, como en el clásico.
+- **Comidas nuevas:** mantequilla, queso, tocino (crudo y cocido; el cocido da regeneración y fuerza), perrito de maíz
+  (crudo y frito), carne de cangrejo cocida, Crabby Patty, ensalada, sándwich BLT, palomitas con mantequilla, con
+  mantequilla y sal, bolsa de palomitas y pizza. La pizza se pone en el suelo y se come en 6 porciones, como la tarta.
+  El caramelo de mantequilla ahora da velocidad y salto.
+- **Cultivos:** rábano, fresa y arroz se plantan en tierra trabajada (el arroz también en hierba de cristal). Tomate,
+  lechuga y quinoa crecen como en el clásico: el tomate y la quinoa suben como tallo y la lechuga crece en su sitio.
+- **Dónde aparecen:** rábanos y lechugas en la hierba del mundo principal, fresas en los bosques, tomates en llanuras,
+  Utopía y aldeas, arroz y quinoa en la hierba de cristal de la dimensión de cristal.
+- **Adaptado:** los cultivos salvajes aparecen ya maduros. Las recetas siguen las clásicas, con ingredientes de vanilla
+  donde el clásico usaba ids numéricos.
+- **Por probar jugando:** el crecimiento de los tallos y que las recetas salgan en el libro de recetas (no tienen logro
+  propio todavía).
+
+## Herramientas y armaduras (0.26.0)
+Tercera tanda de la auditoría, con los valores clásicos de WeaponStats y ArmorStats.
+- **Herramientas nuevas:** madera de cristal (300 usos, nivel hierro), cianita (piedra de cristal, 800 usos, nivel
+  diamante) y turmalina rosa (1100 usos, nivel netherita). Todas llevan astillas de cristal como mango: 2 tablones de
+  cristal dan 6 astillas.
+- **Armaduras nuevas:** anguila de lava, experiencia, turmalina rosa, plumas de pavo real y lapislázuli, con sus
+  encantamientos clásicos de serie. La de polilla ya existía. Las botas de plumas de pavo real hacen planear: no se cae
+  a más de 0,1 bloques por tick y no hay daño por caída.
+- **Espada de experiencia:** espada de esmeralda rodeada de 8 frascos de experiencia. Trae Filo II e Irrompibilidad III
+  y los recupera si se pierden. Mientras se lleva en el inventario, cada pieza de armadura de experiencia puesta da
+  de vez en cuando 1 punto de experiencia, como en el clásico.
+- **Otros:** bloque de turmalina rosa (9 lingotes), cubo hecho con turmalina rosa, anguila de lava como comida
+  (resistencia al fuego 30 s).
+- **Dónde salen:** la armadura de experiencia no tiene receta, como en el clásico. Sale en las mazmorras genéricas
+  (junto con la de polilla, la de anguila de lava y la anguila) y en el botín del Kraken, que ahora tiene los 53
+  premios clásicos.
+- **Adaptado:** dureza y resistencia al empuje no existían en 1.7.10; se dieron según el rango del material.
+- **Por probar jugando:** el planeo de las botas de pavo real y la experiencia de la armadura de experiencia.
+
+## Piedras y bola de hielo (0.27.0)
+Cuarta tanda de la auditoría, copiada de ItemRock, EntityThrownRock y RockBase.
+- **12 piedras:** pequeña, grande, de fuego, venenosa, de lentitud, de debilidad, dolorosa, explosiva y los cuatro
+  cristales (fuego, veneno, lentitud y explosivo). Se lanzan con clic derecho al aire. Contra un mob pegan desde 2
+  (pequeña) hasta 250 (cristal explosivo), lo empujan y suman su efecto: fuego, veneno, lentitud, debilidad o explosión.
+  Contra un bloque rompen el vidrio de alrededor y caen de vuelta como objeto. Rebotan en el agua si se lanzan rasantes.
+- **En el suelo:** con clic derecho sobre un bloque la piedra se deja encima, y se recoge de un golpe. Aparecen sueltas
+  sobre hierba, arena y hierba de cristal en ríos, colinas y desiertos del mundo principal, en Utopía, en la dimensión
+  peligrosa y en la de cristal (allí solo cristales). Las raras salen con la misma probabilidad que en el clásico.
+- **Bola de hielo:** se lanza, pega 16 y estalla, como la del clásico. No tiene receta (en el clásico tampoco).
+- **Dispensadores:** disparan piedras y bolas de hielo.
+- **Adaptado:** la piedra en el suelo era una entidad diminuta; aquí es un bloque pequeño con el mismo modelo. Los
+  cristales del modelo están inclinados en ángulos que los bloques no permiten; se usaron los más cercanos.
+- **También en Utopía:** los huevos fósiles nuevos, la mena de sal, los rábanos y las lechugas, como en el clásico.
+- **Por probar jugando:** lanzar piedras a mobs y ver el modelo de las piedras en el suelo.
+
+## Peces y caña de pescar definitiva (0.28.0)
+Quinta tanda de la auditoría, copiada de UltimateFishingRod y UltimateFishHook.
+- **Peces de agua:** verde, azul, rosado, roca, madera y gris. Se comen crudos (1 de cada 4 veces dan un segundo de
+  hambre) o se cocinan en bacalao cocido.
+- **Peces de lava:** pez de fuego, pez sol y pez chispa dan resistencia al fuego (60 s, 5 min y 5 s). El erizo de
+  mancha solar se lanza: pega 3 (6 a los creepers), quema y enciende fuego donde cae; a los jugadores no les hace daño.
+- **Caña de pescar definitiva:** 3000 usos, Irrompibilidad II, receta clásica (titanio, uranio, hierro e hilo). En
+  agua pesca como una caña normal, pero la mitad de los peces son de OreSpawn (azul, rosado, roca, madera y gris; el
+  verde no sale pescando, como en el clásico). Lanzada a la lava pesca erizos, anguilas de lava, peces sol, chispa y de
+  fuego con los pesos del clásico.
+- **Adaptado:** en el clásico el anzuelo flotaba en la lava. Aquí la caña deja un corcho a prueba de fuego sobre la
+  lava; cuando salta humo y lava es que pica, y se recoge usando la caña otra vez. El corcho no tiene hilo dibujado.
+- **Por probar jugando:** la pesca en lava y la mitad de peces de OreSpawn en agua.
+
+## Espadas especiales, ácido y bloques cristalizados (0.29.0)
+Sexta tanda de la auditoría.
+- **Espada de pesadilla:** 30 de daño, 1200 usos, Filo I, Empuje III y Aspecto ígneo I de serie. Receta clásica con
+  escamas de Nightmare, diamante, redstone, titanio y hierro.
+- **Espada venenosa:** espada de esmeralda rodeada de 8 chinches apestosas muertas. Cada golpe pone veneno, Wither y
+  debilidad de 10 a 19 s.
+- **Espada de rosas:** espada de esmeralda hecha con 2 amapolas y un palo.
+- **Espadas de ratas y de hadas:** cada golpe hace salir de 1 a 6 ratas o de 1 a 3 hadas que son del jugador: lo
+  siguen y no atacan a jugadores ni a mascotas domesticadas. Se hacen con ratas o hadas cristalizadas y astillas de
+  cristal.
+- **Ratas y hadas cristalizadas:** bloques de la piedra de cristal, en lo más hondo de la dimensión de cristal. Al
+  picarlos salen de 1 a 10 ratas o de 1 a 6 hadas. El **bloque trampa de termitas** aparece en la piedra del mundo
+  principal (altura 5 a 50) y suelta de 15 a 20 termitas.
+- **Ácido:** se lanza, pega 16 y quema un segundo. No daña a Jumpy Bugs ni a Spit Bugs. Sale de los dispensadores.
+- **Por probar jugando:** que las ratas de la espada sigan al dueño y no lo ataquen.
+
+## Arco de raya, bazuca de calamares, bastón del trueno y llave inglesa (0.30.0)
+Séptima tanda de la auditoría.
+- **Arco de cuerda de raya:** 300 usos. Solo dispara flechas de irukandji (pluma de pavo real, irukandji muerto y
+  astilla de cristal). Cada flecha pega 100 sin importar cuánto se tense, pero rebota en jugadores, novias, novios y
+  mascotas domesticadas. Una de cada 20 sale crítica.
+- **Bazuca de calamares:** 6 lingotes de hierro y 3 bolsas de tinta. Cada disparo lanza un calamar de ataque que vuela
+  hacia donde se mira, ataca a cualquier mob durante 12 s, no recibe daño por caída y desaparece. 100 disparos; se
+  recarga con una bolsa de tinta.
+- **Bastón del trueno:** diamante y 3 rubíes. Dispara un rayo que pega 40, explota y hace caer un relámpago. Tiene 50
+  cargas y se recarga solo durante las tormentas eléctricas.
+- **Llave inglesa:** 4 lingotes de hierro. Un golpe a un robot araña sin jinete lo guarda en su kit. Un robot hormiga
+  también se guarda si es tuyo o si le queda menos de la mitad de la vida (y pasa a ser tuyo).
+- **Adaptado:** la flecha de irukandji se ve como una flecha normal. El kit no guarda la vida que le faltaba al robot.
+- **Por probar jugando:** el arco, la bazuca y el bastón.
+
+## Árboles frutales, árbol de experiencia, flores y árboles de cristal (0.31.0)
+Octava tanda de la auditoría.
+- **Manzanos, cerezos y durazneros:** una manzana da 6 semillas de manzano; las cerezas y el durazno dan su cuesco.
+  Usada sobre césped, tierra o tierra de cultivo, la semilla hace crecer el árbol al tiro, con las mismas medidas del
+  original. En el mundo normal (y en Villages) aparecen grupos de árboles en el césped entre y 50 y 100, más raros
+  lejos del origen: 80 % manzanos, 10 % cerezos y 10 % durazneros.
+- **Hojas con fruta:** las hojas de manzano dejan caer manzanas (1 en 25), manzanas doradas (1 en 500) y encantadas
+  (1 en 1000) bajo ellas cuando hay aire; las de cerezo y duraznero, cerezas y duraznos. En la dimensión peligrosa
+  las de manzano se vuelven "hojas aterradoras" de noche y vuelven de día.
+- **Árbol de experiencia:** semilla de manzano rodeada de 8 frascos de experiencia (o del botín del tiburón martillo).
+  Planta un brote que crece en un árbol enorme de tronco 2x2. De noche sus hojas sueltan frascos de experiencia y
+  experiencia hacia abajo, con chispas.
+- **Flores:** rosada y azul (en las islas flotantes oscuras); de noche se vuelven negra y muerta, y vuelven de día.
+  Cuatro flores de cristal (roja, verde, azul, amarilla) aparecen en grupos de un color en la dimensión de cristal.
+- **Árboles de cristal:** los árboles de la dimensión de cristal ahora son los del original (altos con hojas rosadas o
+  desordenados con hojas verdes). Sus hojas dejan manzanas de cristal (1 en 100) y brotes (1 en 50). Los tres brotes
+  de cristal crecen en su árbol (el tercero, de hojas azules).
+- **Manzana de cristal:** ahora da regeneración y fuerza por 2:30, como en el original.
+- **"Love":** una novia golpeada con la espada de rosa el 14 de febrero suelta corazones (1 en 4: de 10 a 19). Comerlo
+  da regeneración IV, fuerza III, visión nocturna III, resistencia II, velocidad y salto.
+- **Adaptado:** las hojas se caen con el sistema de distancia normal (6 bloques de un tronco), no con el radio de 3 del
+  original, así que las esquinas de los manzanos grandes se pueden caer al cortar el árbol. Las hojas solo se
+  obtienen con tijeras. El verde de las hojas va pintado en la textura (no cambia con el bioma). "De noche" es cuando
+  el cielo está oscuro. La manzana mágica (1 en 10 000) llega en la próxima tanda.
+- **Por probar jugando:** crecimiento de los brotes, caída de fruta y el árbol de experiencia.
+
+## Manzana mágica (0.32.0)
+Novena tanda de la auditoría.
+- **Manzana mágica:** 8 bloques de redstone alrededor de una manzana, o 1 en 10 000 desde las hojas de manzano. Usada
+  sobre césped, tierra o tierra de cultivo explota y hace crecer un árbol gigante, con los generadores del original:
+  60 % cuadrado con escalera en espiral de piedra musgosa, pisos con cofres y golems de hierro en las ramas; 20 %
+  redondo; el resto circular con escalera y cofres; y 1 % "descomunal" de oro y esmeralda custodiado por El Rey o de
+  obsidiana y rubí custodiado por La Reina. La madera es de roble, abeto, abedul o jungla (la de jungla trae
+  enredaderas); uno de cada diez no-jungla lleva hojas de manzano.
+- **Adaptado:** las hojas del árbol gigante son persistentes (no se caen), como pasaba en la práctica en el original.
+  El raíz baja hasta 20 bloques atravesando todo menos piedra y roca madre, igual que antes.
+- **Por probar jugando:** los cuatro tipos de árbol (son enormes; mejor en un mundo de prueba).
+
+## Bloques varios (0.33.0)
+Décima tanda de la auditoría.
+- **Espuma de lava:** aparece en vetas en el Nether (y 10 a 117). Dura como piedra, resbalosa como hielo, echa
+  chispas rojas y humo, y empuja hacia afuera a lo que quede metido en ella.
+- **Bloques de perlas de ender y de ojos de ender:** 9 de cada uno, y se deshacen en 9.
+- **Tierra de molenoide:** cuando su presa está fuera del alcance de la mordida, el molenoide levanta montones de
+  esta tierra a su alrededor. Frena al 30 % lo que pasa por ella y se desmorona sola al rato.
+- **Mesa de trabajo de cristal** (4 tablas de cristal) y **horno de cristal** (8 de piedra de cristal). En el horno
+  de cristal los troncos de cristal duran 800 y las tablas 400. La "energía de cristal" (mena de carbón de cristal)
+  sirve de combustible por 20 000 ticks.
+- **¡Cinta adhesiva!:** 3 bolas de slime sobre 3 hilos. Se pone en el suelo; usarla con una herramienta o armadura
+  gastada le repara un sexto de su durabilidad por tira (seis tiras).
+- **Madera de árbol del cielo:** al romper un bloque se cae todo el tronco conectado. **Madera de árbol duplicador:**
+  aparece muy rara vez en Utopía, Caos, ríos y pantanos; crece en un arbolito con hojas de manzano y luego copia los
+  bloques que tiene al lado en los huecos de su alrededor. Ambas dan 4 tablas de roble.
+- **Adaptado:** el horno de cristal cuece a la velocidad normal (el original tardaba 150 ticks en vez de 200) y la
+  energía de cristal también sirve en hornos normales. El duplicador no copia bloques con inventario (cofres, hornos)
+  para no duplicar su contenido. Los árboles del cielo y del viento de Utopía llegan con las estructuras.
+- **Por probar jugando:** el horno, la cinta y el duplicador.
+
+## Construcciones instantáneas (0.34.0)
+Undécima tanda de la auditoría.
+- **Escalera hacia arriba, hacia abajo y puente instantáneo:** pólvora y 3 adoquines (8 de cada uno). Usados sobre un
+  bloque construyen 32 escalones de adoquín hacia donde se mira (8 direcciones), con una antorcha extrema cada 8.
+  Se detienen al chocar con algo.
+- **Refugio de supervivencia instantáneo:** bloque de redstone, palo y adoquín. Usado sobre un bloque en línea recta
+  con el jugador construye una casita de 7x7 de tablas con ventanas, puerta abierta hacia ese lado, horno, mesa de
+  trabajo y un cofre con brújula, mapa, comida, antorchas, carbón, 2 camas, puerta, herramientas de hierro, balde,
+  sal y otro cofre.
+- **Huerto de supervivencia instantáneo:** bloque de redstone, trigo y pólvora. Limpia un terreno de 18x15 y planta
+  rábanos, lechugas, zanahorias, papas, trigo, tomates, maíz, frutillas y melones con tres canales de agua y caña.
+- **Jaulas de zoológico** (extrapequeña a extragrande): bloque de hierro, vidrio y bloque de cuarzo (cada una se hace
+  con la anterior). Encierran al jugador en una caja de vidrio con piso y techo de cuarzo, de 3 a 17 por dentro.
+- **Rastreador del Nether:** estrella del Nether y netherrack. En la mano, en el Nether, convierte el netherrack bajo
+  los pies en cuarzo para dejar un camino de vuelta.
+- **Adaptado:** la carne del refugio va cruda, como en el original. La mazmorra aleatoria llega con las estructuras.
+- **Por probar jugando:** todas (cambian bloques alrededor del jugador).
+
+## Tamiz y hoverboard (0.35.0)
+Duodécima tanda de la auditoría.
+- **Tamiz:** 8 palos alrededor de una cuerda, 600 usos. Usado sobre agua (o el fondo de un estanque), arena, grava,
+  tierra o césped saca de vez en cuando un objeto con las probabilidades clásicas (1 de cada 160 en agua, 1 de 60 en
+  lo demás; las tiradas de esmeralda, rubí, amatista y diamante a veces dan grava).
+- **Hoverboard:** 3 tablas sobre diamante, redstone, diamante. Se coloca sobre un bloque y flota a casi un bloque del
+  suelo; clic derecho para subirse. Acelera mientras se avanza (hasta 0,85; hacia atrás hasta 0,35), sube por el
+  terreno que tiene delante y la punta sigue la vista del jugador, más lento cuanto más rápido va. Deja humo y polvo
+  rojo (y salpica sobre el agua). Chocar contra una pared a más de 0,75 lo rompe en palos y 2 diamantes; los golpes se
+  suman como en un bote y pasado 40 cae como objeto. Con la Espada Definitiva se cambia entre sus 10 colores.
+- **Adaptado:** el jugador lo maneja desde su cliente, así que el servidor detecta el choque por el frenazo junto a una
+  pared. La tecla clásica de "subir" (más velocidad) no existe en el port. El jugador va de pie a 0,1 sobre la tabla.
+- **Por probar jugando:** manejo, choque y que la tabla no se hunda con jugador.
+
+## Estructuras clásicas del mundo normal (0.36.0)
+Paso 6 de la auditoría, primera tanda. Como los castillos, las plantillas salen de ejecutar los métodos originales de
+`GenericDungeon` (1.7.10) sobre un mundo de prueba y guardar cada bloque, cofre y generador; los cofres con lista
+aleatoria usan una tabla de botín con las mismas probabilidades y cantidades del clásico.
+- **Océano** (una de seis, 1 de 350 fragmentos en el clásico): piscina de calamares (cuatro generadores de Attack
+  Squid flotando sobre el mar), pecera de peces dorados, isla de la novia e isla de los monstruos.
+- **Llanuras:** charca de ranas, mazmorra del Leaf Monster y estanque de patitos de goma.
+- **Llanuras, taiga y pantano:** casa embrujada (ratas y fantasmas; cofres de supervivencia).
+- **Bosques y selvas:** colmena pequeña de abejas o colmena de mantis, mitad y mitad.
+- **Pantano:** guarida del Spit Bug. **Llanura nevada:** iglú clásico. **Desierto:** castillo inflable.
+- **Adaptado:** se colocan como estructuras modernas (sin chocar entre sí, con terreno ajustado debajo en tierra); la
+  frecuencia se aproximó con el espaciado de cada estructura. Las variantes aleatorias del clásico (por ejemplo, qué
+  hay en los cofres de la casa embrujada o del iglú) se guardaron como varias plantillas.
+- **Por probar jugando:** que aparezcan a la altura correcta (sobre todo las del océano) y que no queden flotando.
+
+## Estructuras clásicas de las dimensiones (0.37.0)
+Paso 6 de la auditoría, segunda tanda, con el mismo método (los métodos originales de `GenericDungeon` ejecutados
+bloque a bloque).
+- **Minería:** mazmorra del Kyuubi, colmena gigante, mazmorra de las sombras, mazmorra alienígena (WTF?), mazmorra del
+  Ender Knight y nido del Leonopteryx (1 de cada 95 fragmentos en el clásico, uno de siete tipos).
+- **Peligro:** altar del Cephadrome, invernadero, nidal de Nightmares, casa de Stinky, Casa Blanca, castillo del End,
+  pirámide inca, laboratorio de robots, mini mazmorra, calabaza gigante, arcoíris (flota en el aire) y mazmorra
+  genérica; la nube de los Cloud Sharks flota a altura 150.
+- **Cristal:** estación de Rotators (cuadrada y redonda), generador de erizos, casa embrujada de cristal y torre de
+  batalla de cristal.
+- **Aldeas:** damisela en apuros (con su novia), guarida de las arañas robot y de las hormigas robot.
+- **Adaptado:** el nido del Leonopteryx ya no exige montañas de más de 80 de altura; la pirámide, el laboratorio y el
+  castillo del End pueden quedar parcialmente enterrados según el terreno.
+- **Pendiente:** árboles enormes y del cielo de Utopía, mazmorra del Rubí en Peligro, cofres de cristal sueltos y el
+  hospital del dragón del End.
+- **Por probar jugando:** todas (altura sobre el terreno, botín y generadores).

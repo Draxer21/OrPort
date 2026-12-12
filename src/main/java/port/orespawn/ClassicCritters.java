@@ -440,7 +440,20 @@ final class ClassicCritters {
      */
     static final class Rat extends Creatures.Creature implements Animated {
         private static final EntityDataAccessor<Integer> ATTACKING = SynchedEntityData.defineId(Rat.class, EntityDataSerializers.INT);
+        /** Rats called up by the Rat Sword belong to the player who swung it: they spare players and tamed pets and follow. */
+        private java.util.UUID owner;
         Rat(EntityType<? extends PathfinderMob> type, Level level) { super(type, level); xpReward = xp(species()); }
+        void setOwner(Player player) { owner = player.getUUID(); setPersistenceRequired(); }
+        @Override public boolean removeWhenFarAway(double distance) { return owner == null && super.removeWhenFarAway(distance); }
+        @Override protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
+            super.addAdditionalSaveData(out);
+            out.putString("MyOwner", owner == null ? "" : owner.toString());
+        }
+        @Override protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
+            super.readAdditionalSaveData(in);
+            String s = in.getStringOr("MyOwner", "");
+            try { owner = s.isEmpty() ? null : java.util.UUID.fromString(s); } catch (IllegalArgumentException e) { owner = null; }
+        }
         @Override protected void defineSynchedData(SynchedEntityData.Builder builder) { super.defineSynchedData(builder); builder.define(ATTACKING, 0); }
         @Override public int activity() { return entityData.get(ATTACKING); }
         @Override protected void registerGoals() {
@@ -457,8 +470,9 @@ final class ClassicCritters {
             setDeltaMovement(m.x, m.y + 0.25, m.z);
         }
         private boolean prey(LivingEntity e) {
-            if (e instanceof Player p) return !p.isCreative() && !p.isSpectator();
+            if (e instanceof Player p) return owner == null && !p.isCreative() && !p.isSpectator();
             if (!(e instanceof Mob)) return false;
+            if (owner != null && e instanceof TamableAnimal pet && pet.isTame()) return false;
             return !isSpecies(e, "irukandji", "skate", "whale", "flounder", "rat", "ghost", "ghost_skelly", "dungeon_beast");
         }
         @Override protected void customServerAiStep(ServerLevel level) {
@@ -470,7 +484,13 @@ final class ClassicCritters {
                     entityData.set(ATTACKING, 1);
                     getNavigation().moveTo(victim, 1.25);
                     if (distanceToSqr(victim) < 4 && (random.nextInt(8) == 0 || random.nextInt(7) == 1)) doHurtTarget(level, victim);
-                } else entityData.set(ATTACKING, 0);
+                } else {
+                    entityData.set(ATTACKING, 0);
+                    Player p = owner == null ? null : level.getPlayerByUUID(owner);
+                    if (p != null && distanceToSqr(p) > 64) getNavigation().moveTo(p, 1.75);
+                    if (p != null && distanceToSqr(p) > 256)
+                        setPos(p.getX() + random.nextFloat() - random.nextFloat(), p.getY(), p.getZ() + random.nextFloat() - random.nextFloat());
+                }
             }
             if (random.nextInt(250) == 1) heal(1);
         }

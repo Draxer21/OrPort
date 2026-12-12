@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "RRR"
+  ],
+  "key": {
+    "A": "minecraft:slime_ball",
+    "R": "minecraft:string"
+  },
+  "result": {
+    "id": "orespawn:duct_tape"
+  }
+}

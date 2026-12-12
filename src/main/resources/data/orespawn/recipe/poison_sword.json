@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "EIE",
+    "EEE"
+  ],
+  "key": {
+    "E": "orespawn:dead_stinkbug",
+    "I": "orespawn:emerald_sword"
+  },
+  "result": {
+    "id": "orespawn:poison_sword",
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:sharpness": 1
+      }
+    }
+  }
+}

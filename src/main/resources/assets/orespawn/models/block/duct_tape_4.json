@@ -1,0 +1,80 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "orespawn:block/ducttape_side",
+    "top": "orespawn:block/ducttape_top",
+    "bottom": "orespawn:block/ducttape_bottom",
+    "side": "orespawn:block/ducttape_side",
+    "inner": "orespawn:block/ducttape_inner"
+  },
+  "elements": [
+    {
+      "from": [
+        9,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        4,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#top",
+          "uv": [
+            9,
+            1,
+            15,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#bottom",
+          "uv": [
+            9,
+            1,
+            15,
+            15
+          ]
+        },
+        "north": {
+          "texture": "#side",
+          "uv": [
+            1,
+            12,
+            7,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            9,
+            12,
+            15,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            1,
+            12,
+            15,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#inner",
+          "uv": [
+            1,
+            12,
+            15,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

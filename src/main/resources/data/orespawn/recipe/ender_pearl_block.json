@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TTT",
+    "TTT"
+  ],
+  "key": {
+    "T": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "orespawn:ender_pearl_block"
+  }
+}

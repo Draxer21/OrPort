@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  T",
+    " US",
+    "I S"
+  ],
+  "key": {
+    "T": "orespawn:titanium_ingot",
+    "U": "orespawn:uranium_ingot",
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:string"
+  },
+  "result": {
+    "id": "orespawn:ultimate_fishing_rod",
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:unbreaking": 2
+      }
+    }
+  }
+}

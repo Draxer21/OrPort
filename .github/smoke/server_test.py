@@ -316,6 +316,9 @@ def classic_progression(rc):
     check("castillo: cofre con botín del piso", "orespawn:chests/castle_level5" in loot, loot)
     spawner = rc.cmd(f"{danger} data get block 423 -58 400 SpawnData")
     check("castillo: generador de criaturas", "orespawn:large_worm" in spawner, spawner[:160])
+    for mob, (x, y, z) in (("cloud_shark", (435, -40, 426)), ("rotator", (436, -20, 427)), ("bee", (437, -11, 428))):
+        got = rc.cmd(f"{danger} data get block {x} {y} {z} SpawnData")
+        check(f"castillo del Rey: generador clásico de {mob}", f"orespawn:{mob}" in got, got[:160])
     rc.cmd(f"{danger} place template orespawn:danger/queen_castle_4 400 -58 400")
     queen = rc.cmd(f"{danger} data get block 434 -57 401 SpawnData")
     check("castillo de la Reina: generador", "orespawn:" in queen, queen[:160])
@@ -619,6 +622,189 @@ def classic_islands(rc):
     rc.cmd(f"fill 18 {top - 1} -62 63 {top + 10} -17 minecraft:air")
     rc.cmd("kill @e[type=orespawn:triffid]")
     rc.cmd("kill @e[type=item]")
+
+
+def classic_fossils(rc):
+    """Huevos fósiles clásicos que faltaban (0.24.0): 44 bloques nuevos."""
+    ids = ['spider_ore', 'bat_ore', 'squid_ore', 'chicken_ore', 'skeleton_ore', 'slime_ore', 'zombified_piglin_ore', 'enderman_ore', 'cave_spider_ore', 'silverfish_ore', 'magma_cube_ore', 'witch_ore', 'sheep_ore', 'wolf_ore', 'mooshroom_ore', 'ocelot_ore', 'blaze_ore', 'wither_skeleton_ore', 'ender_dragon_ore', 'snow_golem_ore', 'iron_golem_ore', 'wither_ore', 'villager_ore', 'jumpy_bug_ore', 'spit_bug_ore', 'creeping_horror_ore', 'terrible_terror_ore', 'triffid_ore', 'nightmare_ore', 'lurking_terror_ore', 'ender_knight_ore', 'ender_reaper_ore', 'mobzilla_part_ore', 'leaf_monster_ore', 'crystal_urchin_ore', 'vortex_ore', 'irukandji_ore', 'hercules_beetle_ore', 'crab_ore', 'caterkiller_ore', 'molenoid_ore', 'sea_monster_ore', 'sea_viper_ore', 'hammerhead_ore']
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["fossil"]}}')]
+    check(f"{len(ids)} huevos fósiles clásicos nuevos", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=fossil]")
+    reply = rc.cmd(f"setblock 22 {Y} -22 orespawn:triffid_ore")
+    check("el fósil de Triffid se coloca", "changed" in reply.lower(), reply)
+    rc.cmd(f"setblock 22 {Y} -22 minecraft:air")
+    cages = ["bird_cage", "jumpy_bug_cage", "nightmare_cage"]
+    missing = [i for i in cages if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["fossil"]}}')]
+    check("3 jaulas clásicas nuevas", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=fossil]")
+
+
+def classic_food(rc):
+    """Comida y cultivos clásicos (0.25.0)."""
+    ids = ['salt', 'salt_ore', 'butter', 'cheese', 'raw_bacon', 'bacon', 'raw_corn_dog', 'corn_dog', 'cooked_crab_meat', 'crabby_patty', 'salad', 'blt_sandwich', 'buttered_popcorn', 'buttered_salted_popcorn', 'popcorn_bag', 'strawberry', 'strawberry_seed', 'radish', 'rice', 'tomato', 'lettuce', 'quinoa', 'pizza']
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["food"]}}')]
+    check(f"{len(ids)} comidas y cultivos clásicos", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=food]")
+    rc.cmd(f"setblock 24 {Y-1} -24 minecraft:grass_block")
+    for block in ("tomato_0", "lettuce_0", "quinoa_0", "radish_plant", "strawberry_plant", "pizza"):
+        reply = rc.cmd(f"setblock 24 {Y} -24 orespawn:{block}")
+        check(f"se coloca orespawn:{block}", "changed" in reply.lower(), reply)
+        rc.cmd(f"setblock 24 {Y} -24 minecraft:air")
+    reply = rc.cmd(f"setblock 24 {Y} -24 orespawn:salt_ore")
+    check("se coloca la mena de sal", "changed" in reply.lower(), reply)
+    rc.cmd(f"setblock 24 {Y} -24 minecraft:air")
+
+
+def classic_gear(rc):
+    """Herramientas y armaduras clásicas que faltaban (0.26.0)."""
+    ids = [f"{m}_{t}" for m in ("crystal_wood", "kyanite", "pink_tourmaline") for t in ("sword", "pickaxe", "shovel", "hoe", "axe")]
+    ids += [f"{m}_{p}" for m in ("lava_eel", "experience", "pink_tourmaline", "peacock_feather", "lapis") for p in ("helmet", "chestplate", "leggings", "boots")]
+    ids += ["crystal_sticks", "lava_eel", "experience_sword", "pink_tourmaline_block"]
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["gear"]}}')]
+    check(f"{len(ids)} herramientas, armaduras y objetos clásicos nuevos", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=gear]")
+
+
+def classic_rocks(rc):
+    """Piedras clásicas y bola de hielo (0.27.0)."""
+    ids = ["small_rock", "rock", "flame_rock", "poison_rock", "slowness_rock", "weakness_rock", "painful_rock",
+           "explosive_rock", "flame_crystal", "poison_crystal", "slowness_crystal", "explosive_crystal", "ice_ball"]
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["rocks"]}}')]
+    check(f"{len(ids)} piedras clásicas y la bola de hielo", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=rocks]")
+    rc.cmd(f"setblock 26 {Y-1} -26 minecraft:stone")
+    reply = rc.cmd(f"setblock 26 {Y} -26 orespawn:flame_crystal")
+    check("una piedra se deja en el suelo", "changed" in reply.lower(), reply)
+    rc.cmd(f"setblock 26 {Y} -26 minecraft:air")
+    for shot in ("thrown_rock", "ice_ball"):
+        reply = rc.cmd(f"summon orespawn:{shot} 26 {Y+5} -26 {{Tags:[\"rocks\"]}}")
+        check(f"/summon orespawn:{shot}", "Summoned" in reply, reply)
+    rc.cmd("kill @e[tag=rocks]")
+
+
+def classic_fish(rc):
+    """Peces clásicos y la caña de pescar definitiva (0.28.0)."""
+    ids = ["green_fish", "blue_fish", "pink_fish", "rock_fish", "wood_fish", "grey_fish", "fire_fish", "sun_fish",
+           "spark_fish", "sunspot_urchin", "ultimate_fishing_rod"]
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["fish"]}}')]
+    check(f"{len(ids)} peces y la caña definitiva", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=fish]")
+    reply = rc.cmd(f"summon orespawn:sunspot_urchin 26 {Y+5} -26 {{Tags:[\"fish\"]}}")
+    check("/summon orespawn:sunspot_urchin", "Summoned" in reply, reply)
+    rc.cmd("kill @e[tag=fish]")
+
+
+def classic_weapons(rc):
+    """Espadas especiales, ácido y bloques cristalizados (0.29.0)."""
+    ids = ["nightmare_sword", "poison_sword", "rose_sword", "rat_sword", "fairy_sword", "acid", "crystal_rat", "crystal_fairy", "termite_troll"]
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["weapons"]}}')]
+    check(f"{len(ids)} armas y bloques clásicos nuevos", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=weapons]")
+    reply = rc.cmd(f"summon orespawn:acid 26 {Y+5} -26 {{Tags:[\"weapons\"]}}")
+    check("/summon orespawn:acid", "Summoned" in reply, reply)
+    rc.cmd("kill @e[tag=weapons]")
+
+
+def classic_gadgets(rc):
+    """Arco de raya, flechas de irukandji, bazuca de calamares, bastón del trueno y llave inglesa (0.30.0)."""
+    ids = ["irukandji_arrow", "skate_bow", "squidzooka", "thunder_staff", "wrench"]
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["gadgets"]}}')]
+    check(f"{len(ids)} artilugios clásicos nuevos", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=gadgets]")
+    for shot in ("irukandji_arrow", "thunder_bolt"):
+        reply = rc.cmd(f"summon orespawn:{shot} 26 {Y+40} -26 {{Tags:[\"gadgets\"]}}")
+        check(f"/summon orespawn:{shot}", "Summoned" in reply, reply)
+    rc.cmd("kill @e[tag=gadgets]")
+
+
+def classic_trees(rc):
+    """Árboles frutales, árbol de experiencia, flores, brotes y hojas de cristal y "Love" (0.31.0)."""
+    ids = ["apple_tree_seed", "cherry_tree_seed", "peach_tree_seed", "cherries", "peach", "heart", "experience_tree_seed",
+           "leaves_apple", "leaves_cherry", "leaves_peach", "leaves_scary", "leaves_experience", "crystal_leaves_2",
+           "crystal_leaves_3", "crystal_sapling", "crystal_sapling_2", "crystal_sapling_3", "flower_pink", "flower_blue",
+           "flower_black", "flower_scary", "crystal_flower_red", "crystal_flower_green", "crystal_flower_blue",
+           "crystal_flower_yellow", "magic_apple"]
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["trees"]}}')]
+    check(f"{len(ids)} objetos de árboles y flores", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=trees]")
+    bad = []
+    for n, b in enumerate(["flower_pink", "crystal_flower_red", "crystal_sapling", "experience_sapling"]):
+        x = 30 + 2 * n
+        rc.cmd(f"setblock {x} {Y - 1} 30 minecraft:grass_block")
+        rc.cmd(f"setblock {x} {Y} 30 orespawn:{b}")
+        if "passed" not in rc.cmd(f"execute if block {x} {Y} 30 orespawn:{b}"):
+            bad.append(b)
+    check("flores y brotes se plantan sobre césped", not bad, f"no quedaron: {bad}")
+    for n in range(4):
+        rc.cmd(f"setblock {30 + 2 * n} {Y} 30 minecraft:air")
+    for f in ("fruit_trees", "crystal_flowers", "crystal_tree"):
+        reply = rc.cmd(f"place feature orespawn:{f} 40 {Y} 40")
+        check(f"rasgo orespawn:{f} registrado", "Unknown" not in reply and "unknown" not in reply and "Invalid" not in reply, reply)
+
+
+def classic_blocks(rc):
+    """Espuma de lava, bloques de perlas y ojos de ender, tierra de molenoide, mesa y horno de cristal, cinta adhesiva
+    y maderas del árbol del cielo y duplicador (0.33.0)."""
+    ids = ["lava_foam", "ender_pearl_block", "eye_of_ender_block", "molenoid_dirt", "crystal_workbench", "crystal_furnace",
+           "duct_tape", "sky_tree_log", "duplicator_log"]
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["blocks33"]}}')]
+    check(f"{len(ids)} bloques clásicos nuevos", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=blocks33]")
+    rc.cmd(f"setblock 34 {Y} 34 orespawn:crystal_furnace")
+    reply = rc.cmd(f"data get block 34 {Y} 34")
+    check("el horno de cristal tiene su entidad de bloque", "has the following block data" in reply, reply)
+    rc.cmd(f"setblock 34 {Y} 34 minecraft:air")
+    rc.cmd(f"setblock 36 {Y} 34 orespawn:duct_tape[used=3]")
+    check("la cinta adhesiva guarda las tiras usadas", "passed" in rc.cmd(f"execute if block 36 {Y} 34 orespawn:duct_tape[used=3]"))
+    rc.cmd(f"setblock 36 {Y} 34 minecraft:air")
+
+
+def instant_builds(rc):
+    """Escaleras y puente instantáneos, refugio, huerto, jaulas de zoológico y rastreador del Nether (0.34.0)."""
+    ids = ["step_up", "step_down", "step_across", "instant_shelter", "instant_garden", "zoo_cage_2", "zoo_cage_4",
+           "zoo_cage_6", "zoo_cage_8", "zoo_cage_10", "nether_tracker"]
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["inst"]}}')]
+    check(f"{len(ids)} objetos de construcción instantánea", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=inst]")
+
+
+def sifter_hoverboard(rc):
+    """Tamiz y hoverboard (0.35.0): el hoverboard flota sobre el suelo, cambia de color y cae como objeto al romperse."""
+    for i in ("sifter", "hoverboard"):
+        reply = rc.cmd(f'summon item 20 {Y} -24 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["sift"]}}')
+        check(f"objeto orespawn:{i}", "Summoned" in reply, reply)
+    rc.cmd("kill @e[tag=sift]")
+    reply = rc.cmd(f'summon orespawn:hoverboard 24.5 {Y} 24.5 {{Tags:["hover"],HoverColor:7}}')
+    check("/summon orespawn:hoverboard", "Summoned" in reply, reply)
+    time.sleep(3)
+    height = number(rc.cmd("data get entity @e[tag=hover,limit=1] Pos[1] 100"))
+    check("el hoverboard flota sobre el suelo", height is not None and height > (Y + 0.4) * 100, f"{height}")
+    color = number(rc.cmd("data get entity @e[tag=hover,limit=1] HoverColor"))
+    check("el hoverboard guarda su color", color == 7, f"{color}")
+    rc.cmd("damage @e[tag=hover,limit=1] 10")
+    time.sleep(1)
+    check("el hoverboard golpeado se rompe", count(rc, "@e[tag=hover]") == 0)
+    check("y cae como objeto", count(rc, '@e[type=item,nbt={Item:{id:"orespawn:hoverboard"}}]') > 0)
+    rc.cmd("kill @e[tag=hover]")
+    rc.cmd("kill @e[type=item]")
+
+
+CLASSIC_STRUCTURES = ["play_pool", "goldfish_bowl", "frog_pond", "leaf_monster_dungeon", "rubber_ducky_pond", "haunted_house", "small_bee_hive", "mantis_hive", "spit_bug_lair", "igloo_classic", "bouncy_castle", "girlfriend_island", "monster_island", "kyuubi_dungeon", "bee_hive", "shadow_dungeon", "alien_wtf_dungeon", "ender_knight_dungeon", "leon_nest", "cephadrome_altar", "greenhouse_dungeon", "nightmare_rookery", "stinky_house", "white_house", "ender_castle", "inca_pyramid", "robot_lab", "mini_dungeon", "pumpkin", "cloud_shark_dungeon", "rainbow", "danger_dungeon", "rotator_station", "round_rotator", "urchin_spawner", "crystal_haunted_house", "crystal_battle_tower", "damsel_in_distress", "spider_hangout", "red_ant_hangout"]
+
+
+def classic_structures(rc):
+    """Estructuras clásicas generadas desde GenericDungeon (paso 6): cada una se puede colocar con /place structure."""
+    bad = []
+    for i, name in enumerate(CLASSIC_STRUCTURES):
+        x = 2000 + (i % 6) * 256
+        z = 2000 + (i // 6) * 256
+        rc.cmd(f"forceload add {x - 96} {z - 96} {x + 96} {z + 96}")
+        time.sleep(2)
+        reply = rc.cmd(f"place structure orespawn:{name} {x} {Y} {z}")
+        if "generated" not in reply.lower():
+            bad.append(f"{name}: {reply}")
+        rc.cmd(f"forceload remove {x - 96} {z - 96} {x + 96} {z + 96}")
+    check(f"{len(CLASSIC_STRUCTURES)} estructuras clásicas se colocan", not bad, "; ".join(bad)[:600])
 
 
 def main():
@@ -1148,6 +1334,18 @@ def main():
     classic_partners(rc)
     classic_robots(rc)
     classic_islands(rc)
+    classic_fossils(rc)
+    classic_food(rc)
+    classic_gear(rc)
+    classic_rocks(rc)
+    classic_fish(rc)
+    classic_weapons(rc)
+    classic_gadgets(rc)
+    classic_trees(rc)
+    classic_blocks(rc)
+    instant_builds(rc)
+    sifter_hoverboard(rc)
+    classic_structures(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)

@@ -30,13 +30,17 @@ public final class OreSpawn {
             ITEMS.registerSimpleBlockItem(BLOCKS.registerSimpleBlock(id,
                 p -> p.strength(6.5f, 5).requiresCorrectToolForDrops().lightLevel(s -> 3).sound(net.minecraft.world.level.block.SoundType.DEEPSLATE)));
         }
-        for (String id : new String[]{"alosaurus_ore", "baryonyx_ore", "camarasaurus_ore", "cryolophosaurus_ore", "pointysaurus_ore", "trex_ore", "cow_ore", "creeper_ore", "ghast_ore", "horse_ore", "pig_ore", "zombie_ore", "bird_ore", "alien_ore", "cavefisher_ore", "nastysaurus_ore", "velocityraptor_ore", "gammametroid_ore", "spyro_ore", "dragonfly_ore", "smallworm_ore", "mediumworm_ore", "largeworm_ore", "doomworm_ore", "scorpion_ore", "emperor_scorpion_ore", "basilisk_ore", "mantis_ore", "beaver_ore", "brutalfly_ore", "kyuubi_ore", "mothra_ore", "cassowary_ore", "redcow_ore", "crystal_cow_ore", "dungeon_beast_ore", "kraken_ore", "attack_squid_ore", "water_dragon_ore", "spider_driver_ore", "girlfriend_ore", "boyfriend_ore", "ostrich_ore", "cephadrome_ore", "dragon_ore", "leonopteryx_ore", "hydrolisc_ore", "rubber_ducky_ore", "stinky_ore", "bee_ore", "cloud_shark_ore", "rotator_ore", "skate_ore", "fairy_ore", "criminal_ore", "easter_bunny_ore", "chipmunk_ore", "lizard_ore", "cricket_ore", "frog_ore", "tshirt_ore", "cliff_racer_ore", "goldfish_ore", "flounder_ore", "whale_ore", "peacock_ore", "rat_ore", "gold_cow_ore", "enchanted_cow_ore", "gazelle_ore", "stinkbug_ore", "mobzilla_ore", "the_king_ore", "the_king_part_ore", "the_queen_ore", "the_queen_part_ore"}) {
+        for (String id : new String[]{"alosaurus_ore", "baryonyx_ore", "camarasaurus_ore", "cryolophosaurus_ore", "pointysaurus_ore", "trex_ore", "cow_ore", "creeper_ore", "ghast_ore", "horse_ore", "pig_ore", "zombie_ore", "bird_ore", "alien_ore", "cavefisher_ore", "nastysaurus_ore", "velocityraptor_ore", "gammametroid_ore", "spyro_ore", "dragonfly_ore", "smallworm_ore", "mediumworm_ore", "largeworm_ore", "doomworm_ore", "scorpion_ore", "emperor_scorpion_ore", "basilisk_ore", "mantis_ore", "beaver_ore", "brutalfly_ore", "kyuubi_ore", "mothra_ore", "cassowary_ore", "redcow_ore", "crystal_cow_ore", "dungeon_beast_ore", "kraken_ore", "attack_squid_ore", "water_dragon_ore", "spider_driver_ore", "girlfriend_ore", "boyfriend_ore", "ostrich_ore", "cephadrome_ore", "dragon_ore", "leonopteryx_ore", "hydrolisc_ore", "rubber_ducky_ore", "stinky_ore", "bee_ore", "cloud_shark_ore", "rotator_ore", "skate_ore", "fairy_ore", "criminal_ore", "easter_bunny_ore", "chipmunk_ore", "lizard_ore", "cricket_ore", "frog_ore", "tshirt_ore", "cliff_racer_ore", "goldfish_ore", "flounder_ore", "whale_ore", "peacock_ore", "rat_ore", "gold_cow_ore", "enchanted_cow_ore", "gazelle_ore", "stinkbug_ore", "mobzilla_ore", "the_king_ore", "the_king_part_ore", "the_queen_ore", "the_queen_part_ore", "spider_ore", "bat_ore", "squid_ore", "chicken_ore", "skeleton_ore", "slime_ore", "zombified_piglin_ore", "enderman_ore", "cave_spider_ore", "silverfish_ore", "magma_cube_ore", "witch_ore", "sheep_ore", "wolf_ore", "mooshroom_ore", "ocelot_ore", "blaze_ore", "wither_skeleton_ore", "ender_dragon_ore", "snow_golem_ore", "iron_golem_ore", "wither_ore", "villager_ore", "jumpy_bug_ore", "spit_bug_ore", "creeping_horror_ore", "terrible_terror_ore", "triffid_ore", "nightmare_ore", "lurking_terror_ore", "ender_knight_ore", "ender_reaper_ore", "mobzilla_part_ore", "leaf_monster_ore", "crystal_urchin_ore", "vortex_ore", "irukandji_ore", "hercules_beetle_ore", "crab_ore", "caterkiller_ore", "molenoid_ore", "sea_monster_ore", "sea_viper_ore", "hammerhead_ore"}) {
             ITEMS.registerSimpleBlockItem(BLOCKS.registerSimpleBlock(id, p -> p.strength(0.5f, 1)));
         }
         for (String part : new String[]{"big_bertha_blade","big_bertha_guard","big_bertha_handle"}) ITEMS.registerSimpleItem(part);
         GiantWeapons.register();
         RoyalDrama.register();
-        ITEMS.registerSimpleItem("crystal_apple", p -> p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(5).saturationModifier(0.85f).build()));
+        // Crystal Apple (ItemSunFish 5, 0.85): regeneration and strength for 3000 ticks.
+        ITEMS.registerItem("crystal_apple", p -> new ClassicFood.EffectFood(p, () -> java.util.List.of(
+                new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 3000, 0),
+                new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.STRENGTH, 3000, 0))),
+            p -> p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(5).saturationModifier(0.85f).alwaysEdible().build()));
         ITEMS.registerSimpleItem("popcorn", p -> p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(0.4f).build()));
         ITEMS.registerItem("ultimate_bow",BowItem::new,p->p.durability(3000).enchantable(25));
         ITEMS.registerSimpleItem("emperor_scorpion_scale");
@@ -70,6 +74,9 @@ public final class OreSpawn {
         tools("ultimate", ToolMaterial.NETHERITE, 3000, 15, 36, 100);
         tools("ruby", ToolMaterial.NETHERITE, 1500, 11, 16, 85);
         tools("tigerseye", ToolMaterial.NETHERITE, 1600, 12, 8, 75);
+        tools("crystal_wood", ToolMaterial.IRON, 300, 3, 2, 15);
+        tools("kyanite", ToolMaterial.DIAMOND, 800, 6, 5, 45);
+        tools("pink_tourmaline", ToolMaterial.NETHERITE, 1100, 10, 7, 65);
         // Classic ArmorStats (durability factor, helmet, chestplate, leggings, boots, enchantability) plus modern
         // toughness and knockback resistance by rank (netherite is 3 / 0.1).
         armor("ruby", 90, 40, 4, 9, 8, 4, 3, 0.05f);
@@ -78,10 +85,26 @@ public final class OreSpawn {
         armor("emerald", 60, 40, 3, 8, 6, 3, 2, 0);
         armor("moth", 50, 50, 2, 7, 5, 2, 1, 0);
         armor("amethyst", 100, 40, 4, 8, 7, 3, 2.5f, 0);
+        armor("lava_eel", 40, 35, 2, 7, 5, 2, 1, 0);
+        armor("experience", 70, 50, 5, 9, 7, 4, 2, 0);
+        armor("pink_tourmaline", 50, 40, 3, 7, 5, 2, 1.5f, 0);
+        armor("peacock_feather", 40, 30, 2, 5, 4, 2, 0, 0);
+        armor("lapis", 60, 60, 2, 7, 5, 2, 1, 0);
         // 1.7.10: AntBlock releases black ants (to Utopia) and RedAntBlock red ants (to the Mining dimension).
         for (String[] nest : new String[][]{{"ant_block", "ant"}, {"red_ant_block", "red_ant"}, {"rainbow_ant_block", "rainbow_ant"}, {"unstable_ant_block", "unstable_ant"}})
             ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock(nest[0], p -> new AntNest(p, nest[1]), p -> p.strength(0.6f).randomTicks()));
         CrystalBlocks.register();
+        ClassicFood.register();
+        ClassicGear.register();
+        ClassicRocks.register(bus);
+        ClassicFish.register(bus);
+        ClassicWeapons.register(bus);
+        ClassicGadgets.register(bus);
+        ClassicTrees.register(bus);
+        MagicApple.register();
+        ClassicBlocks.register(bus);
+        InstantBuilds.register();
+        Sifter.register(); Hoverboard.registerItem();
         Landscape.register(bus);
         CritterCage.register();
         Creatures.register(bus);

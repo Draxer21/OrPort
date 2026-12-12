@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "orespawn:crystal_log",
-    "orespawn:crystal_planks"
+    "orespawn:crystal_planks",
+    "orespawn:crystal_workbench",
+    "orespawn:sky_tree_log",
+    "orespawn:duplicator_log",
+    "orespawn:duct_tape"
   ]
 }

@@ -1561,5 +1561,28 @@
         "name": "orespawn:entity/classic/robotspidermount"
       }
     ]
+  },
+  "entity.classic.hover": {
+    "subtitle": "subtitles.orespawn.entity.classic.hover",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/hover1"
+      },
+      {
+        "name": "orespawn:entity/classic/hover2"
+      },
+      {
+        "name": "orespawn:entity/classic/hover3"
+      },
+      {
+        "name": "orespawn:entity/classic/hover4"
+      },
+      {
+        "name": "orespawn:entity/classic/hover5"
+      },
+      {
+        "name": "orespawn:entity/classic/hover6"
+      }
+    ]
   }
 }

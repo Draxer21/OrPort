@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": {
+    "orespawn:crystal_coal_ore": {
+      "burn_time": 20000
+    }
+  }
+}

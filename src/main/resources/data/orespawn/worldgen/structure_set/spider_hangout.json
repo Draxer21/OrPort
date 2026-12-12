@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "orespawn:spider_hangout",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 19,
+    "separation": 6,
+    "salt": 1987110407
+  }
+}

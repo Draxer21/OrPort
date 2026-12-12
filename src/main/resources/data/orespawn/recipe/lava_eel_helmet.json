@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "***",
+    "* *"
+  ],
+  "key": {
+    "*": "orespawn:lava_eel"
+  },
+  "result": {
+    "id": "orespawn:lava_eel_helmet",
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 3,
+        "minecraft:fire_protection": 2,
+        "minecraft:blast_protection": 10,
+        "minecraft:respiration": 1,
+        "minecraft:aqua_affinity": 2
+      }
+    }
+  }
+}

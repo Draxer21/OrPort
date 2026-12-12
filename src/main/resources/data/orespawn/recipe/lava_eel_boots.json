@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "* *",
+    "* *"
+  ],
+  "key": {
+    "*": "orespawn:lava_eel"
+  },
+  "result": {
+    "id": "orespawn:lava_eel_boots",
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:protection": 3,
+        "minecraft:fire_protection": 2,
+        "minecraft:blast_protection": 10,
+        "minecraft:feather_falling": 2
+      }
+    }
+  }
+}

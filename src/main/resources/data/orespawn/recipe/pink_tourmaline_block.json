@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TTT",
+    "TTT"
+  ],
+  "key": {
+    "T": "orespawn:pink_tourmaline"
+  },
+  "result": {
+    "id": "orespawn:pink_tourmaline_block"
+  }
+}

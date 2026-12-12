@@ -1,0 +1,8 @@
+{
+  "feature": "orespawn:fruit_trees",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

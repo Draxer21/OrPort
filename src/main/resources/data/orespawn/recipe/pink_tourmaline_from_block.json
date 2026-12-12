@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "orespawn:pink_tourmaline_block"
+  ],
+  "result": {
+    "id": "orespawn:pink_tourmaline",
+    "count": 9
+  }
+}

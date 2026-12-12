@@ -151,6 +151,10 @@ public final class CritterCage extends Item {
         add("snow_golem_cage", "minecraft:snow_golem", 1, "cagesnowgolem");
         add("iron_golem_cage", "minecraft:iron_golem", 1, "cageirongolem");
         add("wither_cage", "minecraft:wither", .8f, "cagewitherboss");
+        // Missing classic cages (0.24.0): bird, Jumpy Bug (fails 6 in 10) and Nightmare (fails 7 in 10).
+        add("bird_cage", "orespawn:bird", 1f, "cagecockateil");
+        add("jumpy_bug_cage", "orespawn:jumpy_bug", .4f, "cagetrooper");
+        add("nightmare_cage", "orespawn:nightmare", .3f, "cagenightmare");
     }
     private static void add(String id, String species, float second, String texture) {
         add(id, species, second);

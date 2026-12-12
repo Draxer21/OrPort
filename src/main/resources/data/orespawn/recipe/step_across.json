@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "GC ",
+    " C "
+  ],
+  "key": {
+    "C": "minecraft:cobblestone",
+    "G": "minecraft:gunpowder"
+  },
+  "result": {
+    "id": "orespawn:step_across",
+    "count": 8
+  }
+}

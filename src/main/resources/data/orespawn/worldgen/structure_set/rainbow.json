@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "orespawn:rainbow",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 44,
+    "separation": 16,
+    "salt": 1987110312
+  }
+}

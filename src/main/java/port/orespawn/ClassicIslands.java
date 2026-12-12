@@ -341,7 +341,7 @@ final class ClassicIslands {
                 fast(level, ix, y, iz, Blocks.GRASS_BLOCK);
                 if (random().nextInt(30) == 1) {
                     if (at(level, ix, y + 1, iz) == Blocks.AIR)
-                        set(level, ix, y + 1, iz, random().nextInt(2) == 1 ? Blocks.PINK_TULIP : Blocks.CORNFLOWER);
+                        set(level, ix, y + 1, iz, ClassicFood.block(random().nextInt(2) == 1 ? "flower_pink" : "flower_blue"));
                 } else if (random().nextInt(100) == 1 && at(level, ix, y + 1, iz) == Blocks.AIR) {
                     smallTree(level, ix, y + 1, iz);
                 }
@@ -406,7 +406,7 @@ final class ClassicIslands {
             }
             set(level, (int) getX() - xoff, y, (int) getZ() - zoff, Blocks.AIR);
         }
-        private static boolean flower(Block b) { return b == Blocks.PINK_TULIP || b == Blocks.CORNFLOWER; }
+        private static boolean flower(Block b) { return b instanceof ClassicTrees.Flower f && !f.crystal(); }
         @Override void update(ServerLevel level) {
             switch (dir) {
                 case 0 -> myZ -= speed;

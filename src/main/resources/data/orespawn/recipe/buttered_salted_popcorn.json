@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "orespawn:buttered_popcorn",
+    "orespawn:salt"
+  ],
+  "result": {
+    "id": "orespawn:buttered_salted_popcorn",
+    "count": 1
+  }
+}

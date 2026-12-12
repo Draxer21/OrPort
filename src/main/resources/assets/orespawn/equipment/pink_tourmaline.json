@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "orespawn:pink_tourmaline"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "orespawn:pink_tourmaline"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "orespawn:cooked_crab_meat",
+    "orespawn:lettuce",
+    "orespawn:tomato",
+    "minecraft:bread"
+  ],
+  "result": {
+    "id": "orespawn:crabby_patty",
+    "count": 1
+  }
+}

@@ -371,6 +371,26 @@
         },
         {
           "type": "minecraft:item",
+          "name": "orespawn:experience_sword"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "orespawn:experience_helmet"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "orespawn:experience_chestplate"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "orespawn:experience_leggings"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "orespawn:experience_boots"
+        },
+        {
+          "type": "minecraft:item",
           "name": "orespawn:amethyst_sword",
           "functions": [
             {
@@ -422,10 +442,6 @@
         {
           "type": "minecraft:item",
           "name": "orespawn:amethyst_block"
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 5
         }
       ]
     }

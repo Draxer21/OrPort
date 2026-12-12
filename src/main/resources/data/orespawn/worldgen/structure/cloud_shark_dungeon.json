@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "orespawn:danger",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "start_pool": "orespawn:cloud_shark_dungeon",
+  "size": 1,
+  "start_height": {
+    "absolute": 150
+  },
+  "max_distance_from_center": 80,
+  "use_expansion_hack": false,
+  "terrain_adaptation": "none"
+}

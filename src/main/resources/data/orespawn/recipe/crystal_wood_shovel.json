@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "E",
+    "I",
+    "I"
+  ],
+  "key": {
+    "E": "orespawn:crystal_planks",
+    "I": "orespawn:crystal_sticks"
+  },
+  "result": {
+    "id": "orespawn:crystal_wood_shovel"
+  }
+}

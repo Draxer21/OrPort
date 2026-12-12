@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#orespawn:fruit_trees",
+  "features": "orespawn:fruit_trees",
+  "step": "vegetal_decoration"
+}

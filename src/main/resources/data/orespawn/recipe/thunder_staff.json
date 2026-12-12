@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DR ",
+    "RR ",
+    "  R"
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "R": "orespawn:ruby"
+  },
+  "result": {
+    "id": "orespawn:thunder_staff"
+  }
+}

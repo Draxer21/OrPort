@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "orespawn:salt",
+    "minecraft:porkchop"
+  ],
+  "result": {
+    "id": "orespawn:raw_bacon",
+    "count": 2
+  }
+}

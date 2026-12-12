@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "orespawn:crystal_planks",
+    "orespawn:crystal_planks"
+  ],
+  "result": {
+    "id": "orespawn:crystal_sticks",
+    "count": 6
+  }
+}

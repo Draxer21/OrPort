@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:redstone_block",
+    "minecraft:wheat",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "id": "orespawn:instant_garden"
+  }
+}

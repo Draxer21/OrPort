@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "orespawn:ender_knight_ore",
+    "minecraft:water_bucket"
+  ],
+  "result": {
+    "id": "orespawn:ender_knight_egg",
+    "count": 1
+  }
+}

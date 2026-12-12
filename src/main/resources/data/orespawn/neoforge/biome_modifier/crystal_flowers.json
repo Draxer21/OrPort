@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "orespawn:crystal",
+  "features": "orespawn:crystal_flowers",
+  "step": "vegetal_decoration"
+}
