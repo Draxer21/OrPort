@@ -43,6 +43,7 @@ public final class OreSpawn {
             p -> p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(5).saturationModifier(0.85f).alwaysEdible().build()));
         ITEMS.registerSimpleItem("popcorn", p -> p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(0.4f).build()));
         ITEMS.registerItem("ultimate_bow",BowItem::new,p->p.durability(3000).enchantable(25));
+        ITEMS.registerItem("supreme_bow", SupremeBow::new, p -> p.durability(5000).enchantable(25));
         ITEMS.registerSimpleItem("emperor_scorpion_scale");
         ITEMS.registerSimpleItem("kraken_tooth");
         ITEMS.registerItem("vortex_eye", RoyalLore.ItemWithLore::new);

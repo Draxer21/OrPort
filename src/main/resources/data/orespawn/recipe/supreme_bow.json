@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TUT",
+    "UBU",
+    "TUT"
+  ],
+  "key": {
+    "T": "#c:ingots/titanium",
+    "U": "#c:ingots/uranium",
+    "B": "orespawn:ultimate_bow"
+  },
+  "result": {
+    "id": "orespawn:supreme_bow"
+  }
+}
