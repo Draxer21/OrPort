@@ -840,7 +840,8 @@ def classic_loot(rc):
     check("botín de Vortex: ojo de vórtice", spawned("entities/vortex", "orespawn:vortex_eye") >= 1)
     check("botín de Vortex: Irukandji muerto (al menos una vez en 12)", spawned("entities/vortex", "orespawn:dead_irukandji", 12) >= 1)
     check("botín de Jumpy Bug: equipo de amatista posible", spawned("entities/jumpy_bug", "orespawn:amethyst_block", 20) >= 1)
-    check("botín de Cephadrome: bastón del trueno (en 40 muertes)", spawned("entities/cephadrome", "orespawn:thunder_staff", 40) >= 1)
+    # 1/20 por tirada y 1-5 tiradas: en 40 muertes fallaba de vez en cuando; en 120 la probabilidad de no verlo es ínfima.
+    check("botín de Cephadrome: bastón del trueno (en 120 muertes)", spawned("entities/cephadrome", "orespawn:thunder_staff", 120) >= 1)
     check("cofre del Basilisco: corn dog (en 20 cofres)", spawned("chests/basilisk_maze", "orespawn:corn_dog", 20) >= 1)
     rc.cmd("kill @e[type=item]")
     #    Turmalina rosa (mena clásica de Crystal) y recetas clásicas que faltaban.
