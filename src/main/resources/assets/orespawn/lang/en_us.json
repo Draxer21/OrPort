@@ -1069,5 +1069,7 @@
   "item.orespawn.sifter": "Sifter",
   "item.orespawn.hoverboard": "Hoverboard",
   "entity.orespawn.hoverboard": "Hoverboard",
-  "subtitles.orespawn.entity.classic.hover": "Hoverboard hums"
+  "subtitles.orespawn.entity.classic.hover": "Hoverboard hums",
+  "item.orespawn.raw_uranium": "Raw Uranium",
+  "item.orespawn.raw_titanium": "Raw Titanium"
 }

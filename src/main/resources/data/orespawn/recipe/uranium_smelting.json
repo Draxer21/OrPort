@@ -1,9 +1,13 @@
 {
   "type": "minecraft:smelting",
-  "ingredient": "orespawn:uranium_ore",
+  "ingredient": [
+    "orespawn:raw_uranium",
+    "orespawn:uranium_ore",
+    "orespawn:deepslate_uranium_ore"
+  ],
   "result": {
-    "id": "orespawn:uranium_nugget"
+    "id": "orespawn:uranium_ingot"
   },
-  "experience": 0.4,
+  "experience": 0.7,
   "cookingtime": 200
 }

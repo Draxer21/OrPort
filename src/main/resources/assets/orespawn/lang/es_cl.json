@@ -1069,5 +1069,7 @@
   "item.orespawn.sifter": "Tamiz",
   "item.orespawn.hoverboard": "Hoverboard",
   "entity.orespawn.hoverboard": "Hoverboard",
-  "subtitles.orespawn.entity.classic.hover": "Zumba el hoverboard"
+  "subtitles.orespawn.entity.classic.hover": "Zumba el hoverboard",
+  "item.orespawn.raw_uranium": "Uranio en bruto",
+  "item.orespawn.raw_titanium": "Titanio en bruto"
 }
