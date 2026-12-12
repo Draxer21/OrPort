@@ -815,6 +815,23 @@ def classic_structures(rc):
     check(f"{len(CLASSIC_STRUCTURES)} estructuras clásicas se colocan", not bad, "; ".join(bad)[:600])
 
 
+def classic_loot(rc):
+    """0.40.0: botín clásico de Mantis, Vortex, Jumpy Bug y cofre del Basilisco (tablas de botín)."""
+    def spawned(table, item, times=1):
+        rc.cmd("kill @e[type=item]")
+        for _ in range(times):
+            rc.cmd(f"loot spawn 30 {Y} 30 loot orespawn:{table}")
+        return count(rc, f'@e[type=item,nbt={{Item:{{id:"{item}"}}}}]')
+    check("botín de Mantis: pepitas de uranio", spawned("entities/mantis", "orespawn:uranium_nugget") >= 1)
+    check("botín de Mantis: diamantes", spawned("entities/mantis", "minecraft:diamond") >= 1)
+    check("botín de Vortex: ojo de vórtice", spawned("entities/vortex", "orespawn:vortex_eye") >= 1)
+    check("botín de Vortex: Irukandji muerto (al menos una vez en 12)", spawned("entities/vortex", "orespawn:dead_irukandji", 12) >= 1)
+    check("botín de Jumpy Bug: equipo de amatista posible", spawned("entities/jumpy_bug", "orespawn:amethyst_block", 20) >= 1)
+    check("botín de Cephadrome: bastón del trueno (en 40 muertes)", spawned("entities/cephadrome", "orespawn:thunder_staff", 40) >= 1)
+    check("cofre del Basilisco: corn dog (en 20 cofres)", spawned("chests/basilisk_maze", "orespawn:corn_dog", 20) >= 1)
+    rc.cmd("kill @e[type=item]")
+
+
 def main():
     rc = Rcon()
     # Sin aparición natural ni radio aleatorio de aparición (nombres de 26.x y anteriores).
@@ -1354,6 +1371,7 @@ def main():
     instant_builds(rc)
     sifter_hoverboard(rc)
     classic_structures(rc)
+    classic_loot(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)

@@ -77,7 +77,7 @@ Ambas criaturas incluyen su modelo y textura clásicos, pose animada y huevo. EN
 
 La pirámide de arenisca marca la entrada. Hay tres trazados obtenidos del generador clásico. Cada uno contiene tres basiliscos persistentes y tres cofres. La frecuencia y ubicación en la dimensión minera son adaptaciones. El fósil sigue disponible.
 
-Los cofres sortean de cinco a diez recompensas. Veintitrés de las 31 entradas del clásico están disponibles. Los ocho resultados correspondientes a objetos pendientes dejan el sorteo vacío. La obsidiana ocupa el lugar de los bloques de teletransporte aleatorio. El equipo de esmeralda del basilisco y el de diamante del escarabajo Hércules recuperan sus sorteos independientes de encantamiento.
+Los cofres sortean de cinco a diez recompensas. Las 31 entradas del clásico están disponibles (desde 0.40.0 también la jaula con novia, los peces, el corn dog, la caña Ultimate, el bastón del trueno y la manzana mágica). La obsidiana ocupa el lugar de los bloques de teletransporte aleatorio. El equipo de esmeralda del basilisco y el de diamante del escarabajo Hércules recuperan sus sorteos independientes de encantamiento.
 
 Se comprobó la conectividad del espacio interior de las tres plantillas, la ubicación de cofres y guardianes, las tablas y la integridad del paquete. La generación natural y la partida gráfica de esta versión quedan por comprobar en Minecraft 26.2.
 

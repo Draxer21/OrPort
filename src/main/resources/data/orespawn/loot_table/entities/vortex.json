@@ -11,19 +11,32 @@
       ]
     },
     {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:item_frame"
+        }
+      ]
+    },
+    {
       "rolls": {
         "type": "minecraft:uniform",
-        "min": 4,
-        "max": 8
+        "min": 5,
+        "max": 11
       },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "orespawn:amethyst"
+          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",
-          "name": "orespawn:ruby"
+          "name": "orespawn:tigerseye"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "orespawn:pink_tourmaline"
         },
         {
           "type": "minecraft:item",
@@ -31,7 +44,25 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_ingot"
+          "name": "orespawn:uranium_nugget"
+        },
+        {
+          "type": "minecraft:empty"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "orespawn:titanium_nugget"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "orespawn:dead_irukandji"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "orespawn:crystal_coal_ore"
+        },
+        {
+          "type": "minecraft:empty"
         }
       ]
     }
