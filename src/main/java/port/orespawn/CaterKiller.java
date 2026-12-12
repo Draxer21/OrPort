@@ -34,7 +34,7 @@ final class CaterKiller extends FlyingBoss {
 
     CaterKiller(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level, BossEvent.BossBarColor.GREEN);
-        setPersistenceRequired();
+        keepUnlessNatural = true;
         xpReward = 250;
     }
 
