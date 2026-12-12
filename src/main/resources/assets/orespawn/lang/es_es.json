@@ -1071,5 +1071,6 @@
   "entity.orespawn.hoverboard": "Hoverboard",
   "subtitles.orespawn.entity.classic.hover": "Zumba el hoverboard",
   "item.orespawn.raw_uranium": "Uranio en bruto",
-  "item.orespawn.raw_titanium": "Titanio en bruto"
+  "item.orespawn.raw_titanium": "Titanio en bruto",
+  "block.orespawn.pink_tourmaline_ore": "Turmalina rosa"
 }

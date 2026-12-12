@@ -11,6 +11,7 @@ final class CrystalBlocks {
     static void register() {
         var blocks = OreSpawn.BLOCKS;
         var items = OreSpawn.ITEMS;
+        PinkTourmaline.register();
         items.registerSimpleBlockItem(STONE);
         items.registerSimpleBlockItem(blocks.registerSimpleBlock("crystal_coal_ore",
             p -> p.strength(3).requiresCorrectToolForDrops()));

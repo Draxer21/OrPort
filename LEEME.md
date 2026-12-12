@@ -627,7 +627,7 @@ Tercera tanda de la auditoría, con los valores clásicos de WeaponStats y Armor
   de vez en cuando 1 punto de experiencia, como en el clásico.
 - **Otros:** bloque de turmalina rosa (9 lingotes), cubo hecho con turmalina rosa, anguila de lava como comida
   (resistencia al fuego 30 s).
-- **Dónde salen:** la armadura de experiencia no tiene receta, como en el clásico. Sale en las mazmorras genéricas
+- **Dónde salen:** la armadura de experiencia se hace (desde 0.40.0) con la pieza de esmeralda rodeada de 8 botellas de experiencia, como en el clásico. También sale en las mazmorras genéricas
   (junto con la de polilla, la de anguila de lava y la anguila) y en el botín del Kraken, que ahora tiene los 53
   premios clásicos.
 - **Adaptado:** dureza y resistencia al empuje no existían en 1.7.10; se dieron según el rango del material.
@@ -828,3 +828,5 @@ bloque a bloque).
 - Cada hormiguero (negro, rojo, arcoíris, inestable y de termitas) mantiene como máximo 20 de sus propias hormigas vivas. Antes contaba solo las que estaban a menos de 16 bloques; como las hormigas se alejan, el nido volvía a soltar y se acumulaban cientos (un perfil de spark mostró 728 en el Overworld).
 - Las hormigas que salen de un nido llevan las etiquetas `orespawn_nest_ant` y `orespawn_nest_<x>_<y>_<z>` y desaparecen lejos del jugador como cualquier mob, salvo que tengan nombre o queden fijas (por ejemplo, al soltarlas de una jaula).
 - `neoforge.mods.toml` ya no decía la versión real (0.9.6) ni una descripción correcta.
+- **Recetas clásicas que faltaban:** armadura de experiencia (pieza de esmeralda rodeada de 8 botellas de experiencia), caramelo de mantequilla (x4), lanzador de creepers (x4), antorcha extrema (x4 con carbón, o 1 con una antorcha), repelente de creepers, atrapa-experiencia, recarga de la pistola de rayos con un bloque de redstone, telaraña con 8 hilos, puerta con tablones de cristal y cama con plumas de pavo real y tablones de cristal. *Adaptado:* la puerta da 3, como la de roble moderna.
+- **Turmalina rosa (mena):** columnas inclinadas de cristal rosa en la Dimensión de Cristal (1 de cada 30 fragmentos, de Y 30 hacia arriba), como en el clásico. Brilla, suelta chispas, se funde en un lingote y al romperla puede explotar (1 de cada 10). Ya no hace falta sacar el lingote de las estructuras.

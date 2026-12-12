@@ -830,6 +830,17 @@ def classic_loot(rc):
     check("botín de Cephadrome: bastón del trueno (en 40 muertes)", spawned("entities/cephadrome", "orespawn:thunder_staff", 40) >= 1)
     check("cofre del Basilisco: corn dog (en 20 cofres)", spawned("chests/basilisk_maze", "orespawn:corn_dog", 20) >= 1)
     rc.cmd("kill @e[type=item]")
+    #    Turmalina rosa (mena clásica de Crystal) y recetas clásicas que faltaban.
+    reply = rc.cmd(f"setblock 30 {Y} 34 orespawn:pink_tourmaline_ore")
+    check("bloque orespawn:pink_tourmaline_ore", "Changed" in reply or "changed" in reply, reply)
+    rc.cmd(f"setblock 30 {Y} 34 air")
+    check("turmalina rosa se suelta a sí misma", spawned("blocks/pink_tourmaline_ore", "orespawn:pink_tourmaline_ore") >= 1)
+    rc.cmd("kill @e[type=item]")
+    for recipe in ("experience_helmet", "butter_candy", "creeper_launcher", "extreme_torch", "creeper_repellent",
+                   "experience_catcher", "ray_gun_recharge", "cobweb_from_string", "oak_door_from_crystal_planks",
+                   "white_bed_from_peacock_feathers", "pink_tourmaline_from_smelting"):
+        reply = rc.cmd(f"recipe take @a orespawn:{recipe}")
+        check(f"receta orespawn:{recipe}", "Unknown recipe" not in reply and "nknown" not in reply, reply)
 
 
 def main():

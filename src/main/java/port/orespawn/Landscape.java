@@ -28,6 +28,7 @@ final class Landscape {
         features.register("crystal_maze", CrystalMaze::new);
         features.register("water_dragon_lair", WaterDragonLair::new);
         features.register("ruby_bird_dungeon", RubyBirdDungeon::new);
+        features.register("pink_tourmaline_columns", PinkTourmaline.Columns::new);
         features.register(bus);
         for (String name : new String[]{"corn","butterfly","mosquito","firefly","moth"}) {
             var crop = OreSpawn.BLOCKS.registerBlock(name+"_plant", p -> new Plant(p, name), p -> p.noCollision().noOcclusion().randomTicks().instabreak().sound(SoundType.CROP));

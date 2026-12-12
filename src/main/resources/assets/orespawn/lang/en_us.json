@@ -1071,5 +1071,6 @@
   "entity.orespawn.hoverboard": "Hoverboard",
   "subtitles.orespawn.entity.classic.hover": "Hoverboard hums",
   "item.orespawn.raw_uranium": "Raw Uranium",
-  "item.orespawn.raw_titanium": "Raw Titanium"
+  "item.orespawn.raw_titanium": "Raw Titanium",
+  "block.orespawn.pink_tourmaline_ore": "Pink Tourmaline"
 }
