@@ -444,6 +444,10 @@ public final class Creatures {
                     nearby.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NAUSEA,300),this);
             super.die(source);
         }
+        /** Ants released by a nest despawn far from players unless named or kept (persistence is checked first). */
+        @Override public boolean removeWhenFarAway(double distance) {
+            return AntNest.fromNest(this) ? !hasCustomName() : super.removeWhenFarAway(distance);
+        }
         /** Re-apply the configured stats to creatures loaded from disk, keeping their current health. */
         @Override protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
             super.readAdditionalSaveData(input);

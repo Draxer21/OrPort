@@ -822,3 +822,9 @@ bloque a bloque).
 - El material en bruto (y también el mineral, si se sacó con Toque de seda) se funde en el horno a **un lingote** (antes daba una pepita, o sea 9 minerales por lingote) o en el alto horno en la mitad del tiempo.
 - Etiquetas `c:raw_materials/uranium` y `c:raw_materials/titanium` para que otros mods (trituradoras, etc.) los reconozcan.
 - Fortuna ahora aumenta las gemas de rubí, amatista y ojo de tigre como los minerales vanilla (en el clásico siempre daban 1–2).
+
+## Hormigueros con límite (0.39.0)
+
+- Cada hormiguero (negro, rojo, arcoíris, inestable y de termitas) mantiene como máximo 20 de sus propias hormigas vivas. Antes contaba solo las que estaban a menos de 16 bloques; como las hormigas se alejan, el nido volvía a soltar y se acumulaban cientos (un perfil de spark mostró 728 en el Overworld).
+- Las hormigas que salen de un nido llevan las etiquetas `orespawn_nest_ant` y `orespawn_nest_<x>_<y>_<z>` y desaparecen lejos del jugador como cualquier mob, salvo que tengan nombre o queden fijas (por ejemplo, al soltarlas de una jaula).
+- `neoforge.mods.toml` ya no decía la versión real (0.9.6) ni una descripción correcta.
