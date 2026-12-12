@@ -17,7 +17,7 @@
           "block": "orespawn:crystal_grass"
         },
         "state": {
-          "Name": "orespawn:termite_nest"
+          "Name": "orespawn:crystal_termite_nest"
         }
       }
     ]

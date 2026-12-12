@@ -32,7 +32,9 @@ final class CageProjectile extends ThrowableItemProjectile {
         } else if (hit instanceof EntityHitResult e && server.getRandom().nextFloat() < CritterCage.BASE_CHANCE) {
             // 1.7.10 EntityCage: 8 in 10 hits "close" the cage (puff and bang), then strong creatures roll again.
             CritterCage.puff(server, e.getEntity().getX(), e.getEntity().getY() + e.getEntity().getBbHeight() * 0.5, e.getEntity().getZ());
-            if (e.getEntity() instanceof Mob mob && mob.isAlive() && !mob.isVehicle() && !mob.isPassenger()
+            // The Ender Dragon is hit through its body parts; the classic cage took the whole dragon (half the time).
+            var target = e.getEntity() instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragonPart part ? part.parentMob : e.getEntity();
+            if (target instanceof Mob mob && mob.isAlive() && !mob.isVehicle() && !mob.isPassenger()
                     && !(mob instanceof TamableAnimal tamed && tamed.isTame())
                     && !(mob instanceof ClassicPartners.Partner partner && partner.owner != null)) {
                 var filled = CritterCage.CAGES.get(BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString());

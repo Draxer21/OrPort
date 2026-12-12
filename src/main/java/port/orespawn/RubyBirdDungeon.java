@@ -26,11 +26,23 @@ final class RubyBirdDungeon extends Feature<NoneFeatureConfiguration> {
         ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("orespawn", "chests/ruby_bird_dungeon"));
     private static final int WIDTH = 10, HEIGHT = 5;
 
-    RubyBirdDungeon() { super(NoneFeatureConfiguration.CODEC); }
+    /** In Danger (addD4RubyDungeon) the room sits on the grass instead of at a lava block, 1 chunk in 1900. */
+    private final boolean onGrass;
+
+    RubyBirdDungeon() { this(false); }
+    RubyBirdDungeon(boolean onGrass) { super(NoneFeatureConfiguration.CODEC); this.onGrass = onGrass; }
 
     @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         var level = context.level(); var random = context.random();
         int chunkX = context.origin().getX() & ~15, chunkZ = context.origin().getZ() & ~15;
+        if (onGrass) {
+            if (random.nextInt(1900) != 0) return false;
+            int x = chunkX + random.nextInt(8), z = chunkZ + random.nextInt(8);
+            int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
+            if (!level.getBlockState(new BlockPos(x, top, z)).is(Blocks.GRASS_BLOCK)) return false;
+            build(level, random, x, top, z);
+            return true;
+        }
         for (int i = 0; i < 8; i++) {
             int x = chunkX + random.nextInt(8), z = chunkZ + random.nextInt(8);
             for (int y = 50; y > 5; y--) {

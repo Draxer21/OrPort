@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "EEE",
+    "EAE",
+    "EEE"
+  ],
+  "key": {
+    "A": "orespawn:emerald_boots",
+    "E": "minecraft:experience_bottle"
+  },
+  "result": {
+    "id": "orespawn:experience_boots"
+  }
+}

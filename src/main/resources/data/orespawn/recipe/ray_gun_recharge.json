@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:redstone_block",
+    "orespawn:ray_gun"
+  ],
+  "result": {
+    "id": "orespawn:ray_gun"
+  }
+}

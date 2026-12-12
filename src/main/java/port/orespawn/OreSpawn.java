@@ -104,12 +104,14 @@ public final class OreSpawn {
         MagicApple.register();
         ClassicBlocks.register(bus);
         InstantBuilds.register();
+        RandomDungeon.register();
         Sifter.register(); Hoverboard.registerItem();
         Landscape.register(bus);
         CritterCage.register();
         Creatures.register(bus);
         MobConfig.register(container);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(RoyalChild::onVictimDeath);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(HalloweenGhosts::onPotentialSpawns);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         bus.addListener(OreSpawn::creative);

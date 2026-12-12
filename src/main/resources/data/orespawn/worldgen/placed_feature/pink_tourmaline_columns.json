@@ -1,0 +1,8 @@
+{
+  "feature": "orespawn:pink_tourmaline_columns",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

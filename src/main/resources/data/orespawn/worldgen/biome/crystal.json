@@ -20,13 +20,26 @@
       "orespawn:crystal_cow_ore",
       "orespawn:dungeon_beast_ore",
       "orespawn:crystal_rat",
-      "orespawn:crystal_fairy"
+      "orespawn:crystal_fairy",
+      "orespawn:pink_tourmaline_columns",
+      "orespawn:crystal_urchin_fossil",
+      "orespawn:crystal_flounder_fossil",
+      "orespawn:crystal_skate_fossil",
+      "orespawn:crystal_rotator_fossil",
+      "orespawn:crystal_peacock_fossil",
+      "orespawn:crystal_fairy_fossil",
+      "orespawn:crystal_vortex_fossil",
+      "orespawn:crystal_rat_fossil",
+      "orespawn:crystal_whale_fossil",
+      "orespawn:crystal_irukandji_fossil"
     ],
     [],
     [],
     [
       "orespawn:crystal_tree",
-      "orespawn:termite_nest"
+      "orespawn:termite_nest",
+      "orespawn:crystal_chests_and_spawners",
+      "orespawn:crystal_irukandji_spawner"
     ],
     [
       "orespawn:crystal_maze"

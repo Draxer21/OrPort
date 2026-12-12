@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "D D",
+    "STS",
+    "D D"
+  ],
+  "key": {
+    "D": "orespawn:green_goo",
+    "T": "orespawn:extreme_torch",
+    "S": "minecraft:string"
+  },
+  "result": {
+    "id": "orespawn:creeper_repellent"
+  }
+}

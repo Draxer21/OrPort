@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "orespawn:end_ender_castle",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 16,
+    "separation": 6,
+    "salt": 1987121204
+  }
+}

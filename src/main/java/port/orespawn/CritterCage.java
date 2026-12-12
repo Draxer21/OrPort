@@ -155,6 +155,8 @@ public final class CritterCage extends Item {
         add("bird_cage", "orespawn:bird", 1f, "cagecockateil");
         add("jumpy_bug_cage", "orespawn:jumpy_bug", .4f, "cagetrooper");
         add("nightmare_cage", "orespawn:nightmare", .3f, "cagenightmare");
+        // Caged Ender Dragon (CritterCage 184): a hit on the dragon or any of its parts keeps it half the time.
+        add("ender_dragon_cage", "minecraft:ender_dragon", .5f, "cageenderdragon");
     }
     private static void add(String id, String species, float second, String texture) {
         add(id, species, second);

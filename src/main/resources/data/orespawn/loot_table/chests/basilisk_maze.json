@@ -69,8 +69,19 @@
           ]
         },
         {
-          "type": "minecraft:empty",
-          "weight": 15
+          "type": "minecraft:item",
+          "name": "orespawn:girlfriend_cage",
+          "weight": 15,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
         },
         {
           "type": "minecraft:item",
@@ -133,20 +144,64 @@
           ]
         },
         {
-          "type": "minecraft:empty",
-          "weight": 20
+          "type": "minecraft:item",
+          "name": "orespawn:sun_fish",
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
         },
         {
-          "type": "minecraft:empty",
-          "weight": 20
+          "type": "minecraft:item",
+          "name": "orespawn:fire_fish",
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 8
+              }
+            }
+          ]
         },
         {
-          "type": "minecraft:empty",
-          "weight": 20
+          "type": "minecraft:item",
+          "name": "orespawn:lava_eel",
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 5,
+                "max": 24
+              }
+            }
+          ]
         },
         {
-          "type": "minecraft:empty",
-          "weight": 20
+          "type": "minecraft:item",
+          "name": "orespawn:corn_dog",
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 6,
+                "max": 12
+              }
+            }
+          ]
         },
         {
           "type": "minecraft:item",
@@ -169,7 +224,8 @@
           "weight": 15
         },
         {
-          "type": "minecraft:empty",
+          "type": "minecraft:item",
+          "name": "orespawn:ultimate_fishing_rod",
           "weight": 15
         },
         {
@@ -278,11 +334,13 @@
           "weight": 5
         },
         {
-          "type": "minecraft:empty",
+          "type": "minecraft:item",
+          "name": "orespawn:thunder_staff",
           "weight": 5
         },
         {
-          "type": "minecraft:empty",
+          "type": "minecraft:item",
+          "name": "orespawn:magic_apple",
           "weight": 15
         },
         {

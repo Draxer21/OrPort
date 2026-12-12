@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "orespawn:end_ender_knight_dungeon",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 12,
+    "separation": 5,
+    "salt": 1987121203
+  }
+}

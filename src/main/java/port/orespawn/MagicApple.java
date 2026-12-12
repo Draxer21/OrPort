@@ -56,14 +56,54 @@ final class MagicApple extends Item {
         private static final int RADIUS = 6;
         private static final Block[] LOGS = {Blocks.OAK_LOG, Blocks.SPRUCE_LOG, Blocks.BIRCH_LOG, Blocks.JUNGLE_LOG};
         private static final Block[] LEAVES = {Blocks.OAK_LEAVES, Blocks.SPRUCE_LEAVES, Blocks.BIRCH_LEAVES, Blocks.JUNGLE_LEAVES};
-        private final ServerLevel level;
+        private final net.minecraft.world.level.WorldGenLevel level;
+        /** When grown by world generation, blocks outside the 3x3 chunks the feature may touch are skipped. */
+        private int minX = Integer.MIN_VALUE, maxX = Integer.MAX_VALUE, minZ = Integer.MIN_VALUE, maxZ = Integer.MAX_VALUE;
         private final RandomSource rand;
         private boolean noCritters;
         private BlockState log, leaf;
         private Block step;
         private int type;
 
-        Builder(ServerLevel level, RandomSource rand) { this.level = level; this.rand = rand; }
+        Builder(net.minecraft.world.level.WorldGenLevel level, RandomSource rand) { this.level = level; this.rand = rand; }
+
+        Builder bounded(BlockPos chunkOrigin) {
+            int cx = (chunkOrigin.getX() & ~15) + 8, cz = (chunkOrigin.getZ() & ~15) + 8;
+            minX = cx - 23; maxX = cx + 23; minZ = cz - 23; maxZ = cz + 23;
+            return this;
+        }
+        private boolean outside(BlockPos p) {
+            return level.isOutsideBuildHeight(p) || p.getX() < minX || p.getX() > maxX || p.getZ() < minZ || p.getZ() > maxZ;
+        }
+
+        /** OreSpawnWorld.addHugeTree (Utopia): the world-generation odds of the same three trees. */
+        void growHuge(BlockPos pos) {
+            type = rand.nextInt(4);
+            noCritters = rand.nextInt(100) > 25;
+            log = LOGS[type].defaultBlockState();
+            leaf = Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
+            step = Blocks.MOSSY_COBBLESTONE;
+            int roll = rand.nextInt(100);
+            int x = pos.getX(), y = pos.getY(), z = pos.getZ();
+            if (roll > 75) {
+                if (type != 3 && rand.nextInt(20) == 0) leaf = ClassicTrees.block("leaves_apple").defaultBlockState().setValue(LeavesBlock.DISTANCE, 1);
+                squareTree(x, y, z);
+            } else if (roll == 0) {
+                type = -1;
+                noCritters = true;
+                if (rand.nextInt(2) == 0) {
+                    log = Blocks.GOLD_BLOCK.defaultBlockState(); leaf = Blocks.EMERALD_BLOCK.defaultBlockState(); step = Blocks.DIAMOND_BLOCK;
+                } else {
+                    log = Blocks.OBSIDIAN.defaultBlockState(); leaf = ClassicTrees.block("ruby_block").defaultBlockState();
+                    step = ClassicTrees.block("amethyst_block");
+                }
+                squareTree(x, y, z);
+            } else if (roll > 15) {
+                circularTree(x, y, z);
+            } else {
+                roundTree(x, y, z);
+            }
+        }
 
         void grow(BlockPos pos) {
             type = rand.nextInt(4);
@@ -98,7 +138,7 @@ final class MagicApple extends Item {
         /** isBoringBlock: air, grass, cactus, flowers, leaves, snow, strawberries, apple leaves. */
         private boolean boring(int x, int y, int z) {
             BlockPos p = at(x, y, z);
-            if (level.isOutsideBuildHeight(p)) return false;
+            if (outside(p)) return false;
             BlockState s = level.getBlockState(p);
             return s.isAir() || s.is(Blocks.SHORT_GRASS) || s.is(Blocks.FERN) || s.is(Blocks.CACTUS) || s.is(Blocks.POPPY) || s.is(Blocks.DANDELION)
                 || s.is(Blocks.OAK_LEAVES) || s.is(Blocks.SPRUCE_LEAVES) || s.is(Blocks.BIRCH_LEAVES) || s.is(Blocks.JUNGLE_LEAVES)
@@ -107,15 +147,15 @@ final class MagicApple extends Item {
         /** isBoringBaseBlock: anything but stone and bedrock. */
         private boolean boringBase(int x, int y, int z) {
             BlockPos p = at(x, y, z);
-            if (level.isOutsideBuildHeight(p)) return false;
+            if (outside(p)) return false;
             BlockState s = level.getBlockState(p);
             return s.isAir() || !s.is(Blocks.STONE) && !s.is(Blocks.BEDROCK);
         }
         private void set(int x, int y, int z, BlockState s) {
             BlockPos p = at(x, y, z);
-            if (!level.isOutsideBuildHeight(p)) level.setBlock(p, s, 2);
+            if (!outside(p)) level.setBlock(p, s, 2);
         }
-        private boolean air(int x, int y, int z) { return level.isEmptyBlock(at(x, y, z)); }
+        private boolean air(int x, int y, int z) { return !outside(at(x, y, z)) && level.isEmptyBlock(at(x, y, z)); }
         /** A downward pillar of wood under the base ring, up to 20 deep, until it meets stone. */
         private void root(int x, int y, int z) {
             if (!boringBase(x, y, z)) return;
@@ -128,7 +168,7 @@ final class MagicApple extends Item {
 
         private void chest(int x, int y, int z, int picks) {
             set(x, y, z, Blocks.CHEST.defaultBlockState());
-            if (level.getBlockEntity(at(x, y, z)) instanceof ChestBlockEntity chest)
+            if (!outside(at(x, y, z)) && level.getBlockEntity(at(x, y, z)) instanceof ChestBlockEntity chest)
                 for (int i = 0; i < picks; i++) chest.setItem(rand.nextInt(chest.getContainerSize()), loot());
         }
         private record Loot(Item item, int min, int max, int weight) {}
@@ -163,8 +203,9 @@ final class MagicApple extends Item {
             return ItemStack.EMPTY;
         }
         private void golem(int x, int y, int z) {
+            if (outside(at(x, y, z))) return;
             var golem = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("iron_golem"))
-                .create(level, EntitySpawnReason.TRIGGERED);
+                .create(level.getLevel(), EntitySpawnReason.TRIGGERED);
             if (golem == null) return;
             golem.snapTo(x + 0.5, y + 1.01, z + 0.5, rand.nextFloat() * 360f, 0f);
             level.addFreshEntity(golem);
@@ -308,7 +349,7 @@ final class MagicApple extends Item {
                 String royal = step == Blocks.DIAMOND_BLOCK ? "the_king" : step == ClassicTrees.block("amethyst_block") ? "the_queen" : null;
                 if (royal != null) {
                     var type = Creatures.SPECIES.get(royal).type().get();
-                    var boss = type.create(level, EntitySpawnReason.TRIGGERED);
+                    var boss = type.create(level.getLevel(), EntitySpawnReason.TRIGGERED);
                     if (boss != null) {
                         boss.snapTo(x, cy + 4, z, rand.nextFloat() * 360f, 0f);
                         if (level.addFreshEntity(boss)) {

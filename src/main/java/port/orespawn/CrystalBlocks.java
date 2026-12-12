@@ -11,6 +11,7 @@ final class CrystalBlocks {
     static void register() {
         var blocks = OreSpawn.BLOCKS;
         var items = OreSpawn.ITEMS;
+        PinkTourmaline.register();
         items.registerSimpleBlockItem(STONE);
         items.registerSimpleBlockItem(blocks.registerSimpleBlock("crystal_coal_ore",
             p -> p.strength(3).requiresCorrectToolForDrops()));
@@ -24,6 +25,9 @@ final class CrystalBlocks {
             p -> new ClassicTrees.FruitLeaves(p, "crystal_leaves"),
             p -> p.strength(0.2f).sound(SoundType.GRASS).randomTicks().noOcclusion()));
         items.registerSimpleBlockItem(blocks.registerBlock("termite_nest", p -> new AntNest(p, "termite"),
+            p -> p.strength(0.6f).sound(SoundType.GRASS).randomTicks()));
+        // CrystalTermiteBlock (1.7.10): the Crystal dimension's own termite nest, crystal textures; same termites.
+        items.registerSimpleBlockItem(blocks.registerBlock("crystal_termite_nest", p -> new AntNest(p, "termite"),
             p -> p.strength(0.6f).sound(SoundType.GRASS).randomTicks()));
     }
 }

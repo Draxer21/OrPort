@@ -797,7 +797,8 @@ def sifter_hoverboard(rc):
     rc.cmd("kill @e[type=item]")
 
 
-CLASSIC_STRUCTURES = ["play_pool", "goldfish_bowl", "frog_pond", "leaf_monster_dungeon", "rubber_ducky_pond", "haunted_house", "small_bee_hive", "mantis_hive", "spit_bug_lair", "igloo_classic", "bouncy_castle", "girlfriend_island", "monster_island", "kyuubi_dungeon", "bee_hive", "shadow_dungeon", "alien_wtf_dungeon", "ender_knight_dungeon", "leon_nest", "cephadrome_altar", "greenhouse_dungeon", "nightmare_rookery", "stinky_house", "white_house", "ender_castle", "inca_pyramid", "robot_lab", "mini_dungeon", "pumpkin", "cloud_shark_dungeon", "rainbow", "danger_dungeon", "rotator_station", "round_rotator", "urchin_spawner", "crystal_haunted_house", "crystal_battle_tower", "damsel_in_distress", "spider_hangout", "red_ant_hangout"]
+CLASSIC_STRUCTURES = ["play_pool", "goldfish_bowl", "frog_pond", "leaf_monster_dungeon", "rubber_ducky_pond", "haunted_house", "small_bee_hive", "mantis_hive", "spit_bug_lair", "igloo_classic", "bouncy_castle", "girlfriend_island", "monster_island", "kyuubi_dungeon", "bee_hive", "shadow_dungeon", "alien_wtf_dungeon", "ender_knight_dungeon", "leon_nest", "cephadrome_altar", "greenhouse_dungeon", "nightmare_rookery", "stinky_house", "white_house", "ender_castle", "inca_pyramid", "robot_lab", "mini_dungeon", "pumpkin", "cloud_shark_dungeon", "rainbow", "danger_dungeon", "rotator_station", "round_rotator", "urchin_spawner", "crystal_haunted_house", "crystal_battle_tower", "damsel_in_distress", "spider_hangout", "red_ant_hangout",
+                      "ender_reaper_graveyard", "ender_dragon_hospital", "end_ender_knight_dungeon", "end_ender_castle"]
 
 
 def classic_structures(rc):
@@ -813,6 +814,67 @@ def classic_structures(rc):
             bad.append(f"{name}: {reply}")
         rc.cmd(f"forceload remove {x - 96} {z - 96} {x + 96} {z + 96}")
     check(f"{len(CLASSIC_STRUCTURES)} estructuras clásicas se colocan", not bad, "; ".join(bad)[:600])
+    #    0.40.0: el End vuelve a tener sus estructuras clásicas en las islas exteriores.
+    found = rc.cmd("execute in minecraft:the_end run locate structure orespawn:ender_reaper_graveyard")
+    check("End: cementerio del Ender Reaper en las islas exteriores", "nearest" in found.lower(), found, required=False)
+
+
+def classic_loot(rc):
+    """0.40.0: botín clásico de Mantis, Vortex, Jumpy Bug y cofre del Basilisco (tablas de botín)."""
+    def spawned(table, item, times=1):
+        rc.cmd("kill @e[type=item]")
+        for _ in range(times):
+            rc.cmd(f"loot spawn 30 {Y} 30 loot orespawn:{table}")
+        return count(rc, f'@e[type=item,nbt={{Item:{{id:"{item}"}}}}]')
+    check("botín de Mantis: pepitas de uranio", spawned("entities/mantis", "orespawn:uranium_nugget") >= 1)
+    check("botín de Mantis: diamantes", spawned("entities/mantis", "minecraft:diamond") >= 1)
+    check("botín de Vortex: ojo de vórtice", spawned("entities/vortex", "orespawn:vortex_eye") >= 1)
+    check("botín de Vortex: Irukandji muerto (al menos una vez en 12)", spawned("entities/vortex", "orespawn:dead_irukandji", 12) >= 1)
+    check("botín de Jumpy Bug: equipo de amatista posible", spawned("entities/jumpy_bug", "orespawn:amethyst_block", 20) >= 1)
+    check("botín de Cephadrome: bastón del trueno (en 40 muertes)", spawned("entities/cephadrome", "orespawn:thunder_staff", 40) >= 1)
+    check("cofre del Basilisco: corn dog (en 20 cofres)", spawned("chests/basilisk_maze", "orespawn:corn_dog", 20) >= 1)
+    rc.cmd("kill @e[type=item]")
+    #    Turmalina rosa (mena clásica de Crystal) y recetas clásicas que faltaban.
+    reply = rc.cmd(f"setblock 30 {Y} 34 orespawn:pink_tourmaline_ore")
+    check("bloque orespawn:pink_tourmaline_ore", "Changed" in reply or "changed" in reply, reply)
+    rc.cmd(f"setblock 30 {Y} 34 air")
+    check("turmalina rosa se suelta a sí misma", spawned("blocks/pink_tourmaline_ore", "orespawn:pink_tourmaline_ore") >= 1)
+    rc.cmd("kill @e[type=item]")
+    for recipe in ("experience_helmet", "butter_candy", "creeper_launcher", "extreme_torch", "creeper_repellent",
+                   "experience_catcher", "ray_gun_recharge", "cobweb_from_string", "oak_door_from_crystal_planks",
+                   "white_bed_from_peacock_feathers", "pink_tourmaline_from_smelting"):
+        reply = rc.cmd(f"recipe take @a orespawn:{recipe}")
+        check(f"receta orespawn:{recipe}", "Unknown recipe" not in reply and "nknown" not in reply, reply)
+
+
+
+def classic_worldgen(rc):
+    """0.40.0 (tanda 4): rasgos clásicos del Nether, Cristal, Danger, Minería y Utopia, y el cofre de cristal."""
+    for f in ("nether_red_ant_nests", "nether_mosquito_plants", "nether_ruby_ore", "crystal_chests_and_spawners",
+              "crystal_irukandji_spawner", "crystal_whale_fossil", "danger_ruby_bird_dungeon", "mining_lapis", "utopia_trees"):
+        reply = rc.cmd(f"place feature orespawn:{f} 40 {Y} -40")
+        check(f"rasgo orespawn:{f} registrado", "Unknown" not in reply and "unknown" not in reply and "Invalid" not in reply, reply)
+    rc.cmd("kill @e[type=item]")
+    for _ in range(5):
+        rc.cmd(f"loot spawn 30 {Y} 30 loot orespawn:chests/crystal_chest")
+    check("cofre de cristal suelta objetos", count(rc, "@e[type=item]") >= 1)
+    rc.cmd("kill @e[type=item]")
+    rc.cmd(f"setblock 34 {Y - 1} 34 minecraft:netherrack")
+    rc.cmd(f"setblock 34 {Y} 34 orespawn:mosquito_plant[age=7]")
+    rc.cmd(f"setblock 35 {Y} 34 minecraft:stone")
+    rc.cmd(f"setblock 35 {Y} 34 minecraft:air")
+    check("planta de mosquito aguanta sobre netherrack", "passed" in rc.cmd(f"execute if block 34 {Y} 34 orespawn:mosquito_plant"))
+    ids = ["crystal_termite_nest", "random_dungeon", "ender_dragon_cage"]
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["t6"]}}')]
+    check("termitero de cristal, mazmorra al azar y jaula del Ender Dragon", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=t6]")
+    reply = rc.cmd("recipe take @a orespawn:random_dungeon")
+    check("receta orespawn:random_dungeon", "nknown" not in reply, reply)
+    reply = rc.cmd(f"setblock 36 {Y} 36 orespawn:dungeon_spawner")
+    check("bloque orespawn:dungeon_spawner", "hanged" in reply, reply)
+    rc.cmd(f"setblock 36 {Y} 36 minecraft:air")
+    rc.cmd(f"setblock 34 {Y} 34 minecraft:air")
+    rc.cmd("kill @e[type=item]")
 
 
 def main():
@@ -1354,6 +1416,8 @@ def main():
     instant_builds(rc)
     sifter_hoverboard(rc)
     classic_structures(rc)
+    classic_loot(rc)
+    classic_worldgen(rc)
     boss_performance(rc)
     classic_bosses(rc)
     giant_weapons(rc)

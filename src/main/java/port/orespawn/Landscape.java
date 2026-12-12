@@ -27,7 +27,14 @@ final class Landscape {
         features.register("scraggly_tree", () -> new ScragglyTree());
         features.register("crystal_maze", CrystalMaze::new);
         features.register("water_dragon_lair", WaterDragonLair::new);
-        features.register("ruby_bird_dungeon", RubyBirdDungeon::new);
+        features.register("ruby_bird_dungeon", () -> new RubyBirdDungeon());
+        features.register("danger_ruby_bird_dungeon", () -> new RubyBirdDungeon(true));
+        features.register("pink_tourmaline_columns", PinkTourmaline.Columns::new);
+        features.register("nether_red_ant_nests", () -> new ClassicScatter.NetherScatter(true));
+        features.register("nether_mosquito_plants", () -> new ClassicScatter.NetherScatter(false));
+        features.register("crystal_chests_and_spawners", ClassicScatter.CrystalChests::new);
+        features.register("crystal_irukandji_spawner", ClassicScatter.IrukandjiSpawner::new);
+        features.register("utopia_trees", ClassicScatter.UtopiaTrees::new);
         features.register(bus);
         for (String name : new String[]{"corn","butterfly","mosquito","firefly","moth"}) {
             var crop = OreSpawn.BLOCKS.registerBlock(name+"_plant", p -> new Plant(p, name), p -> p.noCollision().noOcclusion().randomTicks().instabreak().sound(SoundType.CROP));
@@ -53,6 +60,8 @@ final class Landscape {
         final String species;
         Plant(Properties p,String species) { super(p); this.species=species; }
         @Override protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
+            // The classic Nether grew mosquito plants straight on netherrack (addNetherMosquitos).
+            if (species.equals("mosquito") && state.is(Blocks.NETHERRACK)) return true;
             return state.is(BlockTags.DIRT) || super.mayPlaceOn(state,level,pos);
         }
         @Override protected ItemLike getBaseSeedId() { return asItem(); }

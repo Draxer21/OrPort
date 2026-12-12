@@ -77,7 +77,7 @@ Ambas criaturas incluyen su modelo y textura clásicos, pose animada y huevo. EN
 
 La pirámide de arenisca marca la entrada. Hay tres trazados obtenidos del generador clásico. Cada uno contiene tres basiliscos persistentes y tres cofres. La frecuencia y ubicación en la dimensión minera son adaptaciones. El fósil sigue disponible.
 
-Los cofres sortean de cinco a diez recompensas. Veintitrés de las 31 entradas del clásico están disponibles. Los ocho resultados correspondientes a objetos pendientes dejan el sorteo vacío. La obsidiana ocupa el lugar de los bloques de teletransporte aleatorio. El equipo de esmeralda del basilisco y el de diamante del escarabajo Hércules recuperan sus sorteos independientes de encantamiento.
+Los cofres sortean de cinco a diez recompensas. Las 31 entradas del clásico están disponibles (desde 0.40.0 también la jaula con novia, los peces, el corn dog, la caña Ultimate, el bastón del trueno y la manzana mágica). La obsidiana ocupa el lugar de los bloques de teletransporte aleatorio. El equipo de esmeralda del basilisco y el de diamante del escarabajo Hércules recuperan sus sorteos independientes de encantamiento.
 
 Se comprobó la conectividad del espacio interior de las tres plantillas, la ubicación de cofres y guardianes, las tablas y la integridad del paquete. La generación natural y la partida gráfica de esta versión quedan por comprobar en Minecraft 26.2.
 
@@ -460,7 +460,7 @@ Copiados de sus clases del JAR 1.7.10 como la tanda 1, con sus modelos traducido
 - **Adaptado:** la categoría de aparición es la de la lista clásica (ambiental para casi todas, monstruo para el Rotator,
   acuática para la raya). El delincuente conserva la condición clásica (y 100 o más con un aldeano a 36 bloques), así que
   en el mundo normal es muy raro; en la dimensión de Aldeas aparece por su lista. Los fantasmas de Halloween (31 de
-  octubre en todos los biomas) no se portaron. El Spider Driver pasa a la tanda 3 junto al Spider Robot que conduce.
+  octubre en todos los biomas) se portaron en 0.40.0. El Spider Driver pasa a la tanda 3 junto al Spider Robot que conduce.
 - **Falta probar jugando:** el vuelo y los ataques de abeja, tiburón y Rotator, el robo del delincuente, el paso de
   los fantasmas por las paredes, el brillo del hada y los huevos del conejo.
 
@@ -627,7 +627,7 @@ Tercera tanda de la auditoría, con los valores clásicos de WeaponStats y Armor
   de vez en cuando 1 punto de experiencia, como en el clásico.
 - **Otros:** bloque de turmalina rosa (9 lingotes), cubo hecho con turmalina rosa, anguila de lava como comida
   (resistencia al fuego 30 s).
-- **Dónde salen:** la armadura de experiencia no tiene receta, como en el clásico. Sale en las mazmorras genéricas
+- **Dónde salen:** la armadura de experiencia se hace (desde 0.40.0) con la pieza de esmeralda rodeada de 8 botellas de experiencia, como en el clásico. También sale en las mazmorras genéricas
   (junto con la de polilla, la de anguila de lava y la anguila) y en el botín del Kraken, que ahora tiene los 53
   premios clásicos.
 - **Adaptado:** dureza y resistencia al empuje no existían en 1.7.10; se dieron según el rango del material.
@@ -828,3 +828,17 @@ bloque a bloque).
 - Cada hormiguero (negro, rojo, arcoíris, inestable y de termitas) mantiene como máximo 20 de sus propias hormigas vivas. Antes contaba solo las que estaban a menos de 16 bloques; como las hormigas se alejan, el nido volvía a soltar y se acumulaban cientos (un perfil de spark mostró 728 en el Overworld).
 - Las hormigas que salen de un nido llevan las etiquetas `orespawn_nest_ant` y `orespawn_nest_<x>_<y>_<z>` y desaparecen lejos del jugador como cualquier mob, salvo que tengan nombre o queden fijas (por ejemplo, al soltarlas de una jaula).
 - `neoforge.mods.toml` ya no decía la versión real (0.9.6) ni una descripción correcta.
+- **Recetas clásicas que faltaban:** armadura de experiencia (pieza de esmeralda rodeada de 8 botellas de experiencia), caramelo de mantequilla (x4), lanzador de creepers (x4), antorcha extrema (x4 con carbón, o 1 con una antorcha), repelente de creepers, atrapa-experiencia, recarga de la pistola de rayos con un bloque de redstone, telaraña con 8 hilos, puerta con tablones de cristal y cama con plumas de pavo real y tablones de cristal. *Adaptado:* la puerta da 3, como la de roble moderna.
+- **Turmalina rosa (mena):** columnas inclinadas de cristal rosa en la Dimensión de Cristal (1 de cada 30 fragmentos, de Y 30 hacia arriba), como en el clásico. Brilla, suelta chispas, se funde en un lingote y al romperla puede explotar (1 de cada 10). Ya no hace falta sacar el lingote de las estructuras.
+- **El End:** sus islas exteriores (tierras altas y medias) vuelven a tener las cuatro estructuras clásicas de OreSpawn: el cementerio del Ender Reaper (8 tumbas con generadores), el hospital del dragón (con cristales del End), la mazmorra del Ender Knight y el castillo del End. Las dos primeras salen del código original de `GenericDungeon`; las otras dos reutilizan las plantillas de Minería y Peligro, donde siguen apareciendo. *Adaptado:* no aparecen en la isla central, para no estorbar la pelea con el dragón.
+- **Aparición natural en el mundo normal:** la polilla luna, el Ender Reaper, el Ender Knight, el monstruo de hojas, el basilisco, el gusano grande, el molenoide, el cangrejo y el escupebichos vuelven a aparecer solos, con los pesos y biomas del clásico. La Dimensión de Minería vuelve a tener sus dinosaurios y bichos clásicos (alosaurio, T-rex, nastysaurio, pointysaurio, gammametroide, alien, cavefisher, criolofosaurio, spyro, velocirraptor, libélula, camarasaurio y barionix).
+- **El Nether:** hormigueros de hormigas rojas y plantas de mosquito sobre la netherrack (1 de cada 25 fragmentos, de Y 90 a 20) y vetas pequeñas de rubí, como en el clásico. La planta de mosquito ahora aguanta sobre netherrack.
+- **Minería:** mena extra (lapislázuli, rubí, carbón, hierro, oro, redstone y diamante, unas tres veces lo normal) y el doble de hormigueros y plantas de mosquito.
+- **Cristal:** vuelven los "fósiles" de criaturas en la piedra de cristal (erizo, lenguado, raya, rotator, pavo real, hada, vórtice, rata, ballena e Irukandji), los cofres de cristal sueltos y los generadores de Dungeon Beast o rata en las cuevas, y los generadores de Irukandji sobre el agua (1 de cada 80 fragmentos). *Adaptado:* el cofre o generador busca suelo en la capa de cuevas (Y -45 a -20), donde el clásico usaba Y 25 fijo. La tabla del cofre de cristal tiene todas las entradas del clásico salvo el nido de termitas de cristal.
+- **Peligro:** hormigueros de hormigas inestables sobre el césped (1 de cada 30 fragmentos, 3 por vez) y la mazmorra del pájaro rubí sobre la superficie, como `addD4RubyDungeon` (muy rara, 1 de cada 1900 fragmentos).
+- **Utopía:** los árboles gigantes de la manzana mágica (1 de cada 50 fragmentos, con la misma probabilidad de cada forma y del árbol de oro y esmeralda o de obsidiana y rubí) y los árboles de viento y del cielo (1 de cada 30: 4 de viento o 3 del cielo, con tronco de árbol del cielo hasta Y 190-205). *Adaptado:* lo que se sale de los 3x3 fragmentos que puede tocar un rasgo se corta, así que las ramas más largas de los árboles del cielo quedan más cortas.
+- **Sonidos que faltaban:** CaterKiller (vive, herido, muere), Triffid (los tres), libélula (vive y muere; herida ya estaba), mosquito, Vórtice, muerte del escarabajo Hércules, castañeteo y crujido del escupebichos y del Jumpy Bug, la motosierra del castor al roer troncos, y los sonidos que quedaban sin uso (gammametroide herido, "bro" feliz). El gammametroide ahora suena 1 de cada 5 veces, como en el clásico.
+- **Termitero de cristal:** vuelve a ser un bloque propio (texturas de cristal) que sale en la Dimensión de Cristal y en los cofres de cristal. El termitero del mundo normal recupera el aspecto clásico de hormiguero.
+- **Mazmorra al azar:** 8 bloques de redstone y un carbón. Usada sobre piedra, roca, césped o tierra a Y 40 o más, deja un generador que chispea y, 20 segundos después, se convierte en una de las estructuras clásicas al azar (la misma lista de 50 del original). *Adaptado:* los huecos sin equivalente (árboles de hada) vuelven a sortear.
+- **Jaula con Ender Dragon:** una jaula vacía que golpea al dragón (o a cualquiera de sus partes) lo atrapa la mitad de las veces, como en el clásico.
+- **Fantasmas de Halloween:** el 31 de octubre el fantasma y el esqueleto fantasma de calabaza se suman a la aparición ambiental de todo el mundo normal (peso 15, grupos de 3 a 6), como en el clásico. *Adaptado:* se mira la fecha cada vez, no solo al arrancar el juego.
