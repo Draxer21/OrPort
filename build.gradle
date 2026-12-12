@@ -18,3 +18,12 @@ neoForge {
 }
 
 
+
+repositories {
+    // JEI (optional): compiled against its API only; OrPort runs the same without it.
+    maven { url = 'https://maven.blamejared.com' }
+}
+dependencies {
+    compileOnly 'mezz.jei:jei-26.2-common-api:30.48.0.244'
+    compileOnly 'mezz.jei:jei-26.2-neoforge-api:30.48.0.244'
+}

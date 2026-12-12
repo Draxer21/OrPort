@@ -1096,5 +1096,19 @@
   "block.orespawn.crystal_termite_nest": "Crystal Termite Nest",
   "item.orespawn.ender_dragon_cage": "Caged Ender Dragon",
   "item.orespawn.random_dungeon": "Random Dungeon",
-  "block.orespawn.dungeon_spawner": "Dungeon Spawner"
+  "block.orespawn.dungeon_spawner": "Dungeon Spawner",
+  "jei.orespawn.fossil": "Fossil egg. Found as an ore underground (Y 50 and up; some in other dimensions). Craft it with a water bucket to get the creature's spawn egg.",
+  "jei.orespawn.cage": "Filled cage. Use it on a block or throw it to release the creature, which keeps its data; you get the empty cage back.",
+  "jei.orespawn.empty_cage": "Throw it at a creature (right-click). It closes 8 times in 10 and then catches the creature with its own classic chance; if it misses, the empty cage drops. Tamed pets cannot be caged.",
+  "jei.orespawn.ender_dragon_cage": "Made when an empty cage hits the Ender Dragon (or any of its parts): it catches it half of the time.",
+  "jei.orespawn.travel_mining": "Red ants come from Red Ant Nests. Right-click one with an empty main hand to travel between the Overworld and the Mining dimension.",
+  "jei.orespawn.travel_utopia": "Ants come from Ant Nests. Right-click one with an empty main hand to travel to Utopia and back.",
+  "jei.orespawn.travel_villages": "Rainbow ants come from Rainbow Ant Nests. Right-click one with an empty main hand to travel to the Villages dimension and back.",
+  "jei.orespawn.travel_danger": "Unstable ants come from Unstable Ant Nests. Right-click one with an empty main hand to travel to the Danger dimension and back.",
+  "jei.orespawn.travel_crystal": "Termites come from Termite Nests. Right-click one with an empty main hand to travel to the Crystal dimension and back.",
+  "jei.orespawn.travel_chaos": "Butterflies come from Butterfly Plants. Right-click one with an empty main hand to travel to the Chaos dimension and back.",
+  "jei.orespawn.random_dungeon": "Use it on stone, rock, grass or dirt at Y 40 or higher. It leaves a sparking spawner that becomes one of the 50 classic structures at random after 20 seconds.",
+  "jei.orespawn.ultimate_area": "Breaks the 3x3 square around the mined block, facing the side you hit. Sneak to mine a single block.",
+  "jei.orespawn.ultimate_axe": "Cutting a log fells the whole tree (up to 128 logs). Sneak to cut a single log.",
+  "jei.orespawn.ultimate_hoe": "Tills and waters up to nine blocks at once. Right-click a ripe crop to harvest and replant the 3x3 around it."
 }
