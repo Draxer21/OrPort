@@ -1,0 +1,10 @@
+[
+  {"item": "orespawn:ruby", "durability": 1500, "speed": 11.0, "attack": 16.0, "enchantability": 85, "tier": 4},
+  {"item": "orespawn:amethyst", "durability": 2000, "speed": 11.0, "attack": 11.0, "enchantability": 70, "tier": 4},
+  {"item": "orespawn:tigerseye", "durability": 1600, "speed": 12.0, "attack": 8.0, "enchantability": 75, "tier": 4},
+  {"item": "orespawn:pink_tourmaline", "durability": 1100, "speed": 10.0, "attack": 7.0, "enchantability": 65, "tier": 4},
+  {"item": "orespawn:titanium_ingot", "durability": 3000, "speed": 15.0, "attack": 36.0, "enchantability": 100, "tier": 4},
+  {"item": "orespawn:uranium_ingot", "durability": 3000, "speed": 15.0, "attack": 36.0, "enchantability": 100, "tier": 4},
+  {"tag": "#c:ingots/titanium", "durability": 3000, "speed": 15.0, "attack": 36.0, "enchantability": 100, "tier": 4},
+  {"tag": "#c:ingots/uranium", "durability": 3000, "speed": 15.0, "attack": 36.0, "enchantability": 100, "tier": 4}
+]
