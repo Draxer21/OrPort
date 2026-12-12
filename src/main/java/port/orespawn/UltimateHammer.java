@@ -13,8 +13,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Ultimate Hammer (not in the classic mod): a pickaxe of Ultimate material that also breaks the 3x3 square around
- * the mined block, facing the side the player hit. Crafted like the rest of the Ultimate set, from titanium and uranium.
+ * Ore-set hammer (not in the classic mod): a pickaxe of the set's material that also breaks the 3x3 square around
+ * the mined block, facing the side the player hit. The Ultimate one is crafted from titanium and uranium.
  * Sneaking mines a single block. Each extra block costs durability as usual (Unbreaking applies).
  */
 final class UltimateHammer extends Item {

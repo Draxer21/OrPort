@@ -57,7 +57,7 @@ public final class JeiInfo implements IModPlugin {
         info(registration, items("termite_nest", "crystal_termite_nest", "termite_egg"), "travel_crystal");
         info(registration, items("butterfly_plant", "butterfly_egg"), "travel_chaos");
         info(registration, items("random_dungeon"), "random_dungeon");
-        info(registration, items("ultimate_hammer", "ultimate_shovel"), "ultimate_area");
+        info(registration, items("ultimate_hammer", "ultimate_shovel", "emerald_hammer", "amethyst_hammer", "ruby_hammer", "tigerseye_hammer", "crystal_wood_hammer", "kyanite_hammer", "pink_tourmaline_hammer"), "ultimate_area");
         info(registration, items("ultimate_axe"), "ultimate_axe");
         info(registration, items("ultimate_hoe"), "ultimate_hoe");
     }
