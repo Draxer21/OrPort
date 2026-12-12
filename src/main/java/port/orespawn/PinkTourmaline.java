@@ -55,7 +55,7 @@ final class PinkTourmaline {
             if (random.nextInt(30) != 1) return false;
             int chunkX = context.origin().getX() & ~15, chunkZ = context.origin().getZ() & ~15;
             int startX = chunkX + 3 + random.nextInt(10), startY = 30 + random.nextInt(5), startZ = chunkZ + 3 + random.nextInt(10);
-            BlockState ore = ORE.get().defaultBlockState();
+            BlockState ore = PinkTourmaline.ORE.get().defaultBlockState(); // Feature.ORE would shadow it
             int patches = 1 + random.nextInt(10);
             boolean placed = false;
             for (int i = 0; i < patches; i++) {
