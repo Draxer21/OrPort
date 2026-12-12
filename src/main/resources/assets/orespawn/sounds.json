@@ -1584,5 +1584,169 @@
         "name": "orespawn:entity/classic/hover6"
       }
     ]
+  },
+  "entity.classic.caterkiller_living": {
+    "subtitle": "subtitles.orespawn.entity.classic.caterkiller_living",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/caterkiller_living1"
+      },
+      {
+        "name": "orespawn:entity/classic/caterkiller_living2"
+      },
+      {
+        "name": "orespawn:entity/classic/caterkiller_living3"
+      },
+      {
+        "name": "orespawn:entity/classic/caterkiller_living4"
+      }
+    ]
+  },
+  "entity.classic.caterkiller_hit": {
+    "subtitle": "subtitles.orespawn.entity.classic.caterkiller_hit",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/caterkiller_hit1"
+      },
+      {
+        "name": "orespawn:entity/classic/caterkiller_hit2"
+      },
+      {
+        "name": "orespawn:entity/classic/caterkiller_hit3"
+      },
+      {
+        "name": "orespawn:entity/classic/caterkiller_hit4"
+      }
+    ]
+  },
+  "entity.classic.caterkiller_death": {
+    "subtitle": "subtitles.orespawn.entity.classic.caterkiller_death",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/caterkiller_death"
+      }
+    ]
+  },
+  "entity.classic.triffid_living": {
+    "subtitle": "subtitles.orespawn.entity.classic.triffid_living",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/triffid_living"
+      }
+    ]
+  },
+  "entity.classic.triffid_hit": {
+    "subtitle": "subtitles.orespawn.entity.classic.triffid_hit",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/triffid_hit"
+      }
+    ]
+  },
+  "entity.classic.triffid_dead": {
+    "subtitle": "subtitles.orespawn.entity.classic.triffid_dead",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/triffid_dead"
+      }
+    ]
+  },
+  "entity.classic.dragonfly_living": {
+    "subtitle": "subtitles.orespawn.entity.classic.dragonfly_living",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/dragonfly_living"
+      }
+    ]
+  },
+  "entity.classic.dragonfly_death": {
+    "subtitle": "subtitles.orespawn.entity.classic.dragonfly_death",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/dragonfly_death"
+      }
+    ]
+  },
+  "entity.classic.mosquito": {
+    "subtitle": "subtitles.orespawn.entity.classic.mosquito",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/mosquito"
+      }
+    ]
+  },
+  "entity.classic.vortexlive": {
+    "subtitle": "subtitles.orespawn.entity.classic.vortexlive",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/vortexlive"
+      }
+    ]
+  },
+  "entity.classic.hercules_death": {
+    "subtitle": "subtitles.orespawn.entity.classic.hercules_death",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/hercules_death"
+      }
+    ]
+  },
+  "entity.classic.wtf_hurt": {
+    "subtitle": "subtitles.orespawn.entity.classic.wtf_hurt",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/wtf_hurt"
+      }
+    ]
+  },
+  "entity.classic.crunch": {
+    "subtitle": "subtitles.orespawn.entity.classic.crunch",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/crunch"
+      }
+    ]
+  },
+  "entity.classic.clatter": {
+    "subtitle": "subtitles.orespawn.entity.classic.clatter",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/clatter1"
+      },
+      {
+        "name": "orespawn:entity/classic/clatter2"
+      }
+    ]
+  },
+  "entity.classic.bb_happy": {
+    "subtitle": "subtitles.orespawn.entity.classic.bb_happy",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/bb_happy1"
+      },
+      {
+        "name": "orespawn:entity/classic/bb_happy2"
+      },
+      {
+        "name": "orespawn:entity/classic/bb_happy3"
+      },
+      {
+        "name": "orespawn:entity/classic/bb_happy4"
+      },
+      {
+        "name": "orespawn:entity/classic/bb_happy5"
+      },
+      {
+        "name": "orespawn:entity/classic/bb_happy6"
+      }
+    ]
+  },
+  "entity.classic.chainsaw": {
+    "subtitle": "subtitles.orespawn.entity.classic.chainsaw",
+    "sounds": [
+      {
+        "name": "orespawn:entity/classic/chainsaw"
+      }
+    ]
   }
 }

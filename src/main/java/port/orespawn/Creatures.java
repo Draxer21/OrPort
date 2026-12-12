@@ -331,7 +331,13 @@ public final class Creatures {
                 case "trex" -> "entity.trex.ambient";
                 case "pointysaurus" -> "entity.alosaurus.living";
                 case "cryolophosaurus" -> "entity.cryo.living";
-                case "gammametroid" -> "entity.gammametroid.living";
+                case "gammametroid" -> getRandom().nextInt(5) == 1 ? "entity.gammametroid.living" : null;
+                case "caterkiller" -> getRandom().nextInt(3) == 0 ? "entity.classic.caterkiller_living" : null;
+                case "triffid" -> "entity.classic.triffid_living";
+                case "dragonfly" -> "entity.classic.dragonfly_living";
+                case "mosquito" -> "entity.classic.mosquito";
+                case "vortex" -> "entity.classic.vortexlive";
+                case "spit_bug", "jumpy_bug" -> getRandom().nextInt(4) == 0 ? "entity.classic.clatter" : null;
                 case "nastysaurus" -> "entity.alosaurus.living";
                 case "alien" -> "entity.alien.living";
                 case "bird" -> "entity.birds.birds"+(1+getRandom().nextInt(23));
@@ -364,6 +370,11 @@ public final class Creatures {
                 case "doom_worm" -> "entity.alosaurus.hurt";
                 case "small_worm" -> "entity.misc.little_splat";
                 case "medium_worm" -> "entity.misc.big_splat";
+                case "caterkiller" -> "entity.classic.caterkiller_hit";
+                case "triffid" -> "entity.classic.triffid_hit";
+                case "dragonfly" -> "entity.classic.dragonfly_hurt";
+                case "hercules_beetle" -> "entity.classic.alo_hurt";
+                case "spit_bug", "jumpy_bug" -> "entity.classic.crunch";
                 default -> null;
             };
             return sound == null ? super.getHurtSound(cause) : net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("orespawn", sound));
@@ -388,6 +399,11 @@ public final class Creatures {
                 case "gammametroid" -> "entity.alosaurus.death";
                 case "doom_worm" -> "entity.alosaurus.death";
                 case "stinkbug" -> "entity.stinkbug.fart"+(1+getRandom().nextInt(9));
+                case "caterkiller" -> "entity.classic.caterkiller_death";
+                case "triffid" -> "entity.classic.triffid_dead";
+                case "dragonfly" -> "entity.classic.dragonfly_death";
+                case "vortex" -> "entity.classic.vortexlive";
+                case "hercules_beetle" -> "entity.classic.hercules_death";
                 default -> null;
             };
             return sound == null ? super.getDeathSound() : net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("orespawn", sound));

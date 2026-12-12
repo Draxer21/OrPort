@@ -25,6 +25,8 @@ final class WoodForagingGoal extends MoveToBlockGoal {
         if(termite && animal.getRandom().nextInt(3)!=0)level.setBlockAndUpdate(blockPos,Blocks.DIRT.defaultBlockState());
         else level.destroyBlock(blockPos,!termite,animal);
         animal.heal(1);
+        if(!termite){var saw=ClassicMobs.sound("chainsaw");
+            if(saw!=null)level.playSound(null,blockPos,saw,net.minecraft.sounds.SoundSource.NEUTRAL,1f,animal.getRandom().nextFloat()*0.2f+0.9f);}
         if(termite && level.getEntitiesOfClass(Creatures.Creature.class,animal.getBoundingBox().inflate(3),other->other.getType()==animal.getType()).size()<10)
             Creatures.SPECIES.get("termite").type().get().spawn(level,animal.blockPosition(),EntitySpawnReason.BREEDING);
     }

@@ -1072,5 +1072,21 @@
   "subtitles.orespawn.entity.classic.hover": "Hoverboard hums",
   "item.orespawn.raw_uranium": "Raw Uranium",
   "item.orespawn.raw_titanium": "Raw Titanium",
-  "block.orespawn.pink_tourmaline_ore": "Pink Tourmaline"
+  "block.orespawn.pink_tourmaline_ore": "Pink Tourmaline",
+  "subtitles.orespawn.entity.classic.caterkiller_living": "CaterKiller hisses",
+  "subtitles.orespawn.entity.classic.caterkiller_hit": "CaterKiller hurts",
+  "subtitles.orespawn.entity.classic.caterkiller_death": "CaterKiller dies",
+  "subtitles.orespawn.entity.classic.triffid_living": "Triffid rustles",
+  "subtitles.orespawn.entity.classic.triffid_hit": "Triffid hurts",
+  "subtitles.orespawn.entity.classic.triffid_dead": "Triffid dies",
+  "subtitles.orespawn.entity.classic.dragonfly_living": "Dragonfly buzzes",
+  "subtitles.orespawn.entity.classic.dragonfly_death": "Dragonfly dies",
+  "subtitles.orespawn.entity.classic.mosquito": "Mosquito whines",
+  "subtitles.orespawn.entity.classic.vortexlive": "Vortex whirls",
+  "subtitles.orespawn.entity.classic.hercules_death": "Hercules Beetle dies",
+  "subtitles.orespawn.entity.classic.wtf_hurt": "Gammametroid hurts",
+  "subtitles.orespawn.entity.classic.crunch": "Bug crunches",
+  "subtitles.orespawn.entity.classic.clatter": "Bug clatters",
+  "subtitles.orespawn.entity.classic.bb_happy": "Bro is happy",
+  "subtitles.orespawn.entity.classic.chainsaw": "Beaver chews wood"
 }
