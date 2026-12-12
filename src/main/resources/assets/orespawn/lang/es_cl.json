@@ -66,6 +66,8 @@
   "item.orespawn.ultimate_axe": "Hacha Ultimate",
   "item.orespawn.ultimate_shovel": "Pala Ultimate",
   "item.orespawn.ultimate_hoe": "Azada Ultimate",
+  "item.orespawn.ultimate_hammer": "Martillo Ultimate",
+  "tooltip.orespawn.ultimate_hammer": "Rompe un cuadrado de 3x3. Agáchate para picar un solo bloque.",
   "item.orespawn.amethyst_sword": "Espada de amatista",
   "item.orespawn.amethyst_pickaxe": "Pico de amatista",
   "item.orespawn.amethyst_axe": "Hacha de amatista",

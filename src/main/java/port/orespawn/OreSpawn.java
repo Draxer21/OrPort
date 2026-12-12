@@ -135,6 +135,7 @@ public final class OreSpawn {
         ITEMS.registerItem(name + "_axe", p -> new AxeItem(m, 5, -3f, p));
         ITEMS.registerItem(name + "_shovel", p -> new ShovelItem(m, 1.5f, -3f, p));
         ITEMS.registerItem(name + "_hoe", p -> name.equals("ultimate") ? new UltimateHoe(m,-damage,p) : new HoeItem(m, -damage, -1f, p));
+        if (name.equals("ultimate")) ITEMS.registerItem("ultimate_hammer", UltimateHammer::new, p -> p.pickaxe(m, 4, -3.2f));
     }
 
     /** Arguments in the classic ArmorStats order: helmet, chestplate, leggings, boots. */

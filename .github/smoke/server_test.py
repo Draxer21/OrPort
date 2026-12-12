@@ -667,7 +667,7 @@ def classic_gear(rc):
     """Herramientas y armaduras clásicas que faltaban (0.26.0)."""
     ids = [f"{m}_{t}" for m in ("crystal_wood", "kyanite", "pink_tourmaline") for t in ("sword", "pickaxe", "shovel", "hoe", "axe")]
     ids += [f"{m}_{p}" for m in ("lava_eel", "experience", "pink_tourmaline", "peacock_feather", "lapis") for p in ("helmet", "chestplate", "leggings", "boots")]
-    ids += ["crystal_sticks", "lava_eel", "experience_sword", "pink_tourmaline_block"]
+    ids += ["crystal_sticks", "lava_eel", "experience_sword", "pink_tourmaline_block", "ultimate_hammer"]
     missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["gear"]}}')]
     check(f"{len(ids)} herramientas, armaduras y objetos clásicos nuevos", not missing, f"faltan {missing}")
     rc.cmd("kill @e[tag=gear]")
