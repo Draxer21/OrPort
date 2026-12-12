@@ -112,7 +112,6 @@ final class ClassicPartners {
             voice = random.nextInt(10);
             entityData.set(SKIN, random.nextInt(skins()));
             entityData.set(WET_SKIN, random.nextInt(wetSkins()));
-            setPersistenceRequired();
         }
 
         abstract int skins();
@@ -147,7 +146,14 @@ final class ClassicPartners {
             return wet() ? skins() + entityData.get(WET_SKIN) : entityData.get(SKIN);
         }
 
-        @Override public boolean removeWhenFarAway(double distance) { return false; }
+        /*
+         * Only a partner with an owner (or a name tag) is kept for good. Wild ones count toward the creature cap and
+         * vanish far from players like other wild mobs; until now every one was persistent, so the cap ignored
+         * them and they piled up by the hundred (15% of the server tick in a spark profile). Old saves carry the
+         * vanilla persistence flag, so this decides from the owner instead of that flag.
+         */
+        @Override public boolean isPersistenceRequired() { return owner != null || hasCustomName(); }
+        @Override public boolean removeWhenFarAway(double distance) { return !isPersistenceRequired(); }
         @Override public boolean canBreatheUnderwater() { return true; }
         @Override protected float getSoundVolume() { return 0.3f; }
         @Override public float getVoicePitch() { return (voice - 5) * 0.02f + 1; }
@@ -179,7 +185,7 @@ final class ClassicPartners {
             goalSelector.addGoal(3, dance);
             goalSelector.addGoal(4, new RangedAttackGoal(this, 1.25, 20, 10));
             targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Creeper.class, true));
-            targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Mob.class, 0, true, false,
+            targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Mob.class, 10, true, false,
                 (e, level) -> (e instanceof Enemy || e.getType().getCategory() == MobCategory.MONSTER) && !(e instanceof Partner) && distanceToSqr(e) < 225));
             // MyEntityAIJealousy: a tamed partner goes for wild ones of the same kind that come close.
             targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Partner.class, 5, true, false, (e, level) -> jealousOf(e, 6)));
