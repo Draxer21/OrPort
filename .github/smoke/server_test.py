@@ -12,6 +12,7 @@ import time
 
 HOST, PORT, PASSWORD = "127.0.0.1", 25575, "smoke"
 Y = -60  # superficie del mundo plano por defecto
+START = time.monotonic()
 
 
 class Rcon:
@@ -49,7 +50,8 @@ results = []
 def check(name, ok, detail="", required=True):
     results.append((name, ok, required))
     mark = "OK " if ok else ("FALLO" if required else "AVISO")
-    print(f"[{mark}] {name} {detail}")
+    # Segundos desde el inicio, para ver qué partes de la prueba toman más tiempo.
+    print(f"[{mark}] {time.monotonic() - START:6.1f}s {name} {detail}", flush=True)
 
 
 def count(rc, selector):
@@ -667,10 +669,17 @@ def classic_gear(rc):
     """Herramientas y armaduras clásicas que faltaban (0.26.0)."""
     ids = [f"{m}_{t}" for m in ("crystal_wood", "kyanite", "pink_tourmaline") for t in ("sword", "pickaxe", "shovel", "hoe", "axe")]
     ids += [f"{m}_{p}" for m in ("lava_eel", "experience", "pink_tourmaline", "peacock_feather", "lapis") for p in ("helmet", "chestplate", "leggings", "boots")]
-    ids += ["crystal_sticks", "lava_eel", "experience_sword", "pink_tourmaline_block"]
+    ids += ["crystal_sticks", "lava_eel", "experience_sword", "pink_tourmaline_block", "ultimate_hammer", "ruby_hammer", "crystal_wood_hammer", "pink_tourmaline_hammer", "ruby_scythe", "ultimate_scythe", "crystal_wood_scythe", "supreme_bow"]
     missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["gear"]}}')]
     check(f"{len(ids)} herramientas, armaduras y objetos clásicos nuevos", not missing, f"faltan {missing}")
     rc.cmd("kill @e[tag=gear]")
+    # Las herramientas de OrPort están en las etiquetas vanilla, para que la mesa ofrezca Eficiencia, Filo, etc.
+    for item, tag in (("ultimate_pickaxe", "pickaxes"), ("ultimate_hammer", "pickaxes"), ("kyanite_hammer", "pickaxes"), ("ultimate_scythe", "swords"), ("ruby_axe", "axes"),
+                      ("kyanite_shovel", "shovels"), ("emerald_hoe", "hoes"), ("big_bertha", "swords")):
+        rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["tagged"],PickupDelay:32767}}')
+        reply = rc.cmd(f"execute if items entity @e[tag=tagged,limit=1] contents #minecraft:{tag}")
+        check(f"{item} en #minecraft:{tag}", "passed" in reply.lower(), reply)
+        rc.cmd("kill @e[tag=tagged]")
 
 
 def classic_rocks(rc):
@@ -831,7 +840,8 @@ def classic_loot(rc):
     check("botín de Vortex: ojo de vórtice", spawned("entities/vortex", "orespawn:vortex_eye") >= 1)
     check("botín de Vortex: Irukandji muerto (al menos una vez en 12)", spawned("entities/vortex", "orespawn:dead_irukandji", 12) >= 1)
     check("botín de Jumpy Bug: equipo de amatista posible", spawned("entities/jumpy_bug", "orespawn:amethyst_block", 20) >= 1)
-    check("botín de Cephadrome: bastón del trueno (en 40 muertes)", spawned("entities/cephadrome", "orespawn:thunder_staff", 40) >= 1)
+    # 1/20 por tirada y 1-5 tiradas: en 40 muertes fallaba de vez en cuando; en 120 la probabilidad de no verlo es ínfima.
+    check("botín de Cephadrome: bastón del trueno (en 120 muertes)", spawned("entities/cephadrome", "orespawn:thunder_staff", 120) >= 1)
     check("cofre del Basilisco: corn dog (en 20 cofres)", spawned("chests/basilisk_maze", "orespawn:corn_dog", 20) >= 1)
     rc.cmd("kill @e[type=item]")
     #    Turmalina rosa (mena clásica de Crystal) y recetas clásicas que faltaban.

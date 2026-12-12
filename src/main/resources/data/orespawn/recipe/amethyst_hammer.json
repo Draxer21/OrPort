@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "YYY",
+    "YYY",
+    " Z "
+  ],
+  "key": {
+    "Y": "#c:gems/amethyst",
+    "Z": "minecraft:stick"
+  },
+  "result": {
+    "id": "orespawn:amethyst_hammer"
+  }
+}

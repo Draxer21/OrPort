@@ -36,7 +36,7 @@ final class Vortex extends FlyingBoss {
         super(type, level, BossEvent.BossBarColor.BLUE);
         moveControl = new FlyingMoveControl(this, 18, true);
         setNoGravity(true);
-        setPersistenceRequired();
+        keepUnlessNatural = true;
         xpReward = 100;
     }
 

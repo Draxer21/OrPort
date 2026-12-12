@@ -43,6 +43,7 @@ public final class OreSpawn {
             p -> p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(5).saturationModifier(0.85f).alwaysEdible().build()));
         ITEMS.registerSimpleItem("popcorn", p -> p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(0.4f).build()));
         ITEMS.registerItem("ultimate_bow",BowItem::new,p->p.durability(3000).enchantable(25));
+        ITEMS.registerItem("supreme_bow", SupremeBow::new, p -> p.durability(5000).enchantable(25));
         ITEMS.registerSimpleItem("emperor_scorpion_scale");
         ITEMS.registerSimpleItem("kraken_tooth");
         ITEMS.registerItem("vortex_eye", RoyalLore.ItemWithLore::new);
@@ -132,9 +133,17 @@ public final class OreSpawn {
         ToolMaterial m = new ToolMaterial(tier.incorrectBlocksForDrops(), uses, speed, damage, enchantability, repairTag(name));
         ITEMS.registerSimpleItem(name + "_sword", p -> p.sword(m, 3, -2.4f));
         ITEMS.registerSimpleItem(name + "_pickaxe", p -> p.pickaxe(m, 1, -2.8f));
-        ITEMS.registerItem(name + "_axe", p -> new AxeItem(m, 5, -3f, p));
-        ITEMS.registerItem(name + "_shovel", p -> new ShovelItem(m, 1.5f, -3f, p));
+        boolean ultimate = name.equals("ultimate");
+        ITEMS.registerItem(name + "_axe", p -> ultimate ? new UltimateAxe(m, 5, -3f, p) : new AxeItem(m, 5, -3f, p));
+        ITEMS.registerItem(name + "_shovel", p -> ultimate ? new UltimateShovel(m, 1.5f, -3f, p) : new ShovelItem(m, 1.5f, -3f, p));
         ITEMS.registerItem(name + "_hoe", p -> name.equals("ultimate") ? new UltimateHoe(m,-damage,p) : new HoeItem(m, -damage, -1f, p));
+        // Every ore set gets a 3x3 hammer (not in the classic mod); slower and heavier than its pickaxe.
+        ITEMS.registerItem(name + "_hammer", UltimateHammer::new, p -> p.pickaxe(m, 4, -3.2f));
+        // Every ore set also gets a scythe (not in the classic mod): fan of lines by tier, +1.5 reach, slower than a sword.
+        int lines = switch (name) { case "crystal_wood" -> 3; case "kyanite" -> 4; case "emerald" -> 5; case "pink_tourmaline" -> 6;
+            case "tigerseye" -> 7; case "amethyst" -> 8; case "ruby" -> 10; default -> 12; };
+        ITEMS.registerItem(name + "_scythe", p -> new Scythe(lines, p),
+            p -> p.sword(m, 4, -2.6f).attributes(Scythe.attributes(4 + damage, -2.6f)));
     }
 
     /** Arguments in the classic ArmorStats order: helmet, chestplate, leggings, boots. */

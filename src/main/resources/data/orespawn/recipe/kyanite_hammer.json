@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "YYY",
+    "YYY",
+    " Z "
+  ],
+  "key": {
+    "Y": "orespawn:crystal_stone",
+    "Z": "orespawn:crystal_sticks"
+  },
+  "result": {
+    "id": "orespawn:kyanite_hammer"
+  }
+}

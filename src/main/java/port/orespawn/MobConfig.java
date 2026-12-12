@@ -22,10 +22,15 @@ final class MobConfig {
     private static final Map<String, Stats> STATS = new LinkedHashMap<>();
     private static final Map<String, double[]> DEFAULTS = new LinkedHashMap<>();
     private static ModConfigSpec spec;
+    private static ModConfigSpec.BooleanValue broMode;
 
     /** Builds the spec once every species is known (end of Creatures.register). */
     static void build() {
         var builder = new ModConfigSpec.Builder();
+        builder.push("tweaks");
+        broMode = builder.comment("Classic BoyfriendBroMode: boyfriends talk half as much, say \"bro\" when happy and die silently.")
+            .define("boyfriendBroMode", false);
+        builder.pop();
         builder.comment("Stats of each OreSpawn creature. Defaults are the OreSpawn 1.7.10 values.",
             "health: maximum health (values above 1024 are emulated by scaling the damage taken).",
             "armor: armour points (Minecraft caps armour at 30). attack: melee damage.").push("creatures");
@@ -56,6 +61,10 @@ final class MobConfig {
         } catch (IllegalStateException notLoaded) {
             return fallback;
         }
+    }
+    static boolean broMode() {
+        if (broMode == null || spec == null || !spec.isLoaded()) return false;
+        try { return broMode.get(); } catch (IllegalStateException notLoaded) { return false; }
     }
     static double health(String id) { return value(id, 0); }
     static double armor(String id) { return value(id, 1); }
