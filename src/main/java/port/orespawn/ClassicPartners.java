@@ -105,6 +105,8 @@ final class ClassicPartners {
         private static final EntityDataAccessor<Integer> FLAGS = SynchedEntityData.defineId(Partner.class, EntityDataSerializers.INT);
         int voice, wetCount, autoHeal = 200, fightSound, tauntSound, attackCooldown;
         boolean hadTarget;
+        /** Came from an egg, a cage, a spawner or a command rather than natural spawning; such a partner stays. */
+        boolean placed;
         Dance dance;
 
         Partner(EntityType<? extends PathfinderMob> type, Level level) {
@@ -112,7 +114,6 @@ final class ClassicPartners {
             voice = random.nextInt(10);
             entityData.set(SKIN, random.nextInt(skins()));
             entityData.set(WET_SKIN, random.nextInt(wetSkins()));
-            setPersistenceRequired();
         }
 
         abstract int skins();
@@ -147,7 +148,20 @@ final class ClassicPartners {
             return wet() ? skins() + entityData.get(WET_SKIN) : entityData.get(SKIN);
         }
 
-        @Override public boolean removeWhenFarAway(double distance) { return false; }
+        /*
+         * Only a partner with an owner, a name tag, or one placed by a player (egg, cage, command) is kept for good. Wild ones count toward the creature cap and
+         * vanish far from players like other wild mobs; until now every one was persistent, so the cap ignored
+         * them and they piled up by the hundred (15% of the server tick in a spark profile). Old saves carry the
+         * vanilla persistence flag, so this decides from the owner instead of that flag.
+         */
+        @Override public boolean isPersistenceRequired() { return owner != null || placed || hasCustomName(); }
+        @Override public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor level,
+                net.minecraft.world.DifficultyInstance difficulty, net.minecraft.world.entity.EntitySpawnReason reason,
+                net.minecraft.world.entity.SpawnGroupData data) {
+            if (reason != net.minecraft.world.entity.EntitySpawnReason.NATURAL && reason != net.minecraft.world.entity.EntitySpawnReason.CHUNK_GENERATION) placed = true;
+            return super.finalizeSpawn(level, difficulty, reason, data);
+        }
+        @Override public boolean removeWhenFarAway(double distance) { return !isPersistenceRequired(); }
         @Override public boolean canBreatheUnderwater() { return true; }
         @Override protected float getSoundVolume() { return 0.3f; }
         @Override public float getVoicePitch() { return (voice - 5) * 0.02f + 1; }
@@ -158,7 +172,10 @@ final class ClassicPartners {
             if (!muted() && sound != null) playSound(sound, volume, getVoicePitch());
         }
 
+        /** Classic BoyfriendBroMode (config): the boyfriend talks half as much, says "bro" when happy and dies silently. */
+        boolean bro() { return prefix().equals("b_") && MobConfig.broMode(); }
         @Override protected SoundEvent getAmbientSound() {
+            if (bro() && random.nextBoolean()) return null;
             if (isResting() || muted() || dance != null && dance.dancing || random.nextInt(11) != 1 || getTarget() != null) return null;
             if (isInWater()) return say("water");
             if (random.nextInt(4) != 0) {
@@ -168,10 +185,11 @@ final class ClassicPartners {
                 if (!level().isBrightOutside() && level().canSeeSky(blockPosition())) return random.nextInt(3) == 0 ? say("dark") : null;
             }
             if (owner == null) return null;
-            return getHealth() < getMaxHealth() ? say("hurt") : say("happy");
+            if (getHealth() < getMaxHealth()) return say("hurt");
+            return bro() ? ClassicMobs.sound("bb_happy") : say("happy");
         }
-        @Override protected SoundEvent getHurtSound(DamageSource source) { return muted() ? null : say("ow"); }
-        @Override protected SoundEvent getDeathSound() { return say(owner != null ? deathSound() : "death_single"); }
+        @Override protected SoundEvent getHurtSound(DamageSource source) { return muted() || bro() && random.nextBoolean() ? null : say("ow"); }
+        @Override protected SoundEvent getDeathSound() { return bro() ? null : say(owner != null ? deathSound() : "death_single"); }
 
         @Override protected void registerGoals() {
             super.registerGoals();
@@ -179,7 +197,7 @@ final class ClassicPartners {
             goalSelector.addGoal(3, dance);
             goalSelector.addGoal(4, new RangedAttackGoal(this, 1.25, 20, 10));
             targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Creeper.class, true));
-            targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Mob.class, 0, true, false,
+            targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Mob.class, 10, true, false,
                 (e, level) -> (e instanceof Enemy || e.getType().getCategory() == MobCategory.MONSTER) && !(e instanceof Partner) && distanceToSqr(e) < 225));
             // MyEntityAIJealousy: a tamed partner goes for wild ones of the same kind that come close.
             targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Partner.class, 5, true, false, (e, level) -> jealousOf(e, 6)));
@@ -374,6 +392,7 @@ final class ClassicPartners {
             out.putInt("PartnerVoice", voice);
             out.putBoolean("PartnerMuted", muted());
             out.putInt("PartnerRoyal", entityData.get(ROYAL));
+            out.putBoolean("PartnerPlaced", placed);
         }
         @Override protected void readAdditionalSaveData(ValueInput in) {
             super.readAdditionalSaveData(in);
@@ -382,6 +401,7 @@ final class ClassicPartners {
             voice = in.getIntOr("PartnerVoice", voice);
             flag(2, in.getBooleanOr("PartnerMuted", false));
             entityData.set(ROYAL, in.getIntOr("PartnerRoyal", 0));
+            placed = in.getBooleanOr("PartnerPlaced", false);
         }
         @Override void pack(ItemStack cage) {
             super.pack(cage);
@@ -399,6 +419,7 @@ final class ClassicPartners {
             entityData.set(WET_SKIN, Math.floorMod(data.getIntOr("PartnerWetSkin", entityData.get(WET_SKIN)), wetSkins()));
             voice = data.getIntOr("PartnerVoice", voice);
             entityData.set(ROYAL, data.getIntOr("PartnerRoyal", 0));
+            placed = true;
         }
 
         /**

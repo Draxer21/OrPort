@@ -2,7 +2,7 @@ plugins {
     id 'java-library'
     id 'net.neoforged.moddev' version '2.0.148'
 }
-version = '0.39.0'
+version = '0.41.0'
 group = 'port.orespawn'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 neoForge {
@@ -18,3 +18,12 @@ neoForge {
 }
 
 
+
+repositories {
+    // JEI (optional): compiled against its API only; OrPort runs the same without it.
+    maven { url = 'https://maven.blamejared.com' }
+}
+dependencies {
+    compileOnly 'mezz.jei:jei-26.2-common-api:30.48.0.244'
+    compileOnly 'mezz.jei:jei-26.2-neoforge-api:30.48.0.244'
+}

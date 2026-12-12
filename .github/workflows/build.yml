@@ -1,9 +1,19 @@
 name: build
 
 on:
+  # Un push ya compila y prueba la rama, y su resultado aparece en el PR; pull_request duplicaba cada corrida.
   push:
-  pull_request:
   workflow_dispatch:
+    inputs:
+      viajes:
+        description: 'Correr también la prueba de viajes con hormigas'
+        type: boolean
+        default: true
+
+# Un push nuevo en la misma rama cancela la corrida anterior, que ya no sirve.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -13,6 +23,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -81,8 +93,27 @@ jobs:
             gh release create "$tag" build/libs/*.jar --title "OrPort $version" --notes-file notas.txt --target "$GITHUB_SHA"
           fi
 
-      - name: Prueba de viajes con hormigas
+      # La prueba de viajes tarda unos 14 minutos. Corre en main, a mano (workflow_dispatch) o cuando el push
+      # toca algo de lo que depende: hormigas, hormigueros, dimensiones, mundo, o la propia prueba.
+      - name: ¿Hace falta la prueba de viajes?
+        id: viajes
         if: always()
+        run: |
+          if [ "${{ github.event_name }}" = workflow_dispatch ]; then echo "correr=${{ inputs.viajes }}" >> $GITHUB_OUTPUT; exit 0; fi
+          if [ "${{ github.ref }}" = refs/heads/main ]; then echo "correr=true" >> $GITHUB_OUTPUT; exit 0; fi
+          before="${{ github.event.before }}"
+          if [ -z "$before" ] || ! git cat-file -e "$before^{commit}" 2>/dev/null; then before=$(git merge-base origin/main HEAD); fi
+          cambios=$(git diff --name-only "$before" HEAD)
+          echo "$cambios"
+          if echo "$cambios" | grep -qiE 'Ant|Termite|Nest|Travel|Dimension|Portal|worldgen/|dimension|smoke/(travel_test|crystal_travel|place_player)'; then
+            echo "correr=true" >> $GITHUB_OUTPUT
+          else
+            echo "correr=false" >> $GITHUB_OUTPUT
+            echo "La prueba de viajes se omite: este push no toca hormigas, dimensiones ni mundo."
+          fi
+
+      - name: Prueba de viajes con hormigas
+        if: always() && steps.viajes.outputs.correr == 'true'
         run: bash .github/smoke/travel_test.sh
 
       - name: Subir registros y capturas

@@ -3,7 +3,7 @@ loaderVersion="[1,)"
 license="See original OreSpawn distribution"
 [[mods]]
 modId="orespawn"
-version="0.39.0"
+version="0.41.0"
 displayName="OreSpawn 26.2 (port experimental)"
 description="Port de OreSpawn 1.7.10 (Mobzilla, castillos, Utopía, dimensiones y criaturas clásicas) a NeoForge 26.2."
 [[dependencies.orespawn]]

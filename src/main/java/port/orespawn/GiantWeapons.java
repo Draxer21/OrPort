@@ -115,6 +115,8 @@ final class GiantWeapons {
                 Consumer<Component> tooltip, TooltipFlag flag) {
             super.appendHoverText(stack, context, display, tooltip, flag);
             if (lore) RoyalLore.add(stack, tooltip);
+            if (stack.is(ArmorPiercing.PIERCING)) tooltip.accept(Component.translatable("tooltip.orespawn.armor_piercing")
+                .withStyle(net.minecraft.ChatFormatting.GRAY));
             if (hit != Hit.NONE) tooltip.accept(Component.translatable("tooltip.orespawn.giant_reach", Mth.floor(hit.reach))
                 .withStyle(net.minecraft.ChatFormatting.GRAY));
         }

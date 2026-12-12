@@ -56,6 +56,7 @@ class SpaceMobzilla extends Mobzilla {
    SpaceMobzilla(EntityType<? extends PathfinderMob> type, Level level) {
       super(type, level, BossBarColor.PURPLE);
       this.xpReward = 12000;
+      this.setPersistenceRequired(); // arrives by its own event, never through natural spawning
    }
 
    // ------------------------------------------------------------------ arrival

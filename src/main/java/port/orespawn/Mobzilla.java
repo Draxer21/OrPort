@@ -41,7 +41,7 @@ class Mobzilla extends FlyingBoss {
    protected Mobzilla(EntityType<? extends PathfinderMob> var1, Level var2, BossBarColor color) {
       super(var1, var2, color);
       this.xpReward = 10000;
-      this.setPersistenceRequired();
+      this.keepUnlessNatural = true;
    }
 
    static boolean canSpawn(EntityType<Creatures.Creature> var0, ServerLevelAccessor var1, EntitySpawnReason var2, BlockPos var3, RandomSource var4) {

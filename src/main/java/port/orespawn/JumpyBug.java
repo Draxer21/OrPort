@@ -28,7 +28,7 @@ final class JumpyBug extends FlyingBoss {
 
     JumpyBug(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level, BossEvent.BossBarColor.GREEN);
-        setPersistenceRequired();
+        keepUnlessNatural = true;
         xpReward = 150;
     }
 

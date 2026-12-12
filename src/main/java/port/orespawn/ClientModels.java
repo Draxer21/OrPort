@@ -152,8 +152,9 @@ public final class ClientModels {
         bind(event,"dragon",DragonModel::create, root -> new DragonModel.Pose(root,0.65F,1f),1f);
         bind(event,"leonopteryx",LeonModel::create, root -> new LeonModel.Pose(root,0.22F,1.75f),1.75f);
         // Classic partners, tanda 3c: ModelBiped, RenderGirlfriend/RenderBoyfriend at normal size.
-        bind(event,"girlfriend",PartnerModel::create,PartnerModel.Pose::new,1f);
-        bind(event,"boyfriend",PartnerModel::create,PartnerModel.Pose::new,1f);
+        // PartnerRenderer: vanilla humanoid with held-item and armour layers (PartnerModel is kept for reference).
+        partner(event,"girlfriend",skins("girlfriend",41,"bikini",18,"frogprincess"));
+        partner(event,"boyfriend",skins("boyfriend",28,"swimshorts",18,"frogprince"));
         // Classic robots, tanda 3d: RenderSpiderRobot/RenderAntRobot at full size, RenderSpiderDriver with ModelSpider.
         bind(event,"spider_robot",SpiderRobotModel::create, root -> new SpiderRobotModel.Pose(root,1F,1f),1f);
         bind(event,"ant_robot",AntRobotModel::create, root -> new AntRobotModel.Pose(root,1F,1f),1f);
@@ -265,6 +266,12 @@ public final class ClientModels {
         };
         Identifier[] skins=java.util.Arrays.stream(names).map(n -> Identifier.fromNamespaceAndPath("orespawn","textures/entity/"+n)).toArray(Identifier[]::new);
         event.registerEntityRenderer(Creatures.SPECIES.get(id).type().get(), context -> new Renderer(context,model.apply(mesh.get()),skins,scale));
+    }
+    @SuppressWarnings("unchecked")
+    private static void partner(EntityRenderersEvent.RegisterRenderers event,String id,String[] names){
+        Identifier[] skins=java.util.Arrays.stream(names).map(n -> Identifier.fromNamespaceAndPath("orespawn","textures/entity/"+n)).toArray(Identifier[]::new);
+        var type=(net.minecraft.world.entity.EntityType<ClassicPartners.Partner>)(net.minecraft.world.entity.EntityType<?>)Creatures.SPECIES.get(id).type().get();
+        event.registerEntityRenderer(type, context -> new PartnerRenderer(context,skins));
     }
     /** Dry outfits, then swimwear, then the two frog royals (ClassicPartners.Partner.textureIndex). */
     private static String[] skins(String dry,int dryCount,String wet,int wetCount,String royal){
