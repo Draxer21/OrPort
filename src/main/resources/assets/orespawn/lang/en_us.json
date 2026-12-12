@@ -59,6 +59,8 @@
   "item.orespawn.ultimate_hoe": "Ultimate Hoe",
   "item.orespawn.ultimate_hammer": "Ultimate Hammer",
   "tooltip.orespawn.ultimate_hammer": "Breaks a 3x3 square. Sneak to mine one block.",
+  "tooltip.orespawn.ultimate_shovel": "Digs a 3x3 square. Sneak to dig one block.",
+  "tooltip.orespawn.ultimate_axe": "Fells the whole tree. Sneak to cut one log.",
   "item.orespawn.amethyst_sword": "Amethyst Sword",
   "item.orespawn.amethyst_pickaxe": "Amethyst Pickaxe",
   "item.orespawn.amethyst_axe": "Amethyst Axe",

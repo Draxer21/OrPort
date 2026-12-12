@@ -132,8 +132,9 @@ public final class OreSpawn {
         ToolMaterial m = new ToolMaterial(tier.incorrectBlocksForDrops(), uses, speed, damage, enchantability, repairTag(name));
         ITEMS.registerSimpleItem(name + "_sword", p -> p.sword(m, 3, -2.4f));
         ITEMS.registerSimpleItem(name + "_pickaxe", p -> p.pickaxe(m, 1, -2.8f));
-        ITEMS.registerItem(name + "_axe", p -> new AxeItem(m, 5, -3f, p));
-        ITEMS.registerItem(name + "_shovel", p -> new ShovelItem(m, 1.5f, -3f, p));
+        boolean ultimate = name.equals("ultimate");
+        ITEMS.registerItem(name + "_axe", p -> ultimate ? new UltimateAxe(m, 5, -3f, p) : new AxeItem(m, 5, -3f, p));
+        ITEMS.registerItem(name + "_shovel", p -> ultimate ? new UltimateShovel(m, 1.5f, -3f, p) : new ShovelItem(m, 1.5f, -3f, p));
         ITEMS.registerItem(name + "_hoe", p -> name.equals("ultimate") ? new UltimateHoe(m,-damage,p) : new HoeItem(m, -damage, -1f, p));
         if (name.equals("ultimate")) ITEMS.registerItem("ultimate_hammer", UltimateHammer::new, p -> p.pickaxe(m, 4, -3.2f));
     }

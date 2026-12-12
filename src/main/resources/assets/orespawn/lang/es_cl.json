@@ -68,6 +68,8 @@
   "item.orespawn.ultimate_hoe": "Azada Ultimate",
   "item.orespawn.ultimate_hammer": "Martillo Ultimate",
   "tooltip.orespawn.ultimate_hammer": "Rompe un cuadrado de 3x3. Agáchate para picar un solo bloque.",
+  "tooltip.orespawn.ultimate_shovel": "Cava un cuadrado de 3x3. Agáchate para cavar un solo bloque.",
+  "tooltip.orespawn.ultimate_axe": "Tala el árbol entero. Agáchate para cortar un solo tronco.",
   "item.orespawn.amethyst_sword": "Espada de amatista",
   "item.orespawn.amethyst_pickaxe": "Pico de amatista",
   "item.orespawn.amethyst_axe": "Hacha de amatista",
