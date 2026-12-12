@@ -10,6 +10,21 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "orespawn:crystal_termite_nest",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
           "name": "orespawn:crystal_flower_red",
           "weight": 10,
           "functions": [

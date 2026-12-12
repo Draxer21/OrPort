@@ -864,6 +864,15 @@ def classic_worldgen(rc):
     rc.cmd(f"setblock 35 {Y} 34 minecraft:stone")
     rc.cmd(f"setblock 35 {Y} 34 minecraft:air")
     check("planta de mosquito aguanta sobre netherrack", "passed" in rc.cmd(f"execute if block 34 {Y} 34 orespawn:mosquito_plant"))
+    ids = ["crystal_termite_nest", "random_dungeon", "ender_dragon_cage"]
+    missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["t6"]}}')]
+    check("termitero de cristal, mazmorra al azar y jaula del Ender Dragon", not missing, f"faltan {missing}")
+    rc.cmd("kill @e[tag=t6]")
+    reply = rc.cmd("recipe take @a orespawn:random_dungeon")
+    check("receta orespawn:random_dungeon", "nknown" not in reply, reply)
+    reply = rc.cmd(f"setblock 36 {Y} 36 orespawn:dungeon_spawner")
+    check("bloque orespawn:dungeon_spawner", "hanged" in reply, reply)
+    rc.cmd(f"setblock 36 {Y} 36 minecraft:air")
     rc.cmd(f"setblock 34 {Y} 34 minecraft:air")
     rc.cmd("kill @e[type=item]")
 

@@ -26,5 +26,8 @@ final class CrystalBlocks {
             p -> p.strength(0.2f).sound(SoundType.GRASS).randomTicks().noOcclusion()));
         items.registerSimpleBlockItem(blocks.registerBlock("termite_nest", p -> new AntNest(p, "termite"),
             p -> p.strength(0.6f).sound(SoundType.GRASS).randomTicks()));
+        // CrystalTermiteBlock (1.7.10): the Crystal dimension's own termite nest, crystal textures; same termites.
+        items.registerSimpleBlockItem(blocks.registerBlock("crystal_termite_nest", p -> new AntNest(p, "termite"),
+            p -> p.strength(0.6f).sound(SoundType.GRASS).randomTicks()));
     }
 }

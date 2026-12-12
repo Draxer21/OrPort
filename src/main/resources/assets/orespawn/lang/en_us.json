@@ -1088,5 +1088,9 @@
   "subtitles.orespawn.entity.classic.crunch": "Bug crunches",
   "subtitles.orespawn.entity.classic.clatter": "Bug clatters",
   "subtitles.orespawn.entity.classic.bb_happy": "Bro is happy",
-  "subtitles.orespawn.entity.classic.chainsaw": "Beaver chews wood"
+  "subtitles.orespawn.entity.classic.chainsaw": "Beaver chews wood",
+  "block.orespawn.crystal_termite_nest": "Crystal Termite Nest",
+  "item.orespawn.ender_dragon_cage": "Caged Ender Dragon",
+  "item.orespawn.random_dungeon": "Random Dungeon",
+  "block.orespawn.dungeon_spawner": "Dungeon Spawner"
 }

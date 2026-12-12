@@ -1088,5 +1088,9 @@
   "subtitles.orespawn.entity.classic.crunch": "Bicho cruje",
   "subtitles.orespawn.entity.classic.clatter": "Bicho castañetea",
   "subtitles.orespawn.entity.classic.bb_happy": "Bro está feliz",
-  "subtitles.orespawn.entity.classic.chainsaw": "Castor roe madera"
+  "subtitles.orespawn.entity.classic.chainsaw": "Castor roe madera",
+  "block.orespawn.crystal_termite_nest": "Termitero de cristal",
+  "item.orespawn.ender_dragon_cage": "Jaula con Ender Dragon",
+  "item.orespawn.random_dungeon": "Mazmorra al azar",
+  "block.orespawn.dungeon_spawner": "Generador de mazmorras"
 }
