@@ -671,6 +671,13 @@ def classic_gear(rc):
     missing = [i for i in ids if "Summoned" not in rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{i}",count:1}},Tags:["gear"]}}')]
     check(f"{len(ids)} herramientas, armaduras y objetos clásicos nuevos", not missing, f"faltan {missing}")
     rc.cmd("kill @e[tag=gear]")
+    # Las herramientas de OrPort están en las etiquetas vanilla, para que la mesa ofrezca Eficiencia, Filo, etc.
+    for item, tag in (("ultimate_pickaxe", "pickaxes"), ("ultimate_hammer", "pickaxes"), ("ruby_axe", "axes"),
+                      ("kyanite_shovel", "shovels"), ("emerald_hoe", "hoes"), ("big_bertha", "swords")):
+        rc.cmd(f'summon item 20 {Y} -20 {{Item:{{id:"orespawn:{item}",count:1}},Tags:["tagged"],PickupDelay:32767}}')
+        reply = rc.cmd(f"execute if items entity @e[tag=tagged,limit=1] contents #minecraft:{tag}")
+        check(f"{item} en #minecraft:{tag}", "passed" in reply.lower(), reply)
+        rc.cmd("kill @e[tag=tagged]")
 
 
 def classic_rocks(rc):
