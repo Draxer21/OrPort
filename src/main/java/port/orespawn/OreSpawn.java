@@ -138,6 +138,11 @@ public final class OreSpawn {
         ITEMS.registerItem(name + "_hoe", p -> name.equals("ultimate") ? new UltimateHoe(m,-damage,p) : new HoeItem(m, -damage, -1f, p));
         // Every ore set gets a 3x3 hammer (not in the classic mod); slower and heavier than its pickaxe.
         ITEMS.registerItem(name + "_hammer", UltimateHammer::new, p -> p.pickaxe(m, 4, -3.2f));
+        // Every ore set also gets a scythe (not in the classic mod): fan of lines by tier, +1.5 reach, slower than a sword.
+        int lines = switch (name) { case "crystal_wood" -> 3; case "kyanite" -> 4; case "emerald" -> 5; case "pink_tourmaline" -> 6;
+            case "tigerseye" -> 7; case "amethyst" -> 8; case "ruby" -> 10; default -> 12; };
+        ITEMS.registerItem(name + "_scythe", p -> new Scythe(lines, p),
+            p -> p.sword(m, 4, -2.6f).attributes(Scythe.attributes(4 + damage, -2.6f)));
     }
 
     /** Arguments in the classic ArmorStats order: helmet, chestplate, leggings, boots. */

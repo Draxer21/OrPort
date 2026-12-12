@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "YYY",
+    "  Z",
+    " Z "
+  ],
+  "key": {
+    "Y": "orespawn:pink_tourmaline",
+    "Z": "orespawn:crystal_sticks"
+  },
+  "result": {
+    "id": "orespawn:pink_tourmaline_scythe"
+  }
+}
