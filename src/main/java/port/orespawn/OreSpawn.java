@@ -111,6 +111,7 @@ public final class OreSpawn {
         Creatures.register(bus);
         MobConfig.register(container);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(RoyalChild::onVictimDeath);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(HalloweenGhosts::onPotentialSpawns);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         bus.addListener(OreSpawn::creative);

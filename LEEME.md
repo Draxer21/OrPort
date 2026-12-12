@@ -460,7 +460,7 @@ Copiados de sus clases del JAR 1.7.10 como la tanda 1, con sus modelos traducido
 - **Adaptado:** la categoría de aparición es la de la lista clásica (ambiental para casi todas, monstruo para el Rotator,
   acuática para la raya). El delincuente conserva la condición clásica (y 100 o más con un aldeano a 36 bloques), así que
   en el mundo normal es muy raro; en la dimensión de Aldeas aparece por su lista. Los fantasmas de Halloween (31 de
-  octubre en todos los biomas) no se portaron. El Spider Driver pasa a la tanda 3 junto al Spider Robot que conduce.
+  octubre en todos los biomas) se portaron en 0.40.0. El Spider Driver pasa a la tanda 3 junto al Spider Robot que conduce.
 - **Falta probar jugando:** el vuelo y los ataques de abeja, tiburón y Rotator, el robo del delincuente, el paso de
   los fantasmas por las paredes, el brillo del hada y los huevos del conejo.
 
@@ -841,3 +841,4 @@ bloque a bloque).
 - **Termitero de cristal:** vuelve a ser un bloque propio (texturas de cristal) que sale en la Dimensión de Cristal y en los cofres de cristal. El termitero del mundo normal recupera el aspecto clásico de hormiguero.
 - **Mazmorra al azar:** 8 bloques de redstone y un carbón. Usada sobre piedra, roca, césped o tierra a Y 40 o más, deja un generador que chispea y, 20 segundos después, se convierte en una de las estructuras clásicas al azar (la misma lista de 50 del original). *Adaptado:* los huecos sin equivalente (árboles de hada) vuelven a sortear.
 - **Jaula con Ender Dragon:** una jaula vacía que golpea al dragón (o a cualquiera de sus partes) lo atrapa la mitad de las veces, como en el clásico.
+- **Fantasmas de Halloween:** el 31 de octubre el fantasma y el esqueleto fantasma de calabaza se suman a la aparición ambiental de todo el mundo normal (peso 15, grupos de 3 a 6), como en el clásico. *Adaptado:* se mira la fecha cada vez, no solo al arrancar el juego.
