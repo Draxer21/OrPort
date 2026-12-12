@@ -31,7 +31,7 @@ final class AntNest extends Block {
     /** Tag shared by every ant released from a nest; such ants may despawn like ordinary mobs. */
     static final String NEST_ANT = "orespawn_nest_ant";
     static String home(BlockPos pos) { return "orespawn_nest_" + pos.getX() + "_" + pos.getY() + "_" + pos.getZ(); }
-    static boolean fromNest(net.minecraft.world.entity.Entity entity) { return entity.getTags().contains(NEST_ANT); }
+    static boolean fromNest(net.minecraft.world.entity.Entity entity) { return entity.entityTags().contains(NEST_ANT); }
 
     private void releaseAnts(ServerLevel level, BlockPos pos, RandomSource random) {
         if (!level.isEmptyBlock(pos.above())) return;
@@ -39,7 +39,7 @@ final class AntNest extends Block {
         String home = home(pos);
         // Count this nest's own ants in a wide area: ants wander off, so a 16-block count let nests refill forever.
         int alive = level.getEntitiesOfClass(Creatures.Creature.class, new AABB(pos).inflate(64),
-            e -> e.isAlive() && e.getType() == ant && e.getTags().contains(home)).size();
+            e -> e.isAlive() && e.getType() == ant && e.entityTags().contains(home)).size();
         int count = Math.min(MAX_ANTS - alive, 2 + random.nextInt(6));
         for (int i = 0; i < count; i++) {
             var spawned = ant.spawn(level, pos.above(), EntitySpawnReason.TRIGGERED);
