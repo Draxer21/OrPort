@@ -22,7 +22,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * Royal and Queen armor against royalty (not in the classic mod). The Ultimate King and Queen hit for 400-700, which
  * vanilla armor barely dents, so each piece worn (Royal or Queen, mixed is fine):
  * <ul>
- * <li>cuts damage from the King and Queen (and their projectiles) by 20% before armor: 80% with four pieces;</li>
+ * <li>cuts damage from the King and Queen (and their projectiles) before armor, more the lower the player's health: 10% per piece at full health up to 20% at 25% health
+ * or less (40% to 80% with four pieces);</li>
  * <li>adds 10 max health (5 hearts): +40 with four pieces;</li>
  * <li>with all four pieces, Regeneration III while worn.</li>
  * </ul>
@@ -30,7 +31,13 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 @EventBusSubscriber(modid = "orespawn")
 final class RoyalArmor {
     private RoyalArmor() {}
-    static final float CUT_PER_PIECE = 0.20f;
+    /** Cut per piece: 10% at full health, rising linearly to 20% at 25% health or less (40% to 80% with four). */
+    static final float CUT_MIN = 0.10f, CUT_MAX = 0.20f;
+    static float cutPerPiece(Player player) {
+        float frac = player.getHealth() / player.getMaxHealth();
+        float t = Math.clamp((1 - frac) / 0.75f, 0f, 1f);
+        return CUT_MIN + (CUT_MAX - CUT_MIN) * t;
+    }
     static final double HEALTH_PER_PIECE = 10;
     private static final Identifier HEALTH_ID = Identifier.fromNamespaceAndPath("orespawn", "royal_armor_health");
     private static final EquipmentSlot[] SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
@@ -71,7 +78,7 @@ final class RoyalArmor {
         var attacker = event.getSource().getEntity();
         if (!(attacker instanceof TheKing) && !(attacker instanceof TheQueen)) return;
         int n = pieces(player);
-        if (n > 0) event.setAmount(event.getAmount() * (1 - CUT_PER_PIECE * n));
+        if (n > 0) event.setAmount(event.getAmount() * (1 - cutPerPiece(player) * n));
     }
 
     @SubscribeEvent static void tooltip(ItemTooltipEvent event) {
