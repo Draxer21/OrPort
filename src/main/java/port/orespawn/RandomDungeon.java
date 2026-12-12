@@ -99,7 +99,7 @@ final class RandomDungeon {
             ? "place feature orespawn:" + slot.substring(8) + " " + pos.getX() + " " + pos.getY() + " " + pos.getZ()
             : "place structure orespawn:" + slot + " " + pos.getX() + " " + pos.getY() + " " + pos.getZ();
         var server = level.getServer();
-        var source = server.createCommandSourceStack().withLevel(level).withPosition(pos.getCenter()).withSuppressedOutput();
+        var source = server.createCommandSourceStack().withLevel(level).withPosition(net.minecraft.world.phys.Vec3.atCenterOf(pos)).withSuppressedOutput();
         server.getCommands().performPrefixedCommand(source, command);
         return true;
     }
