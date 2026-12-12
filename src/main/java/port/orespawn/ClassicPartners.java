@@ -172,7 +172,10 @@ final class ClassicPartners {
             if (!muted() && sound != null) playSound(sound, volume, getVoicePitch());
         }
 
+        /** Classic BoyfriendBroMode (config): the boyfriend talks half as much, says "bro" when happy and dies silently. */
+        boolean bro() { return prefix().equals("b_") && MobConfig.broMode(); }
         @Override protected SoundEvent getAmbientSound() {
+            if (bro() && random.nextBoolean()) return null;
             if (isResting() || muted() || dance != null && dance.dancing || random.nextInt(11) != 1 || getTarget() != null) return null;
             if (isInWater()) return say("water");
             if (random.nextInt(4) != 0) {
@@ -182,10 +185,11 @@ final class ClassicPartners {
                 if (!level().isBrightOutside() && level().canSeeSky(blockPosition())) return random.nextInt(3) == 0 ? say("dark") : null;
             }
             if (owner == null) return null;
-            return getHealth() < getMaxHealth() ? say("hurt") : say("happy");
+            if (getHealth() < getMaxHealth()) return say("hurt");
+            return bro() ? ClassicMobs.sound("bb_happy") : say("happy");
         }
-        @Override protected SoundEvent getHurtSound(DamageSource source) { return muted() ? null : say("ow"); }
-        @Override protected SoundEvent getDeathSound() { return say(owner != null ? deathSound() : "death_single"); }
+        @Override protected SoundEvent getHurtSound(DamageSource source) { return muted() || bro() && random.nextBoolean() ? null : say("ow"); }
+        @Override protected SoundEvent getDeathSound() { return bro() ? null : say(owner != null ? deathSound() : "death_single"); }
 
         @Override protected void registerGoals() {
             super.registerGoals();
