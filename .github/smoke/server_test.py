@@ -12,6 +12,7 @@ import time
 
 HOST, PORT, PASSWORD = "127.0.0.1", 25575, "smoke"
 Y = -60  # superficie del mundo plano por defecto
+START = time.monotonic()
 
 
 class Rcon:
@@ -49,7 +50,8 @@ results = []
 def check(name, ok, detail="", required=True):
     results.append((name, ok, required))
     mark = "OK " if ok else ("FALLO" if required else "AVISO")
-    print(f"[{mark}] {name} {detail}")
+    # Segundos desde el inicio, para ver qué partes de la prueba toman más tiempo.
+    print(f"[{mark}] {time.monotonic() - START:6.1f}s {name} {detail}", flush=True)
 
 
 def count(rc, selector):
