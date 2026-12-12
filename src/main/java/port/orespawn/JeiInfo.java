@@ -60,6 +60,7 @@ public final class JeiInfo implements IModPlugin {
         info(registration, items("ultimate_hammer", "ultimate_shovel", "emerald_hammer", "amethyst_hammer", "ruby_hammer", "tigerseye_hammer", "crystal_wood_hammer", "kyanite_hammer", "pink_tourmaline_hammer"), "ultimate_area");
         info(registration, items("crystal_wood_scythe", "kyanite_scythe", "emerald_scythe", "pink_tourmaline_scythe", "tigerseye_scythe", "amethyst_scythe", "ruby_scythe", "ultimate_scythe"), "scythe");
         info(registration, items("big_bertha", "slice", "royal", "attitude_adjuster", "supreme_bow"), "armor_piercing");
+        info(registration, all(p -> (p.startsWith("royal_") || p.startsWith("queen_")) && (p.endsWith("_helmet") || p.endsWith("_chestplate") || p.endsWith("_leggings") || p.endsWith("_boots"))), "royal_armor");
         info(registration, items("ultimate_axe"), "ultimate_axe");
         info(registration, items("ultimate_hoe"), "ultimate_hoe");
     }
